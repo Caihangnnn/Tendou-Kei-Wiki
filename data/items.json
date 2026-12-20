@@ -1,0 +1,3471 @@
+[
+  {
+    "id": "kei_generator_wood_item",
+    "prefab": "kei_generator_wood_item",
+    "name": "木料发电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "固定输出 400 W。木头、木炭各加 30 秒，木板加 120 秒，最多 480 秒。",
+    "examine": "木料发电机套件，木头、木炭和木板都能拿来当燃料。",
+    "icon": "assets/icons/kei_generator_wood.png"
+  },
+  {
+    "id": "kei_rabbit_wheel_item",
+    "prefab": "kei_rabbit_wheel_item",
+    "name": "仓鼠轮发电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "rope",
+        "name": "绳子",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "放入一只活兔，接线发电 200 W。记得取出喂食。",
+    "examine": "跑轮已经装好了，就差一位精力充沛的长耳朵选手了。",
+    "icon": "assets/icons/kei_rabbit_wheel.png"
+  },
+  {
+    "id": "kei_oil_well_item",
+    "prefab": "kei_oil_well_item",
+    "name": "油井套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_oil_well_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "架在地下梦魇裂缝上，通电抽油，阻止矿苗再生。",
+    "examine": "油井套件，得带到洞穴里架在梦魇裂缝上才行。",
+    "icon": "assets/icons/kei_geyser_oil_cap.png"
+  },
+  {
+    "id": "kei_data_miner_item",
+    "prefab": "kei_data_miner_item",
+    "name": "数据挖掘机套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_data_miner",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "通电写入数据磁盘，供研究使用。",
+    "examine": "数据挖掘机套件，得先确认电网能扛得住 2000 W 负载哦。",
+    "icon": "assets/icons/kei_data_miner.png"
+  },
+  {
+    "id": "kei_disc_press_item",
+    "prefab": "kei_disc_press_item",
+    "name": "制碟机套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_disc_press",
+    "research_tier": 4,
+    "research_scans": 0,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "消耗数据磁盘，刻录随机协议礼盒。",
+    "examine": "制碟机套件，摆好接线后再装入数据磁盘就能开工。",
+    "icon": "assets/icons/kei_disc_press.png"
+  },
+  {
+    "id": "kei_electrobank",
+    "prefab": "kei_electrobank",
+    "name": "移动电池",
+    "category": "能源与材料",
+    "categories": [
+      "可制作",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_electrobank",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "将能量恢复至 100%，并返还一个空的移动电池。",
+    "examine": "满电状态的移动电池！一块就能补满能量，还能反复充电，真环保。",
+    "icon": "assets/icons/kei_electrobank.png"
+  },
+  {
+    "id": "kei_electrobank_charger_small_item",
+    "prefab": "kei_electrobank_charger_small_item",
+    "name": "移动电源充电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_electrobank_charger_small_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "接入电网，逐节充满一组移动电池。",
+    "examine": "便携充电机，赶紧给它接进营地电网吧。",
+    "icon": "assets/icons/kei_electrobank_charger_small.png"
+  },
+  {
+    "id": "kei_research_center_item",
+    "prefab": "kei_research_center_item",
+    "name": "晨露滴定台",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_research_center",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 0,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "一级实验室。研究时消耗 400 W，待机不耗电。",
+    "examine": "晨露滴定台套件，找块平整的地方把基础研究架起来吧。",
+    "icon": "assets/icons/kei_research_center.png"
+  },
+  {
+    "id": "kei_research_center2_item",
+    "prefab": "kei_research_center2_item",
+    "name": "风眼模拟舱",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_research_center2",
+    "research_tier": 1,
+    "research_scans": 20,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "二级实验室。研究时消耗 800 W，待机不耗电。",
+    "examine": "风眼模拟舱套件，研究时要消耗 800 W，记得留够电哦。",
+    "icon": "assets/icons/kei_research_center2.png"
+  },
+  {
+    "id": "kei_material_research_centre_item",
+    "prefab": "kei_material_research_centre_item",
+    "name": "天枢演算阵列",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_material_research_centre",
+    "research_tier": 3,
+    "research_scans": 60,
+    "research_duration": 360,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 8,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "thulecite",
+        "name": "铥矿",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "四级实验室。研究时消耗 1600 W，待机不耗电。",
+    "examine": "天枢演算阵列套件，1600 W 额定功耗，准备好迎接终极科技了吗？",
+    "icon": "assets/icons/kei_material_research_centre.png"
+  },
+  {
+    "id": "kei_utilities_electric_item",
+    "prefab": "kei_utilities_electric_item",
+    "name": "电线",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_utilities_electric_item",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "twigs",
+        "name": "树枝",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "在任意地面建立电线节点，并以直线或直角弯连接电力设备。",
+    "examine": "基础电线。布线一定要横平竖直，我可受不了乱成一团的线路。",
+    "icon": "assets/icons/kei_utilities_electric.png"
+  },
+  {
+    "id": "kei_utilities_electric_conduct_item",
+    "prefab": "kei_utilities_electric_conduct_item",
+    "name": "导线",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_utilities_electric_conduct_item",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "更高等级的测试电线。",
+    "examine": "承载力更强的导线，适合中等负载的主干电网。",
+    "icon": "assets/icons/kei_utilities_electric_conduct.png"
+  },
+  {
+    "id": "kei_utilities_electric_conduct_hiwatt_item",
+    "prefab": "kei_utilities_electric_conduct_hiwatt_item",
+    "name": "高压线",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_utilities_electric_conduct_hiwatt_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "高压等级的测试电线。",
+    "examine": "工业级高压线，大功率设备区就得用这种才安心。",
+    "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png"
+  },
+  {
+    "id": "kei_logic_wires_item",
+    "prefab": "kei_logic_wires_item",
+    "name": "信号线",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_logic_wires_item",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "twigs",
+        "name": "树枝",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "有向控制线路；先选发送端，再选接收端；不能传输电力。",
+    "examine": "有向控制信号线，先点发送端再点接收端。记住，它可不传电哦。",
+    "icon": "assets/icons/kei_logic_wires.png"
+  },
+  {
+    "id": "kei_research_space_item",
+    "prefab": "kei_research_space_item",
+    "name": "星弦谐振仪",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_research_space",
+    "research_tier": 2,
+    "research_scans": 40,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "三级实验室。研究时消耗 1200 W，待机不耗电。",
+    "examine": "星弦谐振仪套件，需要 1200 W 稳定供电才能开展研究。",
+    "icon": "assets/icons/kei_research_space.png"
+  },
+  {
+    "id": "kei_smartbattery_item",
+    "prefab": "kei_smartbattery_item",
+    "name": "智能电池",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_smartbattery_item",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "可储存 24000 J。低电量发绿信号，高电量发红信号。",
+    "examine": "智能电池套件，精细控电的必备组件。",
+    "icon": "assets/icons/kei_smartbattery.png"
+  },
+  {
+    "id": "kei_largebattery_item",
+    "prefab": "kei_largebattery_item",
+    "name": "大电池",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_largebattery_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 8,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "储存 120000 J，缺电时自动放电。无信号输出。",
+    "examine": "双列电芯大电池套件，一台能顶五台智能电池。",
+    "icon": "assets/icons/kei_largebattery.png"
+  },
+  {
+    "id": "kei_solar_panel_item",
+    "prefab": "kei_solar_panel_item",
+    "name": "太阳能发电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_solar_panel",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "地表白天 600 W，黄昏 300 W。夜晚和洞穴停机。",
+    "examine": "太阳能发电机套件，记得挑个采光好的露天位置。",
+    "icon": "assets/icons/kei_solar_panel.png"
+  },
+  {
+    "id": "kei_star_gate_item",
+    "prefab": "kei_star_gate_item",
+    "name": "星环传送阵套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_star_gate",
+    "research_tier": 4,
+    "research_scans": 0,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "通电后右键选阵，往返无需宝珠。",
+    "examine": "星环传送阵套件，架起双翼再接上电就能开启跃迁了。",
+    "icon": "assets/icons/kei_star_gate.png"
+  },
+  {
+    "id": "kei_star_forge_item",
+    "prefab": "kei_star_forge_item",
+    "name": "星环凝珠机套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_star_forge",
+    "research_tier": 4,
+    "research_scans": 0,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 5,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "将电能凝为可随身使用的星环宝珠。",
+    "examine": "星环凝珠机套件，通上电就能慢慢凝出随身传送用的宝珠。",
+    "icon": "assets/icons/kei_star_forge.png"
+  },
+  {
+    "id": "kei_sky_field_item",
+    "prefab": "kei_sky_field_item",
+    "name": "天穹力场套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sky_field",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "展开高空屏障。地表挡雨、月雹和酷热，洞穴挡酸雨和落石。",
+    "examine": "天穹力场套件，安在地皮中央就能护住一整片蓝圈区域。",
+    "icon": "assets/icons/kei_sky_field.png"
+  },
+  {
+    "id": "kei_pulse_tower_item",
+    "prefab": "kei_pulse_tower_item",
+    "name": "脉冲电塔套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_pulse_tower",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "每 5 秒放电，麻痹半径 6 块地皮内的野生生物 1 秒。",
+    "examine": "脉冲电塔套件，摆在地皮正中接上线就能值守。",
+    "icon": "assets/icons/kei_pulse_tower.png"
+  },
+  {
+    "id": "kei_wind_turbine_item",
+    "prefab": "kei_wind_turbine_item",
+    "name": "风力发电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_wind_turbine",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "昼夜发电。春 400 W，夏 150 W，秋 300 W，冬 500 W。",
+    "examine": "三叶风力发电机套件，塔柱上每亮一格就是 50 W。",
+    "icon": "assets/icons/kei_wind_turbine.png"
+  },
+  {
+    "id": "kei_turbine_reef_item",
+    "prefab": "kei_turbine_reef_item",
+    "name": "潮汐发电机套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_turbine_reef",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "driftwood_log",
+        "name": "浮木桩",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "在海面发电，满月夜最高可达 600 W。",
+    "examine": "潮汐发电机套件，架在空旷海面上再把电线牵回岸边就行。",
+    "icon": "assets/icons/kei_turbine_reef.png"
+  },
+  {
+    "id": "kei_generator_petrol_item",
+    "prefab": "kei_generator_petrol_item",
+    "name": "石油发电机套件",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_generator_petrol",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "每份石油可连续发电 120 秒，固定输出 800 W。",
+    "examine": "石油发电机套件，铺好底座就能架起来。",
+    "icon": "assets/icons/kei_generator_petrol.png"
+  },
+  {
+    "id": "kei_generator_nuclear_item",
+    "prefab": "kei_generator_nuclear_item",
+    "name": "核能发电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_generator_nuclear",
+    "research_tier": 4,
+    "research_scans": 0,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 8,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 8,
+        "is_experience": false
+      }
+    ],
+    "desc": "装入一枚启迪碎片即可持续发电，额定功率 2000 W。",
+    "examine": "核能发电机套件，营地工业化的终极动力核心。",
+    "icon": "assets/icons/kei_generator_nuclear.png"
+  },
+  {
+    "id": "kei_electrobank_discharger_large_item",
+    "prefab": "kei_electrobank_discharger_large_item",
+    "name": "大型放电器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_electrobank_discharger_large",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "上格存满电池，下格取空电池。每节可供电 60 秒，额定输出 400 W。",
+    "examine": "大型放电器套件，找个方便换电池的位置安好。",
+    "icon": "assets/icons/kei_electrobank_discharger_large.png"
+  },
+  {
+    "id": "kei_logic_not_item",
+    "prefab": "kei_logic_not_item",
+    "name": "非门",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "输入信号取反；信号线先点发送端，再点接收端。",
+    "examine": "非门套件，接信号线时记得先点发送端再点接收端。",
+    "icon": "assets/icons/kei_logic_not.png"
+  },
+  {
+    "id": "kei_logic_filter_item",
+    "prefab": "kei_logic_filter_item",
+    "name": "过滤门",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "绿信号持续够久才放行，转红立即关闭。",
+    "examine": "过滤门套件，稳健电路不可或缺的小零件。",
+    "icon": "assets/icons/kei_logic_filter.png"
+  },
+  {
+    "id": "kei_logic_buffer_item",
+    "prefab": "kei_logic_buffer_item",
+    "name": "缓冲门",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "绿信号立即放行，转红后延时关闭。",
+    "examine": "缓冲门套件，用来做延时断电刚刚好。",
+    "icon": "assets/icons/kei_logic_buffer.png"
+  },
+  {
+    "id": "kei_sensor_light_item",
+    "prefab": "kei_sensor_light_item",
+    "name": "光敏传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "lightbulb",
+        "name": "荧光果",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "有光发绿信号，无光发红信号。",
+    "examine": "光敏传感器套件，自动照明系统的好搭档。",
+    "icon": "assets/icons/kei_sensor_light.png"
+  },
+  {
+    "id": "kei_sensor_time_item",
+    "prefab": "kei_sensor_time_item",
+    "name": "时间传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "左键设置每天输出绿信号的时段，可跨天。",
+    "examine": "时间传感器套件，适合需要定时启停的产线。",
+    "icon": "assets/icons/kei_sensor_time.png"
+  },
+  {
+    "id": "kei_sensor_cycle_item",
+    "prefab": "kei_sensor_cycle_item",
+    "name": "周期传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "lightbulb",
+        "name": "荧光果",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "分别设定白天、黄昏和夜晚的自动化信号。",
+    "examine": "周期传感器套件，按昼夜节奏自动切换信号。",
+    "icon": "assets/icons/kei_sensor_cycle.png"
+  },
+  {
+    "id": "kei_sensor_temperature_item",
+    "prefab": "kei_sensor_temperature_item",
+    "name": "温度传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "redgem",
+        "name": "红宝石",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "左键设置温度，高于设定值发绿信号，否则发红信号。",
+    "examine": "温度传感器套件，自动温控就交给它了。",
+    "icon": "assets/icons/kei_sensor_temperature.png"
+  },
+  {
+    "id": "kei_floorlamp_bristle_blossom_item",
+    "prefab": "kei_floorlamp_bristle_blossom_item",
+    "name": "落地灯",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_floorlamp_bristle_blossom_item",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "twigs",
+        "name": "树枝",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "lightbulb",
+        "name": "荧光果",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "按墙格放置，通电后照亮周围。耗电 50 W。",
+    "examine": "找个顺眼的位置摆好再接线——布置据点也要讲究一点美感嘛。",
+    "icon": "assets/icons/kei_floorlamp_bristle_blossom.png"
+  },
+  {
+    "id": "kei_space_heater_item",
+    "prefab": "kei_space_heater_item",
+    "name": "空间加热器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_space_heater_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "charcoal",
+        "name": "木炭",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "功率200，通电后提供微光并加热周围区域。",
+    "examine": "便携空间加热器，天冷前赶紧找个通电的地方安好吧。",
+    "icon": "assets/icons/kei_space_heater.png"
+  },
+  {
+    "id": "kei_fanice_item",
+    "prefab": "kei_fanice_item",
+    "name": "冰风扇",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_fanice_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "ice",
+        "name": "冰",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "功率200，消耗冰块提供范围降温与保鲜，放入冰鲷鱼可永久工作。",
+    "examine": "便携冰风扇，趁气温飙升之前赶紧部署到电网上吧。",
+    "icon": "assets/icons/kei_fanice.png"
+  },
+  {
+    "id": "kei_sun_lamp_item",
+    "prefab": "kei_sun_lamp_item",
+    "name": "日光灯",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sun_lamp_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "lightbulb",
+        "name": "荧光果",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "仅限地皮中心，耗电 200 W，可让作物夜间生长。",
+    "examine": "得放在地皮正中央，给灯臂留出展开的空间。",
+    "icon": "assets/icons/kei_sun_lamp.png"
+  },
+  {
+    "id": "kei_genetic_analysis_station",
+    "prefab": "kei_genetic_analysis_station",
+    "name": "植物分析仪",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_genetic_analysis_station",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "功率400，自动连续分析未知的变异种子。",
+    "examine": "植物基因分析工作站，额定 400 W。把未知变异种子交给我来解析吧。",
+    "icon": "assets/icons/kei_genetic_analysis_station.png"
+  },
+  {
+    "id": "kei_plant_projector",
+    "prefab": "kei_plant_projector",
+    "name": "植株投影仪",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_plant_projector",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "purplegem",
+        "name": "紫宝石",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "运行功率 400 W。投影一组移植株，成熟后自动收获。",
+    "examine": "通上 400 W 电、塞进移植株再按下投影——种田也要讲效率嘛。",
+    "icon": "assets/icons/kei_plant_projector.png"
+  },
+  {
+    "id": "kei_salt_lure",
+    "prefab": "kei_salt_lure",
+    "name": "全息舔盐器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_salt_lure",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "nitre",
+        "name": "硝石",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "50 W。投影盐晶，吸引半径 5 块地皮内的牛羊。",
+    "examine": "接上 50 W 电，牛羊就会被盐晶投影吸引过来。哼，很聪明的设计吧？",
+    "icon": "assets/icons/kei_salt_lure.png"
+  },
+  {
+    "id": "kei_meat_lure",
+    "prefab": "kei_meat_lure",
+    "name": "全息肉饵器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_meat_lure",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "houndstooth",
+        "name": "犬牙",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "50 W。投影鲜肉，吸引半径 5 块地皮内的肉食动物。",
+    "examine": "需要 50 W 供电。千万别放在营地正中间，我可不想替大家善后。",
+    "icon": "assets/icons/kei_meat_lure.png"
+  },
+  {
+    "id": "kei_em_turret",
+    "prefab": "kei_em_turret",
+    "name": "电磁炮塔",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_em_turret",
+    "research_tier": 4,
+    "research_scans": 0,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "自动攻击附近的敌人。蓄能越久，伤害越高，最高 500 点。",
+    "examine": "接上电就会自动蓄能。守卫据点这种事，还是电磁轨道最让人安心。",
+    "icon": "assets/icons/kei_em_turret.png"
+  },
+  {
+    "id": "kei_meteor_cannon",
+    "prefab": "kei_meteor_cannon",
+    "name": "陨石炮",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_meteor_cannon",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "在高空击碎陨石，留下石头、燧石和月岩。",
+    "examine": "只要不断电，营地上空就由它来守着。",
+    "icon": "assets/icons/kei_meteor_cannon.png"
+  },
+  {
+    "id": "kei_ore_reconstructor",
+    "prefab": "kei_ore_reconstructor",
+    "name": "矿石重构台",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_ore_reconstructor",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "purplegem",
+        "name": "紫宝石",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "占地 2×2，功率 800 W。一天成形，挖完自动重构。",
+    "examine": "",
+    "icon": "assets/icons/kei_ore_reconstructor.png"
+  },
+  {
+    "id": "kei_ore_scanner",
+    "prefab": "kei_ore_scanner",
+    "name": "矿脉记录仪",
+    "category": "能源与材料",
+    "categories": [
+      "可制作",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "flint",
+        "name": "燧石",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "拿起后右键记录矿样，再右键上传到重构台。",
+    "examine": "拿着它右键扫描矿石或雕像就行。收集样本是调查部的基本功嘛。",
+    "icon": "assets/icons/kei_ore_scanner.png"
+  },
+  {
+    "id": "kei_blank_cd",
+    "prefab": "kei_blank_cd",
+    "name": "空白 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "用于其他数据复制测试。",
+    "examine": "干干净净的空白光盘，准备写入什么数据好呢？",
+    "icon": "assets/icons/kei_blank_cd.png"
+  },
+  {
+    "id": "kei_combat_data_cd_deerclops_basic",
+    "prefab": "kei_combat_data_cd_deerclops_basic",
+    "name": "独眼巨鹿初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "deerclops_eyeball",
+        "name": "独眼巨鹿眼球",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "免疫过冷和冰冻。",
+    "icon": "assets/icons/kei_beast_golden_cd_deerclops.png"
+  },
+  {
+    "id": "kei_combat_data_cd_bearger_basic",
+    "prefab": "kei_combat_data_cd_bearger_basic",
+    "name": "熊獾初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "bearger_fur",
+        "name": "熊皮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "攻击造成衰减性群体伤害。",
+    "icon": "assets/icons/kei_beast_golden_cd_bearger.png"
+  },
+  {
+    "id": "kei_combat_data_cd_moose_basic",
+    "prefab": "kei_combat_data_cd_moose_basic",
+    "name": "麋鹿鹅初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goose_feather",
+        "name": "麋鹿鹅羽毛",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "免疫潮湿。",
+    "icon": "assets/icons/kei_beast_golden_cd_moose.png"
+  },
+  {
+    "id": "kei_combat_data_cd_antlion_basic",
+    "prefab": "kei_combat_data_cd_antlion_basic",
+    "name": "蚁狮初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "townportaltalisman",
+        "name": "沙之石",
+        "amount": 10,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "免疫沙尘暴、月亮风暴的减速和滤镜，以及瘴气减速。",
+    "icon": "assets/icons/kei_beast_golden_cd_antlion.png"
+  },
+  {
+    "id": "kei_combat_data_cd_eyeofterror_basic",
+    "prefab": "kei_combat_data_cd_eyeofterror_basic",
+    "name": "克眼初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "eyemaskhat",
+        "name": "眼面具",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "获得右键冲刺能力，冷却 1 秒；冲刺不造成伤害。",
+    "icon": "assets/icons/kei_beast_golden_cd_eyeofterror.png"
+  },
+  {
+    "id": "kei_combat_data_cd_daywalker_basic",
+    "prefab": "kei_combat_data_cd_daywalker_basic",
+    "name": "梦魇疯猪初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "dreadstonehat",
+        "name": "绝望石头盔",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "armordreadstone",
+        "name": "绝望石盔甲",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 3 秒的陷坑。",
+    "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
+  },
+  {
+    "id": "kei_combat_data_cd_daywalker2_basic",
+    "prefab": "kei_combat_data_cd_daywalker2_basic",
+    "name": "拾荒疯猪初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "wagpunkbits_kit",
+        "name": "自动修理机",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "scraphat",
+        "name": "拾荒尖帽",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "获得霸体，免疫僵直和击飞。",
+    "icon": "assets/icons/kei_beast_golden_cd_daywalker2.png"
+  },
+  {
+    "id": "kei_combat_data_cd_lordfruitfly_basic",
+    "prefab": "kei_combat_data_cd_lordfruitfly_basic",
+    "name": "果蝇王初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "fruitflyfruit",
+        "name": "友好果蝇果",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "战斗协议和解析协议的固定消耗减半。",
+    "icon": "assets/icons/kei_beast_golden_cd_lordfruitfly.png"
+  },
+  {
+    "id": "kei_combat_data_cd_minotaur_basic",
+    "prefab": "kei_combat_data_cd_minotaur_basic",
+    "name": "远古守卫者初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "minotaurhorn",
+        "name": "守护者之角",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "攻击有概率对目标触发暗影囚笼。",
+    "icon": "assets/icons/kei_beast_golden_cd_minotaur.png"
+  },
+  {
+    "id": "kei_combat_data_cd_vault_pillar_guard_basic",
+    "prefab": "kei_combat_data_cd_vault_pillar_guard_basic",
+    "name": "远古戍卫塔初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "vault_pillar_guard_piece_1",
+        "name": "戍卫塔核心",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "vault_pillar_guard_piece_2",
+        "name": "火花插槽",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "vault_pillar_guard_piece_3",
+        "name": "曲柄关节器",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "使用攻击距离为 1 的武器时，普通攻击变为旋转攻击。",
+    "icon": "assets/icons/kei_beast_golden_cd_vault_pillar_guard.png"
+  },
+  {
+    "id": "kei_combat_data_cd_dragonfly_basic",
+    "prefab": "kei_combat_data_cd_dragonfly_basic",
+    "name": "龙蝇初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "dragon_scales",
+        "name": "鳞片",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "免疫燃烧和过热。",
+    "icon": "assets/icons/kei_beast_golden_cd_dragonfly.png"
+  },
+  {
+    "id": "kei_combat_data_cd_malbatross_basic",
+    "prefab": "kei_combat_data_cd_malbatross_basic",
+    "name": "邪天翁初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "malbatross_beak",
+        "name": "邪天翁喙",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "每 2 秒增加 1 点潮湿度；在水面上改为每 2 秒增加 2 点潮湿度。",
+    "icon": "assets/icons/kei_beast_golden_cd_malbatross.png"
+  },
+  {
+    "id": "kei_combat_data_cd_klaus_basic",
+    "prefab": "kei_combat_data_cd_klaus_basic",
+    "name": "克劳斯初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "klaussackkey",
+        "name": "麋鹿茸",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "攻击有概率从目标身上抽落灵魂，治疗友方单位。",
+    "icon": "assets/icons/kei_beast_golden_cd_klaus.png"
+  },
+  {
+    "id": "kei_combat_data_cd_toadstool_basic",
+    "prefab": "kei_combat_data_cd_toadstool_basic",
+    "name": "蟾蜍初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "shroom_skin",
+        "name": "蘑菇皮",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "免疫催眠。",
+    "icon": "assets/icons/kei_beast_golden_cd_toadstool.png"
+  },
+  {
+    "id": "kei_combat_data_cd_beequeen_basic",
+    "prefab": "kei_combat_data_cd_beequeen_basic",
+    "name": "蜂后初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "hivehat",
+        "name": "蜂王冠",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "royal_jelly",
+        "name": "蜂王浆",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "受到攻击时恐惧攻击者 5 秒。",
+    "icon": "assets/icons/kei_beast_golden_cd_beequeen.png"
+  },
+  {
+    "id": "kei_combat_data_cd_stalker_atrium_basic",
+    "prefab": "kei_combat_data_cd_stalker_atrium_basic",
+    "name": "织影者初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "skeletonhat",
+        "name": "骨头头盔",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "armorskeleton",
+        "name": "骨头盔甲",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "心神耗尽时，战斗协议仍然生效。",
+    "icon": "assets/icons/kei_beast_golden_cd_stalker_atrium.png"
+  },
+  {
+    "id": "kei_combat_data_cd_alterguardian_basic",
+    "prefab": "kei_combat_data_cd_alterguardian_basic",
+    "name": "天体英雄初级战斗协议 CD",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_PROTOCOL"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_blank_cd",
+        "name": "空白 CD",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "alterguardianhat",
+        "name": "启迪之冠",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
+    "examine": "能量耗尽时，解析协议仍然生效，移动速度也不会因此降低。",
+    "icon": "assets/icons/kei_beast_golden_cd_alterguardian_phase3.png"
+  },
+  {
+    "id": "kei_data_recorder_item",
+    "prefab": "kei_data_recorder_item",
+    "name": "数据记录器部署包",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_data_recorder",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "接受初级巨兽协议，召唤巨兽并记录击杀数据。",
+    "examine": "便携式数据记录器，找块宽敞安全的场地再部署吧。",
+    "icon": "assets/icons/kei_data_recorder_item.png"
+  },
+  {
+    "id": "kei_repair_tool",
+    "prefab": "kei_repair_tool",
+    "name": "修复工具",
+    "category": "工具与杂项",
+    "categories": [
+      "可制作",
+      "工具与杂项"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 3,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "butter",
+        "name": "黄油",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "恢复生命上限的 33%。",
+    "examine": "机体维护工具。拥有自己的身体后，日常保养可一点也不能偷懒。",
+    "icon": "assets/icons/kei_repair_tool.png"
+  },
+  {
+    "id": "kei_analysis_tool",
+    "prefab": "kei_analysis_tool",
+    "name": "解析工具",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "把装备解析成协议 CD。",
+    "examine": "把装备数据解析成协议的小工具——千年水准的技术力，可别小看它。",
+    "icon": "assets/icons/kei_analysis_tool.png"
+  },
+  {
+    "id": "kei_life_cd_durability_restore",
+    "prefab": "kei_life_cd_durability_restore",
+    "name": "不息机杼",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析",
+      "能源与材料"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "sewing_kit",
+        "name": "针线包",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "silk",
+        "name": "蜘蛛丝",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "greenamulet",
+        "name": "建造护符",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "寄居蟹好感度达到6后解锁，制作修补协议。",
+    "examine": "定期修复物品栏与装备栏中的耐久物品。",
+    "icon": "assets/icons/kei_life_cd_durability_restore.png"
+  },
+  {
+    "id": "kei_life_cd_map_teleport",
+    "prefab": "kei_life_cd_map_teleport",
+    "name": "折叠星图",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "telestaff",
+        "name": "传送魔杖",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "orangestaff",
+        "name": "懒人魔杖",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "寄居蟹好感度达到10后解锁，制作传送协议。",
+    "examine": "打开地图后右键可传送到指定位置。",
+    "icon": "assets/icons/kei_life_cd_map_teleport.png"
+  },
+  {
+    "id": "kei_rotor_surveyor",
+    "prefab": "kei_rotor_survey_controller",
+    "name": "无人机控制器",
+    "category": "无人机",
+    "categories": [
+      "可制作",
+      "无人机"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "KEI_ROTOR"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "操作调查无人机，在冒险手记的科技页研究光束能力。",
+    "examine": "无人机控制器。放在背包里就能切轮盘，操作手感调校得刚刚好。",
+    "icon": "assets/icons/kei_drone_zap_remote_close.png"
+  },
+  {
+    "id": "kei_protocol_binder",
+    "prefab": "kei_protocol_binder",
+    "name": "协议预设盒",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "保存一组协议 CD，并与当前协议槽交换。",
+    "examine": "能一整套切换协议的收纳盒。整理得井井有条才像我的风格嘛。",
+    "icon": "assets/icons/kei_protocol_binder.png"
+  },
+  {
+    "id": "kei_fish_call_spell",
+    "prefab": "kei_fish_call_spell",
+    "name": "潮汐渔歌",
+    "category": "强化与成长",
+    "categories": [
+      "可制作",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "LOST",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "在附近水域召唤鱼群",
+    "examine": "",
+    "icon": "assets/icons/kei_life_cd_fish_call.png"
+  },
+  {
+    "id": "kei_fullmoon_spell",
+    "prefab": "kei_fullmoon_spell",
+    "name": "满月盈辉",
+    "category": "强化与成长",
+    "categories": [
+      "可制作",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "LOST",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "将当天月相调整为满月",
+    "examine": "",
+    "icon": "assets/icons/kei_life_cd_fullmoon_recipe.png"
+  },
+  {
+    "id": "kei_newmoon_spell",
+    "prefab": "kei_newmoon_spell",
+    "name": "新月晦影",
+    "category": "强化与成长",
+    "categories": [
+      "可制作",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "LOST",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "将当天月相调整为新月",
+    "examine": "",
+    "icon": "assets/icons/kei_life_cd_newmoon_recipe.png"
+  },
+  {
+    "id": "kei_ripen_spell",
+    "prefab": "kei_ripen_spell",
+    "name": "沃野巨实",
+    "category": "强化与成长",
+    "categories": [
+      "可制作",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "LOST",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "推进周围可生长实体的生长阶段",
+    "examine": "",
+    "icon": "assets/icons/kei_life_cd_ripen.png"
+  },
+  {
+    "id": "kei_weather_spell",
+    "prefab": "kei_weather_spell",
+    "name": "晴雨调律",
+    "category": "强化与成长",
+    "categories": [
+      "可制作",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "LOST",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "在晴天与雨雪之间切换",
+    "examine": "",
+    "icon": "assets/icons/kei_life_cd_weather.png"
+  },
+  {
+    "id": "kei_portable_generator",
+    "prefab": "kei_portable_generator_item",
+    "name": "便携发电机",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "rope",
+        "name": "绳子",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "放入一枚核心，凯伊触摸即可充能。右键收回，Ctrl＋右键取出永久核心。",
+    "examine": "装上核心就能随时补电。有备无患，这可是行动铁则。",
+    "icon": "assets/icons/kei_portable_generator.png"
+  },
+  {
+    "id": "kei_protocol_slot_unlock",
+    "prefab": "kei_protocol_slot_unlock",
+    "name": "协议槽解锁",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_protocol_slot_unlock@1",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "消耗全部经验值，从下到上解锁下一个协议槽",
+    "examine": "",
+    "icon": "assets/icons/kei_protocol_slot_openable.png"
+  },
+  {
+    "id": "kei_deep_implant",
+    "prefab": "kei_deep_implant",
+    "name": "深度植入",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "消耗全部经验值，永久植入第一格协议槽中的战斗协议",
+    "examine": "",
+    "icon": "assets/icons/kei_implant.png"
+  },
+  {
+    "id": "kei_potential_activation",
+    "prefab": "kei_potential_activation",
+    "name": "潜能激发",
+    "category": "强化与成长",
+    "categories": [
+      "可制作",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "消耗全部经验值，进入持续四分钟的强化状态",
+    "examine": "",
+    "icon": "assets/icons/kei_potential.png"
+  },
+  {
+    "id": "kei_mini_alice_page_unlock",
+    "prefab": "kei_mini_alice_page_unlock",
+    "name": "娇小爱丽丝扩容",
+    "category": "工具与杂项",
+    "categories": [
+      "可制作",
+      "工具与杂项"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_mini_alice_page_unlock@1",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "消耗1000点神秘，为娇小爱丽丝解锁一页",
+    "examine": "",
+    "icon": "assets/icons/kei_alice_slot.png"
+  },
+  {
+    "id": "kei_analysis_armor_upgrade",
+    "prefab": "kei_analysis_armor_upgrade",
+    "name": "虚拟护甲强化",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析",
+      "强化与成长"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_analysis_armor_upgrade@1",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "消耗经验提升头部和身体数据化装备的护甲继承率。",
+    "examine": "",
+    "icon": "assets/icons/kei_analysis_cd.png"
+  },
+  {
+    "id": "kei_protocol_cd_recycle",
+    "prefab": "kei_protocol_cd_recycle",
+    "name": "无用 CD 回收",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 5,
+        "is_experience": true
+      }
+    ],
+    "desc": "回收第一格协议槽中的协议 CD，并按类别返还经验。",
+    "examine": "",
+    "icon": "assets/icons/kei_blank_cd.png"
+  },
+  {
+    "id": "kei_mini_alice",
+    "prefab": "kei_mini_alice",
+    "name": "娇小爱丽丝",
+    "category": "特殊装备",
+    "categories": [
+      "不可制作",
+      "特殊装备"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "特殊获取",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "凯伊的随身多页储物单元，最高可扩充至 6 页（108 格），可直接提供制作材料且支持跨页整理。",
+    "examine": "娇小爱丽丝！只要交给它，再多行李都能乖乖收好——真可靠呢。",
+    "icon": "assets/icons/kei_mini_alice_open.png"
+  },
+  {
+    "id": "kei_analysis_cd",
+    "prefab": "kei_analysis_cd",
+    "name": "解析 CD",
+    "category": "协议与解析",
+    "categories": [
+      "不可制作",
+      "协议与解析"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "特殊获取",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "用装备解析工具对护甲、头盔、手部装备或能力勋章解析后生成的数据光盘，插入协议槽即可获得虚拟装备效果与无限耐久。",
+    "examine": "装备参数已经被完美封装成协议了。哼，轻轻松松。",
+    "icon": "assets/icons/kei_analysis_cd.png"
+  },
+  {
+    "id": "kei_crude_oil",
+    "prefab": "kei_crude_oil",
+    "name": "石油",
+    "category": "能源与材料",
+    "categories": [
+      "不可制作",
+      "能源与材料"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "特殊获取",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "由抽油井在油泉上抽取的工业燃料，可用于燃油发电机与高阶合成。",
+    "examine": "刚抽上来的石油，味道可不太好闻……不过拿去发电效率一流。",
+    "icon": "assets/icons/kei_crude_oil.png"
+  },
+  {
+    "id": "kei_data_disk",
+    "prefab": "kei_data_disk",
+    "name": "数据磁盘",
+    "category": "能源与材料",
+    "categories": [
+      "不可制作",
+      "能源与材料"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "特殊获取",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "由数据挖掘机持续通电产出，可在科技研究时直接投入以大幅加速或完成研究。",
+    "examine": "存满运算数据的磁盘。拿去实验室做研究，或者塞进制碟机都行。",
+    "icon": "assets/icons/kei_data_disk.png"
+  },
+  {
+    "id": "kei_star_orb",
+    "prefab": "kei_star_orb",
+    "name": "星环宝珠",
+    "category": "能源与材料",
+    "categories": [
+      "不可制作",
+      "能源与材料"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "特殊获取",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "由星辰锻造台通电合成的高能载体，可用于驱动高阶科技与特殊强化。",
+    "examine": "握在手里暖暖的星环宝珠。右键打开地图，就能直接飞回通电的星环传送阵。",
+    "icon": "assets/icons/kei_star_orb.png"
+  },
+  {
+    "id": "kei_emptyelectrobank",
+    "prefab": "kei_emptyelectrobank",
+    "name": "空的移动电池",
+    "category": "能源与材料",
+    "categories": [
+      "不可制作",
+      "能源与材料"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "特殊获取",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "耗尽电量的电池壳，可放入小型充电机重新充满循环使用。",
+    "examine": "用光了呢……别乱扔，拿回充电机充满还能继续服役。",
+    "icon": "assets/icons/kei_emptyelectrobank.png"
+  }
+]

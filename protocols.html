@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>协议与装备解析图鉴 — 天童 柯伊 Wiki</title>
+  <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="ba-theme wiki-article">
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wiki-sidebar"></aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <header class="content-header">
+          <div class="content-header-title">
+            <h1>协议与装备解析图鉴</h1>
+            <div class="gold-accent-bar"></div>
+          </div>
+          <div class="header-actions">
+            <a class="icon-btn" href="./index.html" title="返回人物详情" data-home-btn></a>
+          </div>
+        </header>
+
+        <!-- Protocol Rules Overview -->
+        <section class="wiki-card">
+          <h2 class="section-heading">
+            <span>协议槽运行与资源消耗规则</span>
+            <span class="section-heading-badge">最多 7 槽 + 深度植入</span>
+          </h2>
+          <ul class="ba-list">
+            <li><strong>槽位与上限</strong>：初始 <strong>1 槽</strong>（配置可设额外 0～6 槽），默认最大 <strong>7 槽</strong>；每解锁 1 个额外协议槽，生命/能量/心神上限各 <strong>+10</strong>，经验上限 <strong>+1000</strong>。使用<a href="./items.html?id=kei_protocol_binder">协议预设盒</a>可一键整组切换协议。</li>
+            <li><strong>周期消耗（每 10 秒）</strong>：每张生效中的<strong>解析协议</strong>耗 <strong>1 能量</strong>，每张生效中的<strong>战斗协议</strong>耗 <strong>1 心神</strong>；单项每周期消耗上限 <strong>5 点</strong>。果蝇王初级减半，果蝇王高级完全免除消耗。</li>
+            <li><strong>失效阈值</strong>：能量归零时解析协议暂停（天体英雄协议可豁免）；心神归零时战斗协议暂停（织影者协议可豁免）。</li>
+            <li><strong>深度植入（满槽满经验）</strong>：可将第 1 格中的<strong>战斗协议</strong>或<strong>基础属性协议</strong>永久写入本体，不再占用协议槽（同款战斗协议不可重复植入）。</li>
+          </ul>
+        </section>
+
+        <!-- Combat Protocols -->
+        <section class="wiki-card" id="combat">
+          <h2 class="section-heading">
+            <span>战斗协议</span>
+            <span class="section-heading-badge" id="combatCount">54 种</span>
+          </h2>
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <input type="search" id="combatSearch" placeholder="搜索战斗协议名称、效果或来源生物（如：巨鹿、蚁狮、蜘蛛、霸体、冲刺）…" autocomplete="off">
+              <button type="button" id="combatSearchBtn">搜索</button>
+            </div>
+            <div class="category-filters" id="combatFilters">
+              <button type="button" class="category-btn is-active" data-filter="all">全部</button>
+              <button type="button" class="category-btn" data-filter="biome">生态群系（蓝色礼盒）</button>
+              <button type="button" class="category-btn" data-filter="basic">初级巨兽（金色礼盒）</button>
+              <button type="button" class="category-btn" data-filter="advanced">高级 / 特殊巨兽（紫色礼盒）</button>
+            </div>
+          </div>
+          <div class="info-card-grid" id="combatGrid"></div>
+        </section>
+
+        <!-- Life Protocols -->
+        <section class="wiki-card" id="life">
+          <h2 class="section-heading">
+            <span>生活协议</span>
+            <span class="section-heading-badge" id="lifeCount">10 种</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">通过与特定世界 NPC、海洋奇观或月相事件交互获取，部分协议支持多张叠加。</p>
+          <div class="info-card-grid" id="lifeGrid"></div>
+        </section>
+
+        <!-- Basic Attribute Protocols -->
+        <section class="wiki-card" id="basic">
+          <h2 class="section-heading">
+            <span>基础属性协议（白色礼盒）</span>
+            <span class="section-heading-badge" id="basicCount">11 种</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">拆开白色协议礼盒获得，生成时在区间内随机抽取词条数值；能量消耗减免上限 <strong>90%</strong>，基础属性总减伤上限 <strong>90%</strong>。</p>
+          <div class="info-card-grid" id="basicGrid"></div>
+        </section>
+
+        <!-- Equipment Analysis & Mod Integration -->
+        <section class="wiki-card" id="analysis">
+          <h2 class="section-heading">
+            <span>装备解析与多模组兼容机制</span>
+            <span class="section-heading-badge">虚拟挂载 · 无限耐久</span>
+          </h2>
+          <ul class="ba-list">
+            <li><strong>手部武器/工具解析</strong>：放入第 1 格协议槽提供完整虚拟手部体验（含特殊武器机制）；放入多张手部解析光盘时，基础伤害按 <code>均值 × (3.8 - 2.8 × e^(-0.25(n-1)))</code> 平滑增幅，位面伤害累加、移速相乘、空手自动继承全部工具动作与效率。</li>
+            <li><strong>头盔/护甲虚拟挂载</strong>：不占用真实装备栏，耐久永久冻结；护甲吸收率初始继承原装备 <strong>50%</strong>，通过科技树「虚拟护甲升级」共 5 级每次 <strong>+10%</strong>，满级达 <strong>100%</strong>。</li>
+            <li><strong>能力勋章（Functional Medal）完整兼容</strong>：支持直接解析功能勋章（自动排除融合勋章与空白材料勋章），挂载后接入 <code>EquipMedalWith*</code> 查询链、保留<strong>无限耐久与肥力</strong>、继承<strong>勋章等级（<code>medal_level</code>）</strong>与移速加成，并与真实勋章栏保持同组互斥，防止互拆标签。</li>
+            <li><strong>附魔 1.0 / 2.0 兼容</strong>：开启「解析装备附带附魔」配置后，自动记录并恢复附魔词条（<code>equip_buff_list</code>）及附魔 2.0 <strong>镶嵌宝石栏（<code>gems_list</code>）</strong>，并带有单次触发幂等锁防止双倍叠层。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      KeiWiki.init("protocols");
+      const data = await KeiWiki.loadWikiData("protocols");
+
+      // Combat Protocols
+      const combatGrid = document.getElementById("combatGrid");
+      const combatSearch = document.getElementById("combatSearch");
+      const combatCount = document.getElementById("combatCount");
+      const combatFilters = document.getElementById("combatFilters");
+      let activeCombatFilter = "all";
+
+      function getCombatTier(p) {
+        if (p.category !== "beast") return "biome";
+        if (String(p.id || "").endsWith("_basic")) return "basic";
+        return "advanced";
+      }
+
+      function renderCombat() {
+        const q = combatSearch.value.trim().toLowerCase();
+        const list = (data.combat || []).filter((p) => {
+          const t = getCombatTier(p);
+          if (activeCombatFilter !== "all" && t !== activeCombatFilter) return false;
+          if (!q) return true;
+          return [p.name, p.id, p.description, p.source_name, p.source_prefab, p.family]
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+        });
+        combatCount.textContent = `显示 ${list.length} / ${(data.combat || []).length} 种`;
+        if (list.length === 0) {
+          combatGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">没有匹配的战斗协议~</div>';
+          return;
+        }
+        combatGrid.innerHTML = list
+          .map((p) => {
+            const tier = getCombatTier(p);
+            const badgeText = tier === "biome" ? "群系" : tier === "basic" ? "初级巨兽" : "高级/特殊";
+            const isBoss = tier !== "biome";
+            return `
+              <div class="protocol-card ${isBoss ? "is-boss" : ""}">
+                <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(p.icon)}" alt="${KeiWiki.escapeHtml(p.name)}" loading="lazy"></div>
+                <div class="protocol-body">
+                  <div class="protocol-title-row">
+                    <span class="protocol-title">${KeiWiki.escapeHtml(p.name)}</span>
+                    <span class="mini-pill ${isBoss ? "is-gold" : ""}">${badgeText}</span>
+                  </div>
+                  <p class="protocol-desc">${KeiWiki.escapeHtml(p.description || "战斗数据协议。")}</p>
+                  <div class="protocol-meta">
+                    ${p.source_name ? `<span>来源：${KeiWiki.escapeHtml(p.source_name)}</span>` : ""}
+                    <span>ID：${KeiWiki.escapeHtml(p.id)}</span>
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      combatFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-btn");
+        if (!btn) return;
+        activeCombatFilter = btn.dataset.filter;
+        combatFilters.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderCombat();
+      });
+      combatSearch.addEventListener("input", renderCombat);
+      document.getElementById("combatSearchBtn").addEventListener("click", renderCombat);
+      renderCombat();
+
+      // Life Protocols
+      document.getElementById("lifeCount").textContent = `${(data.life || []).length} 种`;
+      document.getElementById("lifeGrid").innerHTML = (data.life || [])
+        .map(
+          (p) => `
+          <div class="protocol-card is-life">
+            <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(p.icon)}" alt="${KeiWiki.escapeHtml(p.name)}" loading="lazy"></div>
+            <div class="protocol-body">
+              <div class="protocol-title-row">
+                <span class="protocol-title">${KeiWiki.escapeHtml(p.name)}</span>
+                <span class="mini-pill">${p.stackable ? "可叠加" : "唯一生效"}</span>
+              </div>
+              <p class="protocol-desc">${KeiWiki.escapeHtml(p.description)}</p>
+              <div class="protocol-meta">
+                <span>来源：${KeiWiki.escapeHtml(p.source_name || p.source)}</span>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      // Basic Attribute Protocols
+      document.getElementById("basicCount").textContent = `${(data.basic || []).length} 种`;
+      document.getElementById("basicGrid").innerHTML = (data.basic || [])
+        .map(
+          (p) => `
+          <div class="protocol-card is-basic">
+            <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(p.icon)}" alt="${KeiWiki.escapeHtml(p.name)}" loading="lazy"></div>
+            <div class="protocol-body">
+              <div class="protocol-title-row">
+                <span class="protocol-title">${KeiWiki.escapeHtml(p.name)}</span>
+                <span class="mini-pill is-gold">${p.range_min} ~ ${p.range_max}</span>
+              </div>
+              <p class="protocol-desc">${KeiWiki.escapeHtml(p.description)}</p>
+              <div class="protocol-meta"><span>字段：${KeiWiki.escapeHtml(p.attribute)}</span></div>
+            </div>
+          </div>`
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>

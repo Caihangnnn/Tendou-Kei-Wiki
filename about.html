@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于与模组配置 — 天童 柯伊 Wiki</title>
+  <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="ba-theme wiki-article">
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wiki-sidebar"></aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <header class="content-header">
+          <div class="content-header-title">
+            <h1>关于与模组配置</h1>
+            <div class="gold-accent-bar"></div>
+          </div>
+          <div class="header-actions">
+            <a class="icon-btn" href="./index.html" title="返回人物详情" data-home-btn></a>
+          </div>
+        </header>
+
+        <!-- Mod Metadata -->
+        <section class="wiki-card">
+          <h2 class="section-heading">
+            <span>模组基础信息</span>
+            <span class="section-heading-badge" id="modVersionBadge">v0.0.24</span>
+          </h2>
+          <div class="charitem-grid">
+            <div class="charitem">
+              <div class="charitem-text">
+                <h4>Tendou Kei（工业革命版）</h4>
+                <p>作者：<strong>StellarVoyage</strong> · 分支：<code>industrial-revolution</code> · API：<code>10</code> · 优先级：<code>0</code></p>
+              </div>
+              <div class="charitem-icon"><img src="./assets/portraits/modicon.png" alt="Mod Icon"></div>
+            </div>
+            <div class="charitem">
+              <div class="charitem-text">
+                <h4>多模组兼容验证</h4>
+                <p>已在原版、棱镜 7.7.2、能力勋章、附魔 2.0、Auto Stack、多格装备栏下完成本地与云服双端实测。</p>
+              </div>
+              <div class="charitem-icon"><img src="./assets/portraits/avatar_kei.png" alt="Kei Avatar"></div>
+            </div>
+          </div>
+          <div class="info-box is-gold" style="margin-top:16px;">
+            <strong>角色设定与开源声明</strong>：本模组角色设定参考《蔚蓝档案》天童 柯伊 / 凯伊（<code>天童 ケイ</code>，资料核对自 kivo.wiki 与 GameKee）。模组代码开源仅供学习交流与参考使用；严禁二次上传、二次修改或直接复制用于新模组。如需联机微调请设为「仅好友」或「非公开」。
+          </div>
+        </section>
+
+        <!-- Configuration Options -->
+        <section class="wiki-card">
+          <h2 class="section-heading">
+            <span>模组配置项详解（modinfo.lua）</span>
+            <span class="section-heading-badge" id="configCount">20 项</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">所有数值与默认值均直接同步自 <code>modinfo.lua</code>：</p>
+          <div class="ba-table-wrap">
+            <table class="ba-table">
+              <thead>
+                <tr>
+                  <th>配置项名称</th>
+                  <th>配置 Key</th>
+                  <th>默认值</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody id="configTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Compatibility Notes -->
+        <section class="wiki-card">
+          <h2 class="section-heading">
+            <span>第三方模组兼容要点</span>
+            <span class="section-heading-badge">联机实测通过</span>
+          </h2>
+          <ul class="ba-list">
+            <li><strong>棱镜（[DST] Legion）</strong>：植株投影仪原生支持蔷薇/蹄莲/兰草/夜玫瑰及雨竹块茎；变异种子自动标记防棱镜自动堆叠；虚拟手部装备安全兼容幻化与 `GiveItem(nil)` 兜底。</li>
+            <li><strong>能力勋章（Functional Medal）</strong>：支持解析功能勋章并完整生效（无限耐久 + 继承等级 + 移速转发 + 同组互斥）；凯伊专属面板（协议槽、娇小爱丽丝、机器跟随面板）锁定防误拖拽；蚁狮风暴免疫覆盖至外层可正常免疫时空风暴。</li>
+            <li><strong>附魔 1.0 / 2.0</strong>：开启 <code>KEI_ANALYSIS_RECORD_ENCHANT</code> 后可同时继承附魔词条与附魔 2.0 镶嵌宝石，且虚拟护甲自带单次触发防双倍叠层保护。</li>
+            <li><strong>自动堆叠 / 多格装备栏 / 常用角色模组</strong>：变异种子携带 <code>no_autostack_all</code> 标签防被第三方自动堆叠吞并；扩展装备栏槽位自动适配装备解析；无人机地图动作与心灵手巧状态图均完整保留外层/旧回调链。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      KeiWiki.init("about");
+      const cfg = await KeiWiki.loadWikiData("config");
+      if (cfg.version) {
+        document.getElementById("modVersionBadge").textContent = "v" + cfg.version;
+      }
+      const opts = cfg.options || [];
+      document.getElementById("configCount").textContent = `${opts.length} 项`;
+
+      function formatDefault(opt) {
+        const match = (opt.options || []).find((o) => o.data === opt.default);
+        if (match) return `${match.description} (${opt.default})`;
+        return String(opt.default);
+      }
+
+      document.getElementById("configTableBody").innerHTML = opts
+        .map(
+          (opt) => `
+          <tr>
+            <td><strong>${KeiWiki.escapeHtml(opt.label || opt.name)}</strong></td>
+            <td><code>${KeiWiki.escapeHtml(opt.name)}</code></td>
+            <td><code>${KeiWiki.escapeHtml(formatDefault(opt))}</code></td>
+            <td>${KeiWiki.escapeHtml(opt.hover || "")}</td>
+          </tr>`
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>

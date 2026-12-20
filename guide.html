@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工业指南 — 电力·自动化·无人机·作物变异 | 天童 柯伊 Wiki</title>
+  <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="ba-theme wiki-article">
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wiki-sidebar"></aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <header class="content-header">
+          <div class="content-header-title">
+            <h1>工业玩法指南</h1>
+            <div class="gold-accent-bar"></div>
+          </div>
+          <div class="header-actions">
+            <a class="icon-btn" href="./index.html" title="返回人物详情" data-home-btn></a>
+          </div>
+        </header>
+
+        <!-- Power Grid -->
+        <section class="wiki-card" id="power">
+          <h2 class="section-heading">
+            <span>工业电力网络与发电体系</span>
+            <span class="section-heading-badge">1,000 W ~ 20,000 W</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            电网以 <code>W</code>（瓦 = 每秒能量）计量功率、以 <code>J</code>（焦 = W·秒）计量储能，服务器每 <strong>0.2 秒</strong>统一结算全网。同一连通电网的承载上限由<strong>最弱的一段线路</strong>决定（单段最长跨 32 墙格，交叉不导通）；一旦总负载超限或供电不足，整网自动暂停保护，恢复后自动重启。
+          </p>
+
+          <div class="tag-row" style="margin-bottom:16px;">
+            <span class="tag-row-label">线路等级：</span>
+            <a class="category-tag" href="./items.html?id=kei_utilities_electric_item">普通电线 · 1,000 W</a>
+            <a class="category-tag" href="./items.html?id=kei_utilities_electric_conduct_item">导线 · 4,000 W</a>
+            <a class="category-tag" href="./items.html?id=kei_utilities_electric_conduct_hiwatt_item">高压线 · 20,000 W</a>
+          </div>
+
+          <h3 class="subsection-heading">发电与储电设备速查</h3>
+          <div class="ba-table-wrap">
+            <table class="ba-table">
+              <thead>
+                <tr><th>设备名称</th><th>输出 / 储电</th><th>解锁阶位</th><th>运行与燃料规则</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><a href="./items.html?id=kei_rabbit_wheel_item">仓鼠轮发电机</a></td><td><code>200 W</code></td><td>开局</td><td>放入 1 只活兔即可持续发电，随时可取出喂食。</td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_wood_item">木料发电机</a></td><td><code>400 W</code></td><td>开局</td><td>木头/木炭 +30s、木板 +120s，最多存 480s（空载也耗料，推荐配合智能电池控停）。</td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_petrol_item">石油发电机</a></td><td><code>800 W</code></td><td>T2</td><td>每份石油（油井洞穴梦魇裂缝产出）发电 120s。</td></tr>
+                <tr><td><a href="./items.html?id=kei_electrobank_discharger_large_item">大型放电器</a></td><td><code>400 W</code></td><td>T2</td><td>上格放满移动电池、下格出空壳，每节供 60s（最多存 120s）。</td></tr>
+                <tr><td><a href="./items.html?id=kei_solar_panel_item">太阳能发电机</a></td><td><code>600 / 300 W</code></td><td>T3</td><td>地表白天 600 W、黄昏 300 W；夜晚与洞穴 0 W。</td></tr>
+                <tr><td><a href="./items.html?id=kei_wind_turbine_item">风力发电机</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>昼夜发电：春 400 / 夏 150 / 秋 300 / 冬 500 W（塔柱每亮 1 格 = 50 W）。</td></tr>
+                <tr><td><a href="./items.html?id=kei_turbine_reef_item">潮汐发电机</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>仅限海面：白天 100~200 / 黄昏 300~400 / 夜晚 500~600 W，月相越高越强。</td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_nuclear_item">核能发电机</a></td><td><code>2,000 W</code></td><td>T4</td><td>装入 1 枚启迪碎片永久输出 2000 W，取出保留孢子。</td></tr>
+                <tr><td><a href="./items.html?id=kei_smartbattery_item">智能电池</a></td><td><code>24,000 J</code></td><td>T1</td><td>默认 ≤10% 发绿信号、≥100% 发红信号，配合信号线自动启停燃料发电机。</td></tr>
+                <tr><td><a href="./items.html?id=kei_largebattery_item">大电池</a></td><td><code>120,000 J</code></td><td>T2</td><td>大容量无信号缓冲储能站。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subsection-heading">特种工业用电器速查</h3>
+          <ul class="ba-list">
+            <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
+            <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井架在洞穴固定梦魇裂缝上，每 60 秒产 1 石油并阻止绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
+            <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒即可发射 100 伤，10 秒满蓄高达 <strong>500 伤</strong>。</li>
+            <li><strong>陨石炮（400 W）& 天穹力场（600 W）</strong>：陨石炮高空无损拦截半径 8 地皮内陨石（保留岩石掉落）；天穹力场覆盖半径 <strong>5.5 地皮（22 墙格）</strong>，挡雨/月雹/过热/洞穴酸雨与地震落石。</li>
+            <li><strong>脉冲电塔（600 W）& 全息诱饵（50 W）</strong>：脉冲电塔每 5 秒麻痹半径 6 地皮内野生生物 1 秒；全息舔盐器/肉饵器吸引半径 5 地皮内牛羊或肉食动物。</li>
+            <li><strong>星环传送阵（200 W）& 星环凝珠机（800 W）</strong>：通电阵之间同层免费传送；凝珠机每 480 秒产 1 颗星环宝珠（满 20 暂停）。</li>
+            <li><strong>矿石重构台（800 W）& 冰风扇 / 空间加热器 / 日光灯（200 W）</strong>：矿脉记录仪记录矿脉后由重构台每 1 天重构 1 块矿石；冰风扇放冰鲷鱼可永久半径 10 降温。</li>
+          </ul>
+        </section>
+
+        <!-- Signal Automation -->
+        <section class="wiki-card" id="signal">
+          <h2 class="section-heading">
+            <span>信号线路与自动化逻辑</span>
+            <span class="section-heading-badge">缺氧风红绿信号</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            T1 解锁「信号线路」与「传感器」后，可搭建零耗电的智能自动化控制网络（红灯关停 / 绿灯放行），彻底杜绝木料与石油发电机空烧！
+          </p>
+          <ul class="ba-list">
+            <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
+            <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（按天数周期脉冲输出）。</li>
+            <li><strong>经典省料接法</strong>：<code>智能电池</code> 接 <code>信号线</code> 连到 <code>木料/石油发电机</code>，设下限 20% 绿、上限 95% 红，即可实现全自动按需发电！</li>
+          </ul>
+        </section>
+
+        <!-- Rotor Drone -->
+        <section class="wiki-card" id="drone">
+          <h2 class="section-heading">
+            <span>旋翼调查仪（无人机系统）</span>
+            <span class="section-heading-badge">地图操控 · 12 种光束</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            凯伊入场即获赠<a href="./items.html?id=kei_rotor_survey_controller">无人机控制器</a>，默认拥有<strong>启用、驾驶、目标锁定、跟随、生物调查扫描</strong> 5 项基础能力，并可在大地图上右键选中无人机直接规划远程航线！
+          </p>
+          <div class="ba-table-wrap" style="margin-bottom:16px;">
+            <table class="ba-table">
+              <thead>
+                <tr><th>升级方向</th><th>最高等级</th><th>初始值</th><th>每级增幅</th><th>满级数值</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>信号强化（控制半径）</strong></td><td>2 级</td><td><code>500</code></td><td>+500</td><td><code>1,500</code></td></tr>
+                <tr><td><strong>动力强化（飞行速度）</strong></td><td>4 级</td><td><code>3 / s</code></td><td>+3 / s</td><td><code>15 / s</code></td></tr>
+                <tr><td><strong>电池扩容（电量上限）</strong></td><td>4 级</td><td><code>240</code></td><td>+600</td><td><code>2,640</code></td></tr>
+                <tr><td><strong>功耗降低</strong></td><td>1 级</td><td>全状态耗电</td><td>—</td><td>驾驶/跟随/锁定 <strong>0 耗电</strong>，仅开光束耗电</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="ba-list">
+            <li><strong>T1 光束</strong>：<strong>苏生光束</strong>（耗 120 电，5 秒延迟复活队友）、<strong>治愈光束</strong>（持续回血）、<strong>收集光束 I</strong>（自动捡地面物品与巨大作物进娇小爱丽丝）。</li>
+            <li><strong>T2 光束</strong>：<strong>捕捞光束</strong>（远程海钓捕鱼）、<strong>收集光束 II</strong>（范围自动采收作物进娇小爱丽丝）、<strong>禁锢光束</strong>（敌怪移速与动画速度 ×0.5）、<strong>隐匿光束 I</strong>（抑制敌怪主动仇恨并每 5 秒清仇恨）、<strong>自然光束 I</strong>（农田补水 + 补满 3 种养分）。</li>
+            <li><strong>T3 光束</strong>：<strong>隐匿光束 II</strong>（光束内待机玩家彻底不可选中）、<strong>自然光束 II</strong>（将农作物当前生长阶段剩余时间压缩至 15 秒）、<strong>强化光束</strong>（队友伤害 ×1.5 + 5 秒 CD 护盾）、<strong>死亡光束</strong>（持续激光输出）、<strong>传送光束</strong>（打开空间裂隙供自己与队友双向传送）。</li>
+          </ul>
+        </section>
+
+        <!-- Crop Mutations & Plant Projector -->
+        <section class="wiki-card" id="crops">
+          <h2 class="section-heading">
+            <span>作物基因变异与植株投影仪</span>
+            <span class="section-heading-badge">7 种突变 · 冬季照常生长</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            农作物成熟产种时有概率出现未知基因变异（默认各词条基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，均可在模组配置调整）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station_item">植物分析仪（400 W）</a>即可解析显形；变异种子已内置防自动堆叠保护，不会被棱镜或第三方自动堆叠模组吞并污染。
+          </p>
+
+          <div class="milestone-grid" style="margin-bottom:18px;">
+            <div class="milestone-card"><span class="milestone-xp">BLOOM</span><span class="milestone-name">盛开</span><p class="milestone-desc">成熟收获后自动回到种子阶段循环生长。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">AUTOHARVEST</span><span class="milestone-name">硕果</span><p class="milestone-desc">成熟后自动掉落全部产物；配合「盛开」全自动循环产出。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">LEAFY</span><span class="milestone-name">绿叶</span><p class="milestone-desc">成熟前所有生长阶段耗时直接减半（×0.5）。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">FERTILE</span><span class="milestone-name">富饶</span><p class="milestone-desc">每次生长结算后累计压力值 -1（最低 0），轻松出巨大作物。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">VIGOROUS</span><span class="milestone-name">旺盛</span><p class="milestone-desc">夜间无需日光灯或光照也能照常生长。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">SPECIALIZED</span><span class="milestone-name">专化</span><p class="milestone-desc">收获时额外获得 +1 果实（巨大作物不生效）。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">WILD</span><span class="milestone-name">野化</span><p class="milestone-desc">生长完全不消耗土地养分，也不做养分转换。</p></div>
+          </div>
+
+          <h3 class="subsection-heading">植株投影仪（400 W · 兼容棱镜 7.7.2）</h3>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            T3 解锁，每台固定 <strong>400 W</strong>（与投放株数无关），投放一组移植株（原版最多 10 株、棱镜繁殖材料可放 <strong>40 份</strong>）点击「投影」即可在底座周围全息生长、成熟自动入下方 6 格收获仓（支持超堆叠），且<strong>冬季照常生长、不枯萎、不耗肥、零服务器实体卡顿</strong>！
+          </p>
+          <div class="ba-table-wrap">
+            <table class="ba-table">
+              <thead>
+                <tr><th>支持植株 / 繁殖材料</th><th>常规生长周期</th><th>每株每轮主要产出与副产物</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>草根 / 猴尾草 / 香蕉丛</td><td>3 天</td><td>1 干草 / 1 芦苇 / 1 香蕉</td></tr>
+                <tr><td>树苗 / 月岛树苗 / 荆棘丛</td><td>4 天</td><td>1 树枝</td></tr>
+                <tr><td>普通浆果丛 / 多汁浆果丛 / 石果灌木</td><td>3~5 / 9~11 天</td><td>1 浆果 / 3 多汁浆果 / 3 石果</td></tr>
+                <tr><td><strong>棱镜 · 蔷薇</strong>（花丛或蔷薇折枝）</td><td>6~7 天</td><td>1 花瓣 + 副产（30% 花瓣 / 65% 树枝 / 5% 折枝）</td></tr>
+                <tr><td><strong>棱镜 · 蹄莲</strong>（花丛或蹄莲芽束）</td><td>6~7 天</td><td>1 花瓣 + 副产（30% 1花瓣 / 60% 2花瓣 / 10% 芽束）</td></tr>
+                <tr><td><strong>棱镜 · 兰草</strong>（花丛或兰草种籽）</td><td>6~7 天</td><td>1 花瓣 + 副产（30% 花瓣 / 60% 干草 / 10% 种籽）</td></tr>
+                <tr><td><strong>棱镜 · 夜玫瑰</strong>（花丛或夜玫瑰棘果）</td><td>6~7 天</td><td>1 花瓣 + 副产（30% 树枝 / 65% 噩梦燃料 / 5% 棘果）</td></tr>
+                <tr><td><strong>棱镜 · 雨竹块茎</strong></td><td>6 天</td><td>1 鳞果 + 1 雨竹叶</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Skins -->
+        <section class="wiki-card" id="skins">
+          <h2 class="section-heading">
+            <span>植物系建筑皮肤与换肤方式</span>
+            <span class="section-heading-badge">清洁扫把可切换</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            制作工业建筑时可直接切换皮肤，已建成的建筑也可以随时用<strong>清洁扫把</strong>切换外观，<strong>已装入的植株、燃料和进度全部完整保留</strong>！包含「年轮幻圃（植株投影仪）」、「露铃（植物分析仪）」、「流萤琴（天枢演算阵列）」、「星莲（便携发电机）」、「月莲（核能发电机）」、「霜莲（冰风扇）」、「炽竹（石油发电机）」、「烟盖（木料发电机）」、「琥珀果（油井）」、「亮核（数据挖掘机）」等全套自然风格皮肤。
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      KeiWiki.init("guide");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Tendou Kei Wiki — Desktop Sidebar Shell & Responsive Mobile Top Bar
+   ========================================================================== */
+
+.wiki-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--ba-sidebar-w);
+  background: var(--ba-sidebar-bg);
+  border-right: 1px solid var(--ba-sidebar-border);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  box-shadow: 4px 0 20px rgba(24, 92, 152, 0.06);
+}
+
+.sidebar-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 16px 16px;
+  background: linear-gradient(125deg, transparent 35%, var(--ba-cyan-soft) 100%);
+  border-bottom: 1px solid var(--ba-sidebar-border);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ba-navy);
+  letter-spacing: 0.02em;
+}
+
+.sidebar-brand svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ba-navy);
+  flex-shrink: 0;
+}
+
+.wiki-settings-trigger {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2px solid var(--ba-cyan-deep);
+  background: var(--ba-btn-bg);
+  color: var(--ba-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.18s ease, box-shadow 0.18s ease;
+  flex-shrink: 0;
+}
+
+.wiki-settings-trigger:hover {
+  background: var(--ba-cyan-soft);
+  transform: rotate(22deg);
+  box-shadow: 0 4px 12px rgba(36, 140, 214, 0.22);
+}
+
+.wiki-settings-trigger svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Sidebar Nav Menu */
+.menu {
+  padding: 14px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.menu-category {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-link,
+.menu-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: var(--ba-navy-mid);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.menu-link:hover,
+.menu-toggle:hover {
+  background: var(--ba-pill-bg);
+  color: var(--ba-navy);
+}
+
+.menu-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-label svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.menu-chevron {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+  opacity: 0.72;
+}
+
+.menu-category.is-active > .menu-link,
+.menu-category.is-active > .menu-toggle {
+  background: var(--ba-cyan-pill);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(48, 162, 232, 0.32);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-category.is-active > .menu-link::after,
+.menu-category.is-active > .menu-toggle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -12px;
+  width: 44px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.18);
+  transform: skewX(-22deg);
+  pointer-events: none;
+}
+
+.menu-category.is-open > .menu-toggle .menu-chevron {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 6px 8px 6px;
+  margin-top: -6px;
+  padding-top: 12px;
+  background: var(--ba-submenu-bg);
+  border-radius: 0 0 11px 11px;
+}
+
+.menu-category.is-open > .submenu {
+  display: flex;
+}
+
+.submenu a {
+  position: relative;
+  padding: 8px 12px 8px 26px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ba-muted);
+}
+
+.submenu a:hover {
+  color: var(--ba-navy);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="night"] .submenu a:hover {
+  background: rgba(87, 200, 255, 0.1);
+}
+
+.submenu a.active-anchor {
+  background: var(--ba-card-bg);
+  color: var(--ba-navy);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(28, 92, 152, 0.08);
+}
+
+.submenu a.active-anchor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 4px;
+  border-radius: 3px;
+  background: var(--ba-gold);
+}
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--ba-sidebar-border);
+  font-size: 0.78rem;
+  color: var(--ba-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-ver-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ba-tag-bg);
+  color: var(--ba-tag-text);
+  font-weight: 700;
+  font-family: var(--ba-mono);
+  font-size: 0.74rem;
+}
+
+/* Main Content Area */
+.main-content {
+  margin-left: var(--ba-sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px 56px;
+}
+
+.content-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Top Header Card */
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 26px;
+  border-radius: var(--ba-radius-lg);
+  background: var(--ba-header-wash);
+  border: 1px solid var(--ba-card-border);
+  box-shadow: var(--ba-card-shadow);
+}
+
+.content-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.content-header h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ba-navy);
+  line-height: 1.25;
+}
+
+.gold-accent-bar {
+  width: 52px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ba-gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid var(--ba-btn-border);
+  background: var(--ba-btn-bg);
+  color: var(--ba-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(24, 92, 152, 0.08);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--ba-cyan);
+  background: var(--ba-cyan-soft);
+  color: var(--ba-cyan-deep);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive Mobile Layout (matches leaf_hoshino sticky compact top bar) */
+@media (max-width: 860px) {
+  .wiki-shell {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--ba-sidebar-border);
+    padding: 0 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-header {
+    padding: 0 2px 0 4px;
+    background: transparent;
+    border-bottom: none;
+    order: 2;
+  }
+
+  .wiki-settings-trigger {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .sidebar-brand {
+    display: none;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .menu {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 2px;
+    gap: 2px;
+    order: 1;
+    flex: 1;
+  }
+
+  .menu-category {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .menu-link,
+  .menu-toggle {
+    flex-direction: column;
+    justify-content: center;
+    padding: 5px 4px;
+    gap: 2px;
+    border-radius: 9px;
+    font-size: 0.72rem;
+    min-width: 0;
+  }
+
+  .menu-label {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .menu-chevron,
+  .submenu,
+  .lh-long {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 14px 12px 44px;
+  }
+
+  .content-header {
+    padding: 14px 16px;
+  }
+
+  .content-header h1 {
+    font-size: 1.28rem;
+  }
+}

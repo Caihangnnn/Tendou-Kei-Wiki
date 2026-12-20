@@ -1,0 +1,699 @@
+{
+  "name": "Tendou Kei",
+  "author": "StellarVoyage",
+  "version": "0.0.24",
+  "priority": 0,
+  "character": {
+    "description": "*用电池补充能量，普通食物恢复效果很弱\n*通过协议槽挂载战斗、生活与装备解析数据\n*掌握四阶工业电力科技、信号自动化与旋翼无人机",
+    "name": "天童 柯伊",
+    "quote": "“我的名字是柯伊——我，就是我。”",
+    "survivability": "可扩展",
+    "title": "特异现象调查部部员"
+  },
+  "options": [
+    {
+      "default": false,
+      "hover": "设置装备解析成功后，是否消耗被解析的原装备。",
+      "label": "解析装备消耗",
+      "name": "KEI_ANALYSIS_CONSUME_EQUIPMENT",
+      "options": [
+        {
+          "data": false,
+          "description": "不消耗",
+          "hover": "解析成功后保留原装备。"
+        },
+        {
+          "data": true,
+          "description": "消耗",
+          "hover": "解析成功后消耗被解析的原装备。"
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "开启后，同时启用模组“附魔”时，解析装备会额外记录附魔效果，并在虚拟装备和信息框中显示或应用。",
+      "label": "解析装备是否附带附魔效果",
+      "name": "KEI_ANALYSIS_RECORD_ENCHANT",
+      "options": [
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "解析装备时不记录附魔效果。"
+        },
+        {
+          "data": true,
+          "description": "开启",
+          "hover": "解析装备时记录附魔效果，并在生成虚拟装备时恢复。"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "设置解析协议是否使用原装备的背包贴图和掉落动画。",
+      "label": "数据化装备显示",
+      "name": "KEI_ANALYSIS_USE_EQUIPMENT_VISUAL",
+      "options": [
+        {
+          "data": true,
+          "description": "原装备显示",
+          "hover": "数据化装备按照被解析的原装备显示（可能会导致部分模组装备地面动画消失）。"
+        },
+        {
+          "data": false,
+          "description": "默认显示",
+          "hover": "数据化装备使用统一使用 CD 显示。"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "设置协议槽中的虚拟装备是否可以提供建造材料减半效果。",
+      "label": "虚拟装备建造减半",
+      "name": "KEI_VIRTUAL_EQUIPMENT_BUILD_DISCOUNT",
+      "options": [
+        {
+          "data": true,
+          "description": "启用",
+          "hover": "允许虚拟装备提供建造材料折扣。"
+        },
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "关闭所有虚拟装备提供的建造材料折扣，真实装备不受影响。"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "开启后，可用空白数据记录 CD 拷贝战斗数据 CD，也可用装备解析工具拷贝数据化装备。",
+      "label": "允许拷贝协议数据",
+      "name": "KEI_ALLOW_DATA_COPY",
+      "options": [
+        {
+          "data": true,
+          "description": "允许",
+          "hover": "允许消耗对应材料复制已有协议 CD。"
+        },
+        {
+          "data": false,
+          "description": "禁止",
+          "hover": "禁止通过右键拷贝已有协议 CD。"
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "设置战斗协议和解析协议每 10 秒消耗能量或心神时是否播放提示音。",
+      "label": "协议消耗音效",
+      "name": "KEI_PROTOCOL_DRAIN_SOUND",
+      "options": [
+        {
+          "data": true,
+          "description": "开启",
+          "hover": "协议定期消耗能量或心神时播放提示音。"
+        },
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "协议周期扣除资源时不播放资源下降音效。"
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "开启后，拆开战斗协议礼盒时优先获取尚未记录的战斗协议。",
+      "label": "礼盒优先未记录协议",
+      "name": "KEI_PREFER_UNRECORDED_COMBAT",
+      "options": [
+        {
+          "data": true,
+          "description": "开启",
+          "hover": "战斗协议礼盒优先随机出尚未记录的战斗协议。"
+        },
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "战斗协议礼盒完全随机选择战斗协议。"
+        }
+      ]
+    },
+    {
+      "default": 7,
+      "hover": "设置 Kei 可用的协议槽数量。",
+      "label": "协议槽总数",
+      "name": "KEI_PROTOCOL_SLOT_MAX",
+      "options": [
+        {
+          "data": 1,
+          "description": "1"
+        },
+        {
+          "data": 2,
+          "description": "2"
+        },
+        {
+          "data": 3,
+          "description": "3"
+        },
+        {
+          "data": 4,
+          "description": "4"
+        },
+        {
+          "data": 5,
+          "description": "5"
+        },
+        {
+          "data": 6,
+          "description": "6"
+        },
+        {
+          "data": 7,
+          "description": "7"
+        }
+      ]
+    },
+    {
+      "default": 0,
+      "hover": "设置 Kei 初始额外解锁的协议槽数量。每个额外槽位也会提高三维上限。",
+      "label": "初始额外协议槽",
+      "name": "KEI_PROTOCOL_INITIAL_EXTRA_SLOTS",
+      "options": [
+        {
+          "data": 0,
+          "description": "0"
+        },
+        {
+          "data": 1,
+          "description": "1"
+        },
+        {
+          "data": 2,
+          "description": "2"
+        },
+        {
+          "data": 3,
+          "description": "3"
+        },
+        {
+          "data": 4,
+          "description": "4"
+        },
+        {
+          "data": 5,
+          "description": "5"
+        },
+        {
+          "data": 6,
+          "description": "6"
+        }
+      ]
+    },
+    {
+      "default": 6,
+      "hover": "设置娇小爱丽丝最多可以通过扩容配方解锁的页数，默认6页，最高10页，每次扩容消耗1000点经验值。",
+      "label": "娇小爱丽丝最大页数",
+      "name": "KEI_MINI_ALICE_MAX_PAGES",
+      "options": [
+        {
+          "data": 1,
+          "description": "1"
+        },
+        {
+          "data": 2,
+          "description": "2"
+        },
+        {
+          "data": 3,
+          "description": "3"
+        },
+        {
+          "data": 4,
+          "description": "4"
+        },
+        {
+          "data": 5,
+          "description": "5"
+        },
+        {
+          "data": 6,
+          "description": "6"
+        },
+        {
+          "data": 7,
+          "description": "7"
+        },
+        {
+          "data": 8,
+          "description": "8"
+        },
+        {
+          "data": 9,
+          "description": "9"
+        },
+        {
+          "data": 10,
+          "description": "10"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "设置是否在地图上显示流浪商人的专属标记。",
+      "label": "流浪商人地图标记",
+      "name": "KEI_WANDERING_TRADER_MAP_MARKER",
+      "options": [
+        {
+          "data": true,
+          "description": "开启",
+          "hover": "在地图上显示流浪商人的专属标记。"
+        },
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "不为流浪商人添加地图标记。"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "成熟收获后回到种子阶段，循环生长。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "盛开基础变异率",
+      "name": "KEI_CROP_MUTATION_BLOOM",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "成熟后自动掉落全部产物；同时拥有盛开时重新生长。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "硕果基础变异率",
+      "name": "KEI_CROP_MUTATION_AUTOHARVEST",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "成熟前各阶段生长时间减半。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "绿叶基础变异率",
+      "name": "KEI_CROP_MUTATION_LEAFY",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "每次生长结算后累计压力减少 1，最低为 0。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "富饶基础变异率",
+      "name": "KEI_CROP_MUTATION_FERTILE",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "夜间无需光照也能生长。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "旺盛基础变异率",
+      "name": "KEI_CROP_MUTATION_VIGOROUS",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "收获时额外获得 1 个果实，巨大作物不生效。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "专化基础变异率",
+      "name": "KEI_CROP_MUTATION_SPECIALIZED",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.01,
+      "hover": "生长不消耗肥料，也不进行养分转换。 每颗种子独立判定，另加同家族每株对应变异植株 1% 的概率。",
+      "label": "野化基础变异率",
+      "name": "KEI_CROP_MUTATION_WILD",
+      "options": [
+        {
+          "data": 0,
+          "description": "0%"
+        },
+        {
+          "data": 0.001,
+          "description": "0.1%"
+        },
+        {
+          "data": 0.005,
+          "description": "0.5%"
+        },
+        {
+          "data": 0.01,
+          "description": "1%"
+        },
+        {
+          "data": 0.02,
+          "description": "2%"
+        },
+        {
+          "data": 0.05,
+          "description": "5%"
+        },
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 0.33,
+      "hover": "设置变异作物收获产出种子时，携带亲本自身已有变异的基础概率（默认 33%）。",
+      "label": "自身变异继承基础概率",
+      "name": "KEI_CROP_MUTATION_INHERIT_CHANCE",
+      "options": [
+        {
+          "data": 0.1,
+          "description": "10%"
+        },
+        {
+          "data": 0.2,
+          "description": "20%"
+        },
+        {
+          "data": 0.25,
+          "description": "25%"
+        },
+        {
+          "data": 0.33,
+          "description": "33%（默认）"
+        },
+        {
+          "data": 0.5,
+          "description": "50%"
+        },
+        {
+          "data": 0.75,
+          "description": "75%"
+        },
+        {
+          "data": 1,
+          "description": "100%"
+        }
+      ]
+    },
+    {
+      "default": 10,
+      "hover": "设置植物分析仪每次解析变异种子所需的时间（秒）。",
+      "label": "植物分析仪工作时长",
+      "name": "KEI_GENETIC_ANALYSIS_DURATION",
+      "options": [
+        {
+          "data": 1,
+          "description": "1 秒",
+          "hover": "极速解析（1秒）"
+        },
+        {
+          "data": 3,
+          "description": "3 秒",
+          "hover": "快速解析（3秒）"
+        },
+        {
+          "data": 5,
+          "description": "5 秒",
+          "hover": "稍快（5秒）"
+        },
+        {
+          "data": 10,
+          "description": "10 秒",
+          "hover": "默认时长（10秒）"
+        },
+        {
+          "data": 15,
+          "description": "15 秒",
+          "hover": "稍慢（15秒）"
+        },
+        {
+          "data": 20,
+          "description": "20 秒",
+          "hover": "较慢（20秒）"
+        },
+        {
+          "data": 30,
+          "description": "30 秒",
+          "hover": "慢速（30秒）"
+        },
+        {
+          "data": 60,
+          "description": "60 秒",
+          "hover": "极慢（60秒）"
+        }
+      ]
+    }
+  ]
+}

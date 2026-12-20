@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技树与冒险手记 — 天童 柯伊 Wiki</title>
+  <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="ba-theme wiki-article">
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wiki-sidebar"></aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <header class="content-header">
+          <div class="content-header-title">
+            <h1>科技树与冒险手记</h1>
+            <div class="gold-accent-bar"></div>
+          </div>
+          <div class="header-actions">
+            <a class="icon-btn" href="./index.html" title="返回人物详情" data-home-btn></a>
+          </div>
+        </header>
+
+        <!-- 4-Tier Research Stations -->
+        <section class="wiki-card" id="stations">
+          <h2 class="section-heading">
+            <span>四阶实验室与研发规则</span>
+            <span class="section-heading-badge">400 W → 1600 W</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            在已供电的实验室周围 <strong>8 单位</strong>内打开冒险手记「研究」页即可开工；开工后离开不暂停（仅下线或切换地表/洞穴时暂停个人进度）。绝大多数科技支持<strong>材料交付</strong>或<strong>数据磁盘直付</strong>双轨解锁（材料自动从随身娇小爱丽丝中扣除）；升级下一阶实验室则必须支付数据磁盘并满足<strong>无人机生物扫描种类数</strong>。
+          </p>
+          <div class="charitem-grid" id="stationGrid"></div>
+        </section>
+
+        <!-- Full Research Tech Tree -->
+        <section class="wiki-card" id="tree">
+          <h2 class="section-heading">
+            <span>完整科技研究树</span>
+            <span class="section-heading-badge" id="techCount">81 个节点</span>
+          </h2>
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <input type="search" id="techSearch" placeholder="搜索科技名称、前置条件、材料或效果（如：投影仪、光束、炮塔、发电机）…" autocomplete="off">
+              <button type="button" id="techSearchBtn">搜索</button>
+            </div>
+            <div class="category-filters" id="techFilters">
+              <button type="button" class="category-btn is-active" data-tier="all">全部阶位</button>
+              <button type="button" class="category-btn" data-tier="1">T1 晨露滴定台（400W）</button>
+              <button type="button" class="category-btn" data-tier="2">T2 风眼模拟舱（800W）</button>
+              <button type="button" class="category-btn" data-tier="3">T3 星弦谐振仪（1200W）</button>
+              <button type="button" class="category-btn" data-tier="4">T4 天枢演算阵列（1600W）</button>
+            </div>
+          </div>
+          <div class="info-card-grid" id="techGrid"></div>
+        </section>
+
+        <!-- Taskbook System -->
+        <section class="wiki-card" id="taskbook">
+          <h2 class="section-heading">
+            <span>冒险手记（任务书系统）</span>
+            <span class="section-heading-badge">动态委托 & 里程碑礼盒</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            冒险手记会自动扫描全游戏图鉴生物（含其他模组生物），按稀有度动态刷新委托。完成任务不仅获得经验与掉落兑换物，还能累积领取循环礼盒！
+          </p>
+
+          <div class="ba-table-wrap" style="margin-bottom:16px;">
+            <table class="ba-table">
+              <thead>
+                <tr>
+                  <th>任务稀有度</th>
+                  <th>判定来源</th>
+                  <th>刷新周期</th>
+                  <th>每次刷新数</th>
+                  <th>有效期</th>
+                  <th>同时上限</th>
+                  <th>经验奖励</th>
+                  <th>拒绝召唤掉落礼盒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>★ 1 星</strong></td>
+                  <td>普通生物</td>
+                  <td>每天</td>
+                  <td>6 ~ 9</td>
+                  <td>3 天</td>
+                  <td>15</td>
+                  <td><code>+10</code></td>
+                  <td>白色礼盒（基础属性）</td>
+                </tr>
+                <tr>
+                  <td><strong>★★ 2 星</strong></td>
+                  <td><code>largecreature</code></td>
+                  <td>每 2 天</td>
+                  <td>3 ~ 6</td>
+                  <td>6 天</td>
+                  <td>9</td>
+                  <td><code>+25</code></td>
+                  <td>蓝色礼盒（群系战斗）</td>
+                </tr>
+                <tr>
+                  <td><strong>★★★ 3 星</strong></td>
+                  <td><code>epic</code> 头目</td>
+                  <td>每 3 天</td>
+                  <td>1 ~ 3</td>
+                  <td>9 天</td>
+                  <td>4</td>
+                  <td><code>+50</code></td>
+                  <td>金色礼盒（初级巨兽）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="ba-list">
+            <li><strong>三档份数兑换（1 / 2 / 3 份）</strong>：多掉落生物提交 1 份时偏向常见掉落（60%～80% 权重），2 份等概率，<strong>3 份镜像反转为偏向稀有掉落（60%～80% 权重）</strong>；单掉落生物则可兑换随机烹饪锅料理。</li>
+            <li><strong>循环里程碑礼盒</strong>：每累计完成 <strong>5 / 10 / 15 / 30</strong> 个任务，自动循环发放 <strong>白色 / 蓝色 / 金色 / 紫色</strong> 协议礼盒！</li>
+            <li><strong>拒绝惩罚（遇怪召唤）</strong>：拒绝已遭遇过的生物任务时，有 <strong>33%</strong> 概率在身边 3～5 格召唤该敌对目标（原掉落清空），击杀后有 <strong>50%</strong> 概率直接掉落对应稀有度礼盒。</li>
+            <li><strong>生物图鉴三标记</strong>：遭遇（靠近 24 格自动记录）、<strong>调查扫描（无人机调查光束，科技树升级实验室唯一计入此项！）</strong>、目击死亡。</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      KeiWiki.init("tech");
+      const tech = await KeiWiki.loadWikiData("tech");
+
+      const TIER_INFO = {
+        1: { label: "T1 · 晨露滴定台", unlock: "开局默认解锁", baseDur: "60s" },
+        2: { label: "T2 · 风眼模拟舱", unlock: "2 张数据磁盘 + 扫描 20 种生物", baseDur: "120s" },
+        3: { label: "T3 · 星弦谐振仪", unlock: "4 张数据磁盘 + 扫描 40 种生物", baseDur: "180s" },
+        4: { label: "T4 · 天枢演算阵列", unlock: "8 张数据磁盘 + 扫描 60 种生物", baseDur: "240s" },
+      };
+
+      document.getElementById("stationGrid").innerHTML = (tech.stations || [])
+        .map((st) => {
+          const info = TIER_INFO[st.tier] || {};
+          return `
+            <a class="charitem" href="./items.html?id=${encodeURIComponent(st.prefab + "_item")}">
+              <div class="charitem-text">
+                <h4>T${st.tier} ${KeiWiki.escapeHtml(st.name)}（${st.power} W）</h4>
+                <p>解锁条件：${info.unlock || ""}<br>常规研究时长：${info.baseDur || ""}</p>
+              </div>
+              <div class="charitem-icon"><img src="./${KeiWiki.escapeHtml(st.icon)}" alt="${KeiWiki.escapeHtml(st.name)}"></div>
+            </a>`;
+        })
+        .join("");
+
+      const grid = document.getElementById("techGrid");
+      const search = document.getElementById("techSearch");
+      const filters = document.getElementById("techFilters");
+      const countBadge = document.getElementById("techCount");
+      let activeTier = "all";
+
+      function renderNodes() {
+        const q = search.value.trim().toLowerCase();
+        const nodes = (tech.nodes || []).filter((n) => {
+          if (activeTier !== "all" && String(n.tier) !== activeTier) return false;
+          if (!q) return true;
+          const hay = [
+            n.name,
+            n.id,
+            n.prefab,
+            n.desc,
+            ...(n.prerequisites || []).map((p) => p.name),
+            ...(n.costs || []).map((c) => c.name),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+
+        countBadge.textContent = `显示 ${nodes.length} / ${(tech.nodes || []).length} 个节点`;
+        if (nodes.length === 0) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">没有找到匹配的科技节点~</div>';
+          return;
+        }
+
+        grid.innerHTML = nodes
+          .map((n) => {
+            const prereqText =
+              n.prerequisites && n.prerequisites.length
+                ? n.prerequisites.map((p) => p.name).join(" + ")
+                : "无前置";
+            const costText =
+              n.costs && n.costs.length
+                ? n.costs.map((c) => `${c.name}×${c.amount}`).join("、")
+                : "";
+            const linkHref = n.recipe ? `./items.html?id=${encodeURIComponent(n.recipe)}` : null;
+            const titleEl = linkHref
+              ? `<a class="protocol-title" href="${linkHref}">${KeiWiki.escapeHtml(n.name)}</a>`
+              : `<span class="protocol-title">${KeiWiki.escapeHtml(n.name)}</span>`;
+            return `
+              <div class="protocol-card is-tier${n.tier}">
+                <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(n.icon)}" alt="${KeiWiki.escapeHtml(n.name)}" loading="lazy"></div>
+                <div class="protocol-body">
+                  <div class="protocol-title-row">
+                    ${titleEl}
+                    <span class="mini-pill">T${n.tier}</span>
+                    ${n.bootstrap ? '<span class="mini-pill is-gold">开局解锁</span>' : `<span class="mini-pill">${n.duration}s</span>`}
+                    ${n.scans ? `<span class="mini-pill is-gold">扫描 ${n.scans} 种</span>` : ""}
+                  </div>
+                  <p class="protocol-desc">${KeiWiki.escapeHtml(n.desc || "完成后解锁对应工业建筑、装备或机体能力。")}</p>
+                  <div class="protocol-meta">
+                    <span>前置：${KeiWiki.escapeHtml(prereqText)}</span>
+                    ${costText ? `<span>花费：${KeiWiki.escapeHtml(costText)}</span>` : ""}
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      filters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-btn");
+        if (!btn) return;
+        activeTier = btn.dataset.tier;
+        filters.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderNodes();
+      });
+      search.addEventListener("input", renderNodes);
+      document.getElementById("techSearchBtn").addEventListener("click", renderNodes);
+      renderNodes();
+    });
+  </script>
+</body>
+</html>

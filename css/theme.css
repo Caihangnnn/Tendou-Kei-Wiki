@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Tendou Kei Wiki — Blue Archive Theme Variables & Day/Night Palette
+   ========================================================================== */
+
+:root {
+  --ba-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --ba-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* Brand & Accent */
+  --ba-cyan: #48b8f0;
+  --ba-cyan-deep: #248cd6;
+  --ba-cyan-soft: #dff3fe;
+  --ba-cyan-pill: linear-gradient(112deg, #6dd1fa 0%, #44b0ee 100%);
+  --ba-gold: #f6c92d;
+  --ba-gold-soft: #fff7d6;
+  --ba-navy: #1c385a;
+  --ba-navy-mid: #355274;
+  --ba-muted: #66809e;
+
+  /* Surfaces (Day) */
+  --ba-bg-base: #d6eefc;
+  --ba-bg-grad: linear-gradient(145deg, #cde8fb 0%, #e4f4fe 52%, #d9effc 100%);
+  --ba-sidebar-bg: rgba(248, 252, 255, 0.96);
+  --ba-sidebar-border: #d5e8f7;
+  --ba-submenu-bg: #ecf6fd;
+  --ba-card-bg: #ffffff;
+  --ba-card-border: rgba(162, 208, 240, 0.45);
+  --ba-card-shadow: 0 10px 28px rgba(28, 92, 152, 0.08);
+  --ba-card-shadow-hover: 0 14px 32px rgba(36, 140, 214, 0.16);
+  --ba-header-wash: linear-gradient(115deg, #d0effe 0%, #edf9ff 36%, #ffffff 68%);
+  --ba-stage-bg: #d9f0fc;
+  --ba-stage-grid: rgba(255, 255, 255, 0.58);
+  --ba-pill-bg: #f1f7fd;
+  --ba-pill-hover: #e3f2fd;
+  --ba-tag-bg: #e7f3fc;
+  --ba-tag-text: #256ba6;
+  --ba-infobox-bg: #f6fbff;
+  --ba-infobox-border: #deedf9;
+  --ba-divider: #e3eff8;
+  --ba-item-stage: linear-gradient(135deg, #d7effe 0%, #eef8ff 60%, #e0f3fe 100%);
+  --ba-input-bg: #f7fbff;
+  --ba-btn-bg: #ffffff;
+  --ba-btn-border: #cde2f3;
+  --ba-modal-backdrop: rgba(16, 39, 68, 0.46);
+
+  /* Status Colors */
+  --ba-tier1: #48b8f0;
+  --ba-tier2: #3ac0a0;
+  --ba-tier3: #8c7cf7;
+  --ba-tier4: #f09e38;
+  --ba-danger: #e45c6c;
+  --ba-success: #2ea873;
+
+  --ba-radius-lg: 16px;
+  --ba-radius-md: 11px;
+  --ba-radius-sm: 8px;
+  --ba-sidebar-w: 240px;
+}
+
+html[data-theme="night"] {
+  --ba-cyan: #57c8ff;
+  --ba-cyan-deep: #329be8;
+  --ba-cyan-soft: rgba(87, 200, 255, 0.16);
+  --ba-cyan-pill: linear-gradient(112deg, #2d8ed8 0%, #1d6fb8 100%);
+  --ba-gold: #ffd24a;
+  --ba-gold-soft: rgba(255, 210, 74, 0.16);
+  --ba-navy: #e8f3ff;
+  --ba-navy-mid: #bfd5ee;
+  --ba-muted: #8aa7c7;
+
+  --ba-bg-base: #0c1727;
+  --ba-bg-grad: linear-gradient(145deg, #0b1524 0%, #12233b 52%, #0e1c30 100%);
+  --ba-sidebar-bg: rgba(16, 30, 50, 0.96);
+  --ba-sidebar-border: #203756;
+  --ba-submenu-bg: #152742;
+  --ba-card-bg: #15253d;
+  --ba-card-border: rgba(87, 200, 255, 0.2);
+  --ba-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --ba-card-shadow-hover: 0 14px 36px rgba(24, 130, 210, 0.28);
+  --ba-header-wash: linear-gradient(115deg, rgba(44, 134, 206, 0.34) 0%, rgba(28, 66, 108, 0.28) 40%, #15253d 72%);
+  --ba-stage-bg: #11223a;
+  --ba-stage-grid: rgba(114, 189, 245, 0.12);
+  --ba-pill-bg: #1b304f;
+  --ba-pill-hover: #223b61;
+  --ba-tag-bg: rgba(87, 200, 255, 0.14);
+  --ba-tag-text: #8cd8ff;
+  --ba-infobox-bg: #1a2d49;
+  --ba-infobox-border: #274368;
+  --ba-divider: #233b5c;
+  --ba-item-stage: linear-gradient(135deg, #1b3456 0%, #162944 60%, #1d395e 100%);
+  --ba-input-bg: #112036;
+  --ba-btn-bg: #1b304f;
+  --ba-btn-border: #2c4a72;
+  --ba-modal-backdrop: rgba(3, 9, 18, 0.68);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body.ba-theme {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--ba-font);
+  color: var(--ba-navy);
+  background-color: var(--ba-bg-base);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1'%3E%3Cpolygon points='0,0 80,40 0,80' fill='rgba(255,255,255,0.08)'/%3E%3Cpolygon points='80,40 160,0 160,80' fill='rgba(255,255,255,0.05)'/%3E%3Cpolygon points='80,40 160,80 80,120 0,80' fill='rgba(72,184,240,0.04)'/%3E%3Cpolygon points='0,80 80,120 0,160' fill='rgba(255,255,255,0.06)'/%3E%3Cpolygon points='160,80 160,160 80,120' fill='rgba(255,255,255,0.09)'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--ba-bg-grad);
+  background-attachment: fixed;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="night"] body.ba-theme {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='rgba(87,200,255,0.07)' stroke-width='1'%3E%3Cpolygon points='0,0 80,40 0,80' fill='rgba(87,200,255,0.025)'/%3E%3Cpolygon points='80,40 160,0 160,80' fill='rgba(87,200,255,0.015)'/%3E%3Cpolygon points='80,40 160,80 80,120 0,80' fill='rgba(87,200,255,0.03)'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--ba-bg-grad);
+}
+
+a {
+  color: var(--ba-cyan-deep);
+  text-decoration: none;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+a:hover {
+  color: var(--ba-cyan);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+abbr[title] {
+  text-decoration: underline dotted var(--ba-cyan);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.ba-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}

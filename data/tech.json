@@ -1,0 +1,1410 @@
+{
+  "stations": [
+    {
+      "prefab": "kei_research_center",
+      "name": "晨露滴定台",
+      "tier": 1,
+      "power": 400,
+      "icon": "assets/icons/kei_research_center.png"
+    },
+    {
+      "prefab": "kei_research_center2",
+      "name": "风眼模拟舱",
+      "tier": 2,
+      "power": 800,
+      "icon": "assets/icons/kei_research_center2.png"
+    },
+    {
+      "prefab": "kei_research_space",
+      "name": "星弦谐振仪",
+      "tier": 3,
+      "power": 1200,
+      "icon": "assets/icons/kei_research_space.png"
+    },
+    {
+      "prefab": "kei_material_research_centre",
+      "name": "天枢演算阵列",
+      "tier": 4,
+      "power": 1600,
+      "icon": "assets/icons/kei_material_research_centre.png"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kei_research_center",
+      "prefab": "kei_research_center",
+      "recipe": "kei_research_center_item",
+      "name": "晨露滴定台",
+      "tier": 1,
+      "duration": 0,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "一级实验室。研究时消耗 400 W，待机不耗电。",
+      "costs": [],
+      "icon": "assets/icons/kei_research_center.png"
+    },
+    {
+      "id": "kei_protocol_slot_unlock@1",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "插槽解锁",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "解锁下一个协议槽。",
+      "costs": [],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png"
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@1",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "娇小爱丽丝升级",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "为娇小爱丽丝解锁新的一页。",
+      "costs": [],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png"
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@1",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "虚拟护甲升级",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "提升头部和身体数据化装备的护甲继承率。",
+      "costs": [],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_power_reduction",
+      "prefab": "kei_rotor_upgrade_power_reduction",
+      "recipe": null,
+      "name": "功耗降低",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "驾驶无人机、跟随主人和锁定目标均不耗电。开启光束时只消耗光束所需的电量。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_1",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "动力强化 I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "无人机飞行速度增加 3 单位/秒。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_1",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "电池扩容 I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "控制器电量上限增加 600 点。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_signal_1",
+      "prefab": "kei_rotor_upgrade_signal",
+      "recipe": null,
+      "name": "信号强化 I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "无人机控制半径增加 500。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_2",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "动力强化 II",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_mobility_1",
+          "name": "动力强化 I"
+        }
+      ],
+      "desc": "无人机飞行速度增加 3 单位/秒。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_2",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "电池扩容 II",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_battery_1",
+          "name": "电池扩容 I"
+        }
+      ],
+      "desc": "控制器电量上限增加 600 点。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_resurrection",
+      "prefab": "kei_rotor_skill_resurrection",
+      "recipe": null,
+      "name": "苏生光束",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "投影可以复活玩家的光束",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_heal",
+      "prefab": "kei_rotor_skill_heal",
+      "recipe": null,
+      "name": "治愈光束",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "投影可以治疗玩家的光束",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_collect_1",
+      "prefab": "kei_rotor_skill_collect",
+      "recipe": null,
+      "name": "收集光束 I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "收集地面物品与巨大作物，并收入娇小爱丽丝。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_genetic_analysis_station",
+      "prefab": "kei_genetic_analysis_station",
+      "recipe": "kei_genetic_analysis_station",
+      "name": "植物分析仪",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "功率400，自动连续分析未知的变异种子。",
+      "costs": [],
+      "icon": "assets/icons/kei_genetic_analysis_station.png"
+    },
+    {
+      "id": "researchlab",
+      "prefab": "researchlab",
+      "recipe": null,
+      "name": "科学机器",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "永久获得科学机器的制作能力，可随身使用一级科学和一级魔法科技。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_generator_wood",
+      "prefab": "kei_generator_wood",
+      "recipe": null,
+      "name": "木料发电机",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "接入电网后固定输出 400 W。木头、木炭各提供 30 秒工作时间，木板提供 120 秒，最多 480 秒。",
+      "costs": [],
+      "icon": "assets/icons/kei_generator_wood.png"
+    },
+    {
+      "id": "kei_rabbit_wheel",
+      "prefab": "kei_rabbit_wheel",
+      "recipe": null,
+      "name": "仓鼠轮发电机",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "一只活兔可发电 200 W。接线后开始奔跑，可随时取出喂食。",
+      "costs": [],
+      "icon": "assets/icons/kei_rabbit_wheel.png"
+    },
+    {
+      "id": "kei_floorlamp_bristle_blossom_item",
+      "prefab": "kei_floorlamp_bristle_blossom_item",
+      "recipe": "kei_floorlamp_bristle_blossom_item",
+      "name": "落地灯",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "按墙格放置，通电后照亮周围。耗电 50 W。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_data_miner",
+      "prefab": "kei_data_miner",
+      "recipe": "kei_data_miner_item",
+      "name": "数据挖掘机",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "耗电 2000 W，每累计通电 960 秒写出一张数据磁盘。磁盘在专用输出格中无限堆叠，可随时取出。",
+      "costs": [],
+      "icon": "assets/icons/kei_data_miner.png"
+    },
+    {
+      "id": "kei_utilities_electric_item",
+      "prefab": "kei_utilities_electric_item",
+      "recipe": null,
+      "name": "电线",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "在任意地面建立电线节点，并以直线或直角弯连接电力设备。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_utilities_electric_conduct_item",
+      "prefab": "kei_utilities_electric_conduct_item",
+      "recipe": "kei_utilities_electric_conduct_item",
+      "name": "导线",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_utilities_electric_item",
+          "name": "电线"
+        }
+      ],
+      "desc": "更高等级的测试电线。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_logic_wires_item",
+      "prefab": "kei_logic_wires_item",
+      "recipe": null,
+      "name": "信号线路",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "解锁信号线、非门、过滤门和缓冲门。手持信号线，先右键发送端，再右键接收端。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_smartbattery_item",
+      "prefab": "kei_smartbattery_item",
+      "recipe": "kei_smartbattery_item",
+      "name": "智能电池",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "储存 24000 J。立柱灯带显示红绿信号，底部显示电量。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_sensors",
+      "prefab": "kei_sensor_light_item",
+      "recipe": null,
+      "name": "传感器",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "解锁光敏、时间、温度和周期传感器的制作配方。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_research_center2",
+      "prefab": "kei_research_center2",
+      "recipe": "kei_research_center2_item",
+      "name": "风眼模拟舱",
+      "tier": 1,
+      "duration": 120,
+      "scans": 20,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "二级实验室。研究时消耗 800 W，待机不耗电。",
+      "costs": [],
+      "icon": "assets/icons/kei_research_center2.png"
+    },
+    {
+      "id": "kei_protocol_slot_unlock@2",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "插槽解锁",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_protocol_slot_unlock@1",
+          "name": "插槽解锁"
+        }
+      ],
+      "desc": "解锁下一个协议槽。",
+      "costs": [],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png"
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@2",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "娇小爱丽丝升级",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_mini_alice_page_unlock@1",
+          "name": "娇小爱丽丝升级"
+        }
+      ],
+      "desc": "为娇小爱丽丝解锁新的一页。",
+      "costs": [],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png"
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@2",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "虚拟护甲升级",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_analysis_armor_upgrade@1",
+          "name": "虚拟护甲升级"
+        }
+      ],
+      "desc": "提升头部和身体数据化装备的护甲继承率。",
+      "costs": [],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_signal_2",
+      "prefab": "kei_rotor_upgrade_signal",
+      "recipe": null,
+      "name": "信号强化 II",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_signal_1",
+          "name": "信号强化 I"
+        }
+      ],
+      "desc": "无人机控制半径增加 500。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_3",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "动力强化 III",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_mobility_2",
+          "name": "动力强化 II"
+        }
+      ],
+      "desc": "无人机飞行速度增加 3 单位/秒。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_3",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "电池扩容 III",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_battery_2",
+          "name": "电池扩容 II"
+        }
+      ],
+      "desc": "控制器电量上限增加 600 点。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_fishing",
+      "prefab": "kei_rotor_skill_fishing",
+      "recipe": null,
+      "name": "捕捞光束",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "可以捕捞海中的鱼类",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_collect_2",
+      "prefab": "kei_rotor_skill_collect",
+      "recipe": null,
+      "name": "收集光束 II",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_skill_collect_1",
+          "name": "收集光束 I"
+        }
+      ],
+      "desc": "额外解锁范围采集作物，并收入娇小爱丽丝。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_confinement",
+      "prefab": "kei_rotor_skill_confinement",
+      "recipe": null,
+      "name": "禁锢光束",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "投影可以减缓敌人行动的光束",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_friendly_1",
+      "prefab": "kei_rotor_skill_friendly",
+      "recipe": null,
+      "name": "隐匿光束 I",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "抑制敌人主动攻击，并定时清除光束范围内玩家的仇恨。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_nature_1",
+      "prefab": "kei_rotor_skill_nature",
+      "recipe": null,
+      "name": "自然光束 I",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "为范围内的农田补水并补满三种养分。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "researchlab2",
+      "prefab": "researchlab2",
+      "recipe": null,
+      "name": "炼金引擎",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "researchlab",
+          "name": "科学机器"
+        }
+      ],
+      "desc": "永久获得炼金引擎的制作能力，可随身使用二级科学和一级魔法科技。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_utilities_electric_conduct_hiwatt_item",
+      "prefab": "kei_utilities_electric_conduct_hiwatt_item",
+      "recipe": "kei_utilities_electric_conduct_hiwatt_item",
+      "name": "高压线",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_utilities_electric_conduct_item",
+          "name": "导线"
+        }
+      ],
+      "desc": "高压等级的测试电线。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_oil_well_item",
+      "prefab": "kei_oil_well_item",
+      "recipe": "kei_oil_well_item",
+      "name": "油井",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "架在地下梦魇裂缝上，阻止该处生成绝望石矿苗。耗电 240 W，每通电 60 秒产出 1 份石油。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_generator_petrol",
+      "prefab": "kei_generator_petrol",
+      "recipe": "kei_generator_petrol_item",
+      "name": "石油发电机",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_oil_well_item",
+          "name": "油井"
+        }
+      ],
+      "desc": "解锁石油发电机套件。将油井产出的石油装进燃料格，接线后可输出 800 W。",
+      "costs": [],
+      "icon": "assets/icons/kei_generator_petrol.png"
+    },
+    {
+      "id": "kei_data_recorder",
+      "prefab": "kei_data_recorder",
+      "recipe": "kei_data_recorder_item",
+      "name": "数据记录器",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "投入初级巨兽协议，召唤对应巨兽。击败后可领取高级协议。",
+      "costs": [],
+      "icon": "assets/icons/kei_data_recorder_item.png"
+    },
+    {
+      "id": "kei_electrobank",
+      "prefab": "kei_electrobank",
+      "recipe": "kei_electrobank",
+      "name": "移动电池",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "将能量恢复至 100%，并返还一个空的移动电池。",
+      "costs": [],
+      "icon": "assets/icons/kei_electrobank.png"
+    },
+    {
+      "id": "kei_electrobank_charger_small_item",
+      "prefab": "kei_electrobank_charger_small_item",
+      "recipe": "kei_electrobank_charger_small_item",
+      "name": "移动电池充电机",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "接入电网，逐节充满一组移动电池。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_electrobank_discharger_large",
+      "prefab": "kei_electrobank_discharger_large",
+      "recipe": "kei_electrobank_discharger_large_item",
+      "name": "大型放电器",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "移动电池用大型放电设备。",
+      "costs": [],
+      "icon": "assets/icons/kei_electrobank_discharger_large.png"
+    },
+    {
+      "id": "kei_largebattery_item",
+      "prefab": "kei_largebattery_item",
+      "recipe": "kei_largebattery_item",
+      "name": "大电池",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "储存 120000 J。电网缺电时自动放电，无信号输出。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_space_heater_item",
+      "prefab": "kei_space_heater_item",
+      "recipe": "kei_space_heater_item",
+      "name": "空间加热器",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "功率200，通电后提供微光并加热周围区域。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_fanice_item",
+      "prefab": "kei_fanice_item",
+      "recipe": "kei_fanice_item",
+      "name": "冰风扇",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "功率200，消耗冰块提供范围降温与保鲜，放入冰鲷鱼可永久工作。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_sun_lamp_item",
+      "prefab": "kei_sun_lamp_item",
+      "recipe": "kei_sun_lamp_item",
+      "name": "日光灯",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "仅限地皮中心，耗电 200 W，可让作物夜间生长。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_salt_lure",
+      "prefab": "kei_salt_lure",
+      "recipe": "kei_salt_lure",
+      "name": "全息舔盐器",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "50 W。吸引半径 5 块地皮内的牛羊，无需补盐。",
+      "costs": [],
+      "icon": "assets/icons/kei_salt_lure.png"
+    },
+    {
+      "id": "kei_meat_lure",
+      "prefab": "kei_meat_lure",
+      "recipe": "kei_meat_lure",
+      "name": "全息肉饵器",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "50 W。吸引半径 5 块地皮内的猎犬、蜘蛛等。",
+      "costs": [],
+      "icon": "assets/icons/kei_meat_lure.png"
+    },
+    {
+      "id": "kei_meteor_cannon",
+      "prefab": "kei_meteor_cannon",
+      "recipe": "kei_meteor_cannon",
+      "name": "陨石炮",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "400 W。在高空拦截半径 8 块地皮内的陨石，保留可拾取的碎片。",
+      "costs": [],
+      "icon": "assets/icons/kei_meteor_cannon.png"
+    },
+    {
+      "id": "kei_research_space",
+      "prefab": "kei_research_space",
+      "recipe": "kei_research_space_item",
+      "name": "星弦谐振仪",
+      "tier": 2,
+      "duration": 240,
+      "scans": 40,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_research_center2",
+          "name": "风眼模拟舱"
+        }
+      ],
+      "desc": "三级实验室。研究时消耗 1200 W，待机不耗电。",
+      "costs": [],
+      "icon": "assets/icons/kei_research_space.png"
+    },
+    {
+      "id": "kei_protocol_slot_unlock@3",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "插槽解锁",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_protocol_slot_unlock@2",
+          "name": "插槽解锁"
+        }
+      ],
+      "desc": "解锁下一个协议槽。",
+      "costs": [],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png"
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@3",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "娇小爱丽丝升级",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_mini_alice_page_unlock@2",
+          "name": "娇小爱丽丝升级"
+        }
+      ],
+      "desc": "为娇小爱丽丝解锁新的一页。",
+      "costs": [],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png"
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@3",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "虚拟护甲升级",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_analysis_armor_upgrade@2",
+          "name": "虚拟护甲升级"
+        }
+      ],
+      "desc": "提升头部和身体数据化装备的护甲继承率。",
+      "costs": [],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_4",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "动力强化 IV",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_mobility_3",
+          "name": "动力强化 III"
+        }
+      ],
+      "desc": "无人机飞行速度增加 3 单位/秒。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_4",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "电池扩容 IV",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_battery_3",
+          "name": "电池扩容 III"
+        }
+      ],
+      "desc": "控制器电量上限增加 600 点。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_friendly_2",
+      "prefab": "kei_rotor_skill_friendly",
+      "recipe": null,
+      "name": "隐匿光束 II",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_skill_friendly_1",
+          "name": "隐匿光束 I"
+        }
+      ],
+      "desc": "光束内待机的玩家无法被选中或锁定，移动、攻击或交互时立即现形。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_nature_2",
+      "prefab": "kei_rotor_skill_nature",
+      "recipe": null,
+      "name": "自然光束 II",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_skill_nature_1",
+          "name": "自然光束 I"
+        }
+      ],
+      "desc": "额外缩短范围内农作物当前阶段的剩余生长时间。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_strengthen",
+      "prefab": "kei_rotor_skill_strengthen",
+      "recipe": null,
+      "name": "强化光束",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "投影可以强化玩家的光束",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_dead",
+      "prefab": "kei_rotor_skill_dead",
+      "recipe": null,
+      "name": "死亡光束",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "投影可以伤害敌人的光束",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_rotor_skill_teleport",
+      "prefab": "kei_rotor_skill_teleport",
+      "recipe": null,
+      "name": "传送光束",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "驾驶时点击裂隙可传送至无人机。其他玩家跳入裂隙可到达你身边。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "researchlab4",
+      "prefab": "researchlab4",
+      "recipe": null,
+      "name": "灵子分解器",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "researchlab2",
+          "name": "炼金引擎"
+        }
+      ],
+      "desc": "永久获得灵子分解器的制作能力，可随身使用二级魔法科技。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_solar_panel",
+      "prefab": "kei_solar_panel",
+      "recipe": "kei_solar_panel_item",
+      "name": "太阳能发电机",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "地表白天输出 600 W，黄昏输出 300 W。夜晚和洞穴中停止发电。",
+      "costs": [],
+      "icon": "assets/icons/kei_solar_panel.png"
+    },
+    {
+      "id": "kei_wind_turbine",
+      "prefab": "kei_wind_turbine",
+      "recipe": "kei_wind_turbine_item",
+      "name": "风力发电机",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "昼夜发电。春 400 W，夏 150 W，秋 300 W，冬 500 W。",
+      "costs": [],
+      "icon": "assets/icons/kei_wind_turbine.png"
+    },
+    {
+      "id": "kei_turbine_reef",
+      "prefab": "kei_turbine_reef",
+      "recipe": "kei_turbine_reef_item",
+      "name": "潮汐发电机",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "只能放在海上。白天 100～200 W，黄昏 300～400 W，夜晚 500～600 W。月越圆，发电越多。",
+      "costs": [],
+      "icon": "assets/icons/kei_turbine_reef.png"
+    },
+    {
+      "id": "kei_sky_field",
+      "prefab": "kei_sky_field",
+      "recipe": "kei_sky_field_item",
+      "name": "天穹力场",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "600 W，半径 5.5 块地皮。地表防雨、月雹和过热，洞穴防酸雨和落石。",
+      "costs": [],
+      "icon": "assets/icons/kei_sky_field.png"
+    },
+    {
+      "id": "kei_pulse_tower",
+      "prefab": "kei_pulse_tower",
+      "recipe": "kei_pulse_tower_item",
+      "name": "脉冲电塔",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "600 W，每 5 秒放电。半径 6 块地皮，麻痹野生生物 1 秒。",
+      "costs": [],
+      "icon": "assets/icons/kei_pulse_tower.png"
+    },
+    {
+      "id": "kei_plant_projector",
+      "prefab": "kei_plant_projector",
+      "recipe": "kei_plant_projector",
+      "name": "植株投影仪",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "400 W。冬季照常生长，成熟后自动收获。",
+      "costs": [],
+      "icon": "assets/icons/kei_plant_projector.png"
+    },
+    {
+      "id": "kei_ore_reconstructor",
+      "prefab": "kei_ore_reconstructor",
+      "recipe": null,
+      "name": "矿石重构",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "解锁记录仪和重构台。800 W，每天一块。",
+      "costs": [],
+      "icon": "assets/icons/kei_ore_reconstructor.png"
+    },
+    {
+      "id": "kei_material_research_centre",
+      "prefab": "kei_material_research_centre",
+      "recipe": "kei_material_research_centre_item",
+      "name": "天枢演算阵列",
+      "tier": 3,
+      "duration": 360,
+      "scans": 60,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_research_space",
+          "name": "星弦谐振仪"
+        }
+      ],
+      "desc": "四级实验室。研究时消耗 1600 W，待机不耗电。",
+      "costs": [],
+      "icon": "assets/icons/kei_material_research_centre.png"
+    },
+    {
+      "id": "kei_protocol_slot_unlock@4",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "插槽解锁",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_protocol_slot_unlock@3",
+          "name": "插槽解锁"
+        }
+      ],
+      "desc": "解锁下一个协议槽。",
+      "costs": [],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png"
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@4",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "娇小爱丽丝升级",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_mini_alice_page_unlock@3",
+          "name": "娇小爱丽丝升级"
+        }
+      ],
+      "desc": "为娇小爱丽丝解锁新的一页。",
+      "costs": [],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png"
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@4",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "虚拟护甲升级",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_analysis_armor_upgrade@3",
+          "name": "虚拟护甲升级"
+        }
+      ],
+      "desc": "提升头部和身体数据化装备的护甲继承率。",
+      "costs": [],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png"
+    },
+    {
+      "id": "researchlab3",
+      "prefab": "researchlab3",
+      "recipe": null,
+      "name": "暗影操控仪",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "researchlab4",
+          "name": "灵子分解器"
+        }
+      ],
+      "desc": "永久获得暗影操控仪的制作能力，可随身使用三级魔法科技。",
+      "costs": [],
+      "icon": "assets/portraits/modicon.png"
+    },
+    {
+      "id": "kei_research_data_decode",
+      "prefab": "kei_data_miner",
+      "recipe": null,
+      "name": "高效磁盘写入",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_data_miner",
+          "name": "数据挖掘机"
+        }
+      ],
+      "desc": "部署或打开挖掘机时永久校准该机。每张磁盘的写入时间缩短到 720 秒。",
+      "costs": [],
+      "icon": "assets/icons/kei_data_miner.png"
+    },
+    {
+      "id": "kei_disc_press",
+      "prefab": "kei_disc_press",
+      "recipe": "kei_disc_press_item",
+      "name": "制碟机",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "800 W，每 120 秒用 1 张数据磁盘制成随机协议礼盒。",
+      "costs": [],
+      "icon": "assets/icons/kei_disc_press.png"
+    },
+    {
+      "id": "kei_generator_nuclear",
+      "prefab": "kei_generator_nuclear",
+      "recipe": "kei_generator_nuclear_item",
+      "name": "核能发电机",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "装入一枚启迪碎片即可持续向电网提供 2000 W，取出后停止发电。",
+      "costs": [],
+      "icon": "assets/icons/kei_generator_nuclear.png"
+    },
+    {
+      "id": "kei_star_gate",
+      "prefab": "kei_star_gate",
+      "recipe": "kei_star_gate_item",
+      "name": "星环传送阵",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "200 W，右键选择其他通电阵，阵间传送不消耗宝珠。",
+      "costs": [],
+      "icon": "assets/icons/kei_star_gate.png"
+    },
+    {
+      "id": "kei_star_forge",
+      "prefab": "kei_star_forge",
+      "recipe": "kei_star_forge_item",
+      "name": "星环凝珠机",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "800 W，每通电 480 秒产 1 颗星环宝珠，满格暂停。",
+      "costs": [],
+      "icon": "assets/icons/kei_star_forge.png"
+    },
+    {
+      "id": "kei_em_turret",
+      "prefab": "kei_em_turret",
+      "recipe": "kei_em_turret",
+      "name": "电磁炮塔",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "5 格内自动迎敌。蓄能 600 W，满蓄 50 W，伤害 100～500。",
+      "costs": [],
+      "icon": "assets/icons/kei_em_turret.png"
+    }
+  ],
+  "task_rarities": [
+    {
+      "active_limit": 15,
+      "lifetime_days": 3,
+      "max_count": 9,
+      "min_count": 6
+    },
+    {
+      "active_limit": 9,
+      "lifetime_days": 6,
+      "max_count": 6,
+      "min_count": 3
+    },
+    {
+      "active_limit": 4,
+      "lifetime_days": 9,
+      "max_count": 3,
+      "min_count": 1
+    }
+  ],
+  "task_target_count": 2
+}

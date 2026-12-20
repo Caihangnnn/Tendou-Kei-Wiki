@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物品清单与详情 — 天童 柯伊 Wiki</title>
+  <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body class="ba-theme wiki-article">
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wiki-sidebar"></aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <header class="content-header">
+          <div class="content-header-title">
+            <h1 id="pageTitle">物品清单</h1>
+            <div class="gold-accent-bar"></div>
+          </div>
+          <div class="header-actions">
+            <a class="ba-btn" id="backToAllBtn" href="./items.html" style="display:none;">返回全部物品</a>
+            <a class="icon-btn" href="./index.html" title="返回人物详情" data-home-btn></a>
+          </div>
+        </header>
+
+        <!-- Single Item Detail View (shown when ?id=... is provided) -->
+        <section class="wiki-card" id="detailSection" style="display:none;"></section>
+
+        <!-- Related Items (shown in detail mode) -->
+        <section class="wiki-card" id="relatedSection" style="display:none;">
+          <h2 class="section-heading"><span>同分类相关物品</span></h2>
+          <div class="catalog-grid" id="relatedGrid"></div>
+        </section>
+
+        <!-- Full Searchable Catalog View (shown when no ?id=) -->
+        <section class="wiki-card" id="listSection">
+          <h2 class="section-heading">
+            <span>全物品与建筑目录</span>
+            <span class="section-heading-badge" id="listCount">加载中…</span>
+          </h2>
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <input type="search" id="itemSearch" placeholder="按名称、Prefab ID、材料或说明筛选…" autocomplete="off">
+              <button type="button" id="itemSearchBtn">搜索</button>
+            </div>
+            <div class="category-filters" id="itemFilters"></div>
+          </div>
+          <div class="catalog-grid" id="itemGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      KeiWiki.init("items");
+      const items = await KeiWiki.loadWikiData("items");
+      const tech = await KeiWiki.loadWikiData("tech");
+      const nodeById = {};
+      for (const n of tech.nodes || []) nodeById[n.id] = n;
+
+      const params = new URLSearchParams(window.location.search);
+      const targetId = params.get("id");
+
+      if (targetId) {
+        const found = items.find((x) => x.id === targetId || x.prefab === targetId);
+        if (found) {
+          document.title = `${found.name} — 天童 柯伊 Wiki`;
+          document.getElementById("pageTitle").textContent = `物品详情 · ${found.name}`;
+          document.getElementById("backToAllBtn").style.display = "";
+          document.getElementById("listSection").style.display = "none";
+
+          const detailSec = document.getElementById("detailSection");
+          detailSec.style.display = "";
+
+          const rnode = found.research_id ? nodeById[found.research_id] : null;
+          const ingHtml =
+            found.ingredients && found.ingredients.length > 0
+              ? `<div class="recipe-ing-list">${found.ingredients
+                  .map(
+                    (g) =>
+                      `<span class="ing-pill"><span>${KeiWiki.escapeHtml(g.name)}</span><span class="ing-amt">× ${g.amount}</span></span>`
+                  )
+                  .join("")}</div>`
+              : `<p style="color:var(--ba-muted);margin:6px 0 0;">此物品不可通过常规制作栏直接制作，需通过对应机制或设备获取。</p>`;
+
+          let researchHtml = "";
+          if (rnode) {
+            const prereqStr =
+              rnode.prerequisites && rnode.prerequisites.length > 0
+                ? rnode.prerequisites.map((p) => p.name).join("、")
+                : "无";
+            const costStr =
+              rnode.costs && rnode.costs.length > 0
+                ? rnode.costs.map((c) => `${c.name} ×${c.amount}`).join("、")
+                : "见科技页";
+            researchHtml = `
+              <h3 class="subsection-heading">科技树研究解锁</h3>
+              <div class="info-box">
+                <strong>所属层级</strong>：T${rnode.tier} 实验室 ·
+                <strong>研究耗时</strong>：${rnode.duration || 0} 秒 ·
+                <strong>所需扫描</strong>：${rnode.scans || 0} 种生物<br>
+                <strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>
+                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}（<a href="./tech.html#tree">查看完整科技树 →</a>）
+              </div>`;
+          }
+
+          detailSec.innerHTML = `
+            <div class="detail-hero">
+              <div class="detail-icon-box">
+                <img src="./${KeiWiki.escapeHtml(found.icon)}" alt="${KeiWiki.escapeHtml(found.name)}">
+              </div>
+              <div>
+                <h2 style="margin:0 0 6px;font-size:1.75rem;">${KeiWiki.escapeHtml(found.name)}</h2>
+                <div class="tag-row" style="margin-bottom:12px;">
+                  ${(found.categories || []).map((c) => `<span class="category-tag">${KeiWiki.escapeHtml(c)}</span>`).join("")}
+                  <span class="mini-pill">Prefab: <code>${KeiWiki.escapeHtml(found.prefab)}</code></span>
+                  <span class="mini-pill is-gold">产出 ×${found.numtogive || 1}</span>
+                </div>
+                <div class="info-box">
+                  ${KeiWiki.escapeHtml(found.desc || "暂无制作栏描述。")}
+                </div>
+              </div>
+            </div>
+
+            <h3 class="subsection-heading">制作配方与科技要求</h3>
+            <p style="margin:0;color:var(--ba-navy-mid);"><strong>制作站要求</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
+            ${ingHtml}
+            ${researchHtml}
+
+            ${
+              found.examine
+                ? `<h3 class="subsection-heading">天童 柯伊 检查台词</h3>
+                   <div class="info-box is-gold">「${KeiWiki.escapeHtml(found.examine)}」</div>`
+                : ""
+            }
+          `;
+
+          const related = items
+            .filter((x) => x.id !== found.id && x.category === found.category)
+            .slice(0, 8);
+          if (related.length > 0) {
+            document.getElementById("relatedSection").style.display = "";
+            document.getElementById("relatedGrid").innerHTML = related
+              .map(
+                (it) => `
+              <a class="item-card" href="./items.html?id=${encodeURIComponent(it.id)}">
+                <div class="item-card-stage">
+                  <img src="./${KeiWiki.escapeHtml(it.icon)}" alt="${KeiWiki.escapeHtml(it.name)}" loading="lazy">
+                </div>
+                <div class="item-card-body">
+                  <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
+                  <div class="item-card-sub">${KeiWiki.escapeHtml(it.category)}</div>
+                </div>
+              </a>`
+              )
+              .join("");
+          }
+          return;
+        }
+      }
+
+      // Full catalog list mode
+      const cats = ["全部", "可制作", "不可制作", "电力与建筑", "协议与解析", "无人机", "能源与材料", "强化与成长", "工具与杂项"];
+      let activeCat = "全部";
+      const filterBar = document.getElementById("itemFilters");
+      const grid = document.getElementById("itemGrid");
+      const search = document.getElementById("itemSearch");
+      const badge = document.getElementById("listCount");
+
+      filterBar.innerHTML = cats
+        .map((c) => `<button type="button" class="category-btn ${c === "全部" ? "is-active" : ""}" data-cat="${c}">${c}</button>`)
+        .join("");
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const filtered = items.filter((it) => {
+          if (activeCat !== "全部" && !(it.categories && it.categories.includes(activeCat))) return false;
+          if (!q) return true;
+          return [it.name, it.id, it.prefab, it.desc, it.category, ...(it.ingredients || []).map((g) => g.name)]
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+        });
+        badge.textContent = `共 ${filtered.length} / ${items.length} 项`;
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">没有匹配项~</div>';
+          return;
+        }
+        grid.innerHTML = filtered
+          .map(
+            (it) => `
+          <a class="item-card" href="./items.html?id=${encodeURIComponent(it.id)}">
+            <div class="item-card-stage">
+              <span class="item-card-corner">${KeiWiki.escapeHtml(it.category)}</span>
+              <img src="./${KeiWiki.escapeHtml(it.icon)}" alt="${KeiWiki.escapeHtml(it.name)}" loading="lazy">
+            </div>
+            <div class="item-card-body">
+              <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
+              <div class="item-card-sub">${
+                it.ingredients && it.ingredients.length
+                  ? it.ingredients.slice(0, 2).map((g) => `${g.name}×${g.amount}`).join(" ")
+                  : KeiWiki.escapeHtml(it.tech)
+              }</div>
+            </div>
+          </a>`
+          )
+          .join("");
+      }
+
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-btn");
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        filterBar.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        render();
+      });
+      search.addEventListener("input", render);
+      document.getElementById("itemSearchBtn").addEventListener("click", render);
+      render();
+    });
+  </script>
+</body>
+</html>
