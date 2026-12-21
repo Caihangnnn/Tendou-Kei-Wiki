@@ -495,12 +495,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 24px 12px 10px;
 }
 
 .item-card-stage img {
-  width: 72px;
-  height: 72px;
+  width: 66px;
+  height: 66px;
   object-fit: contain;
   filter: drop-shadow(0 6px 10px rgba(20, 62, 108, 0.18));
   transition: transform 0.2s ease;
@@ -514,6 +514,7 @@
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 2;
   padding: 2px 7px;
   border-radius: 6px;
   font-size: 0.7rem;

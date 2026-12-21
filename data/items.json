@@ -3167,7 +3167,7 @@
     ],
     "desc": "消耗全部经验值，从下到上解锁下一个协议槽",
     "examine": "",
-    "icon": "assets/icons/kei_protocol_slot_openable.png"
+    "icon": "assets/hud/kei_protocol_slot_unlock.png"
   },
   {
     "id": "kei_deep_implant",
@@ -3263,7 +3263,7 @@
     ],
     "desc": "消耗1000点神秘，为娇小爱丽丝解锁一页",
     "examine": "",
-    "icon": "assets/icons/kei_alice_slot.png"
+    "icon": "assets/hud/kei_mini_alice_page_unlock.png"
   },
   {
     "id": "kei_analysis_armor_upgrade",

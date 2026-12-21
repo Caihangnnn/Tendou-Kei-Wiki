@@ -220,8 +220,8 @@
       long: "图鉴",
       anchors: [
         { href: "#combat", label: "战斗协议" },
-        { href: "#life", label: "生活协议" },
-        { href: "#basic", label: "基础属性" },
+        { href: "#life", label: "万象协议" },
+        { href: "#basic", label: "基础协议" },
         { href: "#analysis", label: "装备解析" },
       ],
     },
