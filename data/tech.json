@@ -203,7 +203,7 @@
       "prerequisites": [],
       "desc": "投影可以复活玩家的光束",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_resurrection.png"
     },
     {
       "id": "kei_rotor_skill_heal",
@@ -218,7 +218,7 @@
       "prerequisites": [],
       "desc": "投影可以治疗玩家的光束",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_heal.png"
     },
     {
       "id": "kei_rotor_skill_collect_1",
@@ -233,7 +233,7 @@
       "prerequisites": [],
       "desc": "收集地面物品与巨大作物，并收入娇小爱丽丝。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_collect.png"
     },
     {
       "id": "kei_genetic_analysis_station",
@@ -553,7 +553,7 @@
       "prerequisites": [],
       "desc": "可以捕捞海中的鱼类",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_fishing.png"
     },
     {
       "id": "kei_rotor_skill_collect_2",
@@ -573,7 +573,7 @@
       ],
       "desc": "额外解锁范围采集作物，并收入娇小爱丽丝。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_collect.png"
     },
     {
       "id": "kei_rotor_skill_confinement",
@@ -588,7 +588,7 @@
       "prerequisites": [],
       "desc": "投影可以减缓敌人行动的光束",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_confinement.png"
     },
     {
       "id": "kei_rotor_skill_friendly_1",
@@ -603,7 +603,7 @@
       "prerequisites": [],
       "desc": "抑制敌人主动攻击，并定时清除光束范围内玩家的仇恨。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_friendly.png"
     },
     {
       "id": "kei_rotor_skill_nature_1",
@@ -618,7 +618,7 @@
       "prerequisites": [],
       "desc": "为范围内的农田补水并补满三种养分。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_nature.png"
     },
     {
       "id": "researchlab2",
@@ -998,7 +998,7 @@
       ],
       "desc": "光束内待机的玩家无法被选中或锁定，移动、攻击或交互时立即现形。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_friendly.png"
     },
     {
       "id": "kei_rotor_skill_nature_2",
@@ -1018,7 +1018,7 @@
       ],
       "desc": "额外缩短范围内农作物当前阶段的剩余生长时间。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_nature.png"
     },
     {
       "id": "kei_rotor_skill_strengthen",
@@ -1033,7 +1033,7 @@
       "prerequisites": [],
       "desc": "投影可以强化玩家的光束",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_strengthen.png"
     },
     {
       "id": "kei_rotor_skill_dead",
@@ -1048,7 +1048,7 @@
       "prerequisites": [],
       "desc": "投影可以伤害敌人的光束",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_dead.png"
     },
     {
       "id": "kei_rotor_skill_teleport",
@@ -1063,7 +1063,7 @@
       "prerequisites": [],
       "desc": "驾驶时点击裂隙可传送至无人机。其他玩家跳入裂隙可到达你身边。",
       "costs": [],
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_drone_skill_teleport.png"
     },
     {
       "id": "researchlab4",

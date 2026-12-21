@@ -11,7 +11,7 @@
       "source_name": "蜘蛛",
       "description": "在蜘蛛网或被视为蜘蛛网区域上移动不会减速。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider.png"
     },
     {
       "id": "spider_warrior",
@@ -24,7 +24,7 @@
       "source_name": "蜘蛛战士",
       "description": "在蜘蛛网或被视为蜘蛛网区域上移动不会减速，并获得 25% 移速加成。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider_warrior.png"
     },
     {
       "id": "spider_dropper",
@@ -37,7 +37,7 @@
       "source_name": "穴居悬蛛",
       "description": "在蜘蛛网或被视为蜘蛛网区域上时，攻击倍率增加 50%。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider_dropper.png"
     },
     {
       "id": "spider_hider",
@@ -50,7 +50,7 @@
       "source_name": "洞穴蜘蛛",
       "description": "在蜘蛛网或被视为蜘蛛网区域上时，角色获得 50% 减伤。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider_hider.png"
     },
     {
       "id": "spider_spitter",
@@ -63,7 +63,7 @@
       "source_name": "喷吐蜘蛛",
       "description": "对敌方单位造成伤害时降低目标 50% 移速，持续 10 秒；重复造成伤害会刷新持续时间。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider_spitter.png"
     },
     {
       "id": "spider_shattered",
@@ -76,7 +76,7 @@
       "source_name": "",
       "description": "受到攻击时对攻击者造成 25 点伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider_moon.png"
     },
     {
       "id": "spider_healer",
@@ -89,7 +89,7 @@
       "source_name": "护士蜘蛛",
       "description": "可以受到护士蜘蛛治疗。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spider_healer.png"
     },
     {
       "id": "spiderqueen",
@@ -102,7 +102,7 @@
       "source_name": "蜘蛛女王",
       "description": "角色附近视为蜘蛛网区域，减速范围内非友方单位 50%；不会被蜘蛛主动仇恨。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_spiderqueen.png"
     },
     {
       "id": "gnarwail",
@@ -115,7 +115,7 @@
       "source_name": "一角鲸",
       "description": "攻击有 30% 概率触发水波冲击，内置冷却 0.5 秒；对敌方单位造成 20 点伤害，并使范围目标增加 20 点潮湿度。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_gnarwail.png"
     },
     {
       "id": "shark",
@@ -128,7 +128,7 @@
       "source_name": "大霜鲨",
       "description": "获得潮湿装甲，受伤时优先以潮湿度抵扣生命损失。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_shark.png"
     },
     {
       "id": "otter",
@@ -141,7 +141,7 @@
       "source_name": "水獭掠夺者",
       "description": "潮湿度不为 0 时获得攻击倍率加成；加成比例为当前潮湿度/100。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_otter.png"
     },
     {
       "id": "grassgator",
@@ -154,7 +154,7 @@
       "source_name": "草鳄鱼",
       "description": "潮湿度不为 0 时获得自愈能力，每 3 秒恢复 1 点生命。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_grassgator.png"
     },
     {
       "id": "bishop",
@@ -167,7 +167,7 @@
       "source_name": "发条主教",
       "description": "攻击附带电击效果。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_bishop.png"
     },
     {
       "id": "rook",
@@ -180,7 +180,7 @@
       "source_name": "发条战车",
       "description": "右键短暂格挡；格挡窗口内完全免疫伤害和护甲损耗，成功格挡后进入较短冷却。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_rook.png"
     },
     {
       "id": "knight",
@@ -193,7 +193,7 @@
       "source_name": "发条骑士",
       "description": "受到攻击时反伤 50 点，并对周围敌方单位释放霸道电流；不会电击自己。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_biome_cd_knight.png"
     },
     {
       "id": "deerclops_basic",
@@ -206,7 +206,7 @@
       "source_name": "",
       "description": "免疫过冷和冰冻。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_deerclops.png"
     },
     {
       "id": "bearger_basic",
@@ -219,7 +219,7 @@
       "source_name": "",
       "description": "攻击造成衰减性群体伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_bearger.png"
     },
     {
       "id": "moose_basic",
@@ -232,7 +232,7 @@
       "source_name": "",
       "description": "免疫潮湿。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_moose.png"
     },
     {
       "id": "antlion_basic",
@@ -245,7 +245,7 @@
       "source_name": "",
       "description": "免疫沙尘暴、月亮风暴的减速和滤镜，以及瘴气减速。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_antlion.png"
     },
     {
       "id": "eyeofterror_basic",
@@ -258,7 +258,7 @@
       "source_name": "",
       "description": "获得右键冲刺能力，冷却 1 秒；冲刺不造成伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_eyeofterror.png"
     },
     {
       "id": "daywalker_basic",
@@ -271,7 +271,7 @@
       "source_name": "",
       "description": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 3 秒的陷坑。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
     },
     {
       "id": "daywalker2_basic",
@@ -284,7 +284,7 @@
       "source_name": "",
       "description": "获得霸体，免疫僵直和击飞。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_daywalker2.png"
     },
     {
       "id": "lordfruitfly_basic",
@@ -297,7 +297,7 @@
       "source_name": "",
       "description": "战斗协议和解析协议的固定消耗减半。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_lordfruitfly.png"
     },
     {
       "id": "minotaur_basic",
@@ -310,7 +310,7 @@
       "source_name": "",
       "description": "攻击有概率对目标触发暗影囚笼。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_minotaur.png"
     },
     {
       "id": "vault_pillar_guard_basic",
@@ -323,7 +323,7 @@
       "source_name": "",
       "description": "使用攻击距离为 1 的武器时，普通攻击变为旋转攻击。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_vault_pillar_guard.png"
     },
     {
       "id": "dragonfly_basic",
@@ -336,7 +336,7 @@
       "source_name": "",
       "description": "免疫燃烧和过热。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_dragonfly.png"
     },
     {
       "id": "malbatross_basic",
@@ -349,7 +349,7 @@
       "source_name": "",
       "description": "每 2 秒增加 1 点潮湿度；在水面上改为每 2 秒增加 2 点潮湿度。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_malbatross.png"
     },
     {
       "id": "klaus_basic",
@@ -362,7 +362,7 @@
       "source_name": "",
       "description": "攻击有概率从目标身上抽落灵魂，治疗友方单位。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_klaus.png"
     },
     {
       "id": "toadstool_basic",
@@ -375,7 +375,7 @@
       "source_name": "",
       "description": "免疫催眠。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_toadstool.png"
     },
     {
       "id": "beequeen_basic",
@@ -388,7 +388,7 @@
       "source_name": "",
       "description": "受到攻击时恐惧攻击者 5 秒。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_beequeen.png"
     },
     {
       "id": "stalker_atrium_basic",
@@ -401,7 +401,7 @@
       "source_name": "",
       "description": "心神耗尽时，战斗协议仍然生效。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_stalker_atrium.png"
     },
     {
       "id": "alterguardian_basic",
@@ -414,7 +414,7 @@
       "source_name": "",
       "description": "能量耗尽时，解析协议仍然生效，移动速度也不会因此降低。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_golden_cd_alterguardian_phase3.png"
     },
     {
       "id": "deerclops",
@@ -427,7 +427,7 @@
       "source_name": "",
       "description": "攻击附带冰冻，并免疫冰冻与过冷。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_deerclops.png"
     },
     {
       "id": "mutateddeerclops",
@@ -440,7 +440,7 @@
       "source_name": "",
       "description": "攻击后在脚下生成时缓圈，使范围内非友方单位时间流速减半。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_mutateddeerclops.png"
     },
     {
       "id": "mutatedwarg",
@@ -453,7 +453,7 @@
       "source_name": "",
       "description": "按 R 触发喷火技能，冷却 10 秒。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_mutatedwarg.png"
     },
     {
       "id": "bearger",
@@ -466,7 +466,7 @@
       "source_name": "",
       "description": "攻击造成无衰减群体伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_bearger.png"
     },
     {
       "id": "mutatedbearger",
@@ -479,7 +479,7 @@
       "source_name": "",
       "description": "独立乘区攻击速度提高 30%。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_mutatedbearger.png"
     },
     {
       "id": "dragonfly",
@@ -492,7 +492,7 @@
       "source_name": "",
       "description": "攻击会点燃目标，每秒造成最大生命值 0.1% 的伤害，并免疫过热与火焰伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_dragonfly.png"
     },
     {
       "id": "moose",
@@ -505,7 +505,7 @@
       "source_name": "",
       "description": "免疫潮湿；攻击有概率生成旋风，对敌方单位造成伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_moose.png"
     },
     {
       "id": "eyeofterror",
@@ -518,7 +518,7 @@
       "source_name": "",
       "description": "获得右键冲刺能力，冲刺会伤害路径上的敌方单位。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_eyeofterror.png"
     },
     {
       "id": "daywalker",
@@ -531,7 +531,7 @@
       "source_name": "",
       "description": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 3 秒的陷坑，并使目标 3 秒内移速降至 10%。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_daywalker.png"
     },
     {
       "id": "daywalker2",
@@ -544,7 +544,7 @@
       "source_name": "",
       "description": "获得霸体，并获得 25% 免伤。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_daywalker2.png"
     },
     {
       "id": "lordfruitfly",
@@ -557,7 +557,7 @@
       "source_name": "",
       "description": "战斗协议和解析协议不再产生额外消耗。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_lordfruitfly.png"
     },
     {
       "id": "minotaur",
@@ -570,7 +570,7 @@
       "source_name": "",
       "description": "攻击有概率触发暗影囚笼与暗影触手。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_minotaur.png"
     },
     {
       "id": "vault_pillar_guard",
@@ -583,7 +583,7 @@
       "source_name": "",
       "description": "独立乘区攻击速度提高 20%；手持攻击距离为 1 的武器时，普通攻击变为旋转攻击。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_vault_pillar_guard.png"
     },
     {
       "id": "wagboss_robot",
@@ -596,7 +596,7 @@
       "source_name": "",
       "description": "攻击时对目标触发月能轨道打击，冷却 20 秒。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_wagboss_robot.png"
     },
     {
       "id": "malbatross",
@@ -609,7 +609,7 @@
       "source_name": "",
       "description": "每 2 秒增加 1 点潮湿度；在水面上改为每 2 秒增加 2 点潮湿度，且伤害和移动速度增加 50%。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_malbatross.png"
     },
     {
       "id": "klaus",
@@ -622,7 +622,7 @@
       "source_name": "",
       "description": "攻击有概率抽落灵魂治疗友方，并追加目标最大生命值 1% 真实伤害；目标生命低于 5% 时斩杀，抽魂冷却 0.5 秒。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_klaus.png"
     },
     {
       "id": "toadstool",
@@ -635,7 +635,7 @@
       "source_name": "",
       "description": "攻击有概率向目标脚下投掷睡袋，并免疫催眠。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_toadstool.png"
     },
     {
       "id": "antlion",
@@ -648,7 +648,7 @@
       "source_name": "",
       "description": "免疫沙尘暴、月亮风暴的减速和滤镜，以及瘴气减速；攻击有概率在目标脚下生成中心大沙刺和三枚小沙刺。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_antlion.png"
     },
     {
       "id": "beequeen",
@@ -661,7 +661,7 @@
       "source_name": "",
       "description": "获得被动技能威压，受到攻击时释放恐惧光环。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_beequeen.png"
     },
     {
       "id": "stalker_atrium",
@@ -674,7 +674,7 @@
       "source_name": "",
       "description": "心神耗尽时，战斗协议仍然生效。攻击有 30% 概率触发影袭，造成本次伤害 50% 的额外伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_atrium.png"
     },
     {
       "id": "alterguardian",
@@ -687,7 +687,7 @@
       "source_name": "",
       "description": "能量耗尽时，解析协议仍然生效。每 10 秒恢复 10 点能量。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_alterguardian_phase3.png"
     },
     {
       "id": "alterguardian_phase4_lunarrift",
@@ -700,7 +700,7 @@
       "source_name": "",
       "description": "天体宝珠环绕 Kei；攻击时宝珠加速旋转，并造成本次伤害 50% 的额外伤害。",
       "implemented": true,
-      "icon": "assets/portraits/modicon.png"
+      "icon": "assets/icons/kei_beast_purple_cd_alterguardian_phase4_lunarrift.png"
     }
   ],
   "life": [
