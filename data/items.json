@@ -176,6 +176,49 @@
     "icon": "assets/icons/kei_data_miner.png"
   },
   {
+    "id": "kei_battery_synth",
+    "prefab": "kei_battery_synth",
+    "name": "电池合成机",
+    "category": "电力与建筑",
+    "categories": [
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_battery_synth",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "消耗 200 W，每通电 30 秒将 1 份硝石和 1 个金块合成为 1 节便携电池。断电保留进度。",
+    "examine": "有它在，出门前就能备好口粮了。",
+    "icon": "assets/icons/kei_battery_synth.png"
+  },
+  {
     "id": "kei_disc_press_item",
     "prefab": "kei_disc_press_item",
     "name": "制碟机套件",
@@ -5138,5 +5181,40 @@
     "desc": "发射传送光束，将范围内目标传送至指定位置。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_teleport.png"
+  },
+  {
+    "id": "kei_battery",
+    "prefab": "kei_battery",
+    "name": "便携电池",
+    "category": "工具与杂项",
+    "categories": [
+      "工具与杂项"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "电池合成机合成 / 开局自带",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [
+      {
+        "id": "nitre",
+        "name": "硝石",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "恢复相当于上限 33% 的能量。可通过电池合成机通电合成（1 硝石 + 1 金块 / 30 秒）。",
+    "examine": "便携能源包。肚子饿……不对，能量不足的时候就靠它了。",
+    "icon": "assets/icons/kei_battery.png"
   }
 ]

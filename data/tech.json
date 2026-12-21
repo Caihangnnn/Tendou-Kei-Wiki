@@ -251,6 +251,35 @@
       "icon": "assets/icons/kei_genetic_analysis_station.png"
     },
     {
+      "id": "kei_battery_synth",
+      "prefab": "kei_battery_synth",
+      "recipe": "kei_battery_synth",
+      "name": "电池合成机",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "description": "消耗 200 W，每通电 30 秒将 1 份硝石和 1 个金块合成为 1 节便携电池。断电保留进度。",
+      "prerequisites": [],
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "数据磁盘",
+          "amount": 1
+        },
+        {
+          "id": "nitre",
+          "name": "硝石",
+          "amount": 2
+        },
+        {
+          "id": "goldnugget",
+          "name": "金块",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_battery_synth.png"
+    },
+    {
       "id": "researchlab",
       "prefab": "researchlab",
       "recipe": null,
