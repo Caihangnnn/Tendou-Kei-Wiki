@@ -2675,8 +2675,8 @@
         "is_experience": false
       },
       {
-        "id": "armorskeleton",
-        "name": "骨头盔甲",
+        "id": "thurible",
+        "name": "暗影香炉",
         "amount": 1,
         "is_experience": false
       }
@@ -2915,7 +2915,7 @@
         "is_experience": false
       }
     ],
-    "desc": "寄居蟹好感度达到10后解锁，制作传送协议。",
+    "desc": "寄居蟹好感度达到10后解锁。打开地图后右键传送到指定位置，每次消耗 100 点经验。",
     "examine": "打开地图后右键可传送到指定位置。",
     "icon": "assets/icons/kei_life_cd_map_teleport.png"
   },

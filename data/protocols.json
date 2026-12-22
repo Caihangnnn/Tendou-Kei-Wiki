@@ -711,7 +711,7 @@
       "source": "hermitcrab",
       "source_name": "寄居蟹隐士",
       "stackable": false,
-      "description": "打开地图后右键可传送到指定位置。",
+      "description": "打开地图后右键可传送到指定位置，每次消耗 100 点经验。",
       "icon": "assets/icons/kei_life_cd_map_teleport.png"
     },
     {
