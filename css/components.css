@@ -242,6 +242,20 @@
 .stat-icon.is-power { background: #fff3cc; color: #c78600; }
 .stat-icon.is-stability { background: #e1f1ff; color: #1c78c8; }
 
+.stat-icon.is-vital-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.stat-icon.is-vital-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(24, 52, 78, 0.16));
+}
+
 .stat-meta {
   display: flex;
   flex-direction: column;
@@ -546,11 +560,12 @@ html[data-theme="night"] .item-card-corner {
 }
 
 .item-card-sub {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  line-height: 1.38;
   color: var(--ba-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 /* Detail Cards (Items, Protocols, Tech, Config) */

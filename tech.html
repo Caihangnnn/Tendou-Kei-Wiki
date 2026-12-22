@@ -140,7 +140,9 @@
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("tech");
-      const tech = await KeiWiki.loadWikiData("tech");
+      const [tech, items] = await Promise.all([
+        KeiWiki.loadWikiData("tech"), KeiWiki.loadWikiData("items"),
+      ]);
 
       const TIER_INFO = {
         1: { label: "T1 · 晨露滴定台", unlock: "开局默认解锁", baseDur: "60s" },
@@ -298,13 +300,29 @@
 
         const costParts = [];
         if (n.costs && n.costs.length) {
-          costParts.push(`材料：${n.costs.map((c) => `${c.name} ×${c.amount}`).join("、")}`);
+          costParts.push(`研究需求：${n.costs.map((c) => `${c.name} ×${c.amount}`).join("、")}`);
         }
         if (n.disk_cost && !st) {
           costParts.push(`或 数据磁盘 ×${n.disk_cost}`);
         }
         const costText = costParts.join("　|　");
-        const linkHref = n.recipe ? `./items.html?id=${encodeURIComponent(n.recipe)}` : null;
+        const targets = KeiWiki.researchItems(n, items);
+        const xp = targets.find((item) => item.experience_cost)?.experience_cost;
+        const recipes = targets
+          .filter((item) => item.craftable && item.ingredients?.length)
+          .map((item) => {
+            const ingredients = item.ingredients.map((g) => `${g.name} ×${g.amount}`).join("、");
+            const showName = targets.length > 1 || n.id === "kei_research_data_decode";
+            return KeiWiki.escapeHtml(showName ? `${item.name}（${ingredients}）` : ingredients);
+          });
+        const links = targets.map((item) => {
+          const query = new URLSearchParams({ id: item.id, research: n.id });
+          const label = targets.length === 1 ? "查看物品详情" : item.name;
+          return `<a class="rtree-item-link" href="./items.html?${query}">${KeiWiki.escapeHtml(label)} →</a>`;
+        });
+        if (!links.length && n.id.startsWith("kei_rotor_upgrade_") && items.some((item) => item.id === "kei_rotor_surveyor")) {
+          links.push('<a class="rtree-item-link" href="./items.html?id=kei_rotor_surveyor">查看无人机控制器 →</a>');
+        }
 
         panel.innerHTML = `
           <div class="rtree-panel-icon">
@@ -319,11 +337,13 @@
             </div>
             <p class="rtree-panel-desc">${KeiWiki.escapeHtml(n.desc || "完成后解锁对应工业建筑、装备或机体能力。")}</p>
             ${costText ? `<div class="rtree-panel-cost">${KeiWiki.escapeHtml(costText)}</div>` : ""}
+            ${xp ? `<div class="rtree-panel-cost">经验需求：${KeiWiki.escapeHtml(xp)}，使用磁盘仍需支付</div>` : ""}
+            ${recipes.length ? `<div class="rtree-panel-cost">制作需求：${recipes.join("<br>")}</div>` : ""}
           </div>
           <div class="rtree-panel-side">
             ${st ? `<div class="rtree-fact"><span class="rtree-fact-label">运行功率</span><span>${st.power} W</span></div>` : ""}
             <div class="rtree-fact"><span class="rtree-fact-label">前置科技</span>${prereqHtml}</div>
-            ${linkHref ? `<a class="rtree-item-link" href="${linkHref}">查看物品详情 →</a>` : ""}
+            ${links.join("")}
           </div>
         `;
 
@@ -335,6 +355,7 @@
       function revealNode(id) {
         const pt = chartPointById[id];
         if (!pt) return;
+        cancelWheelSmooth();
         const target = Math.max(0, pt.x - viewport.clientWidth / 2);
         viewport.scrollTo({ left: target, behavior: "smooth" });
       }
@@ -388,12 +409,46 @@
         }
       }
 
-      // Drag & wheel horizontal scrolling for desktop feel
+      // Smooth damped wheel scrolling + drag horizontal scrolling
+      let wheelTarget = null;
+      let wheelRaf = null;
+      let wheelLastTime = 0;
+
+      function cancelWheelSmooth() {
+        if (wheelRaf !== null) {
+          cancelAnimationFrame(wheelRaf);
+          wheelRaf = null;
+        }
+        wheelTarget = null;
+      }
+
+      function stepWheelSmooth(now) {
+        if (wheelTarget === null) {
+          wheelRaf = null;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.001, (now - wheelLastTime) / 1000));
+        wheelLastTime = now;
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        wheelTarget = Math.max(0, Math.min(maxScroll, wheelTarget));
+        const current = viewport.scrollLeft;
+        const diff = wheelTarget - current;
+        if (Math.abs(diff) < 0.5) {
+          viewport.scrollLeft = wheelTarget;
+          cancelWheelSmooth();
+          return;
+        }
+        const factor = 1 - Math.exp(-12 * dt);
+        viewport.scrollLeft = current + diff * factor;
+        wheelRaf = requestAnimationFrame(stepWheelSmooth);
+      }
+
       let isDown = false;
       let startX = 0;
       let startScroll = 0;
       viewport.addEventListener("pointerdown", (e) => {
         if (e.button !== 0) return;
+        cancelWheelSmooth();
         isDown = true;
         viewport.dataset.dragged = "0";
         startX = e.clientX;
@@ -417,13 +472,22 @@
       viewport.addEventListener("wheel", (e) => {
         if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
           e.preventDefault();
-          viewport.scrollLeft += e.deltaY;
+          const unit = e.deltaMode === 1 ? 32 : (e.deltaMode === 2 ? viewport.clientWidth * 0.8 : 1);
+          const delta = e.deltaY * unit * 1.4;
+          const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+          const base = wheelTarget !== null ? wheelTarget : viewport.scrollLeft;
+          wheelTarget = Math.max(0, Math.min(maxScroll, base + delta));
+          if (wheelRaf === null) {
+            wheelLastTime = performance.now();
+            wheelRaf = requestAnimationFrame(stepWheelSmooth);
+          }
         }
       }, { passive: false });
 
       filters.addEventListener("click", (e) => {
         const btn = e.target.closest(".category-btn");
         if (!btn) return;
+        cancelWheelSmooth();
         activeTier = btn.dataset.tier;
         filters.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
         applyFilter();

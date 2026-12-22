@@ -40,7 +40,7 @@
       }
     ],
     "desc": "固定输出 400 W。木头、木炭各加 30 秒，木板加 120 秒，最多 480 秒。",
-    "examine": "木料发电机套件，木头、木炭和木板都能拿来当燃料。",
+    "examine": "木料发电机，木头、木炭和木板都能拿来当燃料。",
     "icon": "assets/icons/kei_generator_wood.png"
   },
   {
@@ -90,7 +90,7 @@
   {
     "id": "kei_oil_well_item",
     "prefab": "kei_oil_well_item",
-    "name": "油井套件",
+    "name": "油井",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -109,32 +109,32 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 2,
-        "is_experience": false
-      },
-      {
-        "id": "gears",
-        "name": "齿轮",
+        "id": "goldenpickaxe",
+        "name": "黄金鹤嘴锄",
         "amount": 1,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
+        "id": "cutstone",
+        "name": "石砖",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "rope",
+        "name": "绳子",
         "amount": 2,
         "is_experience": false
       }
     ],
     "desc": "架在地下梦魇裂缝上，通电抽油，阻止矿苗再生。",
-    "examine": "油井套件，得带到洞穴里架在梦魇裂缝上才行。",
+    "examine": "油井，得带到洞穴里架在梦魇裂缝上才行。",
     "icon": "assets/icons/kei_geyser_oil_cap.png"
   },
   {
     "id": "kei_data_miner_item",
     "prefab": "kei_data_miner_item",
-    "name": "数据挖掘机套件",
+    "name": "数据挖掘机",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -172,7 +172,7 @@
       }
     ],
     "desc": "通电写入数据磁盘，供研究使用。",
-    "examine": "数据挖掘机套件，得先确认电网能扛得住 2000 W 负载哦。",
+    "examine": "数据挖掘机，得先确认电网能扛得住 2000 W 负载哦。",
     "icon": "assets/icons/kei_data_miner.png"
   },
   {
@@ -221,7 +221,7 @@
   {
     "id": "kei_disc_press_item",
     "prefab": "kei_disc_press_item",
-    "name": "制碟机套件",
+    "name": "制碟机",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -259,7 +259,7 @@
       }
     ],
     "desc": "消耗数据磁盘，刻录随机协议礼盒。",
-    "examine": "制碟机套件，摆好接线后再装入数据磁盘就能开工。",
+    "examine": "制碟机，摆好接线后再装入数据磁盘就能开工。",
     "icon": "assets/icons/kei_disc_press.png"
   },
   {
@@ -268,34 +268,19 @@
     "name": "移动电池",
     "category": "工具与杂项",
     "categories": [
-      "可制作",
+      "不可制作",
       "工具与杂项"
     ],
-    "craftable": true,
+    "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "随身制作",
-    "research_id": "kei_electrobank",
-    "research_tier": 2,
-    "research_scans": 0,
-    "research_duration": 120,
-    "filters": [
-      "KEI_POWER"
-    ],
-    "ingredients": [
-      {
-        "id": "goldnugget",
-        "name": "金块",
-        "amount": 2,
-        "is_experience": false
-      },
-      {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 1,
-        "is_experience": false
-      }
-    ],
+    "tech": "充电机充满获得",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
     "desc": "将能量恢复至 100%，并返还一个空的移动电池。",
     "examine": "满电状态的移动电池！一块就能补满能量，还能反复充电，真环保。",
     "icon": "assets/icons/kei_electrobank.png"
@@ -322,15 +307,21 @@
     ],
     "ingredients": [
       {
-        "id": "goldnugget",
-        "name": "金块",
-        "amount": 2,
+        "id": "nightmarefuel",
+        "name": "噩梦燃料",
+        "amount": 3,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 2,
+        "id": "moonglass",
+        "name": "玻璃碎片",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "marble",
+        "name": "大理石",
+        "amount": 4,
         "is_experience": false
       }
     ],
@@ -379,7 +370,7 @@
       }
     ],
     "desc": "一级实验室。研究时消耗 400 W，待机不耗电。",
-    "examine": "晨露滴定台套件，找块平整的地方把基础研究架起来吧。",
+    "examine": "晨露滴定台，找块平整的地方把基础研究架起来吧。",
     "icon": "assets/icons/kei_research_center.png"
   },
   {
@@ -404,26 +395,26 @@
     ],
     "ingredients": [
       {
-        "id": "boards",
-        "name": "木板",
-        "amount": 6,
+        "id": "goldenshovel",
+        "name": "黄金铲子",
+        "amount": 1,
         "is_experience": false
       },
       {
-        "id": "cutstone",
-        "name": "石砖",
+        "id": "moonglass",
+        "name": "玻璃碎片",
         "amount": 4,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 3,
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 2,
         "is_experience": false
       }
     ],
     "desc": "二级实验室。研究时消耗 800 W，待机不耗电。",
-    "examine": "风眼模拟舱套件，研究时要消耗 800 W，记得留够电哦。",
+    "examine": "风眼模拟舱，研究时要消耗 800 W，记得留够电哦。",
     "icon": "assets/icons/kei_research_center2.png"
   },
   {
@@ -448,26 +439,32 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 8,
+        "id": "lunarplant_husk",
+        "name": "亮茄外壳",
+        "amount": 2,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 6,
+        "id": "purebrilliance",
+        "name": "纯粹辉煌",
+        "amount": 2,
         "is_experience": false
       },
       {
-        "id": "thulecite",
-        "name": "铥矿",
-        "amount": 4,
+        "id": "horrorfuel",
+        "name": "纯粹恐惧",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "voidcloth",
+        "name": "暗影碎布",
+        "amount": 2,
         "is_experience": false
       }
     ],
     "desc": "四级实验室。研究时消耗 1600 W，待机不耗电。",
-    "examine": "天枢演算阵列套件，1600 W 额定功耗，准备好迎接终极科技了吗？",
+    "examine": "天枢演算阵列，1600 W 额定功耗，准备好迎接终极科技了吗？",
     "icon": "assets/icons/kei_material_research_centre.png"
   },
   {
@@ -492,15 +489,21 @@
     ],
     "ingredients": [
       {
-        "id": "twigs",
-        "name": "树枝",
+        "id": "goldnugget",
+        "name": "金块",
         "amount": 2,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 1,
+        "id": "cutgrass",
+        "name": "草",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "twigs",
+        "name": "树枝",
+        "amount": 2,
         "is_experience": false
       }
     ],
@@ -532,13 +535,13 @@
       {
         "id": "goldnugget",
         "name": "金块",
-        "amount": 1,
+        "amount": 2,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 1,
+        "id": "log",
+        "name": "木头",
+        "amount": 2,
         "is_experience": false
       }
     ],
@@ -568,14 +571,14 @@
     ],
     "ingredients": [
       {
-        "id": "goldnugget",
-        "name": "金块",
+        "id": "transistor",
+        "name": "电子元件",
         "amount": 2,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
+        "id": "boards",
+        "name": "木板",
         "amount": 2,
         "is_experience": false
       }
@@ -644,26 +647,26 @@
     ],
     "ingredients": [
       {
-        "id": "boards",
-        "name": "木板",
-        "amount": 6,
+        "id": "refined_dust",
+        "name": "尘土块",
+        "amount": 1,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 4,
+        "id": "amulet",
+        "name": "重生护符",
+        "amount": 1,
         "is_experience": false
       },
       {
-        "id": "moonrocknugget",
-        "name": "月岩",
-        "amount": 4,
+        "id": "orangegem",
+        "name": "橙宝石",
+        "amount": 1,
         "is_experience": false
       }
     ],
     "desc": "三级实验室。研究时消耗 1200 W，待机不耗电。",
-    "examine": "星弦谐振仪套件，需要 1200 W 稳定供电才能开展研究。",
+    "examine": "星弦谐振仪，需要 1200 W 稳定供电才能开展研究。",
     "icon": "assets/icons/kei_research_space.png"
   },
   {
@@ -694,14 +697,14 @@
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 2,
+        "id": "rocks",
+        "name": "碎石",
+        "amount": 4,
         "is_experience": false
       }
     ],
     "desc": "可储存 24000 J。低电量发绿信号，高电量发红信号。",
-    "examine": "智能电池套件，精细控电的必备组件。",
+    "examine": "智能电池，精细控电的必备组件。",
     "icon": "assets/icons/kei_smartbattery.png"
   },
   {
@@ -726,26 +729,26 @@
     ],
     "ingredients": [
       {
-        "id": "goldnugget",
-        "name": "金块",
-        "amount": 8,
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 4,
+        "id": "nitre",
+        "name": "硝石",
+        "amount": 2,
         "is_experience": false
       },
       {
         "id": "cutstone",
         "name": "石砖",
-        "amount": 4,
+        "amount": 2,
         "is_experience": false
       }
     ],
     "desc": "储存 120000 J，缺电时自动放电。无信号输出。",
-    "examine": "双列电芯大电池套件，一台能顶五台智能电池。",
+    "examine": "双列电芯大电池，一台能顶五台智能电池。",
     "icon": "assets/icons/kei_largebattery.png"
   },
   {
@@ -770,32 +773,32 @@
     ],
     "ingredients": [
       {
-        "id": "goldnugget",
-        "name": "金块",
+        "id": "moonglass",
+        "name": "玻璃碎片",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
         "amount": 4,
         "is_experience": false
       },
       {
         "id": "transistor",
         "name": "电子元件",
-        "amount": 4,
-        "is_experience": false
-      },
-      {
-        "id": "moonglass",
-        "name": "月亮碎片",
-        "amount": 6,
+        "amount": 2,
         "is_experience": false
       }
     ],
     "desc": "地表白天 600 W，黄昏 300 W。夜晚和洞穴停机。",
-    "examine": "太阳能发电机套件，记得挑个采光好的露天位置。",
+    "examine": "太阳能发电机，记得挑个采光好的露天位置。",
     "icon": "assets/icons/kei_solar_panel.png"
   },
   {
     "id": "kei_star_gate_item",
     "prefab": "kei_star_gate_item",
-    "name": "星环传送阵套件",
+    "name": "星环传送阵",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -814,9 +817,9 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 4,
+        "id": "vault_orb_refined",
+        "name": "传送宝珠碎片",
+        "amount": 2,
         "is_experience": false
       },
       {
@@ -833,13 +836,13 @@
       }
     ],
     "desc": "通电后右键选阵，往返无需宝珠。",
-    "examine": "星环传送阵套件，架起双翼再接上电就能开启跃迁了。",
+    "examine": "星环传送阵，架起双翼再接上电就能开启跃迁了。",
     "icon": "assets/icons/kei_star_gate.png"
   },
   {
     "id": "kei_star_forge_item",
     "prefab": "kei_star_forge_item",
-    "name": "星环凝珠机套件",
+    "name": "星环凝珠机",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -877,13 +880,13 @@
       }
     ],
     "desc": "将电能凝为可随身使用的星环宝珠。",
-    "examine": "星环凝珠机套件，通上电就能慢慢凝出随身传送用的宝珠。",
+    "examine": "星环凝珠机，通上电就能慢慢凝出随身传送用的宝珠。",
     "icon": "assets/icons/kei_star_forge.png"
   },
   {
     "id": "kei_sky_field_item",
     "prefab": "kei_sky_field_item",
-    "name": "天穹力场套件",
+    "name": "天穹力场",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -921,13 +924,13 @@
       }
     ],
     "desc": "展开高空屏障。地表挡雨、月雹和酷热，洞穴挡酸雨和落石。",
-    "examine": "天穹力场套件，安在地皮中央就能护住一整片蓝圈区域。",
+    "examine": "天穹力场，安在地皮中央就能护住一整片蓝圈区域。",
     "icon": "assets/icons/kei_sky_field.png"
   },
   {
     "id": "kei_pulse_tower_item",
     "prefab": "kei_pulse_tower_item",
-    "name": "脉冲电塔套件",
+    "name": "脉冲电塔",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -946,8 +949,8 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
+        "id": "trinket_6",
+        "name": "烂电线",
         "amount": 4,
         "is_experience": false
       },
@@ -965,7 +968,7 @@
       }
     ],
     "desc": "每 5 秒放电，麻痹半径 6 块地皮内的野生生物 1 秒。",
-    "examine": "脉冲电塔套件，摆在地皮正中接上线就能值守。",
+    "examine": "脉冲电塔，摆在地皮正中接上线就能值守。",
     "icon": "assets/icons/kei_pulse_tower.png"
   },
   {
@@ -990,32 +993,32 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 4,
-        "is_experience": false
-      },
-      {
-        "id": "gears",
-        "name": "齿轮",
-        "amount": 2,
+        "id": "boards",
+        "name": "木板",
+        "amount": 3,
         "is_experience": false
       },
       {
         "id": "transistor",
         "name": "电子元件",
-        "amount": 3,
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "featherfan",
+        "name": "羽毛扇",
+        "amount": 1,
         "is_experience": false
       }
     ],
     "desc": "昼夜发电。春 400 W，夏 150 W，秋 300 W，冬 500 W。",
-    "examine": "三叶风力发电机套件，塔柱上每亮一格就是 50 W。",
+    "examine": "三叶风力发电机，塔柱上每亮一格就是 50 W。",
     "icon": "assets/icons/kei_wind_turbine.png"
   },
   {
     "id": "kei_turbine_reef_item",
     "prefab": "kei_turbine_reef_item",
-    "name": "潮汐发电机套件",
+    "name": "潮汐发电机",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -1053,13 +1056,13 @@
       }
     ],
     "desc": "在海面发电，满月夜最高可达 600 W。",
-    "examine": "潮汐发电机套件，架在空旷海面上再把电线牵回岸边就行。",
+    "examine": "潮汐发电机，架在空旷海面上再把电线牵回岸边就行。",
     "icon": "assets/icons/kei_turbine_reef.png"
   },
   {
     "id": "kei_generator_petrol_item",
     "prefab": "kei_generator_petrol_item",
-    "name": "石油发电机套件",
+    "name": "石油发电机",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -1078,12 +1081,6 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 4,
-        "is_experience": false
-      },
-      {
         "id": "gears",
         "name": "齿轮",
         "amount": 2,
@@ -1094,10 +1091,16 @@
         "name": "电子元件",
         "amount": 2,
         "is_experience": false
+      },
+      {
+        "id": "thulecite",
+        "name": "铥矿",
+        "amount": 2,
+        "is_experience": false
       }
     ],
     "desc": "每份石油可连续发电 120 秒，固定输出 800 W。",
-    "examine": "石油发电机套件，铺好底座就能架起来。",
+    "examine": "石油发电机，铺好底座就能架起来。",
     "icon": "assets/icons/kei_generator_petrol.png"
   },
   {
@@ -1122,26 +1125,26 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 8,
+        "id": "coolant",
+        "name": "核化液",
+        "amount": 1,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 6,
+        "id": "lunarplant_kit",
+        "name": "亮茄修补套件",
+        "amount": 10,
         "is_experience": false
       },
       {
-        "id": "moonrocknugget",
-        "name": "月岩",
-        "amount": 8,
+        "id": "voidcloth_kit",
+        "name": "虚空修补套件",
+        "amount": 10,
         "is_experience": false
       }
     ],
     "desc": "装入一枚启迪碎片即可持续发电，额定功率 2000 W。",
-    "examine": "核能发电机套件，营地工业化的终极动力核心。",
+    "examine": "核能发电机，营地工业化的终极动力核心。",
     "icon": "assets/icons/kei_generator_nuclear.png"
   },
   {
@@ -1166,20 +1169,26 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 4,
+        "id": "nightmarefuel",
+        "name": "噩梦燃料",
+        "amount": 3,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
+        "id": "moonglass",
+        "name": "玻璃碎片",
         "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "marble",
+        "name": "大理石",
+        "amount": 4,
         "is_experience": false
       }
     ],
     "desc": "上格存满电池，下格取空电池。每节可供电 60 秒，额定输出 400 W。",
-    "examine": "大型放电器套件，找个方便换电池的位置安好。",
+    "examine": "大型放电器，找个方便换电池的位置安好。",
     "icon": "assets/icons/kei_electrobank_discharger_large.png"
   },
   {
@@ -1217,7 +1226,7 @@
       }
     ],
     "desc": "输入信号取反；信号线先点发送端，再点接收端。",
-    "examine": "非门套件，接信号线时记得先点发送端再点接收端。",
+    "examine": "非门，接信号线时记得先点发送端再点接收端。",
     "icon": "assets/icons/kei_logic_not.png"
   },
   {
@@ -1255,7 +1264,7 @@
       }
     ],
     "desc": "绿信号持续够久才放行，转红立即关闭。",
-    "examine": "过滤门套件，稳健电路不可或缺的小零件。",
+    "examine": "过滤门，稳健电路不可或缺的小零件。",
     "icon": "assets/icons/kei_logic_filter.png"
   },
   {
@@ -1293,7 +1302,7 @@
       }
     ],
     "desc": "绿信号立即放行，转红后延时关闭。",
-    "examine": "缓冲门套件，用来做延时断电刚刚好。",
+    "examine": "缓冲门，用来做延时断电刚刚好。",
     "icon": "assets/icons/kei_logic_buffer.png"
   },
   {
@@ -1331,7 +1340,7 @@
       }
     ],
     "desc": "有光发绿信号，无光发红信号。",
-    "examine": "光敏传感器套件，自动照明系统的好搭档。",
+    "examine": "光敏传感器，自动照明系统的好搭档。",
     "icon": "assets/icons/kei_sensor_light.png"
   },
   {
@@ -1369,7 +1378,7 @@
       }
     ],
     "desc": "左键设置每天输出绿信号的时段，可跨天。",
-    "examine": "时间传感器套件，适合需要定时启停的产线。",
+    "examine": "时间传感器，适合需要定时启停的产线。",
     "icon": "assets/icons/kei_sensor_time.png"
   },
   {
@@ -1413,7 +1422,7 @@
       }
     ],
     "desc": "分别设定白天、黄昏和夜晚的自动化信号。",
-    "examine": "周期传感器套件，按昼夜节奏自动切换信号。",
+    "examine": "周期传感器，按昼夜节奏自动切换信号。",
     "icon": "assets/icons/kei_sensor_cycle.png"
   },
   {
@@ -1451,7 +1460,7 @@
       }
     ],
     "desc": "左键设置温度，高于设定值发绿信号，否则发红信号。",
-    "examine": "温度传感器套件，自动温控就交给它了。",
+    "examine": "温度传感器，自动温控就交给它了。",
     "icon": "assets/icons/kei_sensor_temperature.png"
   },
   {
@@ -1520,21 +1529,21 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
+        "id": "heatrock",
+        "name": "暖石",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "mitegland",
+        "name": "火腺",
         "amount": 2,
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 2,
-        "is_experience": false
-      },
-      {
-        "id": "charcoal",
-        "name": "木炭",
-        "amount": 2,
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 4,
         "is_experience": false
       }
     ],
@@ -1564,9 +1573,9 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 2,
+        "id": "minifan",
+        "name": "风车",
+        "amount": 1,
         "is_experience": false
       },
       {
@@ -1652,21 +1661,27 @@
     ],
     "ingredients": [
       {
+        "id": "red_cap",
+        "name": "红蘑菇",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "green_cap",
+        "name": "绿蘑菇",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "blue_cap",
+        "name": "蓝蘑菇",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
         "id": "boards",
         "name": "木板",
         "amount": 4,
-        "is_experience": false
-      },
-      {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 2,
-        "is_experience": false
-      },
-      {
-        "id": "transistor",
-        "name": "电子元件",
-        "amount": 2,
         "is_experience": false
       }
     ],
@@ -1708,9 +1723,9 @@
         "is_experience": false
       },
       {
-        "id": "purplegem",
-        "name": "紫宝石",
-        "amount": 1,
+        "id": "treegrowthsolution",
+        "name": "树果酱",
+        "amount": 2,
         "is_experience": false
       }
     ],
@@ -1740,20 +1755,20 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
+        "id": "saltrock",
+        "name": "盐晶",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "nitre",
+        "name": "硝石",
         "amount": 2,
         "is_experience": false
       },
       {
         "id": "transistor",
         "name": "电子元件",
-        "amount": 1,
-        "is_experience": false
-      },
-      {
-        "id": "nitre",
-        "name": "硝石",
         "amount": 2,
         "is_experience": false
       }
@@ -1784,20 +1799,20 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
+        "id": "pigskin",
+        "name": "猪皮",
         "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "tallbirdegg",
+        "name": "高脚鸟蛋",
+        "amount": 1,
         "is_experience": false
       },
       {
         "id": "transistor",
         "name": "电子元件",
-        "amount": 1,
-        "is_experience": false
-      },
-      {
-        "id": "houndstooth",
-        "name": "犬牙",
         "amount": 2,
         "is_experience": false
       }
@@ -1828,9 +1843,9 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 4,
+        "id": "purplegem",
+        "name": "紫宝石",
+        "amount": 1,
         "is_experience": false
       },
       {
@@ -1922,9 +1937,9 @@
     ],
     "ingredients": [
       {
-        "id": "cutstone",
-        "name": "石砖",
-        "amount": 3,
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 5,
         "is_experience": false
       },
       {
@@ -1934,13 +1949,19 @@
         "is_experience": false
       },
       {
-        "id": "purplegem",
-        "name": "紫宝石",
+        "id": "thulecite",
+        "name": "铥矿",
+        "amount": 10,
+        "is_experience": false
+      },
+      {
+        "id": "ancienttree_seed",
+        "name": "惊喜种子",
         "amount": 1,
         "is_experience": false
       }
     ],
-    "desc": "占地 2×2，功率 800 W。一天成形，挖完自动重构。",
+    "desc": "占地 2×2，功率 1600 W。一天成形，挖完自动重构。",
     "examine": "",
     "icon": "assets/icons/kei_ore_reconstructor.png"
   },
@@ -2732,7 +2753,7 @@
       {
         "id": "gears",
         "name": "齿轮",
-        "amount": 1,
+        "amount": 2,
         "is_experience": false
       }
     ],
@@ -3178,31 +3199,23 @@
     "name": "协议槽解锁",
     "category": "协议与解析",
     "categories": [
-      "可制作",
-      "协议与解析"
+      "协议与解析",
+      "研究升级"
     ],
-    "craftable": true,
+    "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "随身制作",
+    "tech": "研究完成后直接升级",
     "research_id": "kei_protocol_slot_unlock@1",
     "research_tier": 1,
     "research_scans": 0,
     "research_duration": 60,
-    "filters": [
-      "CHARACTER"
-    ],
-    "ingredients": [
-      {
-        "id": "kei_experience",
-        "name": "凯伊经验值",
-        "amount": 5,
-        "is_experience": true
-      }
-    ],
-    "desc": "消耗全部经验值，从下到上解锁下一个协议槽",
+    "filters": [],
+    "ingredients": [],
+    "desc": "解锁下一个协议槽，并提高经验上限",
     "examine": "",
-    "icon": "assets/hud/kei_protocol_slot_unlock.png"
+    "icon": "assets/hud/kei_protocol_slot_unlock.png",
+    "experience_cost": "已解锁槽位数 × 1000（经验须满）"
   },
   {
     "id": "kei_deep_implant",
@@ -3274,31 +3287,23 @@
     "name": "娇小爱丽丝扩容",
     "category": "工具与杂项",
     "categories": [
-      "可制作",
-      "工具与杂项"
+      "工具与杂项",
+      "研究升级"
     ],
-    "craftable": true,
+    "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "随身制作",
+    "tech": "研究完成后直接升级",
     "research_id": "kei_mini_alice_page_unlock@1",
     "research_tier": 1,
     "research_scans": 0,
     "research_duration": 60,
-    "filters": [
-      "CHARACTER"
-    ],
-    "ingredients": [
-      {
-        "id": "kei_experience",
-        "name": "凯伊经验值",
-        "amount": 5,
-        "is_experience": true
-      }
-    ],
-    "desc": "消耗1000点神秘，为娇小爱丽丝解锁一页",
+    "filters": [],
+    "ingredients": [],
+    "desc": "为娇小爱丽丝解锁新的一页，增加14格储物空间",
     "examine": "",
-    "icon": "assets/hud/kei_mini_alice_page_unlock.png"
+    "icon": "assets/hud/kei_mini_alice_page_unlock.png",
+    "experience_cost": "已解锁页数 × 1000"
   },
   {
     "id": "kei_analysis_armor_upgrade",
@@ -3306,31 +3311,23 @@
     "name": "虚拟护甲强化",
     "category": "协议与解析",
     "categories": [
-      "可制作",
-      "协议与解析"
+      "协议与解析",
+      "研究升级"
     ],
-    "craftable": true,
+    "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "随身制作",
+    "tech": "研究完成后直接升级",
     "research_id": "kei_analysis_armor_upgrade@1",
     "research_tier": 1,
     "research_scans": 0,
     "research_duration": 60,
-    "filters": [
-      "CHARACTER"
-    ],
-    "ingredients": [
-      {
-        "id": "kei_experience",
-        "name": "凯伊经验值",
-        "amount": 5,
-        "is_experience": true
-      }
-    ],
-    "desc": "消耗经验提升头部和身体数据化装备的护甲继承率。",
+    "filters": [],
+    "ingredients": [],
+    "desc": "提升头部和身体数据化装备的护甲继承率。",
     "examine": "",
-    "icon": "assets/icons/kei_analysis_cd.png"
+    "icon": "assets/icons/kei_analysis_cd.png",
+    "experience_cost": "（当前护甲等级 + 1）× 1000"
   },
   {
     "id": "kei_protocol_cd_recycle",
@@ -3486,20 +3483,35 @@
     "name": "空的移动电池",
     "category": "工具与杂项",
     "categories": [
-      "不可制作",
+      "可制作",
       "工具与杂项"
     ],
-    "craftable": false,
+    "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取",
-    "research_id": null,
-    "research_tier": null,
-    "research_scans": null,
-    "research_duration": null,
-    "filters": [],
-    "ingredients": [],
-    "desc": "耗尽电量的电池壳，可放入小型充电机重新充满循环使用。",
+    "tech": "随身制作",
+    "research_id": "kei_electrobank_charger_small_item",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "nitre",
+        "name": "硝石",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "空的移动电池壳体，放入移动电池充电机充满后即可使用。",
     "examine": "用光了呢……别乱扔，拿回充电机充满还能继续服役。",
     "icon": "assets/icons/kei_emptyelectrobank.png"
   },

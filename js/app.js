@@ -477,6 +477,22 @@
     return resp.json();
   }
 
+  // A research node may unlock an item without having its own crafting recipe.
+  function researchItems(node, items) {
+    if (!node) return [];
+    if (node.id === "kei_sensors") {
+      return items.filter((item) => /^kei_sensor_.+_item$/.test(item.id));
+    }
+    const direct = items.filter((item) => item.research_id === node.id);
+    if (direct.length) return direct;
+    for (const key of [node.recipe, node.id, node.prefab, node.prefab && node.prefab + "_item"]) {
+      if (!key) continue;
+      const match = items.find((item) => item.id === key) || items.find((item) => item.prefab === key);
+      if (match) return [match];
+    }
+    return [];
+  }
+
   function initHeaderHomeButton() {
     document.querySelectorAll("[data-home-btn]").forEach((el) => {
       el.innerHTML = ICONS.home;
@@ -487,6 +503,7 @@
     ICONS,
     escapeHtml,
     loadWikiData,
+    researchItems,
     playUiSound,
     init(pageName) {
       renderSidebar(pageName);

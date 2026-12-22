@@ -60,25 +60,25 @@
             </div>
 
             <div class="stat-grid">
-              <div class="stat-pill" title="生命（对应原版生命值）：基础120，每解锁1额外协议槽+10，满7槽为180，免疫黑血上限惩罚">
-                <span class="stat-icon is-health">♥</span>
-                <div class="stat-meta">
-                  <span class="stat-value">120 → 180</span>
-                  <span class="stat-label">生命（完整度）</span>
-                </div>
-              </div>
               <div class="stat-pill" title="能量（对应原版饥饿值）：基础120，满7槽为180，优先使用电池补能">
-                <span class="stat-icon is-power">⚡</span>
+                <span class="stat-icon is-vital-img"><img src="./assets/hud/vital_power_full.png" alt="能量"></span>
                 <div class="stat-meta">
                   <span class="stat-value">120 → 180</span>
-                  <span class="stat-label">能量（饥饿）</span>
+                  <span class="stat-label">能量</span>
                 </div>
               </div>
               <div class="stat-pill" title="心神（对应原版理智值）：基础120，满7槽为180，完全免疫黑夜/潮湿/怪物光环">
-                <span class="stat-icon is-stability">✦</span>
+                <span class="stat-icon is-vital-img"><img src="./assets/hud/vital_stability_full.png" alt="心神"></span>
                 <div class="stat-meta">
                   <span class="stat-value">120 → 180</span>
-                  <span class="stat-label">心神（稳定性）</span>
+                  <span class="stat-label">心神</span>
+                </div>
+              </div>
+              <div class="stat-pill" title="生命（对应原版生命值）：基础120，每解锁1额外协议槽+10，满7槽为180，免疫黑血上限惩罚">
+                <span class="stat-icon is-vital-img"><img src="./assets/hud/vital_integrity_full.png" alt="生命"></span>
+                <div class="stat-meta">
+                  <span class="stat-value">120 → 180</span>
+                  <span class="stat-label">生命</span>
                 </div>
               </div>
             </div>
@@ -224,7 +224,7 @@
             </a>
             <a class="charitem" href="./tech.html">
               <div class="charitem-text">
-                <h4>四阶科技树与冒险手记（81 节点）</h4>
+                <h4>四阶科技树与冒险手记（82 节点）</h4>
                 <p>从 400W 晨露滴定台攀升至 1600W 天枢演算阵列，材料或数据磁盘双轨研发。</p>
               </div>
               <div class="charitem-icon"><img src="./assets/icons/kei_research_center.png" alt="晨露滴定台"></div>
@@ -288,7 +288,7 @@
       const countBadge = document.getElementById("catalogCount");
       const searchInput = document.getElementById("searchInput");
 
-      const categories = ["全部", "可制作", "不可制作", "电力与建筑", "协议与解析", "无人机", "能源与材料", "强化与成长", "工具与杂项"];
+      const categories = ["全部", "电力与建筑", "协议与解析", "无人机", "工具与杂项"];
       let activeCat = "全部";
 
       filterBar.innerHTML = categories

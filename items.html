@@ -78,9 +78,13 @@
           const detailSec = document.getElementById("detailSection");
           detailSec.style.display = "";
 
-          const rnode = found.research_id ? nodeById[found.research_id] : null;
-          const ingHtml =
-            found.ingredients && found.ingredients.length > 0
+          const requested = nodeById[params.get("research")];
+          const rnode = KeiWiki.researchItems(requested, items).includes(found)
+            ? requested : nodeById[found.research_id];
+          const ingHtml = found.experience_cost
+            ? `<div class="info-box"><strong>研究经验需求</strong>：${KeiWiki.escapeHtml(found.experience_cost)}<br>
+                开工时扣除经验和材料。磁盘只能代替材料，继续研究不重复扣费。</div>`
+            : found.ingredients && found.ingredients.length > 0
               ? `<div class="recipe-ing-list">${found.ingredients
                   .map(
                     (g) =>
@@ -100,13 +104,13 @@
                 ? rnode.costs.map((c) => `${c.name} ×${c.amount}`).join("、")
                 : "见科技页";
             researchHtml = `
-              <h3 class="subsection-heading">科技树研究解锁</h3>
+              <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
               <div class="info-box">
                 <strong>所属层级</strong>：T${rnode.tier} 实验室 ·
                 <strong>研究耗时</strong>：${rnode.duration || 0} 秒 ·
                 <strong>所需扫描</strong>：${rnode.scans || 0} 种生物<br>
                 <strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>
-                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}（<a href="./tech.html#tree">查看完整科技树 →</a>）
+                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${found.experience_cost && rnode.disk_cost ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
               </div>`;
           }
 
@@ -120,7 +124,7 @@
                 <div class="tag-row" style="margin-bottom:12px;">
                   ${(found.categories || []).map((c) => `<span class="category-tag">${KeiWiki.escapeHtml(c)}</span>`).join("")}
                   <span class="mini-pill">Prefab: <code>${KeiWiki.escapeHtml(found.prefab)}</code></span>
-                  <span class="mini-pill is-gold">产出 ×${found.numtogive || 1}</span>
+                  <span class="mini-pill is-gold">${found.experience_cost ? "每次升级 1 级" : "产出 ×" + (found.numtogive || 1)}</span>
                 </div>
                 <div class="info-box">
                   ${KeiWiki.escapeHtml(found.desc || "暂无制作栏描述。")}
@@ -128,8 +132,8 @@
               </div>
             </div>
 
-            <h3 class="subsection-heading">制作配方与科技要求</h3>
-            <p style="margin:0;color:var(--ba-navy-mid);"><strong>制作站要求</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
+            <h3 class="subsection-heading">${found.experience_cost ? "研究升级" : "制作配方与科技要求"}</h3>
+            <p style="margin:0;color:var(--ba-navy-mid);"><strong>${found.experience_cost ? "升级方式" : "制作站要求"}</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
             ${ingHtml}
             ${researchHtml}
 
@@ -141,11 +145,27 @@
             }
           `;
 
-          const related = items
-            .filter((x) => x.id !== found.id && x.category === found.category)
-            .slice(0, 8);
+          const RELATED_GROUPS = [
+            { label: "发电机", test: (x) => /发电机|仓鼠轮/.test(x.name || "") && !/便携发电机/.test(x.name || "") },
+            { label: "实验室", test: (x) => /^(kei_research_center|kei_research_center2|kei_research_space|kei_material_research_centre)/.test(x.prefab || "") },
+            { label: "电池与充放电", test: (x) => /电池|放电器/.test(x.name || "") },
+            { label: "传感器与逻辑门", test: (x) => /传感器|非门|过滤门|缓冲门|信号线/.test(x.name || "") },
+            { label: "电力线缆", test: (x) => /^(电线|导线|高压线)$/.test(x.name || "") },
+            { label: "无人机光束", test: (x) => /光束/.test(x.name || "") },
+            { label: "星环设施", test: (x) => /星环/.test(x.name || "") },
+          ];
+          const matchedGroup = RELATED_GROUPS.find((g) => g.test(found));
+          const related = (
+            matchedGroup
+              ? items.filter((x) => x.id !== found.id && matchedGroup.test(x))
+              : items.filter((x) => x.id !== found.id && x.category === found.category)
+          ).slice(0, 8);
           if (related.length > 0) {
-            document.getElementById("relatedSection").style.display = "";
+            const relSec = document.getElementById("relatedSection");
+            relSec.style.display = "";
+            if (matchedGroup) {
+              relSec.querySelector(".section-heading span").textContent = `相关物品 · ${matchedGroup.label}`;
+            }
             document.getElementById("relatedGrid").innerHTML = related
               .map(
                 (it) => `
@@ -155,7 +175,7 @@
                 </div>
                 <div class="item-card-body">
                   <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
-                  <div class="item-card-sub">${KeiWiki.escapeHtml(it.category)}</div>
+                  <div class="item-card-sub">${KeiWiki.escapeHtml(matchedGroup ? matchedGroup.label : it.category)}</div>
                 </div>
               </a>`
               )
@@ -182,7 +202,7 @@
         const filtered = items.filter((it) => {
           if (activeCat !== "全部" && !(it.categories && it.categories.includes(activeCat))) return false;
           if (!q) return true;
-          return [it.name, it.id, it.prefab, it.desc, it.category, ...(it.ingredients || []).map((g) => g.name)]
+          return [it.name, it.id, it.prefab, it.desc, it.category, it.experience_cost && "凯伊经验值", ...(it.ingredients || []).map((g) => g.name)]
             .join(" ")
             .toLowerCase()
             .includes(q);
@@ -203,8 +223,10 @@
             <div class="item-card-body">
               <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
               <div class="item-card-sub">${
-                it.ingredients && it.ingredients.length
-                  ? it.ingredients.slice(0, 2).map((g) => `${g.name}×${g.amount}`).join(" ")
+                it.experience_cost
+                  ? KeiWiki.escapeHtml("经验：" + it.experience_cost)
+                  : it.ingredients && it.ingredients.length
+                  ? it.ingredients.map((g) => `${KeiWiki.escapeHtml(g.name)}×${g.amount}`).join(" · ")
                   : KeiWiki.escapeHtml(it.tech)
               }</div>
             </div>

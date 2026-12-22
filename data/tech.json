@@ -56,17 +56,27 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "解锁下一个协议槽。",
+      "desc": "解锁下一个协议槽，并提高经验上限",
       "costs": [
+        {
+          "id": "transistor",
+          "name": "电子元件",
+          "amount": 1
+        },
+        {
+          "id": "boards",
+          "name": "木板",
+          "amount": 1
+        },
         {
           "id": "papyrus",
           "name": "莎草纸",
           "amount": 1
         },
         {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 2
+          "id": "featherpencil",
+          "name": "羽毛笔",
+          "amount": 1
         }
       ],
       "icon": "assets/hud/kei_protocol_slot_unlock.png",
@@ -83,17 +93,27 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "为娇小爱丽丝解锁新的一页。",
+      "desc": "为娇小爱丽丝解锁新的一页，增加14格储物空间",
       "costs": [
         {
-          "id": "papyrus",
-          "name": "莎草纸",
-          "amount": 2
+          "id": "boards",
+          "name": "木板",
+          "amount": 4
+        },
+        {
+          "id": "cutstone",
+          "name": "石砖",
+          "amount": 4
         },
         {
           "id": "silk",
           "name": "蜘蛛丝",
-          "amount": 1
+          "amount": 2
+        },
+        {
+          "id": "papyrus",
+          "name": "莎草纸",
+          "amount": 2
         }
       ],
       "icon": "assets/hud/kei_mini_alice_page_unlock.png",
@@ -113,13 +133,13 @@
       "desc": "提升头部和身体数据化装备的护甲继承率。",
       "costs": [
         {
-          "id": "log",
-          "name": "木头",
-          "amount": 6
+          "id": "armorgrass",
+          "name": "草甲",
+          "amount": 1
         },
         {
-          "id": "rope",
-          "name": "绳子",
+          "id": "armorwood",
+          "name": "木甲",
           "amount": 1
         }
       ],
@@ -327,9 +347,9 @@
           "amount": 1
         },
         {
-          "id": "spidergland",
-          "name": "蜘蛛腺体",
-          "amount": 2
+          "id": "lifeinjector",
+          "name": "强心针",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_drone_skill_resurrection.png",
@@ -354,8 +374,13 @@
           "amount": 1
         },
         {
-          "id": "honey",
-          "name": "蜂蜜",
+          "id": "bandage",
+          "name": "蜂蜜药膏",
+          "amount": 1
+        },
+        {
+          "id": "healingsalve_fumarole",
+          "name": "避火膏",
           "amount": 1
         }
       ],
@@ -381,9 +406,14 @@
           "amount": 1
         },
         {
-          "id": "cutgrass",
-          "name": "草",
-          "amount": 2
+          "id": "bugnet",
+          "name": "捕虫网",
+          "amount": 1
+        },
+        {
+          "id": "birdtrap",
+          "name": "捕鸟器",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_drone_skill_collect.png",
@@ -414,9 +444,9 @@
           "amount": 2
         },
         {
-          "id": "red_cap",
-          "name": "红蘑菇",
-          "amount": 1
+          "id": "petals_evil",
+          "name": "恶魔花瓣",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_genetic_analysis_station.png",
@@ -434,14 +464,19 @@
       "prerequisites": [],
       "costs": [
         {
-          "id": "nitre",
-          "name": "硝石",
+          "id": "papyrus",
+          "name": "莎草纸",
           "amount": 2
         },
         {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 1
+          "id": "flint",
+          "name": "燧石",
+          "amount": 3
+        },
+        {
+          "id": "log",
+          "name": "木头",
+          "amount": 4
         }
       ],
       "icon": "assets/icons/kei_battery_synth.png",
@@ -461,23 +496,12 @@
       "desc": "永久获得科学机器的制作能力，可随身使用一级科学和一级魔法科技。",
       "costs": [
         {
-          "id": "log",
-          "name": "木头",
+          "id": "kei_data_disk",
+          "name": "数据磁盘",
           "amount": 4
-        },
-        {
-          "id": "rocks",
-          "name": "石头",
-          "amount": 4
-        },
-        {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 1
         }
       ],
-      "icon": "assets/icons/vanilla_researchlab.png",
-      "disk_cost": 1
+      "icon": "assets/icons/vanilla_researchlab.png"
     },
     {
       "id": "kei_generator_wood",
@@ -552,16 +576,16 @@
         {
           "id": "papyrus",
           "name": "莎草纸",
-          "amount": 1
+          "amount": 2
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 1
+          "id": "waterballoon",
+          "name": "水球",
+          "amount": 4
         },
         {
-          "id": "cutstone",
-          "name": "石砖",
+          "id": "moonrocknugget",
+          "name": "月岩",
           "amount": 2
         }
       ],
@@ -602,14 +626,14 @@
       "desc": "更高等级的测试电线。",
       "costs": [
         {
-          "id": "goldnugget",
-          "name": "金块",
+          "id": "transistor",
+          "name": "电子元件",
           "amount": 2
         },
         {
-          "id": "rope",
-          "name": "绳子",
-          "amount": 1
+          "id": "boards",
+          "name": "木板",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_utilities_electric_conduct.png",
@@ -679,7 +703,12 @@
       "scans": 0,
       "bootstrap": false,
       "skill": false,
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "id": "kei_logic_wires_item",
+          "name": "信号线路"
+        }
+      ],
       "desc": "解锁光敏、时间、温度和周期传感器的制作配方。",
       "costs": [
         {
@@ -739,22 +768,22 @@
           "name": "插槽解锁"
         }
       ],
-      "desc": "解锁下一个协议槽。",
+      "desc": "解锁下一个协议槽，并提高经验上限",
       "costs": [
         {
-          "id": "papyrus",
-          "name": "莎草纸",
+          "id": "gunpowder",
+          "name": "火药",
           "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
+          "id": "purplemooneye",
+          "name": "紫色月眼",
           "amount": 1
         },
         {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 2
+          "id": "nightmarefuel",
+          "name": "噩梦燃料",
+          "amount": 4
         }
       ],
       "icon": "assets/hud/kei_protocol_slot_unlock.png",
@@ -776,21 +805,26 @@
           "name": "娇小爱丽丝升级"
         }
       ],
-      "desc": "为娇小爱丽丝解锁新的一页。",
+      "desc": "为娇小爱丽丝解锁新的一页，增加14格储物空间",
       "costs": [
         {
-          "id": "papyrus",
-          "name": "莎草纸",
+          "id": "pigskin",
+          "name": "猪皮",
           "amount": 2
         },
         {
           "id": "beefalowool",
           "name": "牛毛",
           "amount": 2
+        },
+        {
+          "id": "tentaclespots",
+          "name": "触手皮",
+          "amount": 2
         }
       ],
       "icon": "assets/hud/kei_mini_alice_page_unlock.png",
-      "disk_cost": 1
+      "disk_cost": 2
     },
     {
       "id": "kei_analysis_armor_upgrade@2",
@@ -811,18 +845,13 @@
       "desc": "提升头部和身体数据化装备的护甲继承率。",
       "costs": [
         {
-          "id": "marble",
-          "name": "大理石",
-          "amount": 2
-        },
-        {
-          "id": "pigskin",
-          "name": "猪皮",
+          "id": "footballhat",
+          "name": "橄榄球头盔",
           "amount": 1
         },
         {
-          "id": "rope",
-          "name": "绳子",
+          "id": "armormarble",
+          "name": "大理石盔甲",
           "amount": 1
         }
       ],
@@ -891,9 +920,14 @@
           "amount": 1
         },
         {
-          "id": "silk",
-          "name": "蜘蛛丝",
-          "amount": 4
+          "id": "froglegs",
+          "name": "蛙腿",
+          "amount": 2
+        },
+        {
+          "id": "malbatross_feather",
+          "name": "邪天翁羽毛",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_drone_upgrade_mobility.png",
@@ -952,13 +986,18 @@
       "desc": "可以捕捞海中的鱼类",
       "costs": [
         {
-          "id": "fishingrod",
-          "name": "钓竿",
+          "id": "oceanfishingrod",
+          "name": "海钓竿",
           "amount": 1
         },
         {
-          "id": "fishmeat_small",
-          "name": "小鱼肉",
+          "id": "fishingrod",
+          "name": "淡水钓竿",
+          "amount": 1
+        },
+        {
+          "id": "ocean_trawler_kit",
+          "name": "海洋拖网捕鱼器套装",
           "amount": 1
         }
       ],
@@ -984,19 +1023,24 @@
       "desc": "额外解锁范围采集作物，并收入娇小爱丽丝。",
       "costs": [
         {
-          "id": "farm_hoe",
-          "name": "园艺锄",
+          "id": "golden_farm_hoe",
+          "name": "黄金园艺锄",
           "amount": 1
         },
         {
           "id": "dug_grass",
-          "name": "草丛",
-          "amount": 1
+          "name": "草根",
+          "amount": 4
         },
         {
-          "id": "seeds",
-          "name": "种子",
+          "id": "dug_sapling",
+          "name": "小树苗",
           "amount": 4
+        },
+        {
+          "id": "dug_berrybush",
+          "name": "浆果丛",
+          "amount": 3
         }
       ],
       "icon": "assets/icons/kei_drone_skill_collect.png",
@@ -1017,19 +1061,19 @@
       "desc": "投影可以减缓敌人行动的光束",
       "costs": [
         {
-          "id": "houndstooth",
-          "name": "犬牙",
+          "id": "rope",
+          "name": "绳索",
           "amount": 2
         },
         {
-          "id": "rope",
-          "name": "绳子",
+          "id": "purplegem",
+          "name": "紫宝石",
           "amount": 1
         },
         {
-          "id": "log",
-          "name": "木头",
-          "amount": 2
+          "id": "honey",
+          "name": "蜂蜜",
+          "amount": 4
         }
       ],
       "icon": "assets/icons/kei_drone_skill_confinement.png",
@@ -1092,9 +1136,14 @@
           "amount": 4
         },
         {
-          "id": "seeds",
-          "name": "种子",
-          "amount": 6
+          "id": "livinglog",
+          "name": "活木头",
+          "amount": 2
+        },
+        {
+          "id": "compost",
+          "name": "堆肥",
+          "amount": 4
         }
       ],
       "icon": "assets/icons/kei_drone_skill_nature.png",
@@ -1120,23 +1169,12 @@
       "desc": "永久获得炼金引擎的制作能力，可随身使用二级科学和一级魔法科技。",
       "costs": [
         {
-          "id": "boards",
-          "name": "木板",
-          "amount": 2
-        },
-        {
-          "id": "cutstone",
-          "name": "石砖",
-          "amount": 2
-        },
-        {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 2
+          "id": "kei_data_disk",
+          "name": "数据磁盘",
+          "amount": 4
         }
       ],
-      "icon": "assets/icons/vanilla_researchlab2.png",
-      "disk_cost": 2
+      "icon": "assets/icons/vanilla_researchlab2.png"
     },
     {
       "id": "kei_utilities_electric_conduct_hiwatt_item",
@@ -1157,19 +1195,19 @@
       "desc": "高压等级的测试电线。",
       "costs": [
         {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 3
+          "id": "nightmarefuel",
+          "name": "噩梦燃料",
+          "amount": 4
         },
         {
-          "id": "cutstone",
-          "name": "石砖",
-          "amount": 1
+          "id": "moonglass",
+          "name": "玻璃碎片",
+          "amount": 4
         },
         {
-          "id": "rope",
-          "name": "绳子",
-          "amount": 1
+          "id": "mitegland",
+          "name": "火腺",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png",
@@ -1189,18 +1227,18 @@
       "desc": "架在地下梦魇裂缝上，阻止该处生成绝望石矿苗。耗电 240 W，每通电 60 秒产出 1 份石油。",
       "costs": [
         {
-          "id": "pickaxe",
-          "name": "鹤嘴锄",
+          "id": "dreadstone",
+          "name": "绝望石",
+          "amount": 2
+        },
+        {
+          "id": "gears",
+          "name": "齿轮",
           "amount": 1
         },
         {
-          "id": "cutstone",
-          "name": "石砖",
-          "amount": 3
-        },
-        {
-          "id": "rope",
-          "name": "绳子",
+          "id": "transistor",
+          "name": "电子元件",
           "amount": 2
         }
       ],
@@ -1223,7 +1261,7 @@
           "name": "油井"
         }
       ],
-      "desc": "解锁石油发电机套件。将油井产出的石油装进燃料格，接线后可输出 800 W。",
+      "desc": "解锁石油发电机。将油井产出的石油装进燃料格，接线后可输出 800 W。",
       "costs": [
         {
           "id": "kei_crude_oil",
@@ -1231,13 +1269,13 @@
           "amount": 2
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
+          "id": "horrorfuel",
+          "name": "纯粹恐惧",
           "amount": 2
         },
         {
-          "id": "charcoal",
-          "name": "木炭",
+          "id": "wagpunk_bits",
+          "name": "废料",
           "amount": 2
         }
       ],
@@ -1260,43 +1298,26 @@
         {
           "id": "papyrus",
           "name": "莎草纸",
-          "amount": 1
+          "amount": 2
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 1
+          "id": "thulecite_pieces",
+          "name": "铥矿碎片",
+          "amount": 4
+        },
+        {
+          "id": "moonglass",
+          "name": "月亮碎片",
+          "amount": 4
+        },
+        {
+          "id": "moonrocknugget",
+          "name": "月岩",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_data_recorder_item.png",
       "disk_cost": 2
-    },
-    {
-      "id": "kei_electrobank",
-      "prefab": "kei_electrobank",
-      "recipe": "kei_electrobank",
-      "name": "移动电池",
-      "tier": 2,
-      "duration": 120,
-      "scans": 0,
-      "bootstrap": false,
-      "skill": false,
-      "prerequisites": [],
-      "desc": "将能量恢复至 100%，并返还一个空的移动电池。",
-      "costs": [
-        {
-          "id": "nitre",
-          "name": "硝石",
-          "amount": 4
-        },
-        {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 2
-        }
-      ],
-      "icon": "assets/icons/kei_electrobank.png",
-      "disk_cost": 1
     },
     {
       "id": "kei_electrobank_charger_small_item",
@@ -1309,7 +1330,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "接入电网，逐节充满一组移动电池。",
+      "desc": "同时解锁充电机和空的移动电池。接入电网后逐节充电。",
       "costs": [
         {
           "id": "transistor",
@@ -1317,8 +1338,13 @@
           "amount": 2
         },
         {
-          "id": "goldnugget",
-          "name": "金块",
+          "id": "trinket_6",
+          "name": "烂电线",
+          "amount": 2
+        },
+        {
+          "id": "thulecite",
+          "name": "铥矿",
           "amount": 2
         }
       ],
@@ -1344,13 +1370,13 @@
           "amount": 2
         },
         {
-          "id": "cutstone",
-          "name": "石砖",
+          "id": "trinket_6",
+          "name": "烂电线",
           "amount": 2
         },
         {
-          "id": "marble",
-          "name": "大理石",
+          "id": "thulecite",
+          "name": "铥矿",
           "amount": 2
         }
       ],
@@ -1371,19 +1397,19 @@
       "desc": "储存 120000 J。电网缺电时自动放电，无信号输出。",
       "costs": [
         {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 2
+          "id": "goldnugget",
+          "name": "金块",
+          "amount": 8
         },
         {
-          "id": "nitre",
-          "name": "硝石",
-          "amount": 2
+          "id": "transistor",
+          "name": "电子元件",
+          "amount": 4
         },
         {
           "id": "cutstone",
           "name": "石砖",
-          "amount": 2
+          "amount": 4
         }
       ],
       "icon": "assets/icons/kei_largebattery.png",
@@ -1403,18 +1429,23 @@
       "desc": "功率200，通电后提供微光并加热周围区域。",
       "costs": [
         {
-          "id": "heatrock",
-          "name": "暖石",
+          "id": "redgem",
+          "name": "红宝石",
+          "amount": 1
+        },
+        {
+          "id": "dragon_scales",
+          "name": "鳞片",
           "amount": 1
         },
         {
           "id": "charcoal",
           "name": "木炭",
-          "amount": 3
+          "amount": 10
         }
       ],
       "icon": "assets/icons/kei_space_heater.png",
-      "disk_cost": 1
+      "disk_cost": 2
     },
     {
       "id": "kei_fanice_item",
@@ -1430,19 +1461,19 @@
       "desc": "功率200，消耗冰块提供范围降温与保鲜，放入冰鲷鱼可永久工作。",
       "costs": [
         {
-          "id": "minifan",
-          "name": "风车",
+          "id": "icehat",
+          "name": "冰帽",
           "amount": 1
         },
         {
-          "id": "ice",
-          "name": "冰",
-          "amount": 3
+          "id": "watermelonicle",
+          "name": "西瓜冰棍",
+          "amount": 1
         },
         {
-          "id": "nitre",
-          "name": "硝石",
-          "amount": 2
+          "id": "sweettea",
+          "name": "舒缓茶",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_fanice.png",
@@ -1472,9 +1503,14 @@
           "amount": 3
         },
         {
-          "id": "goldnugget",
-          "name": "金块",
+          "id": "wormlight_lesser",
+          "name": "小发光浆果",
           "amount": 2
+        },
+        {
+          "id": "wormlight",
+          "name": "发光浆果",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_sun_lamp.png",
@@ -1499,8 +1535,13 @@
           "amount": 2
         },
         {
-          "id": "nitre",
-          "name": "硝石",
+          "id": "lightninggoathorn",
+          "name": "电羊角",
+          "amount": 1
+        },
+        {
+          "id": "manrabbit_tail",
+          "name": "兔绒",
           "amount": 2
         }
       ],
@@ -1526,9 +1567,14 @@
           "amount": 2
         },
         {
-          "id": "houndstooth",
-          "name": "犬牙",
-          "amount": 1
+          "id": "meat",
+          "name": "大肉",
+          "amount": 2
+        },
+        {
+          "id": "smallmeat",
+          "name": "小肉",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_meat_lure.png",
@@ -1609,26 +1655,26 @@
           "name": "插槽解锁"
         }
       ],
-      "desc": "解锁下一个协议槽。",
+      "desc": "解锁下一个协议槽，并提高经验上限",
       "costs": [
         {
-          "id": "papyrus",
-          "name": "莎草纸",
-          "amount": 2
+          "id": "thulecite",
+          "name": "铥矿",
+          "amount": 4
         },
         {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
-          "amount": 2
+          "id": "alterguardianhatshard",
+          "name": "启迪碎片",
+          "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
+          "id": "thurible",
+          "name": "暗影香炉",
           "amount": 1
         }
       ],
       "icon": "assets/hud/kei_protocol_slot_unlock.png",
-      "disk_cost": 2
+      "disk_cost": 3
     },
     {
       "id": "kei_mini_alice_page_unlock@3",
@@ -1646,26 +1692,21 @@
           "name": "娇小爱丽丝升级"
         }
       ],
-      "desc": "为娇小爱丽丝解锁新的一页。",
+      "desc": "为娇小爱丽丝解锁新的一页，增加14格储物空间",
       "costs": [
         {
-          "id": "papyrus",
-          "name": "莎草纸",
-          "amount": 2
+          "id": "mandrake",
+          "name": "曼德拉草",
+          "amount": 1
         },
         {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
-          "amount": 2
-        },
-        {
-          "id": "slurtle_shellpieces",
-          "name": "蜗牛壳碎片",
+          "id": "tacklecontainer",
+          "name": "钓具箱",
           "amount": 1
         }
       ],
       "icon": "assets/hud/kei_mini_alice_page_unlock.png",
-      "disk_cost": 2
+      "disk_cost": 3
     },
     {
       "id": "kei_analysis_armor_upgrade@3",
@@ -1686,13 +1727,18 @@
       "desc": "提升头部和身体数据化装备的护甲继承率。",
       "costs": [
         {
-          "id": "marble",
-          "name": "大理石",
-          "amount": 4
+          "id": "armorruins",
+          "name": "铥矿甲",
+          "amount": 1
         },
         {
-          "id": "tentaclespots",
-          "name": "触手皮",
+          "id": "armordreadstone",
+          "name": "绝望石盔甲",
+          "amount": 1
+        },
+        {
+          "id": "armorwagpunk",
+          "name": "W.A.R.B.I.S.盔甲",
           "amount": 1
         }
       ],
@@ -1718,19 +1764,14 @@
       "desc": "无人机飞行速度增加 3 单位/秒。",
       "costs": [
         {
-          "id": "gears",
-          "name": "齿轮",
-          "amount": 1
+          "id": "wagpunk_bits",
+          "name": "废料",
+          "amount": 4
         },
         {
-          "id": "batwing",
-          "name": "蝙蝠翅膀",
-          "amount": 2
-        },
-        {
-          "id": "silk",
-          "name": "蜘蛛丝",
-          "amount": 3
+          "id": "townportaltalisman",
+          "name": "沙之石",
+          "amount": 4
         }
       ],
       "icon": "assets/icons/kei_drone_upgrade_mobility.png",
@@ -1756,18 +1797,18 @@
       "desc": "控制器电量上限增加 600 点。",
       "costs": [
         {
-          "id": "purplegem",
-          "name": "紫宝石",
+          "id": "redmooneye",
+          "name": "红色月眼",
           "amount": 1
         },
         {
-          "id": "moonrocknugget",
-          "name": "月岩",
-          "amount": 3
+          "id": "opalpreciousgem",
+          "name": "彩虹宝石",
+          "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
+          "id": "messagebottleempty",
+          "name": "空瓶子",
           "amount": 2
         }
       ],
@@ -1794,8 +1835,8 @@
       "desc": "光束内待机的玩家无法被选中或锁定，移动、攻击或交互时立即现形。",
       "costs": [
         {
-          "id": "livinglog",
-          "name": "活木",
+          "id": "armorsnurtleshell",
+          "name": "蜗壳护甲",
           "amount": 1
         },
         {
@@ -1832,19 +1873,24 @@
       "desc": "额外缩短范围内农作物当前阶段的剩余生长时间。",
       "costs": [
         {
-          "id": "livinglog",
-          "name": "活木",
-          "amount": 1
-        },
-        {
-          "id": "soil_amender",
-          "name": "生长公式",
-          "amount": 1
-        },
-        {
-          "id": "cutlichen",
-          "name": "苔藓",
+          "id": "shroom_skin",
+          "name": "蘑菇皮",
           "amount": 2
+        },
+        {
+          "id": "soil_amender_fermented",
+          "name": "超级催长剂",
+          "amount": 1
+        },
+        {
+          "id": "fertilizer",
+          "name": "便便桶",
+          "amount": 1
+        },
+        {
+          "id": "greenmooneye",
+          "name": "绿色月眼",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_drone_skill_nature.png",
@@ -1865,19 +1911,14 @@
       "desc": "投影可以强化玩家的光束",
       "costs": [
         {
-          "id": "houndstooth",
-          "name": "犬牙",
-          "amount": 4
-        },
-        {
-          "id": "redgem",
-          "name": "红宝石",
+          "id": "armorskeleton",
+          "name": "骨头盔甲",
           "amount": 1
         },
         {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
-          "amount": 2
+          "id": "ruins_bat",
+          "name": "铥矿棒",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_drone_skill_strengthen.png",
@@ -1897,19 +1938,19 @@
       "desc": "投影可以伤害敌人的光束",
       "costs": [
         {
-          "id": "purplegem",
-          "name": "紫宝石",
+          "id": "horrorfuel",
+          "name": "纯粹恐惧",
+          "amount": 4
+        },
+        {
+          "id": "yellowmooneye",
+          "name": "黄色月眼",
           "amount": 1
         },
         {
           "id": "nightmarefuel",
           "name": "噩梦燃料",
-          "amount": 4
-        },
-        {
-          "id": "fossil_piece",
-          "name": "化石碎片",
-          "amount": 1
+          "amount": 10
         }
       ],
       "icon": "assets/icons/kei_drone_skill_dead.png",
@@ -1929,18 +1970,18 @@
       "desc": "驾驶时点击裂隙可传送至无人机。其他玩家跳入裂隙可到达你身边。",
       "costs": [
         {
-          "id": "purplegem",
-          "name": "紫宝石",
+          "id": "telestaff",
+          "name": "传送法杖",
           "amount": 1
         },
         {
-          "id": "orangegem",
-          "name": "橙宝石",
+          "id": "orangestaff",
+          "name": "懒人法杖",
           "amount": 1
         },
         {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
+          "id": "vault_orb_refined",
+          "name": "传送宝珠碎片",
           "amount": 3
         }
       ],
@@ -1966,23 +2007,12 @@
       "desc": "永久获得灵子分解器的制作能力，可随身使用二级魔法科技。",
       "costs": [
         {
-          "id": "tophat",
-          "name": "高礼帽",
-          "amount": 1
-        },
-        {
-          "id": "livinglog",
-          "name": "活木",
-          "amount": 1
-        },
-        {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
-          "amount": 2
+          "id": "kei_data_disk",
+          "name": "数据磁盘",
+          "amount": 8
         }
       ],
-      "icon": "assets/icons/vanilla_researchlab4.png",
-      "disk_cost": 3
+      "icon": "assets/icons/vanilla_researchlab4.png"
     },
     {
       "id": "kei_solar_panel",
@@ -1998,19 +2028,14 @@
       "desc": "地表白天输出 600 W，黄昏输出 300 W。夜晚和洞穴中停止发电。",
       "costs": [
         {
-          "id": "moonglass",
-          "name": "月亮碎片",
-          "amount": 4
+          "id": "yellowstaff",
+          "name": "唤星者魔杖",
+          "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 2
-        },
-        {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 2
+          "id": "opalstaff",
+          "name": "唤月者魔杖",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_solar_panel.png",
@@ -2030,19 +2055,14 @@
       "desc": "昼夜发电。春 400 W，夏 150 W，秋 300 W，冬 500 W。",
       "costs": [
         {
-          "id": "cutstone",
-          "name": "石砖",
-          "amount": 2
-        },
-        {
-          "id": "gears",
-          "name": "齿轮",
+          "id": "staff_tornado",
+          "name": "天气风向标",
           "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 2
+          "id": "rainhat",
+          "name": "雨帽",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_wind_turbine.png",
@@ -2102,6 +2122,11 @@
           "id": "transistor",
           "name": "电子元件",
           "amount": 2
+        },
+        {
+          "id": "moon_cap",
+          "name": "月亮蘑菇",
+          "amount": 2
         }
       ],
       "icon": "assets/icons/kei_sky_field.png",
@@ -2129,6 +2154,11 @@
           "id": "transistor",
           "name": "电子元件",
           "amount": 2
+        },
+        {
+          "id": "nightstick",
+          "name": "晨星锤",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_pulse_tower.png",
@@ -2148,18 +2178,18 @@
       "desc": "400 W。冬季照常生长，成熟后自动收获。",
       "costs": [
         {
-          "id": "purplegem",
-          "name": "紫宝石",
+          "id": "greengem",
+          "name": "绿宝石",
           "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
+          "id": "dug_monkeytail",
+          "name": "猴尾草",
           "amount": 1
         },
         {
-          "id": "dug_grass",
-          "name": "草丛",
+          "id": "dug_sapling_moon",
+          "name": "月亮树苗",
           "amount": 1
         }
       ],
@@ -2177,22 +2207,27 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "解锁记录仪和重构台。800 W，每天一块。",
+      "desc": "解锁记录仪和重构台。1600 W，每天一块。",
       "costs": [
         {
-          "id": "cutstone",
-          "name": "石砖",
-          "amount": 2
-        },
-        {
-          "id": "transistor",
-          "name": "电子元件",
+          "id": "orangegem",
+          "name": "橙宝石",
           "amount": 1
         },
         {
-          "id": "goldnugget",
-          "name": "金块",
-          "amount": 2
+          "id": "greengem",
+          "name": "绿宝石",
+          "amount": 1
+        },
+        {
+          "id": "yellowgem",
+          "name": "黄宝石",
+          "amount": 1
+        },
+        {
+          "id": "opalpreciousgem",
+          "name": "彩虹宝石",
+          "amount": 1
         }
       ],
       "icon": "assets/icons/kei_ore_reconstructor.png",
@@ -2241,21 +2276,21 @@
           "name": "插槽解锁"
         }
       ],
-      "desc": "解锁下一个协议槽。",
+      "desc": "解锁下一个协议槽，并提高经验上限",
       "costs": [
         {
-          "id": "thulecite_pieces",
-          "name": "铥矿碎片",
-          "amount": 4
+          "id": "coolant",
+          "name": "核化液",
+          "amount": 1
         },
         {
-          "id": "moonrocknugget",
-          "name": "月岩",
-          "amount": 2
+          "id": "lunar_seed",
+          "name": "天体珠宝",
+          "amount": 1
         },
         {
-          "id": "papyrus",
-          "name": "莎草纸",
+          "id": "shadowheart_infused",
+          "name": "附身暗影心房",
           "amount": 1
         }
       ],
@@ -2278,22 +2313,22 @@
           "name": "娇小爱丽丝升级"
         }
       ],
-      "desc": "为娇小爱丽丝解锁新的一页。",
+      "desc": "为娇小爱丽丝解锁新的一页，增加14格储物空间",
       "costs": [
         {
-          "id": "papyrus",
-          "name": "莎草纸",
+          "id": "supertacklecontainer",
+          "name": "超级钓具箱",
+          "amount": 1
+        },
+        {
+          "id": "gelblob_bottle",
+          "name": "恶液罐",
           "amount": 3
         },
         {
-          "id": "thulecite_pieces",
-          "name": "铥矿碎片",
-          "amount": 3
-        },
-        {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
-          "amount": 3
+          "id": "moonglass_charged",
+          "name": "注能月亮碎片",
+          "amount": 5
         }
       ],
       "icon": "assets/hud/kei_mini_alice_page_unlock.png",
@@ -2318,19 +2353,14 @@
       "desc": "提升头部和身体数据化装备的护甲继承率。",
       "costs": [
         {
-          "id": "thulecite_pieces",
-          "name": "铥矿碎片",
-          "amount": 4
+          "id": "armor_lunarplant",
+          "name": "亮茄盔甲",
+          "amount": 1
         },
         {
-          "id": "slurtle_shellpieces",
-          "name": "蜗牛壳碎片",
-          "amount": 2
-        },
-        {
-          "id": "marble",
-          "name": "大理石",
-          "amount": 2
+          "id": "armor_voidcloth",
+          "name": "虚空长袍",
+          "amount": 1
         }
       ],
       "icon": "assets/hud/kei_analysis_armor_upgrade.png",
@@ -2355,23 +2385,12 @@
       "desc": "永久获得暗影操控仪的制作能力，可随身使用三级魔法科技。",
       "costs": [
         {
-          "id": "livinglog",
-          "name": "活木",
-          "amount": 3
-        },
-        {
-          "id": "purplegem",
-          "name": "紫宝石",
-          "amount": 1
-        },
-        {
-          "id": "nightmarefuel",
-          "name": "噩梦燃料",
-          "amount": 6
+          "id": "kei_data_disk",
+          "name": "数据磁盘",
+          "amount": 16
         }
       ],
-      "icon": "assets/icons/vanilla_researchlab3.png",
-      "disk_cost": 4
+      "icon": "assets/icons/vanilla_researchlab3.png"
     },
     {
       "id": "kei_research_data_decode",
@@ -2392,19 +2411,14 @@
       "desc": "部署或打开挖掘机时永久校准该机。每张磁盘的写入时间缩短到 720 秒。",
       "costs": [
         {
-          "id": "thulecite_pieces",
-          "name": "铥矿碎片",
-          "amount": 6
+          "id": "purebrilliance",
+          "name": "纯粹辉煌",
+          "amount": 4
         },
         {
-          "id": "gears",
-          "name": "齿轮",
-          "amount": 1
-        },
-        {
-          "id": "featherpencil",
-          "name": "羽毛笔",
-          "amount": 1
+          "id": "voidcloth",
+          "name": "暗影碎布",
+          "amount": 4
         }
       ],
       "icon": "assets/icons/kei_data_miner.png",
@@ -2425,18 +2439,18 @@
       "desc": "800 W，每 120 秒用 1 张数据磁盘制成随机协议礼盒。",
       "costs": [
         {
-          "id": "gears",
-          "name": "齿轮",
+          "id": "purplegem",
+          "name": "紫宝石",
           "amount": 1
         },
         {
-          "id": "transistor",
-          "name": "电子元件",
-          "amount": 2
+          "id": "bluegem",
+          "name": "蓝宝石",
+          "amount": 1
         },
         {
-          "id": "purplegem",
-          "name": "紫宝石",
+          "id": "yellowgem",
+          "name": "黄宝石",
           "amount": 1
         }
       ],
@@ -2457,18 +2471,13 @@
       "desc": "装入一枚启迪碎片即可持续向电网提供 2000 W，取出后停止发电。",
       "costs": [
         {
-          "id": "purebrilliance",
-          "name": "纯粹辉煌",
-          "amount": 2
-        },
-        {
-          "id": "thulecite",
-          "name": "铥矿",
+          "id": "queen_torch",
+          "name": "女王火炬",
           "amount": 1
         },
         {
-          "id": "moonrockcrater",
-          "name": "带孔月岩",
+          "id": "king_cane",
+          "name": "国王魔杖",
           "amount": 1
         }
       ],
@@ -2802,6 +2811,15 @@
         "rank": null
       },
       {
+        "id": "kei_sensors",
+        "x": 528,
+        "y": 265.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
         "id": "kei_smartbattery_item",
         "x": 456,
         "y": 322.0,
@@ -2811,17 +2829,8 @@
         "rank": null
       },
       {
-        "id": "kei_sensors",
-        "x": 617,
-        "y": 94.0,
-        "lab": false,
-        "tier": 1,
-        "family": "facilities",
-        "rank": null
-      },
-      {
         "id": "kei_research_center2",
-        "x": 676,
+        "x": 587,
         "y": 38,
         "lab": true,
         "tier": 2,
@@ -2829,7 +2838,7 @@
       },
       {
         "id": "kei_rotor_skill_fishing",
-        "x": 711,
+        "x": 622,
         "y": 94.0,
         "lab": false,
         "tier": 2,
@@ -2838,7 +2847,7 @@
       },
       {
         "id": "kei_rotor_skill_collect_2",
-        "x": 711,
+        "x": 622,
         "y": 151.0,
         "lab": false,
         "tier": 2,
@@ -2847,7 +2856,7 @@
       },
       {
         "id": "kei_rotor_skill_confinement",
-        "x": 711,
+        "x": 622,
         "y": 208.0,
         "lab": false,
         "tier": 2,
@@ -2856,7 +2865,7 @@
       },
       {
         "id": "kei_rotor_skill_friendly_1",
-        "x": 711,
+        "x": 622,
         "y": 265.0,
         "lab": false,
         "tier": 2,
@@ -2865,7 +2874,7 @@
       },
       {
         "id": "kei_rotor_skill_nature_1",
-        "x": 711,
+        "x": 622,
         "y": 322.0,
         "lab": false,
         "tier": 2,
@@ -2874,7 +2883,7 @@
       },
       {
         "id": "kei_rotor_upgrade_signal_2",
-        "x": 789,
+        "x": 700,
         "y": 151.0,
         "lab": false,
         "tier": 2,
@@ -2883,7 +2892,7 @@
       },
       {
         "id": "kei_rotor_upgrade_mobility_3",
-        "x": 789,
+        "x": 700,
         "y": 208.0,
         "lab": false,
         "tier": 2,
@@ -2892,7 +2901,7 @@
       },
       {
         "id": "kei_rotor_upgrade_battery_3",
-        "x": 789,
+        "x": 700,
         "y": 265.0,
         "lab": false,
         "tier": 2,
@@ -2901,7 +2910,7 @@
       },
       {
         "id": "kei_protocol_slot_unlock@2",
-        "x": 878,
+        "x": 789,
         "y": 94.0,
         "lab": false,
         "tier": 2,
@@ -2910,7 +2919,7 @@
       },
       {
         "id": "kei_mini_alice_page_unlock@2",
-        "x": 878,
+        "x": 789,
         "y": 151.0,
         "lab": false,
         "tier": 2,
@@ -2919,7 +2928,7 @@
       },
       {
         "id": "kei_analysis_armor_upgrade@2",
-        "x": 878,
+        "x": 789,
         "y": 208.0,
         "lab": false,
         "tier": 2,
@@ -2928,7 +2937,7 @@
       },
       {
         "id": "researchlab2",
-        "x": 948,
+        "x": 859,
         "y": 94.0,
         "lab": false,
         "tier": 2,
@@ -2937,7 +2946,7 @@
       },
       {
         "id": "kei_utilities_electric_conduct_hiwatt_item",
-        "x": 948,
+        "x": 859,
         "y": 151.0,
         "lab": false,
         "tier": 2,
@@ -2946,7 +2955,7 @@
       },
       {
         "id": "kei_data_recorder",
-        "x": 948,
+        "x": 859,
         "y": 208.0,
         "lab": false,
         "tier": 2,
@@ -2954,8 +2963,8 @@
         "rank": null
       },
       {
-        "id": "kei_electrobank",
-        "x": 948,
+        "id": "kei_electrobank_charger_small_item",
+        "x": 859,
         "y": 265.0,
         "lab": false,
         "tier": 2,
@@ -2963,8 +2972,8 @@
         "rank": null
       },
       {
-        "id": "kei_electrobank_charger_small_item",
-        "x": 948,
+        "id": "kei_electrobank_discharger_large",
+        "x": 859,
         "y": 322.0,
         "lab": false,
         "tier": 2,
@@ -2973,7 +2982,7 @@
       },
       {
         "id": "kei_oil_well_item",
-        "x": 1026,
+        "x": 937,
         "y": 94.0,
         "lab": false,
         "tier": 2,
@@ -2982,6 +2991,51 @@
       },
       {
         "id": "kei_generator_petrol",
+        "x": 1009,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_largebattery_item",
+        "x": 937,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_space_heater_item",
+        "x": 937,
+        "y": 208.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_fanice_item",
+        "x": 937,
+        "y": 265.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_sun_lamp_item",
+        "x": 937,
+        "y": 322.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_salt_lure",
         "x": 1098,
         "y": 94.0,
         "lab": false,
@@ -2990,63 +3044,9 @@
         "rank": null
       },
       {
-        "id": "kei_electrobank_discharger_large",
-        "x": 1026,
-        "y": 151.0,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
-        "id": "kei_largebattery_item",
-        "x": 1026,
-        "y": 208.0,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
-        "id": "kei_space_heater_item",
-        "x": 1026,
-        "y": 265.0,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
-        "id": "kei_fanice_item",
-        "x": 1026,
-        "y": 322.0,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
-        "id": "kei_sun_lamp_item",
-        "x": 1168,
-        "y": 94.0,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
-        "id": "kei_salt_lure",
-        "x": 1168,
-        "y": 151.0,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
         "id": "kei_meat_lure",
-        "x": 1246,
-        "y": 94.0,
+        "x": 1098,
+        "y": 151.0,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3054,8 +3054,8 @@
       },
       {
         "id": "kei_meteor_cannon",
-        "x": 1246,
-        "y": 151.0,
+        "x": 1098,
+        "y": 208.0,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3063,7 +3063,7 @@
       },
       {
         "id": "kei_research_space",
-        "x": 1305,
+        "x": 1157,
         "y": 38,
         "lab": true,
         "tier": 3,
@@ -3071,7 +3071,7 @@
       },
       {
         "id": "kei_rotor_skill_friendly_2",
-        "x": 1340,
+        "x": 1192,
         "y": 94.0,
         "lab": false,
         "tier": 3,
@@ -3080,7 +3080,7 @@
       },
       {
         "id": "kei_rotor_skill_nature_2",
-        "x": 1340,
+        "x": 1192,
         "y": 151.0,
         "lab": false,
         "tier": 3,
@@ -3089,7 +3089,7 @@
       },
       {
         "id": "kei_rotor_skill_strengthen",
-        "x": 1340,
+        "x": 1192,
         "y": 208.0,
         "lab": false,
         "tier": 3,
@@ -3098,7 +3098,7 @@
       },
       {
         "id": "kei_rotor_skill_dead",
-        "x": 1340,
+        "x": 1192,
         "y": 265.0,
         "lab": false,
         "tier": 3,
@@ -3107,7 +3107,7 @@
       },
       {
         "id": "kei_rotor_skill_teleport",
-        "x": 1340,
+        "x": 1192,
         "y": 322.0,
         "lab": false,
         "tier": 3,
@@ -3116,7 +3116,7 @@
       },
       {
         "id": "kei_rotor_upgrade_mobility_4",
-        "x": 1418,
+        "x": 1270,
         "y": 179.5,
         "lab": false,
         "tier": 3,
@@ -3125,7 +3125,7 @@
       },
       {
         "id": "kei_rotor_upgrade_battery_4",
-        "x": 1418,
+        "x": 1270,
         "y": 236.5,
         "lab": false,
         "tier": 3,
@@ -3134,7 +3134,7 @@
       },
       {
         "id": "kei_protocol_slot_unlock@3",
-        "x": 1507,
+        "x": 1359,
         "y": 94.0,
         "lab": false,
         "tier": 3,
@@ -3143,7 +3143,7 @@
       },
       {
         "id": "kei_mini_alice_page_unlock@3",
-        "x": 1507,
+        "x": 1359,
         "y": 151.0,
         "lab": false,
         "tier": 3,
@@ -3152,7 +3152,7 @@
       },
       {
         "id": "kei_analysis_armor_upgrade@3",
-        "x": 1507,
+        "x": 1359,
         "y": 208.0,
         "lab": false,
         "tier": 3,
@@ -3161,7 +3161,7 @@
       },
       {
         "id": "researchlab4",
-        "x": 1577,
+        "x": 1429,
         "y": 94.0,
         "lab": false,
         "tier": 3,
@@ -3170,7 +3170,7 @@
       },
       {
         "id": "kei_solar_panel",
-        "x": 1577,
+        "x": 1429,
         "y": 151.0,
         "lab": false,
         "tier": 3,
@@ -3179,7 +3179,7 @@
       },
       {
         "id": "kei_wind_turbine",
-        "x": 1577,
+        "x": 1429,
         "y": 208.0,
         "lab": false,
         "tier": 3,
@@ -3188,7 +3188,7 @@
       },
       {
         "id": "kei_turbine_reef",
-        "x": 1577,
+        "x": 1429,
         "y": 265.0,
         "lab": false,
         "tier": 3,
@@ -3197,7 +3197,7 @@
       },
       {
         "id": "kei_sky_field",
-        "x": 1655,
+        "x": 1507,
         "y": 94.0,
         "lab": false,
         "tier": 3,
@@ -3206,7 +3206,7 @@
       },
       {
         "id": "kei_pulse_tower",
-        "x": 1655,
+        "x": 1507,
         "y": 151.0,
         "lab": false,
         "tier": 3,
@@ -3215,7 +3215,7 @@
       },
       {
         "id": "kei_plant_projector",
-        "x": 1655,
+        "x": 1507,
         "y": 208.0,
         "lab": false,
         "tier": 3,
@@ -3224,7 +3224,7 @@
       },
       {
         "id": "kei_ore_reconstructor",
-        "x": 1655,
+        "x": 1507,
         "y": 265.0,
         "lab": false,
         "tier": 3,
@@ -3233,7 +3233,7 @@
       },
       {
         "id": "kei_material_research_centre",
-        "x": 1714,
+        "x": 1566,
         "y": 38,
         "lab": true,
         "tier": 4,
@@ -3241,7 +3241,7 @@
       },
       {
         "id": "kei_protocol_slot_unlock@4",
-        "x": 1791,
+        "x": 1643,
         "y": 94.0,
         "lab": false,
         "tier": 4,
@@ -3250,7 +3250,7 @@
       },
       {
         "id": "kei_mini_alice_page_unlock@4",
-        "x": 1791,
+        "x": 1643,
         "y": 151.0,
         "lab": false,
         "tier": 4,
@@ -3259,7 +3259,7 @@
       },
       {
         "id": "kei_analysis_armor_upgrade@4",
-        "x": 1791,
+        "x": 1643,
         "y": 208.0,
         "lab": false,
         "tier": 4,
@@ -3268,7 +3268,7 @@
       },
       {
         "id": "researchlab3",
-        "x": 1861,
+        "x": 1713,
         "y": 94.0,
         "lab": false,
         "tier": 4,
@@ -3277,7 +3277,7 @@
       },
       {
         "id": "kei_research_data_decode",
-        "x": 1861,
+        "x": 1713,
         "y": 151.0,
         "lab": false,
         "tier": 4,
@@ -3286,7 +3286,7 @@
       },
       {
         "id": "kei_disc_press",
-        "x": 1861,
+        "x": 1713,
         "y": 208.0,
         "lab": false,
         "tier": 4,
@@ -3295,7 +3295,7 @@
       },
       {
         "id": "kei_generator_nuclear",
-        "x": 1861,
+        "x": 1713,
         "y": 265.0,
         "lab": false,
         "tier": 4,
@@ -3304,7 +3304,7 @@
       },
       {
         "id": "kei_star_gate",
-        "x": 1939,
+        "x": 1791,
         "y": 122.5,
         "lab": false,
         "tier": 4,
@@ -3313,7 +3313,7 @@
       },
       {
         "id": "kei_star_forge",
-        "x": 1939,
+        "x": 1791,
         "y": 179.5,
         "lab": false,
         "tier": 4,
@@ -3322,7 +3322,7 @@
       },
       {
         "id": "kei_em_turret",
-        "x": 1939,
+        "x": 1791,
         "y": 236.5,
         "lab": false,
         "tier": 4,
@@ -3354,6 +3354,14 @@
         "fromY": 208.0,
         "toX": 528,
         "toY": 208.0
+      },
+      {
+        "from": "kei_logic_wires_item",
+        "to": "kei_sensors",
+        "fromX": 456,
+        "fromY": 265.0,
+        "toX": 528,
+        "toY": 265.0
       },
       {
         "from": "kei_research_center",
@@ -3556,367 +3564,417 @@
         "direction": 1
       },
       {
-        "from": "kei_research_center",
-        "to": "kei_sensors",
-        "fromX": 34,
-        "fromY": 38,
-        "toX": 617,
-        "toY": 94.0,
-        "tap": 578,
-        "direction": 1
-      },
-      {
         "from": "kei_oil_well_item",
         "to": "kei_generator_petrol",
-        "fromX": 1026,
+        "fromX": 937,
         "fromY": 94.0,
-        "toX": 1098,
+        "toX": 1009,
         "toY": 94.0
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_skill_fishing",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 711,
+        "toX": 622,
         "toY": 94.0,
-        "tap": 750,
+        "tap": 661,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_skill_collect_2",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 711,
+        "toX": 622,
         "toY": 151.0,
-        "tap": 750,
+        "tap": 661,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_skill_confinement",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 711,
+        "toX": 622,
         "toY": 208.0,
-        "tap": 750,
+        "tap": 661,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_skill_friendly_1",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 711,
+        "toX": 622,
         "toY": 265.0,
-        "tap": 750,
+        "tap": 661,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_skill_nature_1",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 711,
+        "toX": 622,
         "toY": 322.0,
-        "tap": 750,
+        "tap": 661,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_upgrade_signal_2",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 789,
+        "toX": 700,
         "toY": 151.0,
-        "tap": 750,
+        "tap": 661,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_upgrade_mobility_3",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 789,
+        "toX": 700,
         "toY": 208.0,
-        "tap": 750,
+        "tap": 661,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_rotor_upgrade_battery_3",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 789,
+        "toX": 700,
         "toY": 265.0,
-        "tap": 750,
+        "tap": 661,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_protocol_slot_unlock@2",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 878,
+        "toX": 789,
         "toY": 94.0,
-        "tap": 839,
+        "tap": 750,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_mini_alice_page_unlock@2",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 878,
+        "toX": 789,
         "toY": 151.0,
-        "tap": 839,
+        "tap": 750,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_analysis_armor_upgrade@2",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 878,
+        "toX": 789,
         "toY": 208.0,
-        "tap": 839,
+        "tap": 750,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "researchlab2",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 948,
+        "toX": 859,
         "toY": 94.0,
-        "tap": 987,
+        "tap": 898,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_utilities_electric_conduct_hiwatt_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 948,
+        "toX": 859,
         "toY": 151.0,
-        "tap": 987,
+        "tap": 898,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_data_recorder",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 948,
+        "toX": 859,
         "toY": 208.0,
-        "tap": 987,
-        "direction": -1
-      },
-      {
-        "from": "kei_research_center2",
-        "to": "kei_electrobank",
-        "fromX": 676,
-        "fromY": 38,
-        "toX": 948,
-        "toY": 265.0,
-        "tap": 987,
+        "tap": 898,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_electrobank_charger_small_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 948,
+        "toX": 859,
+        "toY": 265.0,
+        "tap": 898,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_electrobank_discharger_large",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 859,
         "toY": 322.0,
-        "tap": 987,
+        "tap": 898,
         "direction": -1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_oil_well_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1026,
+        "toX": 937,
         "toY": 94.0,
-        "tap": 987,
-        "direction": 1
-      },
-      {
-        "from": "kei_research_center2",
-        "to": "kei_electrobank_discharger_large",
-        "fromX": 676,
-        "fromY": 38,
-        "toX": 1026,
-        "toY": 151.0,
-        "tap": 987,
+        "tap": 898,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_largebattery_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1026,
-        "toY": 208.0,
-        "tap": 987,
+        "toX": 937,
+        "toY": 151.0,
+        "tap": 898,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_space_heater_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1026,
-        "toY": 265.0,
-        "tap": 987,
+        "toX": 937,
+        "toY": 208.0,
+        "tap": 898,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_fanice_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1026,
-        "toY": 322.0,
-        "tap": 987,
+        "toX": 937,
+        "toY": 265.0,
+        "tap": 898,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_sun_lamp_item",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1168,
-        "toY": 94.0,
-        "tap": 1207,
-        "direction": -1
+        "toX": 937,
+        "toY": 322.0,
+        "tap": 898,
+        "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_salt_lure",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1168,
-        "toY": 151.0,
-        "tap": 1207,
-        "direction": -1
+        "toX": 1098,
+        "toY": 94.0,
+        "tap": 1059,
+        "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_meat_lure",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1246,
-        "toY": 94.0,
-        "tap": 1207,
+        "toX": 1098,
+        "toY": 151.0,
+        "tap": 1059,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
         "to": "kei_meteor_cannon",
-        "fromX": 676,
+        "fromX": 587,
         "fromY": 38,
-        "toX": 1246,
-        "toY": 151.0,
-        "tap": 1207,
+        "toX": 1098,
+        "toY": 208.0,
+        "tap": 1059,
         "direction": 1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_skill_friendly_2",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1340,
+        "toX": 1192,
         "toY": 94.0,
-        "tap": 1379,
+        "tap": 1231,
         "direction": -1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_skill_nature_2",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1340,
+        "toX": 1192,
         "toY": 151.0,
-        "tap": 1379,
+        "tap": 1231,
         "direction": -1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_skill_strengthen",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1340,
+        "toX": 1192,
         "toY": 208.0,
-        "tap": 1379,
+        "tap": 1231,
         "direction": -1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_skill_dead",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1340,
+        "toX": 1192,
         "toY": 265.0,
-        "tap": 1379,
+        "tap": 1231,
         "direction": -1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_skill_teleport",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1340,
+        "toX": 1192,
         "toY": 322.0,
-        "tap": 1379,
+        "tap": 1231,
         "direction": -1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_upgrade_mobility_4",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1418,
+        "toX": 1270,
         "toY": 179.5,
-        "tap": 1379,
+        "tap": 1231,
         "direction": 1
       },
       {
         "from": "kei_research_space",
         "to": "kei_rotor_upgrade_battery_4",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1418,
+        "toX": 1270,
         "toY": 236.5,
-        "tap": 1379,
+        "tap": 1231,
         "direction": 1
       },
       {
         "from": "kei_research_space",
         "to": "kei_protocol_slot_unlock@3",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1507,
+        "toX": 1359,
         "toY": 94.0,
-        "tap": 1468,
+        "tap": 1320,
         "direction": 1
       },
       {
         "from": "kei_research_space",
         "to": "kei_mini_alice_page_unlock@3",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1507,
+        "toX": 1359,
         "toY": 151.0,
-        "tap": 1468,
+        "tap": 1320,
         "direction": 1
       },
       {
         "from": "kei_research_space",
         "to": "kei_analysis_armor_upgrade@3",
-        "fromX": 1305,
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1359,
+        "toY": 208.0,
+        "tap": 1320,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "researchlab4",
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1429,
+        "toY": 94.0,
+        "tap": 1468,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_solar_panel",
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1429,
+        "toY": 151.0,
+        "tap": 1468,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_wind_turbine",
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1429,
+        "toY": 208.0,
+        "tap": 1468,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_turbine_reef",
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1429,
+        "toY": 265.0,
+        "tap": 1468,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_sky_field",
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1507,
+        "toY": 94.0,
+        "tap": 1468,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_pulse_tower",
+        "fromX": 1157,
+        "fromY": 38,
+        "toX": 1507,
+        "toY": 151.0,
+        "tap": 1468,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_plant_projector",
+        "fromX": 1157,
         "fromY": 38,
         "toX": 1507,
         "toY": 208.0,
@@ -3925,182 +3983,112 @@
       },
       {
         "from": "kei_research_space",
-        "to": "researchlab4",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1577,
-        "toY": 94.0,
-        "tap": 1616,
-        "direction": -1
-      },
-      {
-        "from": "kei_research_space",
-        "to": "kei_solar_panel",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1577,
-        "toY": 151.0,
-        "tap": 1616,
-        "direction": -1
-      },
-      {
-        "from": "kei_research_space",
-        "to": "kei_wind_turbine",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1577,
-        "toY": 208.0,
-        "tap": 1616,
-        "direction": -1
-      },
-      {
-        "from": "kei_research_space",
-        "to": "kei_turbine_reef",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1577,
-        "toY": 265.0,
-        "tap": 1616,
-        "direction": -1
-      },
-      {
-        "from": "kei_research_space",
-        "to": "kei_sky_field",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1655,
-        "toY": 94.0,
-        "tap": 1616,
-        "direction": 1
-      },
-      {
-        "from": "kei_research_space",
-        "to": "kei_pulse_tower",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1655,
-        "toY": 151.0,
-        "tap": 1616,
-        "direction": 1
-      },
-      {
-        "from": "kei_research_space",
-        "to": "kei_plant_projector",
-        "fromX": 1305,
-        "fromY": 38,
-        "toX": 1655,
-        "toY": 208.0,
-        "tap": 1616,
-        "direction": 1
-      },
-      {
-        "from": "kei_research_space",
         "to": "kei_ore_reconstructor",
-        "fromX": 1305,
+        "fromX": 1157,
         "fromY": 38,
-        "toX": 1655,
+        "toX": 1507,
         "toY": 265.0,
-        "tap": 1616,
+        "tap": 1468,
         "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_protocol_slot_unlock@4",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1791,
+        "toX": 1643,
         "toY": 94.0,
-        "tap": 1752,
+        "tap": 1604,
         "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_mini_alice_page_unlock@4",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1791,
+        "toX": 1643,
         "toY": 151.0,
-        "tap": 1752,
+        "tap": 1604,
         "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_analysis_armor_upgrade@4",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1791,
+        "toX": 1643,
         "toY": 208.0,
-        "tap": 1752,
+        "tap": 1604,
         "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "researchlab3",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1861,
+        "toX": 1713,
         "toY": 94.0,
-        "tap": 1900,
+        "tap": 1752,
         "direction": -1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_research_data_decode",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1861,
+        "toX": 1713,
         "toY": 151.0,
-        "tap": 1900,
+        "tap": 1752,
         "direction": -1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_disc_press",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1861,
+        "toX": 1713,
         "toY": 208.0,
-        "tap": 1900,
+        "tap": 1752,
         "direction": -1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_generator_nuclear",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1861,
+        "toX": 1713,
         "toY": 265.0,
-        "tap": 1900,
+        "tap": 1752,
         "direction": -1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_star_gate",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1939,
+        "toX": 1791,
         "toY": 122.5,
-        "tap": 1900,
+        "tap": 1752,
         "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_star_forge",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1939,
+        "toX": 1791,
         "toY": 179.5,
-        "tap": 1900,
+        "tap": 1752,
         "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_em_turret",
-        "fromX": 1714,
+        "fromX": 1566,
         "fromY": 38,
-        "toX": 1939,
+        "toX": 1791,
         "toY": 236.5,
-        "tap": 1900,
+        "tap": 1752,
         "direction": 1
       }
     ],
@@ -4108,20 +4096,19 @@
       108,
       269,
       417,
-      578,
+      661,
       750,
-      839,
-      987,
-      1207,
-      1379,
+      898,
+      1059,
+      1231,
+      1320,
       1468,
-      1616,
-      1752,
-      1900
+      1604,
+      1752
     ],
     "top": 38,
     "start": 34,
-    "width": 1984,
+    "width": 1836,
     "height": 383
   }
 }
