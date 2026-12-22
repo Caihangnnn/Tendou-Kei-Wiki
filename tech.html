@@ -37,11 +37,11 @@
           <div class="charitem-grid" id="stationGrid"></div>
         </section>
 
-        <!-- Full Research Tech Tree -->
+        <!-- Full Research Tech Tree (In-Game Blueprint Layout) -->
         <section class="wiki-card" id="tree">
           <h2 class="section-heading">
             <span>完整科技研究树</span>
-            <span class="section-heading-badge" id="techCount">81 个节点</span>
+            <span class="section-heading-badge" id="techCount">82 个节点</span>
           </h2>
           <div class="catalog-toolbar">
             <div class="search-box">
@@ -56,7 +56,13 @@
               <button type="button" class="category-btn" data-tier="4">T4 天枢演算阵列（1600W）</button>
             </div>
           </div>
-          <div class="info-card-grid" id="techGrid"></div>
+          <div class="rtree-frame">
+            <div class="rtree-viewport" id="rtreeViewport">
+              <div class="rtree-canvas" id="rtreeCanvas"></div>
+            </div>
+            <div class="rtree-panel" id="rtreePanel"></div>
+            <p class="rtree-hint">与游戏内冒险手记「研究」页相同布局：顶部横脊串联四阶实验室，垂直支线展开无人机光束 / 升级、角色强化与工业设施；支持鼠标拖拽或滚轮横向滚动，点击节点查看详情。</p>
+          </div>
         </section>
 
         <!-- Taskbook System -->
@@ -157,81 +163,283 @@
         })
         .join("");
 
-      const grid = document.getElementById("techGrid");
+      const viewport = document.getElementById("rtreeViewport");
+      const canvas = document.getElementById("rtreeCanvas");
+      const panel = document.getElementById("rtreePanel");
       const search = document.getElementById("techSearch");
       const filters = document.getElementById("techFilters");
       const countBadge = document.getElementById("techCount");
+
+      const nodeMap = {};
+      (tech.nodes || []).forEach((n) => { nodeMap[n.id] = n; });
+      const stationMap = {};
+      (tech.stations || []).forEach((st) => { stationMap[st.prefab] = st; });
+      const chart = tech.chart || { nodes: [], edges: [], taps: [], top: 38, start: 34, width: 1984, height: 383 };
+      const chartNodeEls = {};
+      const chartPointById = {};
+      let selectedId = chart.nodes.length ? chart.nodes[0].id : null;
       let activeTier = "all";
 
-      function renderNodes() {
-        const q = search.value.trim().toLowerCase();
-        const nodes = (tech.nodes || []).filter((n) => {
-          if (activeTier !== "all" && String(n.tier) !== activeTier) return false;
-          if (!q) return true;
-          const hay = [
-            n.name,
-            n.id,
-            n.prefab,
-            n.desc,
-            ...(n.prerequisites || []).map((p) => p.name),
-            ...(n.costs || []).map((c) => c.name),
-          ]
-            .join(" ")
-            .toLowerCase();
-          return hay.includes(q);
-        });
+      function buildChart() {
+        canvas.style.width = `${chart.width}px`;
+        canvas.style.height = `${chart.height}px`;
 
-        countBadge.textContent = `显示 ${nodes.length} / ${(tech.nodes || []).length} 个节点`;
-        if (nodes.length === 0) {
-          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">没有找到匹配的科技节点~</div>';
-          return;
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("class", "rtree-links");
+        svg.setAttribute("width", chart.width);
+        svg.setAttribute("height", chart.height);
+        svg.setAttribute("viewBox", `0 0 ${chart.width} ${chart.height}`);
+
+        function addLine(x1, y1, x2, y2, color, width) {
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", x1);
+          line.setAttribute("y1", y1);
+          line.setAttribute("x2", x2);
+          line.setAttribute("y2", y2);
+          line.setAttribute("stroke", color);
+          line.setAttribute("stroke-width", width);
+          line.setAttribute("stroke-linecap", "round");
+          svg.appendChild(line);
         }
 
-        grid.innerHTML = nodes
-          .map((n) => {
-            const prereqText =
-              n.prerequisites && n.prerequisites.length
-                ? n.prerequisites.map((p) => p.name).join(" + ")
-                : "无前置";
-            const costText =
-              n.costs && n.costs.length
-                ? n.costs.map((c) => `${c.name}×${c.amount}`).join("、")
-                : "";
-            const linkHref = n.recipe ? `./items.html?id=${encodeURIComponent(n.recipe)}` : null;
-            const titleEl = linkHref
-              ? `<a class="protocol-title" href="${linkHref}">${KeiWiki.escapeHtml(n.name)}</a>`
-              : `<span class="protocol-title">${KeiWiki.escapeHtml(n.name)}</span>`;
-            return `
-              <div class="protocol-card is-tier${n.tier}">
-                <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(n.icon)}" alt="${KeiWiki.escapeHtml(n.name)}" loading="lazy"></div>
-                <div class="protocol-body">
-                  <div class="protocol-title-row">
-                    ${titleEl}
-                    <span class="mini-pill">T${n.tier}</span>
-                    ${n.bootstrap ? '<span class="mini-pill is-gold">开局解锁</span>' : `<span class="mini-pill">${n.duration}s</span>`}
-                    ${n.scans ? `<span class="mini-pill is-gold">扫描 ${n.scans} 种</span>` : ""}
-                  </div>
-                  <p class="protocol-desc">${KeiWiki.escapeHtml(n.desc || "完成后解锁对应工业建筑、装备或机体能力。")}</p>
-                  <div class="protocol-meta">
-                    <span>前置：${KeiWiki.escapeHtml(prereqText)}</span>
-                    ${costText ? `<span>花费：${KeiWiki.escapeHtml(costText)}</span>` : ""}
-                  </div>
-                </div>
-              </div>`;
-          })
-          .join("");
+        const SPINE = "#426e82";
+        const LINK = "#7095a6";
+        const ARROW = "#4f8ba6";
+
+        if (chart.taps.length) {
+          addLine(chart.start, chart.top, chart.taps[chart.taps.length - 1], chart.top, SPINE, 2.5);
+        }
+
+        chart.edges.forEach((edge) => {
+          if (edge.tap != null) {
+            const x = edge.tap;
+            const d = edge.direction;
+            const y = edge.toY;
+            addLine(x, chart.top, x, y - 8, LINK, 1.6);
+            const path = document.createElementNS(svgNS, "path");
+            path.setAttribute("d", `M ${x} ${y - 8} Q ${x} ${y} ${x + 8 * d} ${y}`);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", LINK);
+            path.setAttribute("stroke-width", 1.6);
+            svg.appendChild(path);
+            addLine(x + 8 * d, y, edge.toX - 22 * d, y, LINK, 1.6);
+          } else {
+            const tip = edge.toX - 24;
+            const mid = (edge.fromX + edge.toX) / 2;
+            addLine(edge.fromX + 22, edge.fromY, mid, edge.fromY, ARROW, 2);
+            if (edge.fromY !== edge.toY) {
+              addLine(mid, edge.fromY, mid, edge.toY, ARROW, 2);
+            }
+            addLine(mid, edge.toY, tip, edge.toY, ARROW, 2);
+            addLine(tip - 5, edge.toY - 3, tip, edge.toY, ARROW, 2);
+            addLine(tip - 5, edge.toY + 3, tip, edge.toY, ARROW, 2);
+          }
+        });
+
+        chart.taps.forEach((tx) => {
+          const img = document.createElementNS(svgNS, "image");
+          img.setAttribute("href", "./assets/hud/tap.png");
+          img.setAttribute("x", tx - 4);
+          img.setAttribute("y", chart.top - 4);
+          img.setAttribute("width", 8);
+          img.setAttribute("height", 8);
+          svg.appendChild(img);
+        });
+
+        canvas.innerHTML = "";
+        canvas.appendChild(svg);
+
+        chart.nodes.forEach((pt) => {
+          chartPointById[pt.id] = pt;
+          const n = nodeMap[pt.id];
+          if (!n) return;
+
+          if (pt.lab) {
+            const cap = document.createElement("span");
+            cap.className = "rtree-tier-caption";
+            cap.style.left = `${pt.x + 32}px`;
+            cap.textContent = `T${pt.tier} · ${n.name}`;
+            canvas.appendChild(cap);
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `rtree-node${pt.lab ? " is-lab" : ""}`;
+          btn.style.left = `${pt.x}px`;
+          btn.style.top = `${pt.y}px`;
+          btn.dataset.id = pt.id;
+          btn.title = `${n.name}${n.bootstrap ? "（开局解锁）" : `（T${n.tier} · ${n.duration}s）`}`;
+          btn.innerHTML = `
+            <img src="./${KeiWiki.escapeHtml(n.icon)}" alt="${KeiWiki.escapeHtml(n.name)}" loading="lazy">
+            ${pt.rank ? `<span class="rtree-rank">${KeiWiki.escapeHtml(pt.rank)}</span>` : ""}
+          `;
+          btn.addEventListener("click", () => {
+            if (viewport.dataset.dragged === "1") return;
+            selectNode(pt.id, false);
+          });
+          canvas.appendChild(btn);
+          chartNodeEls[pt.id] = btn;
+        });
       }
+
+      function renderPanel(id) {
+        const n = nodeMap[id];
+        if (!n) return;
+        const st = stationMap[n.id];
+        const prereqs = n.prerequisites || [];
+        const prereqHtml = prereqs.length
+          ? prereqs.map((p) =>
+              chartPointById[p.id]
+                ? `<button type="button" class="rtree-prereq-btn" data-jump="${KeiWiki.escapeHtml(p.id)}">${KeiWiki.escapeHtml(p.name)}</button>`
+                : `<span>${KeiWiki.escapeHtml(p.name)}</span>`
+            ).join(" ")
+          : "<span>无前置</span>";
+
+        const costParts = [];
+        if (n.costs && n.costs.length) {
+          costParts.push(`材料：${n.costs.map((c) => `${c.name} ×${c.amount}`).join("、")}`);
+        }
+        if (n.disk_cost && !st) {
+          costParts.push(`或 数据磁盘 ×${n.disk_cost}`);
+        }
+        const costText = costParts.join("　|　");
+        const linkHref = n.recipe ? `./items.html?id=${encodeURIComponent(n.recipe)}` : null;
+
+        panel.innerHTML = `
+          <div class="rtree-panel-icon">
+            <img src="./${KeiWiki.escapeHtml(n.icon)}" alt="${KeiWiki.escapeHtml(n.name)}">
+          </div>
+          <div class="rtree-panel-main">
+            <div class="rtree-panel-title-row">
+              <h3 class="rtree-panel-title">${KeiWiki.escapeHtml(n.name)}</h3>
+              <span class="mini-pill">T${n.tier}</span>
+              ${n.bootstrap ? '<span class="mini-pill is-gold">开局解锁</span>' : `<span class="mini-pill">${n.duration}s</span>`}
+              ${n.scans ? `<span class="mini-pill is-gold">扫描 ${n.scans} 种生物</span>` : ""}
+            </div>
+            <p class="rtree-panel-desc">${KeiWiki.escapeHtml(n.desc || "完成后解锁对应工业建筑、装备或机体能力。")}</p>
+            ${costText ? `<div class="rtree-panel-cost">${KeiWiki.escapeHtml(costText)}</div>` : ""}
+          </div>
+          <div class="rtree-panel-side">
+            ${st ? `<div class="rtree-fact"><span class="rtree-fact-label">运行功率</span><span>${st.power} W</span></div>` : ""}
+            <div class="rtree-fact"><span class="rtree-fact-label">前置科技</span>${prereqHtml}</div>
+            ${linkHref ? `<a class="rtree-item-link" href="${linkHref}">查看物品详情 →</a>` : ""}
+          </div>
+        `;
+
+        panel.querySelectorAll("[data-jump]").forEach((btn) => {
+          btn.addEventListener("click", () => selectNode(btn.dataset.jump, true));
+        });
+      }
+
+      function revealNode(id) {
+        const pt = chartPointById[id];
+        if (!pt) return;
+        const target = Math.max(0, pt.x - viewport.clientWidth / 2);
+        viewport.scrollTo({ left: target, behavior: "smooth" });
+      }
+
+      function selectNode(id, scrollIntoView) {
+        if (!nodeMap[id]) return;
+        if (selectedId && chartNodeEls[selectedId]) {
+          chartNodeEls[selectedId].classList.remove("is-selected");
+        }
+        selectedId = id;
+        if (chartNodeEls[id]) {
+          chartNodeEls[id].classList.add("is-selected");
+        }
+        renderPanel(id);
+        if (scrollIntoView) revealNode(id);
+      }
+
+      function applyFilter() {
+        const q = search.value.trim().toLowerCase();
+        let matched = 0;
+        let firstMatchId = null;
+
+        chart.nodes.forEach((pt) => {
+          const n = nodeMap[pt.id];
+          const el = chartNodeEls[pt.id];
+          if (!n || !el) return;
+
+          const tierOk = activeTier === "all" || String(pt.tier) === activeTier;
+          let searchOk = true;
+          if (q) {
+            const hay = [
+              n.name, n.id, n.prefab, n.desc,
+              ...(n.prerequisites || []).map((p) => p.name),
+              ...(n.costs || []).map((c) => c.name),
+            ].join(" ").toLowerCase();
+            searchOk = hay.includes(q);
+          }
+
+          const hit = tierOk && searchOk;
+          el.classList.toggle("is-dimmed", !hit);
+          el.classList.toggle("is-match", Boolean(q && hit));
+          if (hit) {
+            matched += 1;
+            if (!firstMatchId) firstMatchId = pt.id;
+          }
+        });
+
+        countBadge.textContent = `显示 ${matched} / ${chart.nodes.length} 个节点`;
+        if (q && firstMatchId) {
+          selectNode(firstMatchId, true);
+        }
+      }
+
+      // Drag & wheel horizontal scrolling for desktop feel
+      let isDown = false;
+      let startX = 0;
+      let startScroll = 0;
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        isDown = true;
+        viewport.dataset.dragged = "0";
+        startX = e.clientX;
+        startScroll = viewport.scrollLeft;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!isDown) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) {
+          viewport.dataset.dragged = "1";
+          viewport.classList.add("is-dragging");
+        }
+        viewport.scrollLeft = startScroll - dx;
+      });
+      window.addEventListener("pointerup", () => {
+        if (!isDown) return;
+        isDown = false;
+        viewport.classList.remove("is-dragging");
+        setTimeout(() => { viewport.dataset.dragged = "0"; }, 0);
+      });
+      viewport.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          viewport.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
 
       filters.addEventListener("click", (e) => {
         const btn = e.target.closest(".category-btn");
         if (!btn) return;
         activeTier = btn.dataset.tier;
         filters.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderNodes();
+        applyFilter();
+        if (activeTier !== "all") {
+          const labNode = chart.nodes.find((pt) => pt.lab && String(pt.tier) === activeTier);
+          if (labNode) selectNode(labNode.id, true);
+        } else {
+          viewport.scrollTo({ left: 0, behavior: "smooth" });
+        }
       });
-      search.addEventListener("input", renderNodes);
-      document.getElementById("techSearchBtn").addEventListener("click", renderNodes);
-      renderNodes();
+      search.addEventListener("input", applyFilter);
+      document.getElementById("techSearchBtn").addEventListener("click", applyFilter);
+
+      buildChart();
+      applyFilter();
+      if (selectedId) selectNode(selectedId, false);
     });
   </script>
 </body>

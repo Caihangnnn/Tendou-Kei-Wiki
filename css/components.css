@@ -986,3 +986,324 @@ html[data-theme="night"] .mini-pill.is-gold {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* In-Game Style Research Tech Tree (Blueprint Chart + Details Panel) */
+.rtree-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rtree-viewport {
+  position: relative;
+  width: 100%;
+  height: 383px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 12px;
+  border: 1.5px solid #9bb6c4;
+  background: #e9f2f6 url("../assets/hud/blueprint.png") center / 100% 100% no-repeat;
+  box-shadow: inset 0 2px 10px rgba(42, 74, 92, 0.10);
+  cursor: grab;
+  user-select: none;
+  scrollbar-color: #5e8091 #c4dce6;
+  scrollbar-width: thin;
+}
+
+.rtree-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.rtree-viewport::-webkit-scrollbar {
+  height: 10px;
+}
+
+.rtree-viewport::-webkit-scrollbar-track {
+  background: #c4dce6;
+  border-radius: 0 0 10px 10px;
+}
+
+.rtree-viewport::-webkit-scrollbar-thumb {
+  background: #5e8091;
+  border-radius: 5px;
+  border: 2px solid #c4dce6;
+}
+
+.rtree-canvas {
+  position: relative;
+  height: 383px;
+}
+
+.rtree-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rtree-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  background: transparent url("../assets/hud/idle.png") center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.16s ease, filter 0.16s ease, transform 0.12s ease;
+}
+
+.rtree-node.is-lab {
+  width: 54px;
+  height: 54px;
+}
+
+.rtree-node:hover,
+.rtree-node.is-selected {
+  background-image: url("../assets/hud/idle_focus.png");
+}
+
+.rtree-node.is-selected {
+  z-index: 4;
+  filter: drop-shadow(0 0 6px rgba(45, 166, 232, 0.65));
+}
+
+.rtree-node.is-match {
+  z-index: 3;
+  filter: drop-shadow(0 0 6px rgba(242, 182, 50, 0.85));
+}
+
+.rtree-node.is-dimmed {
+  opacity: 0.22;
+}
+
+.rtree-node img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.rtree-node.is-lab img {
+  width: 43px;
+  height: 43px;
+}
+
+.rtree-rank {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  padding: 0 3px;
+  line-height: 1.15;
+  font-size: 10px;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #243b4a;
+  background: rgba(235, 245, 247, 0.94);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.rtree-tier-caption {
+  position: absolute;
+  top: 6px;
+  transform: translateX(0);
+  font-size: 11px;
+  font-weight: 800;
+  color: #3a5f72;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 1px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.rtree-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1.5fr) minmax(200px, 1fr);
+  gap: 16px;
+  align-items: center;
+  min-height: 126px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1.5px solid #9bb6c4;
+  background: linear-gradient(180deg, rgba(250, 253, 254, 0.92), rgba(233, 243, 247, 0.94)),
+              url("../assets/hud/research_panel.png") center / 100% 100% no-repeat;
+  box-shadow: 0 4px 12px rgba(28, 68, 92, 0.08);
+  color: #1f3947;
+}
+
+html[data-theme="night"] .rtree-panel {
+  border-color: #396279;
+  background: linear-gradient(180deg, rgba(21, 38, 54, 0.95), rgba(16, 30, 44, 0.96));
+  color: #dcebf4;
+}
+
+.rtree-panel-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  background: rgba(226, 239, 245, 0.9);
+  border: 1px solid #b5cdd9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-theme="night"] .rtree-panel-icon {
+  background: rgba(34, 58, 78, 0.9);
+  border-color: #466d84;
+}
+
+.rtree-panel-icon img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.rtree-panel-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.rtree-panel-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rtree-panel-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #183444;
+}
+
+html[data-theme="night"] .rtree-panel-title {
+  color: #eaf5fc;
+}
+
+.rtree-panel-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3f6072;
+}
+
+html[data-theme="night"] .rtree-panel-desc {
+  color: #b4d0e0;
+}
+
+.rtree-panel-cost {
+  font-size: 0.84rem;
+  color: #24485a;
+  font-weight: 600;
+}
+
+html[data-theme="night"] .rtree-panel-cost {
+  color: #d4e8f4;
+}
+
+.rtree-panel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(130, 162, 178, 0.45);
+  font-size: 0.84rem;
+}
+
+.rtree-fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+.rtree-fact-label {
+  color: #5b7c8e;
+  font-weight: 700;
+}
+
+html[data-theme="night"] .rtree-fact-label {
+  color: #8cb2c7;
+}
+
+.rtree-prereq-btn {
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid #9ab9c9;
+  background: rgba(255, 255, 255, 0.8);
+  color: #1e5370;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rtree-prereq-btn:hover {
+  border-color: #2ea7e0;
+  color: #0d6692;
+}
+
+html[data-theme="night"] .rtree-prereq-btn {
+  background: rgba(33, 59, 79, 0.9);
+  border-color: #4b748d;
+  color: #9dd4f0;
+}
+
+.rtree-item-link {
+  align-self: flex-start;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #2f7fa3;
+  color: #fff !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.rtree-item-link:hover {
+  background: #20698c;
+}
+
+.rtree-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ba-muted);
+}
+
+@media (max-width: 860px) {
+  .rtree-panel {
+    grid-template-columns: 60px 1fr;
+    padding: 12px 14px;
+  }
+
+  .rtree-panel-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .rtree-panel-icon img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .rtree-panel-side {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    padding-top: 8px;
+    border-left: none;
+    border-top: 1px solid rgba(130, 162, 178, 0.35);
+  }
+}

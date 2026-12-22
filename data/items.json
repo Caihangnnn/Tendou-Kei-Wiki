@@ -2743,7 +2743,7 @@
   {
     "id": "kei_repair_tool",
     "prefab": "kei_repair_tool",
-    "name": "修复工具",
+    "name": "修复核心",
     "category": "工具与杂项",
     "categories": [
       "可制作",
@@ -2768,8 +2768,8 @@
         "is_experience": false
       },
       {
-        "id": "transistor",
-        "name": "电子元件",
+        "id": "glommerfuel",
+        "name": "格罗姆粘液",
         "amount": 1,
         "is_experience": false
       },
@@ -4925,7 +4925,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "发射治愈光束，持续恢复范围内友方单位的生命值。",
+    "desc": "发射治愈光束，每秒为半径 8 内的存活玩家回复 +1 生命与 +1 理智（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_heal.png"
   },
