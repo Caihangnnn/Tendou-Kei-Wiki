@@ -98,7 +98,7 @@
             const prereqStr =
               rnode.prerequisites && rnode.prerequisites.length > 0
                 ? rnode.prerequisites.map((p) => p.name).join("、")
-                : "无";
+                : "";
             const costStr =
               rnode.costs && rnode.costs.length > 0
                 ? rnode.costs.map((c) => `${c.name} ×${c.amount}`).join("、")
@@ -107,10 +107,10 @@
               <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
               <div class="info-box">
                 <strong>所属层级</strong>：T${rnode.tier} 实验室 ·
-                <strong>研究耗时</strong>：${rnode.duration || 0} 秒 ·
-                <strong>所需扫描</strong>：${rnode.scans || 0} 种生物<br>
-                <strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>
-                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${found.experience_cost && rnode.disk_cost ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
+                <strong>研究耗时</strong>：${rnode.duration || 0} 秒
+                ${rnode.scans ? ` · <strong>所需扫描</strong>：${rnode.scans} 种生物` : ""}<br>
+                ${prereqStr ? `<strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
+                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${rnode.disk_cost ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
               </div>`;
           }
 

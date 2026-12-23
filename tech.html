@@ -296,7 +296,7 @@
                 ? `<button type="button" class="rtree-prereq-btn" data-jump="${KeiWiki.escapeHtml(p.id)}">${KeiWiki.escapeHtml(p.name)}</button>`
                 : `<span>${KeiWiki.escapeHtml(p.name)}</span>`
             ).join(" ")
-          : "<span>无前置</span>";
+          : "";
 
         const costParts = [];
         if (n.costs && n.costs.length) {
@@ -342,7 +342,7 @@
           </div>
           <div class="rtree-panel-side">
             ${st ? `<div class="rtree-fact"><span class="rtree-fact-label">运行功率</span><span>${st.power} W</span></div>` : ""}
-            <div class="rtree-fact"><span class="rtree-fact-label">前置科技</span>${prereqHtml}</div>
+            ${prereqs.length ? `<div class="rtree-fact"><span class="rtree-fact-label">前置科技</span>${prereqHtml}</div>` : ""}
             ${links.join("")}
           </div>
         `;

@@ -1729,7 +1729,7 @@
         "is_experience": false
       }
     ],
-    "desc": "植株投影仪。耗电 400 W，投影一组移植植物在冬季照常生长，成熟后自动收获产出（无需人工逐株采摘）。",
+    "desc": "耗电 400 W。投影植株冬季照常生长，成熟后自动收获。",
     "examine": "通上 400 W 电、塞进移植株再按下投影——种田也要讲效率嘛。",
     "icon": "assets/icons/kei_plant_projector.png"
   },

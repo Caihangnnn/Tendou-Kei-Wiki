@@ -67,9 +67,9 @@
           <ul class="ba-list">
             <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
             <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井架在洞穴梦魇裂缝上，每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
-            <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒即可发射 100 伤，10 秒满蓄高达 <strong>500 伤</strong>。</li>
+            <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒造成 100 点伤害，10 秒满蓄造成 500 点伤害。</li>
             <li><strong>陨石炮（400 W）& 天穹力场（600 W）</strong>：陨石炮高空无损拦截半径 8 地皮内陨石（保留岩石掉落）；天穹力场覆盖半径 <strong>5.5 地皮（22 墙格）</strong>，挡雨/月雹/过热/洞穴酸雨与地震落石。</li>
-            <li><strong>拾遗充电站（待机 5 W / 回充 240 W）</strong> 在二级研究页的陨石炮下方独立解锁，无需先研究陨石炮。交 4 份废料、1 颗红宝石和 3 块铥矿，或使用 2 张数据磁盘，研究 120 秒后即可在电力栏用 3 个电子元件和 4 块月亮碎片建造。<br>每站绑定一辆拾遗号，巡逻半径为 5 块地皮。打开充电站可分别设置拾取、工作和种植。拾取时优先把同类物品归箱，放不下就运回本站。工作可选采矿、伐木和清桩。开启种植后，拾遗号优先用自己砍树掉落的树种补种，也可从本站取种。余电降至约 25% 或断电时自动返航。</li>
+            <li><strong><a href="./items.html?id=krr_depot">拾遗充电站</a>（待机 5 W / 回充 240 W）</strong>：每站绑定一辆拾遗号，巡逻半径 5 块地皮。电量降至约 25% 或断电时自动返航。<br><strong>研究</strong>：T2，耗时 120 秒。消耗废料 ×4、红宝石 ×1、铥矿 ×3，或数据磁盘 ×2。<br><strong>建造</strong>：在电力栏消耗电子元件 ×3、月亮碎片 ×4。<br><strong>作业</strong>：拾取、工作和种植可分别设置。拾取时优先把物品放进已有同类物品的箱子，放不下的运回本站。工作可选采矿、伐木和清桩。补种优先使用伐木掉落的树种，也可从本站取种。</li>
             <li><strong>脉冲电塔（600 W）& 全息诱饵（50 W）</strong>：脉冲电塔每 5 秒麻痹半径 6 地皮内野生生物 1 秒；全息舔盐器/肉饵器吸引半径 5 地皮内牛羊或肉食动物。</li>
             <li><strong>星环传送阵（200 W）& 星环凝珠机（800 W）</strong>：通电阵之间同层免费传送；凝珠机每 480 秒产 1 颗星环宝珠（满 20 暂停）。</li>
             <li><strong>矿石重构台（800 W）& 冰风扇 / 空间加热器 / 日光灯（200 W）</strong>：矿脉记录仪记录矿脉后由重构台每 1 天重构 1 块矿石；冰风扇放冰鲷鱼可永久半径 10 降温。</li>
@@ -83,12 +83,12 @@
             <span class="section-heading-badge">缺氧风红绿信号</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            T1 解锁「信号线路」与「传感器」后，可搭建零耗电的智能自动化控制网络（红灯关停 / 绿灯放行），彻底杜绝木料与石油发电机空烧！
+            T1 解锁「信号线路」和「传感器」。信号网络不耗电，红灯停机，绿灯运行。
           </p>
           <ul class="ba-list">
             <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
             <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（按天数周期脉冲输出）。</li>
-            <li><strong>经典省料接法</strong>：<code>智能电池</code> 接 <code>信号线</code> 连到 <code>木料/石油发电机</code>，设下限 20% 绿、上限 95% 红，即可实现全自动按需发电！</li>
+            <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
           </ul>
         </section>
 
@@ -128,22 +128,22 @@
             <span class="section-heading-badge">7 种突变 · 冬季照常生长</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            农作物成熟产种时有概率出现未知基因变异（默认各词条基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，均可在模组配置调整）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station_item">植物分析仪（400 W）</a>即可解析显形；变异种子已内置防自动堆叠保护，不会被棱镜或第三方自动堆叠模组吞并污染。
+            农作物成熟产种时有概率出现未知基因变异（默认各词条基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，均可在模组配置调整）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station_item">植物分析仪（400 W）</a>可识别变异词条。变异种子不会自动堆叠。
           </p>
 
           <div class="milestone-grid" style="margin-bottom:18px;">
             <div class="milestone-card"><span class="milestone-xp">BLOOM</span><span class="milestone-name">盛开</span><p class="milestone-desc">成熟收获后自动回到种子阶段循环生长。</p></div>
             <div class="milestone-card"><span class="milestone-xp">AUTOHARVEST</span><span class="milestone-name">硕果</span><p class="milestone-desc">成熟后自动掉落全部产物；配合「盛开」全自动循环产出。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">LEAFY</span><span class="milestone-name">绿叶</span><p class="milestone-desc">成熟前所有生长阶段耗时直接减半（×0.5）。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">LEAFY</span><span class="milestone-name">绿叶</span><p class="milestone-desc">成熟前各阶段的生长时间减半。</p></div>
             <div class="milestone-card"><span class="milestone-xp">FERTILE</span><span class="milestone-name">富饶</span><p class="milestone-desc">每次生长结算后累计压力值 -1（最低 0），轻松出巨大作物。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">VIGOROUS</span><span class="milestone-name">旺盛</span><p class="milestone-desc">夜间无需日光灯或光照也能照常生长。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">VIGOROUS</span><span class="milestone-name">旺盛</span><p class="milestone-desc">夜间无光也能生长。</p></div>
             <div class="milestone-card"><span class="milestone-xp">SPECIALIZED</span><span class="milestone-name">专化</span><p class="milestone-desc">收获时额外获得 +1 果实（巨大作物不生效）。</p></div>
             <div class="milestone-card"><span class="milestone-xp">WILD</span><span class="milestone-name">野化</span><p class="milestone-desc">生长完全不消耗土地养分，也不做养分转换。</p></div>
           </div>
 
           <h3 class="subsection-heading">植株投影仪（400 W · 兼容棱镜 7.7.2）</h3>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            T3 解锁，每台固定 <strong>400 W</strong>（与投放株数无关），投放一组移植株（原版最多 10 株、棱镜繁殖材料可放 <strong>40 份</strong>）点击「投影」即可在底座周围全息生长、成熟自动入下方 6 格收获仓（支持超堆叠），且<strong>冬季照常生长、不枯萎、不耗肥、零服务器实体卡顿</strong>！
+            T3 解锁，固定耗电 <strong>400 W</strong>。放入最多 10 株原版移植株或 <strong>40 份</strong>棱镜繁殖材料，点击「投影」。植株冬季照常生长，不枯萎、不耗肥。成熟后产物自动进入下方 6 格收获仓，支持超堆叠。
           </p>
           <div class="ba-table-wrap">
             <table class="ba-table">
@@ -171,7 +171,7 @@
             <span class="section-heading-badge">清洁扫把可切换</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            制作工业建筑时可直接切换皮肤，已建成的建筑也可以随时用<strong>清洁扫把</strong>切换外观，<strong>已装入的植株、燃料和进度全部完整保留</strong>！包含「年轮幻圃（植株投影仪）」、「露铃（植物分析仪）」、「流萤琴（天枢演算阵列）」、「星莲（便携发电机）」、「月莲（核能发电机）」、「霜莲（冰风扇）」、「炽竹（石油发电机）」、「烟盖（木料发电机）」、「琥珀果（油井）」、「亮核（数据挖掘机）」等全套自然风格皮肤。
+            制作时可选皮肤，建成后用<strong>清洁扫把</strong>更换，保留植株、燃料和进度。包含「年轮幻圃（植株投影仪）」、「露铃（植物分析仪）」、「流萤琴（天枢演算阵列）」、「星莲（便携发电机）」、「月莲（核能发电机）」、「霜莲（冰风扇）」、「炽竹（石油发电机）」、「烟盖（木料发电机）」、「琥珀果（油井）」、「亮核（数据挖掘机）」等全套自然风格皮肤。
           </p>
         </section>
       </div>
