@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>社区反馈 — 天童 柯伊 Wiki</title>
+  <title>意见反馈 — 天童 柯伊 Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/layout.css">
@@ -17,7 +17,7 @@
       <div class="content-container">
         <header class="content-header">
           <div class="content-header-title">
-            <h1>社区反馈</h1>
+            <h1>意见反馈</h1>
             <div class="gold-accent-bar"></div>
           </div>
           <div class="header-actions">
@@ -25,30 +25,153 @@
           </div>
         </header>
 
+        <!-- How to submit feedback -->
         <section class="wiki-card">
-<h2 class="section-heading">小鲸反馈簿 <span class="section-heading-badge" id="total">加载中</span></h2>
-<p>在反馈群 @小鲸，发送「反馈 kei 错误描述」或「建议 kei 想法」。请注明模组版本和复现步骤，勿附个人信息。这里只展示管理员审核后的摘要。</p>
-<input type="search" id="query" placeholder="搜索编号、内容或状态" aria-label="搜索反馈" style="width:100%;padding:12px;border:1px solid #90aabb;border-radius:8px;color:inherit;background:transparent">
-<div id="entries" aria-live="polite"></div></section>
-</div></main></div>
-<script src="./data/wiki_bundle.js"></script>
-<script src="./js/app.js"></script>
-<script>
-KeiWiki.init("feedback");
-const query=document.querySelector("#query"), entries=document.querySelector("#entries"), total=document.querySelector("#total");
-fetch("./data/kei-feedback.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{
- function render(){
- const list=rows.filter(r=>[r.id,r.kind,r.status,r.summary].join(" ").toLowerCase().includes(query.value.trim().toLowerCase()));
- total.textContent=list.length+" / "+rows.length;
- entries.replaceChildren();
- if(!list.length)entries.textContent=rows.length?"未找到匹配记录":"暂无已公开的反馈";
- for(const r of list){
- const card=document.createElement("article"),title=document.createElement("h3"),body=document.createElement("p");
- title.textContent="#"+r.id+" · "+r.kind+" · "+r.status;
- body.textContent=r.summary;
- card.style.cssText="border-bottom:1px solid #91aabc55;padding:16px 0;overflow-wrap:anywhere";
- card.append(title,body);entries.append(card);
- }}
- query.oninput=render;render();
-}).catch(()=>total.textContent="加载失败，请刷新重试");
-</script></body></html>
+          <h2 class="section-heading">
+            <span>提交方式</span>
+            <span class="section-heading-badge">QQ 小鲸联动 · 审核后同步</span>
+          </h2>
+          <p style="margin-top:0;color:var(--ba-navy-mid);">
+            在天童柯伊模组反馈群 <strong>@小鲸</strong>，再发送以下指令。请注明模组版本和复现步骤，审核后仅公开摘要和进度，不显示昵称或 QQ 号。
+          </p>
+          <div class="info-box is-gold whale-commands">
+            <code>反馈 kei 复现步骤与报错现象</code><code>建议 kei 玩法或平衡性想法</code><code>查询 kei 反馈编号</code>
+          </div>
+        </section>
+
+        <!-- Feedback list -->
+        <section class="wiki-card" id="list">
+          <h2 class="section-heading">
+            <span>反馈清单</span>
+            <span class="section-heading-badge" id="feedbackCount" aria-live="polite">加载中…</span>
+          </h2>
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <input type="search" id="feedbackSearch" aria-label="搜索反馈" placeholder="搜索编号、分类、关键词或处理进度…" autocomplete="off">
+              <button type="button" id="feedbackSearchBtn">搜索</button>
+            </div>
+            <div class="category-filters" id="feedbackCatFilters">
+              <button type="button" class="category-btn is-active" data-cat="all">全部分类</button>
+              <button type="button" class="category-btn" data-cat="bug">Bug</button>
+              <button type="button" class="category-btn" data-cat="suggestion">建议</button>
+              <button type="button" class="category-btn" data-cat="balance">平衡性</button>
+              <button type="button" class="category-btn" data-cat="other">其他</button>
+            </div>
+            <div class="category-filters" id="feedbackStatusFilters">
+              <button type="button" class="category-btn is-active" data-status="all">全部状态</button>
+              <button type="button" class="category-btn" data-status="open">待处理</button>
+              <button type="button" class="category-btn" data-status="doing">处理中</button>
+              <button type="button" class="category-btn" data-status="done">已修复 / 已采纳</button>
+              <button type="button" class="category-btn" data-status="closed">不予采纳</button>
+            </div>
+          </div>
+          <div class="feedback-list" id="feedbackList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      KeiWiki.init("feedback");
+      // 小鲸单独更新 JSON，不能读取旧版打包的 feedback 数据。
+      const source = location.protocol === "file:"
+        ? "https://caihangnnn.github.io/Tendou-Kei-Wiki/data/kei-feedback.json"
+        : "./data/kei-feedback.json";
+      const statusMap = { 已收录: "open", 待处理: "open", 修复中: "doing", 处理中: "doing",
+        已计划: "doing", 已修复: "done", 已采纳: "done", 不予采纳: "closed" };
+      function normalize({id, kind, status, summary}) {
+        const category = kind === "平衡性" || (kind === "建议" && /平衡|削弱|加强|过强|过弱|数值调整/.test(summary))
+          ? "balance" : kind === "建议" ? "suggestion" : ["反馈", "Bug"].includes(kind) ? "bug" : "other";
+        return {id, category, kind, content: summary, status: statusMap[status] || "open", progress: status};
+      }
+      let items = [];
+      const CAT_LABELS = { bug: "Bug", suggestion: "建议", balance: "平衡性", other: "其他" };
+      const STATUS_LABELS = { open: "待处理", doing: "处理中", done: "已修复 / 已采纳", closed: "不予采纳" };
+
+      const listEl = document.getElementById("feedbackList");
+      const countEl = document.getElementById("feedbackCount");
+      const searchEl = document.getElementById("feedbackSearch");
+      const catBar = document.getElementById("feedbackCatFilters");
+      const statusBar = document.getElementById("feedbackStatusFilters");
+      let activeCat = "all";
+      let activeStatus = "all";
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = items.filter((it) => {
+          if (activeCat !== "all" && it.category !== activeCat) return false;
+          if (activeStatus !== "all" && it.status !== activeStatus) return false;
+          if (!q) return true;
+          return ["#" + it.id, it.kind, it.content, it.progress, CAT_LABELS[it.category], STATUS_LABELS[it.status]]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+        });
+
+        countEl.textContent = `显示 ${filtered.length} / ${items.length} 条`;
+        if (filtered.length === 0) {
+          listEl.innerHTML = items.length === 0
+            ? '<div class="empty-state">暂无公开反馈。在反馈群 @小鲸 发送 <code>反馈 kei 问题描述</code>，审核通过后会显示在这里。</div>'
+            : '<div class="empty-state">没有找到匹配的反馈记录~</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((it) => {
+            const cat = it.category || "other";
+            const status = it.status || "open";
+            const catLabel = CAT_LABELS[cat] || "其他";
+            const statusLabel = it.progress === "已收录" ? "待处理" : it.progress || STATUS_LABELS[status];
+            return `
+              <article class="feedback-card is-status-${KeiWiki.escapeHtml(status)}">
+                <div class="feedback-card-head">
+                  <div class="feedback-card-badges">
+                    <span class="mini-pill is-feedback-id">#${KeiWiki.escapeHtml(String(it.id || ""))}</span>
+                    <span class="mini-pill is-cat-${KeiWiki.escapeHtml(cat)}">${KeiWiki.escapeHtml(catLabel)}</span>
+                    <span class="mini-pill is-status-badge is-status-${KeiWiki.escapeHtml(status)}">${KeiWiki.escapeHtml(statusLabel)}</span>
+                  </div>
+                  <span class="feedback-card-meta">小鲸同步 · kei</span>
+                </div>
+                <p class="feedback-card-content">${KeiWiki.escapeHtml(it.content)}</p>
+              </article>`;
+          })
+          .join("");
+      }
+
+      try {
+        const response = await fetch(source, {cache: "no-store", signal: AbortSignal.timeout(15000)});
+        if (!response.ok) throw Error();
+        const rows = await response.json();
+        if (!Array.isArray(rows)) throw Error();
+        items = rows.filter(row => row && Number.isInteger(row.id) && typeof row.summary === "string" && row.summary.trim()).map(normalize);
+      } catch {
+        countEl.textContent = "加载失败";
+        listEl.innerHTML = '<div class="empty-state">暂时无法读取小鲸的反馈清单，请检查网络后刷新页面。<button class="category-btn" type="button">重试</button></div>';
+        listEl.querySelector("button").onclick = () => location.reload();
+        return;
+      }
+      catBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-btn");
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        catBar.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        render();
+      });
+      statusBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".category-btn");
+        if (!btn) return;
+        activeStatus = btn.dataset.status;
+        statusBar.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        render();
+      });
+      searchEl.addEventListener("input", render);
+      document.getElementById("feedbackSearchBtn").addEventListener("click", render);
+      render();
+    });
+  </script>
+</body>
+</html>

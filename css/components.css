@@ -1080,6 +1080,126 @@ a.protocol-card:hover {
   margin: 0;
 }
 
+/* Feedback Page */
+.whale-commands { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.whale-commands code { overflow-wrap: anywhere; }
+html[data-theme="night"] .feedback-card .mini-pill.is-status-done { color: #79e1b0; }
+html[data-theme="night"] .feedback-card .mini-pill.is-status-doing { color: #ffd188; }
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feedback-card {
+  padding: 14px 18px;
+  border-radius: var(--ba-radius-md);
+  background: var(--ba-infobox-bg);
+  border: 1px solid var(--ba-infobox-border);
+  border-left: 4px solid var(--ba-cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedback-card.is-status-doing {
+  border-left-color: var(--ba-tier4);
+}
+
+.feedback-card.is-status-done {
+  border-left-color: var(--ba-success);
+}
+
+.feedback-card.is-status-closed {
+  border-left-color: var(--ba-muted);
+  opacity: 0.78;
+}
+
+.feedback-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-card-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.feedback-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--ba-muted);
+}
+
+.feedback-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ba-navy);
+}
+
+.feedback-card-content {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ba-navy-mid);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.feedback-card-reply {
+  padding: 8px 12px;
+  border-radius: var(--ba-radius-sm);
+  background: var(--ba-pill-bg);
+  border: 1px solid var(--ba-divider);
+  font-size: 0.85rem;
+  color: var(--ba-navy);
+}
+
+.mini-pill.is-cat-bug {
+  background: rgba(228, 92, 108, 0.14);
+  color: #c73c4d;
+  border-color: rgba(228, 92, 108, 0.35);
+}
+
+.mini-pill.is-cat-suggestion {
+  background: rgba(72, 184, 240, 0.16);
+  color: #1f76b8;
+  border-color: rgba(72, 184, 240, 0.35);
+}
+
+.mini-pill.is-cat-balance {
+  background: rgba(240, 158, 56, 0.16);
+  color: #b46d12;
+  border-color: rgba(240, 158, 56, 0.35);
+}
+
+.mini-pill.is-status-done {
+  background: rgba(46, 168, 115, 0.14);
+  color: #218558;
+  border-color: rgba(46, 168, 115, 0.35);
+}
+
+.mini-pill.is-status-doing {
+  background: rgba(240, 158, 56, 0.16);
+  color: #b46d12;
+  border-color: rgba(240, 158, 56, 0.35);
+}
+
+html[data-theme="night"] .mini-pill.is-cat-bug { color: #ff98a4; }
+html[data-theme="night"] .mini-pill.is-cat-suggestion { color: #8cd8ff; }
+html[data-theme="night"] .mini-pill.is-cat-balance { color: #ffd188; }
+html[data-theme="night"] .mini-pill.is-status-done { color: #7ee4b3; }
+html[data-theme="night"] .mini-pill.is-status-doing { color: #ffd188; }
+
 /* In-Game Style Research Tech Tree (Blueprint Chart + Details Panel) */
 .rtree-frame {
   display: flex;
