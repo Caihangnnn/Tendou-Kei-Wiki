@@ -3338,7 +3338,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "为娇小爱丽丝解锁新的一页，增加14格储物空间",
+    "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。",
     "examine": "",
     "icon": "assets/hud/kei_mini_alice_page_unlock.png",
     "experience_cost": "已解锁页数 × 1000"
@@ -3419,7 +3419,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "凯伊的随身多页储物单元，最高可扩充至 6 页（108 格），可直接提供制作材料且支持跨页整理。",
+    "desc": "凯伊的随身空间，每页 14 格，默认最多 6 页（84 格）。支持跨页整理和直接取用制作材料。未满级时食物正常腐败，解锁服务器设置的全部页数后，食物保持当前新鲜度。",
     "examine": "娇小爱丽丝！只要交给它，再多行李都能乖乖收好——真可靠呢。",
     "icon": "assets/icons/kei_mini_alice_open.png"
   },
