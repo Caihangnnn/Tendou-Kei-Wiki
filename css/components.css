@@ -1155,7 +1155,10 @@ html[data-theme="night"] .feedback-card .mini-pill.is-status-doing { color: #ffd
   word-break: break-word;
 }
 
+.feedback-card-reply strong { color: var(--ba-navy); }
+.feedback-card-reply p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
 .feedback-card-reply {
+  border-left: 3px solid var(--ba-cyan);
   padding: 8px 12px;
   border-radius: var(--ba-radius-sm);
   background: var(--ba-pill-bg);

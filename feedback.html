@@ -32,7 +32,7 @@
             <span class="section-heading-badge">QQ 小鲸联动 · 审核后同步</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            在天童柯伊模组反馈群 <strong>@小鲸</strong>，再发送以下指令。请注明模组版本和复现步骤，审核后仅公开摘要和进度，不显示昵称或 QQ 号。
+            在天童柯伊模组反馈群 <strong>@小鲸</strong>，再发送以下指令。请注明模组版本和复现步骤，审核后公开摘要、进度和开发者回复，不显示昵称或 QQ 号。
           </p>
           <div class="info-box is-gold whale-commands">
             <code>反馈 kei 复现步骤与报错现象</code><code>建议 kei 玩法或平衡性想法</code><code>查询 kei 反馈编号</code>
@@ -47,7 +47,7 @@
           </h2>
           <div class="catalog-toolbar">
             <div class="search-box">
-              <input type="search" id="feedbackSearch" aria-label="搜索反馈" placeholder="搜索编号、分类、关键词或处理进度…" autocomplete="off">
+              <input type="search" id="feedbackSearch" aria-label="搜索反馈" placeholder="搜索编号、分类、摘要、进度或开发者回复…" autocomplete="off">
               <button type="button" id="feedbackSearchBtn">搜索</button>
             </div>
             <div class="category-filters" id="feedbackCatFilters">
@@ -82,10 +82,10 @@
         : "./data/kei-feedback.json";
       const statusMap = { 已收录: "open", 待处理: "open", 修复中: "doing", 处理中: "doing",
         已计划: "doing", 已修复: "done", 已采纳: "done", 不予采纳: "closed" };
-      function normalize({id, kind, status, summary}) {
+      function normalize({id, kind, status, summary, reply}) {
         const category = kind === "平衡性" || (kind === "建议" && /平衡|削弱|加强|过强|过弱|数值调整/.test(summary))
           ? "balance" : kind === "建议" ? "suggestion" : ["反馈", "Bug"].includes(kind) ? "bug" : "other";
-        return {id, category, kind, content: summary, status: statusMap[status] || "open", progress: status};
+        return {id, category, kind, reply: typeof reply === "string" ? reply.trim() : "", content: summary, status: statusMap[status] || "open", progress: status};
       }
       let items = [];
       const CAT_LABELS = { bug: "Bug", suggestion: "建议", balance: "平衡性", other: "其他" };
@@ -105,7 +105,7 @@
           if (activeCat !== "all" && it.category !== activeCat) return false;
           if (activeStatus !== "all" && it.status !== activeStatus) return false;
           if (!q) return true;
-          return ["#" + it.id, it.kind, it.content, it.progress, CAT_LABELS[it.category], STATUS_LABELS[it.status]]
+          return ["#" + it.id, it.kind, it.content, it.reply, it.progress, CAT_LABELS[it.category], STATUS_LABELS[it.status]]
             .filter(Boolean)
             .join(" ")
             .toLowerCase()
@@ -137,6 +137,7 @@
                   <span class="feedback-card-meta">小鲸同步 · kei</span>
                 </div>
                 <p class="feedback-card-content">${KeiWiki.escapeHtml(it.content)}</p>
+                ${it.reply ? `<div class="feedback-card-reply"><strong>开发者回复</strong><p>${KeiWiki.escapeHtml(it.reply)}</p></div>` : ""}
               </article>`;
           })
           .join("");
