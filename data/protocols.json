@@ -709,7 +709,7 @@
       "prefab": "kei_life_cd_map_teleport",
       "name": "折叠星图",
       "source": "hermitcrab",
-      "source_name": "寄居蟹隐士制作站（好感度 10 级，仅凯伊）",
+      "source_name": "寄居蟹隐士制作站（好感度 ≥ 10）",
       "stackable": false,
       "description": "打开地图后右键可传送到指定位置，每次消耗 100 点经验。",
       "icon": "assets/icons/kei_life_cd_map_teleport.png"
@@ -719,9 +719,9 @@
       "prefab": "kei_life_cd_durability_restore",
       "name": "不息机杼",
       "source": "hermitcrab",
-      "source_name": "寄居蟹隐士制作站（好感度 6 级，仅凯伊）",
+      "source_name": "寄居蟹隐士制作站（好感度 ≥ 6）",
       "stackable": true,
-      "description": "定期修复物品栏与装备栏中的耐久物品。",
+      "description": "定期修复物品栏与装备栏中的耐久物品（可叠加）。",
       "icon": "assets/icons/kei_life_cd_durability_restore.png"
     },
     {
@@ -729,9 +729,9 @@
       "prefab": "kei_life_cd_growth_acceleration",
       "name": "催芽时轮",
       "source": "watertree_pillar",
-      "source_name": "大树干",
+      "source_name": "调查光束扫描：白天的大树干",
       "stackable": true,
-      "description": "使附近实体的成长计时加速；每叠加一张，成长速度额外提高 2 倍。",
+      "description": "使附近实体的成长计时加速；每叠加一张，成长速度额外提高 2 倍（可叠加）。",
       "icon": "assets/icons/kei_life_cd_growth_acceleration.png"
     },
     {
@@ -739,9 +739,9 @@
       "prefab": "kei_life_cd_trade_boost",
       "name": "伶牙俐齿",
       "source": "wanderingtrader",
-      "source_name": "怪皮弗娄牛",
+      "source_name": "流浪商人（购完当期 CD 后兑换）",
       "stackable": false,
-      "description": "与猪王/蚁狮交易时提升金子/石头价值；与鱼人王/寄居蟹奶奶/大霜鲨交易时鱼视为大鱼。",
+      "description": "与猪王 / 蚁狮交易时提升金子 / 石头价值；与鱼人王 / 寄居蟹隐士 / 大霜鲨交易时鱼视为大鱼。",
       "icon": "assets/icons/kei_life_cd_trade_boost.png"
     },
     {
@@ -749,9 +749,9 @@
       "prefab": "kei_life_cd_fish_call",
       "name": "潮汐渔歌",
       "source": "sharkboi",
-      "source_name": "大霜鲨",
+      "source_name": "调查光束扫描：大霜鲨",
       "stackable": false,
-      "description": "装入后解锁同名配方，可在附近水域召唤鱼群。协议还能强化池钓与海钓。",
+      "description": "装入后解锁同名配方，消耗 100 点经验可在附近水域召唤鱼群，并强化池钓与海钓。",
       "icon": "assets/icons/kei_life_cd_fish_call.png"
     },
     {
@@ -759,9 +759,9 @@
       "prefab": "kei_life_cd_fullmoon_recipe",
       "name": "满月盈辉",
       "source": "moonbase_fullmoon",
-      "source_name": "moonbase_fullmoon",
+      "source_name": "调查光束扫描：满月时的月台",
       "stackable": false,
-      "description": "装入后解锁同名配方，可将当夜的月相调整为满月。",
+      "description": "装入后解锁同名配方，消耗 100 点经验可将当夜的月相调整为满月。",
       "icon": "assets/icons/kei_life_cd_fullmoon_recipe.png"
     },
     {
@@ -769,9 +769,9 @@
       "prefab": "kei_life_cd_newmoon_recipe",
       "name": "新月晦影",
       "source": "shadow_triad_newmoon",
-      "source_name": "shadow_triad_newmoon",
+      "source_name": "调查光束扫描：新月时的暗影雕塑底座",
       "stackable": false,
-      "description": "装入后解锁同名配方，可将当夜的月相调整为新月。",
+      "description": "装入后解锁同名配方，消耗 100 点经验可将当夜的月相调整为新月。",
       "icon": "assets/icons/kei_life_cd_newmoon_recipe.png"
     },
     {
@@ -779,9 +779,9 @@
       "prefab": "kei_life_cd_water_walk",
       "name": "踏浪凌波",
       "source": "crabking",
-      "source_name": "帝王蟹",
+      "source_name": "调查光束扫描：帝王蟹",
       "stackable": false,
-      "description": "允许 Kei 在海面上行走。",
+      "description": "允许柯伊在海面上行走。",
       "icon": "assets/icons/kei_life_cd_water_walk.png"
     },
     {
@@ -789,9 +789,9 @@
       "prefab": "kei_life_cd_ripen",
       "name": "沃野巨实",
       "source": "monkeyqueen",
-      "source_name": "月亮码头女王",
+      "source_name": "调查光束扫描：月亮码头女王",
       "stackable": false,
-      "description": "装入后解锁同名配方，可推进周围生物的生长阶段，并使农作物巨大化。",
+      "description": "装入后解锁同名配方，消耗 100 点经验可推进周围生物的生长阶段，并使农作物巨大化。",
       "icon": "assets/icons/kei_life_cd_ripen.png"
     },
     {
@@ -799,9 +799,9 @@
       "prefab": "kei_life_cd_weather",
       "name": "晴雨调律",
       "source": "oasislake",
-      "source_name": "湖泊",
+      "source_name": "调查光束扫描：雨雪时的绿洲湖泊",
       "stackable": false,
-      "description": "装入后解锁同名配方，可在晴天与雨雪天气之间切换。",
+      "description": "装入后解锁同名配方，消耗 100 点经验可在晴天与雨雪天气之间切换。",
       "icon": "assets/icons/kei_life_cd_weather.png"
     }
   ],

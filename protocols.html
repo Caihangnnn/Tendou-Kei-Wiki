@@ -139,7 +139,7 @@
             const badgeText = tier === "biome" ? "群系" : tier === "basic" ? "初级巨兽" : "高级/特殊";
             const isBoss = tier !== "biome";
             return `
-              <div class="protocol-card ${isBoss ? "is-boss" : ""}">
+              <a class="protocol-card ${isBoss ? "is-boss" : ""}" href="./items.html?id=${encodeURIComponent(p.prefab || p.id)}">
                 <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(p.icon)}" alt="${KeiWiki.escapeHtml(p.name)}" loading="lazy"></div>
                 <div class="protocol-body">
                   <div class="protocol-title-row">
@@ -152,7 +152,7 @@
                     <span>ID：${KeiWiki.escapeHtml(p.id)}</span>
                   </div>
                 </div>
-              </div>`;
+              </a>`;
           })
           .join("");
       }
@@ -173,7 +173,7 @@
       document.getElementById("lifeGrid").innerHTML = (data.life || [])
         .map(
           (p) => `
-          <div class="protocol-card is-life">
+          <a class="protocol-card is-life" href="./items.html?id=${encodeURIComponent(p.prefab || p.id)}">
             <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(p.icon)}" alt="${KeiWiki.escapeHtml(p.name)}" loading="lazy"></div>
             <div class="protocol-body">
               <div class="protocol-title-row">
@@ -185,7 +185,7 @@
                 <span>来源：${KeiWiki.escapeHtml(p.source_name || p.source)}</span>
               </div>
             </div>
-          </div>`
+          </a>`
         )
         .join("");
 
@@ -194,7 +194,7 @@
       document.getElementById("basicGrid").innerHTML = (data.basic || [])
         .map(
           (p) => `
-          <div class="protocol-card is-basic">
+          <a class="protocol-card is-basic" href="./items.html?id=${encodeURIComponent(p.prefab || p.id)}">
             <div class="protocol-icon"><img src="./${KeiWiki.escapeHtml(p.icon)}" alt="${KeiWiki.escapeHtml(p.name)}" loading="lazy"></div>
             <div class="protocol-body">
               <div class="protocol-title-row">
@@ -204,7 +204,7 @@
               <p class="protocol-desc">${KeiWiki.escapeHtml(p.description)}</p>
               <div class="protocol-meta"><span>字段：${KeiWiki.escapeHtml(p.attribute)}</span></div>
             </div>
-          </div>`
+          </a>`
         )
         .join("");
     });

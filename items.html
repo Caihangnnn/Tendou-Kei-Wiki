@@ -146,6 +146,7 @@
           `;
 
           const RELATED_GROUPS = [
+            { label: "万象协议", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
             { label: "发电机", test: (x) => /发电机|仓鼠轮/.test(x.name || "") && !/便携发电机/.test(x.name || "") },
             { label: "实验室", test: (x) => /^(kei_research_center|kei_research_center2|kei_research_space|kei_material_research_centre)/.test(x.prefab || "") },
             { label: "电池与充放电", test: (x) => /电池|放电器/.test(x.name || "") },
