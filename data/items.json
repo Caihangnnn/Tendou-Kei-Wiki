@@ -1916,6 +1916,44 @@
     "icon": "assets/icons/kei_meteor_cannon.png"
   },
   {
+    "id": "krr_depot",
+    "prefab": "krr_depot",
+    "name": "拾遗充电站",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "krr_depot",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "接通电网，安排拾遗号在半径 5 块地皮内归箱、采矿、伐木、清桩和种树。充电站待机 5 W，回充 240 W。",
+    "examine": "它把找不到箱子的东西带到了这里。",
+    "icon": "assets/icons/krr_depot.png"
+  },
+  {
     "id": "kei_ore_reconstructor",
     "prefab": "kei_ore_reconstructor",
     "name": "矿石重构台",
@@ -2849,13 +2887,13 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "随身制作",
+    "tech": "寄居蟹隐士制作站（好感度 6 级）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
     "research_duration": null,
     "filters": [
-      "CHARACTER"
+      "CRAFTING_STATION"
     ],
     "ingredients": [
       {
@@ -2877,7 +2915,7 @@
         "is_experience": false
       }
     ],
-    "desc": "寄居蟹好感度达到6后解锁，制作修补协议。",
+    "desc": "好感度达到 6 级后，仅凯伊靠近寄居蟹隐士时可见并制作。定期修复物品栏与装备栏中的耐久物品。",
     "examine": "定期修复物品栏与装备栏中的耐久物品。",
     "icon": "assets/icons/kei_life_cd_durability_restore.png"
   },
@@ -2893,13 +2931,13 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "随身制作",
+    "tech": "寄居蟹隐士制作站（好感度 10 级）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
     "research_duration": null,
     "filters": [
-      "CHARACTER"
+      "CRAFTING_STATION"
     ],
     "ingredients": [
       {
@@ -2915,7 +2953,7 @@
         "is_experience": false
       }
     ],
-    "desc": "寄居蟹好感度达到10后解锁。打开地图后右键传送到指定位置，每次消耗 100 点经验。",
+    "desc": "好感度达到 10 级后，仅凯伊靠近寄居蟹隐士时可见并制作。打开地图后右键可传送到指定位置，每次消耗 100 点经验。",
     "examine": "打开地图后右键可传送到指定位置。",
     "icon": "assets/icons/kei_life_cd_map_teleport.png"
   },
