@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>版权与授权 — 天童 柯伊 Wiki</title>
+  <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <style>
+    .rights .section-heading { flex-wrap:wrap; gap:8px; }
+    .rights .wiki-card { overflow-wrap:anywhere; }
+    .rights table { width:100%; }
+    .rights th:first-child,.rights td:first-child { white-space:nowrap; }
+    .rights summary { cursor:pointer; font-weight:700; padding:12px 0; }
+    .rights details { border-top:1px solid var(--ba-divider); }
+    .rights details p { margin:0 0 1em; line-height:1.8; }
+    .rights a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+    .rights .patch-credit { border-left:4px solid var(--ba-cyan); margin:16px 0; padding:8px 16px; line-height:1.8; background:var(--ba-infobox-bg); }
+    .rights .links {display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  </style>
+</head>
+<body class="ba-theme wiki-article rights">
+  <div class="wiki-shell">
+    <aside class="sidebar" id="wiki-sidebar"></aside>
+
+    <main class="main-content">
+      <div class="content-container">
+        <header class="content-header">
+          <div class="content-header-title">
+            <h1>版权与授权</h1>
+            <div class="gold-accent-bar"></div>
+          </div>
+          <div class="header-actions">
+            <a class="icon-btn" href="https://chiyuegongcheng.github.io/DST_BlueArchive_wiki/" title="返回蔚蓝档案 Wiki 首页" data-home-btn></a>
+          </div>
+        </header>
+
+
+        <section class="wiki-card">
+          <h2 class="section-heading">使用许可速查<span class="section-heading-badge">StellarVoyage · v1.0</span></h2>
+          <div class="info-box is-gold"><strong>平衡调整、玩法扩展等独立补丁可直接免费公开发布，无需申请。</strong> 请将补丁与原模组分开发放，注明来源。玩家须另外安装原模组。</div>
+          <p>天童柯伊工业革命版采用《StellarVoyage 模组源码许可协议》。你可以查看源码、研究实现方式并自行编写代码。以下速查以本页许可全文为准。</p>
+          <div class="ba-table-wrap"><table class="ba-table">
+            <thead><tr><th>使用方式</th><th>许可条件</th></tr></thead>
+            <tbody>
+              <tr><td>学习与私人修改</td><td>允许非商业本地修改。可与固定联机伙伴私下分享必要改动，请保留署名和许可声明。</td></tr>
+              <tr><td>公开独立补丁</td><td>可免费发布至创意工坊等平台。允许改数值、加玩法、改进体验或适配其他模组，具体条件见第三条。</td></tr>
+              <tr><td>搬运或公开二改</td><td>上传原包、公开发布修改版、直接移植原功能代码或商业使用受许可源码，须另行取得许可。</td></tr>
+              <tr><td>美术与音频</td><td>源码许可不包含立绘、动画、贴图、音乐或语音的再利用权。请核对素材权利人的授权。</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="wiki-card">
+          <h2 class="section-heading">独立补丁怎么发布</h2>
+          <p>你可以给柯伊调整技能冷却、重做配方、增加建筑和科技路线，也可以改进界面或解决模组冲突。补丁可以用自己的代码在运行时覆写原有逻辑，并附带自己有权分发的新素材。请让玩家另行安装原模组，不要把原脚本、贴图或动画打包上传。</p>
+          <h3>发布说明示例</h3>
+          <blockquote class="patch-credit" id="credit">本补丁为天童柯伊工业革命版的非官方独立补丁，主要改动为「补丁用途及改动内容」。原模组由 StellarVoyage 制作，请另行安装。本补丁免费提供，不包含原模组的代码实现或素材。原作地址 https://github.com/Caihangnnn/DST-Mod-Tendou-Kei-Industrial-Revolution</blockquote>
+          <div class="links"><button class="category-btn" type="button" id="copy">复制发布说明</button><span id="notice" aria-live="polite">发布前请替换补丁用途及改动内容。</span></div>
+        </section>
+        <section class="wiki-card">
+          <h2 class="section-heading">许可全文</h2>
+          <p class="links"><a href="./StellarVoyage-Mod-Source-License-v1.0.txt" download>下载通用许可全文（TXT）</a><a href="https://github.com/Caihangnnn/DST-Mod-Tendou-Kei-Industrial-Revolution">原模组项目仓库</a></p>
+<details id="article-1"><summary>一、适用范围</summary>
+<p>本协议适用于 StellarVoyage 明确附带本协议发布的模组版本。许可人是对相应源码享有授权权利的 StellarVoyage 或其他明确采用本协议的权利人。“本模组”指该发布包中的模组，“受许可源码”指许可人有权许可的原创程序代码，包括运行脚本、工具脚本和以源码提供的着色器程序。单独标明其他许可的文件、第三方代码和非代码素材除外。</p>
+<p>本协议为源码可见的非独占许可。源码可读不代表可以自由再发布。未明确授予的权利由各自权利人保留。本协议不追溯改变其他版本已授予的许可。</p>
+</details>
+<details id="article-2"><summary>二、游玩、学习与私人修改</summary>
+<p>你可以合法取得、安装、备份和运行本模组，非商业地用于个人游玩、联机和服务器托管。你可以阅读、调试、研究受许可源码，参考其中的思想、方法和接口自行编写程序。</p>
+<p>你可以为非商业目的在本地修改受许可源码，并与固定的私人联机伙伴分享必要的改动。请使用私下传送、仅好友或非公开方式，保留作者和许可声明，不得向不特定人群开放下载或允许接收者继续转发。需要原模组时，请各自从作者发布渠道取得。</p>
+</details>
+<details id="article-3" open><summary>三、独立补丁与玩法扩展</summary>
+<p>你无需事先联系许可人、申请授权或等待审批，即可自行制作、测试、维护、更新和免费公开发布独立补丁，包括发布至 Steam 创意工坊、代码托管平台和模组社区。补丁无需设为仅好友或非公开。</p>
+<p>独立补丁应同时满足以下条件：</p>
+<p>1. 补丁可以调整数值、平衡性、难度、技能和配方，增加物品、建筑、机制或玩法，改进界面和操作，修复问题或适配其他模组。以上仅为示例，无需以解决兼容问题为目的。补丁须依赖原模组、单独分发，不能替代原模组。</p>
+<p>2. 允许引用必要的接口名、标识符、配置键、参数签名和注册信息，也允许通过自行编写的代码在运行时挂接、覆写或扩展原有逻辑，并使用自制或已获相应许可的新素材。不得随补丁分发原模组、修改后的原文件、原有功能实现或素材。使用者须另行取得原模组。</p>
+<p>3. 发布说明中注明原模组的名称、原作者和原始发布地址，说明补丁用途和非官方身份，不得冒充原作或宣称获得官方背书。</p>
+<p>4. 补丁须可免费取得，不得以出售、付费解锁、付费订阅或其他商业方式利用受许可源码。补丁作者可自行决定其独立原创部分的许可，但无权代为许可本模组内容。</p>
+<p>独立补丁可以改变原有玩法。将原模组改完后重新打包发布，或把原有功能实现移植到其他作品，仍按第四条处理。完全独立编写且依法无需本许可的作品不受本协议额外限制。</p>
+</details>
+<details id="article-4"><summary>四、须另行取得许可的使用</summary>
+<p>除本协议明确允许或法律另有规定外，下列行为须事先取得相应权利人的书面许可：</p>
+<p>1. 转载、镜像、重新上传或公开分发本模组及其修改版，包括将其打包进整合包或其他作品。仅提供原始发布链接或不含模组文件的订阅合集不在此限。</p>
+<p>2. 将受许可源码中的实现直接复制、翻译、改写或移植后用于其他模组或项目，向公众提供含该实现的补丁，或删除原有权利声明后发布。</p>
+<p>3. 销售、出租、付费分发受许可源码或其修改版，或将其用于收费专属功能及其他商业用途。</p>
+</details>
+<details id="article-5"><summary>五、素材与第三方内容</summary>
+<p>本协议不授予提取后另用、改编、再发布或商业使用图像、动画、模型、音乐、语音、字体、标识及其他非代码素材的权利。正常安装、游玩和加载展示按原有合法授权进行。第三方作品受各自权利和许可约束。使用平台服务时还须遵守相应平台规则。本协议不取代平台协议，也不授予许可人无权授予的权利。</p>
+</details>
+<details id="article-6"><summary>六、反馈与贡献</summary>
+<p>欢迎报告错误、提出建议和向本项目提交原创修复。提交者保留自己贡献的著作权。除双方另有约定外，明确提交供本项目合并的代码，表示提交者有权允许项目维护者按本协议在本项目内使用、修改并发布该贡献。请勿提交无权授权的内容。</p>
+</details>
+<details id="article-7"><summary>七、责任与终止</summary>
+<p>在适用法律允许的范围内，受许可源码按现状提供，不保证没有错误或兼容所有环境。使用前请备份存档。违反本协议时，违反者依据本协议取得的许可终止，应停止未经许可的使用并撤下违规分发的内容。本协议不排除法律规定不得排除的责任，也不限制使用者依法无需许可即可行使的权利。</p>
+<p>如需额外授权，请通过对应模组的原始发布页或项目仓库联系许可人，说明拟使用的内容、用途、发布渠道及是否收费。未获答复不视为已取得额外许可。符合第三条的独立补丁不需要履行此流程。</p>
+</details>
+        </section>
+        <section class="wiki-card">
+          <h2 class="section-heading">原作与第三方权利</h2>
+          <p>本模组为非官方同人作品。《饥荒：联机版》相关权利归 Klei Entertainment 及相应权利人。《蔚蓝档案》的角色原设定及原作内容归各自权利人。约稿按具体约定使用，第三方代码与素材继续适用原许可。</p>
+          <p>如需额外授权或补充署名，请通过原模组发布页或项目仓库联系作者，说明涉及的内容、用途、发布渠道和收费情况。符合第三条的独立补丁无需联系作者。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="./data/wiki_bundle.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      KeiWiki.init("license");
+      document.getElementById("copy").onclick = async () => {
+        const credit = document.getElementById("credit");
+        const notice = document.getElementById("notice");
+        try {
+          await navigator.clipboard.writeText(credit.innerText);
+          notice.textContent = "已复制，请替换补丁用途及改动内容。";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(credit);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          notice.textContent = "已选中说明，请手动复制。";
+        }
+      };
+    });
+  </script>
+</body>
+</html>
