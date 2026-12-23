@@ -252,6 +252,9 @@
       ],
     },
     {
+      page: "feedback", href: "./feedback.html", icon: ICONS.info, short: "社区", long: "反馈",
+    },
+    {
       page: "about",
       href: "./about.html",
       icon: ICONS.info,
