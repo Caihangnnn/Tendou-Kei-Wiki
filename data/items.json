@@ -127,7 +127,7 @@
         "is_experience": false
       }
     ],
-    "desc": "架在地下梦魇裂缝上，通电抽油，阻止矿苗再生。",
+    "desc": "油井。必须架设在洞穴梦魇裂缝上，可阻止该裂缝再生绝望石矿苗。耗电 240 W，每累计通电 120 秒产出 1 份原油，断电或红信号暂停并保留进度。",
     "examine": "油井，得带到洞穴里架在梦魇裂缝上才行。",
     "icon": "assets/icons/kei_geyser_oil_cap.png"
   },
@@ -171,7 +171,7 @@
         "is_experience": false
       }
     ],
-    "desc": "通电写入数据磁盘，供研究使用。",
+    "desc": "数据挖掘机。耗电 2000 W，每累计通电 960 秒自动写入 1 张数据磁盘；解锁 T4「高效磁盘写入」并部署或打开该机校准后，永久缩短至 720 秒/张。磁盘在专用输出格内无限堆叠，拔线/缺电/红信号均保留进度。",
     "examine": "数据挖掘机，得先确认电网能扛得住 2000 W 负载哦。",
     "icon": "assets/icons/kei_data_miner.png"
   },
@@ -258,7 +258,7 @@
         "is_experience": false
       }
     ],
-    "desc": "消耗数据磁盘，刻录随机协议礼盒。",
+    "desc": "制碟机。耗电 800 W，装入数据磁盘后每累计通电 120 秒消耗 1 张磁盘并刻录出随机协议礼盒，断电或红信号暂停并保留进度。",
     "examine": "制碟机，摆好接线后再装入数据磁盘就能开工。",
     "icon": "assets/icons/kei_disc_press.png"
   },
@@ -325,7 +325,7 @@
         "is_experience": false
       }
     ],
-    "desc": "接入电网，逐节充满一组移动电池。",
+    "desc": "移动电源充电机。耗电 480 W，接入电网后逐节将「空的移动电池」充满为「移动电池」（60 秒/节）；断电或红信号暂停并保留当前充电进度。",
     "examine": "便携充电机，赶紧给它接进营地电网吧。",
     "icon": "assets/icons/kei_electrobank_charger_small.png"
   },
@@ -369,7 +369,7 @@
         "is_experience": false
       }
     ],
-    "desc": "一级实验室。研究时消耗 400 W，待机不耗电。",
+    "desc": "一级实验室（T1，开局解锁）。研究时耗电 400 W，待机不耗电；站在已供电实验室周围 8 单位内打开冒险手记「研究」页即可开工，常规耗时 60 秒/项。",
     "examine": "晨露滴定台，找块平整的地方把基础研究架起来吧。",
     "icon": "assets/icons/kei_research_center.png"
   },
@@ -413,7 +413,7 @@
         "is_experience": false
       }
     ],
-    "desc": "二级实验室。研究时消耗 800 W，待机不耗电。",
+    "desc": "二级实验室（T2，需 2 张数据磁盘 + 扫描 20 种生物解锁）。研究时耗电 800 W，待机不耗电；在 8 单位内即可启动 T2 及以下研究，常规耗时 120 秒/项。",
     "examine": "风眼模拟舱，研究时要消耗 800 W，记得留够电哦。",
     "icon": "assets/icons/kei_research_center2.png"
   },
@@ -463,7 +463,7 @@
         "is_experience": false
       }
     ],
-    "desc": "四级实验室。研究时消耗 1600 W，待机不耗电。",
+    "desc": "四级实验室（T4，需 8 张数据磁盘 + 扫描 60 种生物解锁）。研究时耗电 1600 W，待机不耗电；在 8 单位内即可启动 T4 及以下全部研究，常规耗时 240 秒/项。",
     "examine": "天枢演算阵列，1600 W 额定功耗，准备好迎接终极科技了吗？",
     "icon": "assets/icons/kei_material_research_centre.png"
   },
@@ -507,7 +507,7 @@
         "is_experience": false
       }
     ],
-    "desc": "在任意地面建立电线节点，并以直线或直角弯连接电力设备。",
+    "desc": "基础电线，最大承载功率 1,000 W。用于连接发电机、电池与用电设备组成电网，超出容量时电路将过载停摆。",
     "examine": "基础电线。布线一定要横平竖直，我可受不了乱成一团的线路。",
     "icon": "assets/icons/kei_utilities_electric.png"
   },
@@ -545,7 +545,7 @@
         "is_experience": false
       }
     ],
-    "desc": "更高等级的测试电线。",
+    "desc": "进阶导线，最大承载功率 4,000 W。适合中大型营地主干输电，支持与基础电线和高压线混接（整条回路以最低等级线缆容量为准）。",
     "examine": "承载力更强的导线，适合中等负载的主干电网。",
     "icon": "assets/icons/kei_utilities_electric_conduct.png"
   },
@@ -583,7 +583,7 @@
         "is_experience": false
       }
     ],
-    "desc": "高压等级的测试电线。",
+    "desc": "高压输电线，最大承载功率 20,000 W。适合数据挖掘机、多座实验室与炮塔阵列等高负载工业电网。",
     "examine": "工业级高压线，大功率设备区就得用这种才安心。",
     "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png"
   },
@@ -665,7 +665,7 @@
         "is_experience": false
       }
     ],
-    "desc": "三级实验室。研究时消耗 1200 W，待机不耗电。",
+    "desc": "三级实验室（T3，需 4 张数据磁盘 + 扫描 40 种生物解锁）。研究时耗电 1200 W，待机不耗电；在 8 单位内即可启动 T3 及以下研究，常规耗时 180 秒/项。",
     "examine": "星弦谐振仪，需要 1200 W 稳定供电才能开展研究。",
     "icon": "assets/icons/kei_research_space.png"
   },
@@ -747,7 +747,7 @@
         "is_experience": false
       }
     ],
-    "desc": "储存 120000 J，缺电时自动放电。无信号输出。",
+    "desc": "大型蓄电池，储电上限 120,000 J（相当于 5 台智能电池）。电网缺电时自动放电稳压，无信号线输出端口。",
     "examine": "双列电芯大电池，一台能顶五台智能电池。",
     "icon": "assets/icons/kei_largebattery.png"
   },
@@ -835,7 +835,7 @@
         "is_experience": false
       }
     ],
-    "desc": "通电后右键选阵，往返无需宝珠。",
+    "desc": "星环传送阵。耗电 200 W，右键可选择世界上其他已通电的星环传送阵进行双向跃迁，阵间传送不消耗星环宝珠。",
     "examine": "星环传送阵，架起双翼再接上电就能开启跃迁了。",
     "icon": "assets/icons/kei_star_gate.png"
   },
@@ -879,7 +879,7 @@
         "is_experience": false
       }
     ],
-    "desc": "将电能凝为可随身使用的星环宝珠。",
+    "desc": "星环凝珠机。耗电 800 W，每累计通电 480 秒凝结 1 颗可随身使用的星环宝珠，输出格满后自动暂停；宝珠右键打开地图可传送回任意通电的星环传送阵。",
     "examine": "星环凝珠机，通上电就能慢慢凝出随身传送用的宝珠。",
     "icon": "assets/icons/kei_star_forge.png"
   },
@@ -923,7 +923,7 @@
         "is_experience": false
       }
     ],
-    "desc": "展开高空屏障。地表挡雨、月雹和酷热，洞穴挡酸雨和落石。",
+    "desc": "天穹力场。耗电 600 W，展开半径 5.5 块地皮的高空屏障；地表阻挡雨水、月雹并防止过热，洞穴阻挡酸雨与落石（无暗影伞滤镜与嗡鸣音效）。",
     "examine": "天穹力场，安在地皮中央就能护住一整片蓝圈区域。",
     "icon": "assets/icons/kei_sky_field.png"
   },
@@ -1055,7 +1055,7 @@
         "is_experience": false
       }
     ],
-    "desc": "在海面发电，满月夜最高可达 600 W。",
+    "desc": "潮汐发电机（仅可建于海面）。按时段与月相发电：白天 100～200 W、黄昏 300～400 W、夜晚 500～600 W，月相越圆输出越高（满月夜最高 600 W）。",
     "examine": "潮汐发电机，架在空旷海面上再把电线牵回岸边就行。",
     "icon": "assets/icons/kei_turbine_reef.png"
   },
@@ -1099,7 +1099,7 @@
         "is_experience": false
       }
     ],
-    "desc": "每份石油可连续发电 120 秒，固定输出 800 W。",
+    "desc": "石油发电机。接入电网后固定输出 800 W；将油井产出的原油装入燃料格即可发电，每份原油持续工作 480 秒，缺油或红信号暂停。",
     "examine": "石油发电机，铺好底座就能架起来。",
     "icon": "assets/icons/kei_generator_petrol.png"
   },
@@ -1143,7 +1143,7 @@
         "is_experience": false
       }
     ],
-    "desc": "装入一枚启迪碎片即可持续发电，额定功率 2000 W。",
+    "desc": "核能发电机。装入 1 枚启迪碎片即可持续向电网稳定输出 2,000 W（取出碎片停止发电），是后期工业集群的主力电源。",
     "examine": "核能发电机，营地工业化的终极动力核心。",
     "icon": "assets/icons/kei_generator_nuclear.png"
   },
@@ -1503,7 +1503,7 @@
         "is_experience": false
       }
     ],
-    "desc": "按墙格放置，通电后照亮周围。耗电 50 W。",
+    "desc": "按墙格放置的工业照明灯。耗电 50 W，通电后发出半径 5.5 的柔和照明（支持接信号线控制开关）。",
     "examine": "找个顺眼的位置摆好再接线——布置据点也要讲究一点美感嘛。",
     "icon": "assets/icons/kei_floorlamp_bristle_blossom.png"
   },
@@ -1547,7 +1547,7 @@
         "is_experience": false
       }
     ],
-    "desc": "功率200，通电后提供微光并加热周围区域。",
+    "desc": "空间加热器。耗电 200 W，通电后提供微光并持续向周围释放热量（目标最高 115°），用于冬季防冻与基地保温。",
     "examine": "便携空间加热器，天冷前赶紧找个通电的地方安好吧。",
     "icon": "assets/icons/kei_space_heater.png"
   },
@@ -1635,7 +1635,7 @@
         "is_experience": false
       }
     ],
-    "desc": "仅限地皮中心，耗电 200 W，可让作物夜间生长。",
+    "desc": "日光灯（仅限地皮中心放置）。耗电 200 W，发出半径 12 的模拟日光照明，可让周围农作物在夜间正常生长。",
     "examine": "得放在地皮正中央，给灯臂留出展开的空间。",
     "icon": "assets/icons/kei_sun_lamp.png"
   },
@@ -1685,7 +1685,7 @@
         "is_experience": false
       }
     ],
-    "desc": "功率400，自动连续分析未知的变异种子。",
+    "desc": "植物分析仪。耗电 400 W，放入未知变异种子后每 10 秒自动解析一颗并揭示其携带的作物变异词条，支持连续自动分析；断电保留进度。",
     "examine": "植物基因分析工作站，额定 400 W。把未知变异种子交给我来解析吧。",
     "icon": "assets/icons/kei_genetic_analysis_station.png"
   },
@@ -1729,7 +1729,7 @@
         "is_experience": false
       }
     ],
-    "desc": "运行功率 400 W。投影一组移植株，成熟后自动收获。",
+    "desc": "植株投影仪。耗电 400 W，投影一组移植植物在冬季照常生长，成熟后自动收获产出（无需人工逐株采摘）。",
     "examine": "通上 400 W 电、塞进移植株再按下投影——种田也要讲效率嘛。",
     "icon": "assets/icons/kei_plant_projector.png"
   },
@@ -1773,7 +1773,7 @@
         "is_experience": false
       }
     ],
-    "desc": "50 W。投影盐晶，吸引半径 5 块地皮内的牛羊。",
+    "desc": "全息舔盐器。耗电 50 W，投射全息盐晶持续吸引半径 5 块地皮内的皮弗娄牛与电羊，无需消耗盐块补料。",
     "examine": "接上 50 W 电，牛羊就会被盐晶投影吸引过来。哼，很聪明的设计吧？",
     "icon": "assets/icons/kei_salt_lure.png"
   },
@@ -1817,7 +1817,7 @@
         "is_experience": false
       }
     ],
-    "desc": "50 W。投影鲜肉，吸引半径 5 块地皮内的肉食动物。",
+    "desc": "全息肉饵器。耗电 50 W，投射全息鲜肉持续吸引半径 5 块地皮内的猎犬、蜘蛛等肉食生物，适合配合炮塔或陷阱自动化刷材。",
     "examine": "需要 50 W 供电。千万别放在营地正中间，我可不想替大家善后。",
     "icon": "assets/icons/kei_meat_lure.png"
   },
@@ -1911,7 +1911,7 @@
         "is_experience": false
       }
     ],
-    "desc": "在高空击碎陨石，留下石头、燧石和月岩。",
+    "desc": "陨石炮。耗电 400 W，自动在高空拦截半径 8 块地皮内的落石陨石，避免砸毁建筑并保留可拾取的石头、燧石与月岩碎片。",
     "examine": "只要不断电，营地上空就由它来守着。",
     "icon": "assets/icons/kei_meteor_cannon.png"
   },
@@ -2795,7 +2795,7 @@
         "is_experience": false
       }
     ],
-    "desc": "接受初级巨兽协议，召唤巨兽并记录击杀数据。",
+    "desc": "数据记录器。投入初级巨兽战斗协议 CD 后可召唤对应强化版巨兽，击败后掉落该巨兽的高级战斗协议 CD（5 种无记录器的特殊高级协议仅限紫色礼盒获取）。",
     "examine": "便携式数据记录器，找块宽敞安全的场地再部署吧。",
     "icon": "assets/icons/kei_data_recorder_item.png"
   },

@@ -1224,7 +1224,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "架在地下梦魇裂缝上，阻止该处生成绝望石矿苗。耗电 240 W，每通电 60 秒产出 1 份石油。",
+      "desc": "架在地下梦魇裂缝上，阻止该处生成绝望石矿苗。耗电 240 W，每通电 120 秒产出 1 份石油。",
       "costs": [
         {
           "id": "dreadstone",

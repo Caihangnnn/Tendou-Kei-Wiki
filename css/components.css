@@ -1015,6 +1015,71 @@ a.protocol-card:hover {
   box-shadow: var(--ba-card-shadow-hover);
 }
 
+/* Changelog / Canon Profile Switcher */
+.lore-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lore-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ba-cyan) transparent;
+}
+
+.changelog-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.changelog-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.changelog-list::-webkit-scrollbar-thumb {
+  background: var(--ba-btn-border);
+  border-radius: 3px;
+}
+
+.changelog-list::-webkit-scrollbar-thumb:hover {
+  background: var(--ba-cyan);
+}
+
+.changelog-item {
+  padding: 12px 16px;
+  border-radius: var(--ba-radius-md);
+  background: var(--ba-infobox-bg);
+  border: 1px solid var(--ba-infobox-border);
+}
+
+.changelog-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--ba-navy);
+}
+
+.changelog-item .ba-list {
+  margin: 0;
+}
+
 /* In-Game Style Research Tech Tree (Blueprint Chart + Details Panel) */
 .rtree-frame {
   display: flex;

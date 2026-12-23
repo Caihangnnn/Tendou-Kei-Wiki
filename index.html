@@ -99,31 +99,76 @@
           </div>
         </section>
 
-        <!-- Canon Profile & Lore -->
+        <!-- Changelog & Canon Profile Switcher -->
         <section class="wiki-card" id="lore">
-          <h2 class="section-heading">
-            <span>原作档案与角色设定</span>
-            <span class="section-heading-badge">蔚蓝档案 · CH0335</span>
-          </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
-            由自己定义了自己的柯伊（又译「凯伊」，日文 <code>天童 ケイ</code> / 英文 <code>Kei</code>，曾用名 <code>Key</code>）。从潜藏于爱丽丝体内的 AI 人格「无名众神的钥匙」到钥匙扣休眠（<code>Kei.sav</code>）、AMAS 改造机体（<code>NP0241</code>），再到钢铁大陆的「存在缺陷（DEFECTED）」素体与如今的身体——历经曲折后，她在通关 <strong>Vol.Ex 神名十文字篇</strong> 后正式冠以「天童」之姓。虽隶属千年科学学园<strong>特异现象调查部</strong>，因学园允许兼部，她大部分时间都待在<strong>游戏开发部</strong>照顾爱丽丝，并事实上担任游戏开发部新任制作人（本人坚决否认）。
-          </p>
-          <div class="ba-table-wrap" style="margin-bottom:14px;">
-            <table class="ba-table">
-              <tbody>
-                <tr><th>全名 / 别名</th><td>天童 ケイ（天童凯伊 / 天童柯伊 / Kei / Key）</td><th>所属学园 / 社团</th><td>千年科学学园 · 特异现象调查部（常驻游戏开发部）</td></tr>
-                <tr><th>生日 / 身高</th><td>3月25日（与爱丽丝同日） / 152 cm</td><th>年级 / 年龄</th><td>一年生 / ??岁</td></tr>
-                <tr><th>兴趣爱好</th><td>照顾爱丽丝、时尚装扮、打游戏（本人否认）</td><th>配音（CV）</th><td>日：田中美海 · 中：四白 · 韩：金佳泠</td></tr>
-                <tr><th>画师</th><td>gulim（实装）/ DoReMi（早期形态）</td><th>专属武器</th><td>夜明·新星 / 辉光·新星（电磁炮 RG）</td></tr>
-              </tbody>
-            </table>
+          <div class="lore-header">
+            <h2 class="section-heading" style="margin:0;flex:1;min-width:0;">
+              <span id="loreTitle">更新日志</span>
+              <span class="section-heading-badge" id="loreBadge">工业革命版 · 近期变更</span>
+            </h2>
+            <div class="lore-tabs" role="tablist" aria-label="更新日志与原作档案切换">
+              <button type="button" class="category-btn is-active" role="tab" aria-selected="true" data-lore-tab="changelog">更新日志</button>
+              <button type="button" class="category-btn" role="tab" aria-selected="false" data-lore-tab="profile">原作档案</button>
+            </div>
           </div>
-          <div class="info-box is-gold">
-            <strong>原作代表台词节选</strong>：<br>
-            · <em>EX 技能</em>：「我的名字是，柯伊。我就在此处。我，就是我。」<br>
-            · <em>回忆大厅</em>：「请您放心吧，我是不会消失的……既然老师不会抛下这个世界，那我即使到最后也绝对不会放弃。」<br>
-            · <em>大厅互动</em>：「请不要再说我可爱了！……我是说，除了可爱以外的词，也可以多说一些的……」<br>
-            · <em>咖啡厅</em>：「（毕竟我也是『学生』啊……来趟咖啡厅没什么吧……！）呵呵……光是就这样站着，就觉得很开心……」
+
+          <div class="lore-panel is-active" data-lore-panel="changelog">
+            <div class="changelog-list">
+              <div class="changelog-item">
+                <div class="changelog-meta">
+                  <span class="mini-pill is-gold">2026-12-23</span>
+                  <strong>平衡调整、隐士制作站与 Wiki 完善</strong>
+                </div>
+                <ul class="ba-list">
+                  <li><strong>石油与里程碑</strong>：石油发电机单份原油发电延长至 <strong>480 秒</strong>，油井产油周期调整为 <strong>120 秒/份</strong>；冒险手记循环里程碑礼盒间隔改为 <strong>5 / 10 / 20 / 40</strong>。</li>
+                  <li><strong>皮肤标记</strong>：冒险手记状态页中，除「新生」「十字神名」外，其余皮肤名称末尾新增 <strong>（AI）</strong> 标记。</li>
+                  <li><strong>万象协议与配置精简</strong>：移除 9 项作物变异与分析仪模组配置（固定为默认参数）；5 张施法型万象协议经验消耗统一为 <strong>100 点</strong>；寄居蟹好感度两张协议移至隐士制作站；加入拾遗号与二级拾遗充电站研究。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
+                  <span class="mini-pill">2026-12-22</span>
+                  <strong>配方重构、无人机与体验优化</strong>
+                </div>
+                <ul class="ba-list">
+                  <li><strong>机制优化</strong>：移除独立「无人机」制作栏并将控制器移至冒险家栏；「折叠星图」传送改为每次消耗 <strong>100 点经验</strong>；移除天穹力场的暗影伞屏障嗡鸣音效；取消可食用齿轮并修复饥饿值吸收率原生结算。</li>
+                  <li><strong>配方与科技树</strong>：修复工具更名为「修复核心」（电子元件改为格罗姆粘液）；织影者初级战斗协议 CD 骨头盔甲改为暗影香炉；矿石重构台功率升至 <strong>1600 W</strong>；大规模调整四阶实验室、发电机与无人机光束的研发及制作材料。</li>
+                  <li><strong>资源整理</strong>：统一去掉建筑名称与检查台词中的「套件」后缀；整合工业物品图集。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
+                  <span class="mini-pill">2026-12-21</span>
+                  <strong>工业直部署与无人机光束迭代</strong>
+                </div>
+                <ul class="ba-list">
+                  <li>工业建筑改为直接部署建造，补充电池合成机贴图资源；恢复无人机光束图案与勘测标记，优化捕捞光环旋转效果；协议分类统一为「基础 / 万象 / 战斗」。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="lore-panel" data-lore-panel="profile" hidden>
+            <p style="margin-top:0;color:var(--ba-navy-mid);">
+              由自己定义了自己的柯伊（又译「凯伊」，日文 <code>天童 ケイ</code> / 英文 <code>Kei</code>，曾用名 <code>Key</code>）。从潜藏于爱丽丝体内的 AI 人格「无名众神的钥匙」到钥匙扣休眠（<code>Kei.sav</code>）、AMAS 改造机体（<code>NP0241</code>），再到钢铁大陆的「存在缺陷（DEFECTED）」素体与如今的身体——历经曲折后，她在通关 <strong>Vol.Ex 神名十文字篇</strong> 后正式冠以「天童」之姓。虽隶属千年科学学园<strong>特异现象调查部</strong>，因学园允许兼部，她大部分时间都待在<strong>游戏开发部</strong>照顾爱丽丝，并事实上担任游戏开发部新任制作人（本人坚决否认）。
+            </p>
+            <div class="ba-table-wrap" style="margin-bottom:14px;">
+              <table class="ba-table">
+                <tbody>
+                  <tr><th>全名 / 别名</th><td>天童 ケイ（天童凯伊 / 天童柯伊 / Kei / Key）</td><th>所属学园 / 社团</th><td>千年科学学园 · 特异现象调查部（常驻游戏开发部）</td></tr>
+                  <tr><th>生日 / 身高</th><td>3月25日（与爱丽丝同日） / 152 cm</td><th>年级 / 年龄</th><td>一年生 / ??岁</td></tr>
+                  <tr><th>兴趣爱好</th><td>照顾爱丽丝、时尚装扮、打游戏（本人否认）</td><th>配音（CV）</th><td>日：田中美海 · 中：四白 · 韩：金佳泠</td></tr>
+                  <tr><th>画师</th><td>gulim（实装）/ DoReMi（早期形态）</td><th>专属武器</th><td>夜明·新星 / 辉光·新星（电磁炮 RG）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-box is-gold">
+              <strong>原作代表台词节选</strong>：<br>
+              · <em>EX 技能</em>：「我的名字是，柯伊。我就在此处。我，就是我。」<br>
+              · <em>回忆大厅</em>：「请您放心吧，我是不会消失的……既然老师不会抛下这个世界，那我即使到最后也绝对不会放弃。」<br>
+              · <em>大厅互动</em>：「请不要再说我可爱了！……我是说，除了可爱以外的词，也可以多说一些的……」<br>
+              · <em>咖啡厅</em>：「（毕竟我也是『学生』啊……来趟咖啡厅没什么吧……！）呵呵……光是就这样站着，就觉得很开心……」
+            </div>
           </div>
         </section>
 
@@ -280,6 +325,38 @@
       document.getElementById("carouselPrev").addEventListener("click", () => showSlide(cur - 1));
       document.getElementById("carouselNext").addEventListener("click", () => showSlide(cur + 1));
       dots.forEach((d) => d.addEventListener("click", () => showSlide(Number(d.dataset.slide))));
+
+      // Changelog / Canon Profile Tab Switcher
+      const loreSection = document.getElementById("lore");
+      if (loreSection) {
+        const loreTitle = document.getElementById("loreTitle");
+        const loreBadge = document.getElementById("loreBadge");
+        const loreTabs = loreSection.querySelectorAll("[data-lore-tab]");
+        const lorePanels = loreSection.querySelectorAll("[data-lore-panel]");
+        const LORE_META = {
+          changelog: { title: "更新日志", badge: "工业革命版 · 近期变更" },
+          profile: { title: "原作档案与角色设定", badge: "蔚蓝档案 · CH0335" },
+        };
+        loreTabs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.loreTab;
+            loreTabs.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            lorePanels.forEach((p) => {
+              const show = p.dataset.lorePanel === key;
+              p.hidden = !show;
+              p.classList.toggle("is-active", show);
+            });
+            if (LORE_META[key]) {
+              loreTitle.textContent = LORE_META[key].title;
+              loreBadge.textContent = LORE_META[key].badge;
+            }
+          });
+        });
+      }
 
       // Item Catalog
       const items = await KeiWiki.loadWikiData("items");

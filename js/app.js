@@ -198,7 +198,7 @@
       long: "详情",
       anchors: [
         { href: "#data", label: "面板数据" },
-        { href: "#lore", label: "原作档案" },
+        { href: "#lore", label: "更新日志 / 档案" },
         { href: "#ability", label: "角色被动" },
         { href: "#growth", label: "成长里程碑" },
         { href: "#info", label: "核心机制" },
