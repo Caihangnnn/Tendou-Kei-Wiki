@@ -280,7 +280,7 @@
     const mount = document.getElementById("wiki-sidebar");
     if (!mount) return;
 
-    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "0.0.24";
+    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.0";
     let navHtml = "";
     for (const item of NAV_ITEMS) {
       const isActive = item.page === activePage;
