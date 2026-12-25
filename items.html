@@ -168,6 +168,41 @@
                   <div class="recipe-ing-list" style="margin-top:8px;">${linksHtml}</div>
                 </div>
               </div>`;
+          } else if (found.id === "kei_portable_generator") {
+            recorderHtml = `
+              <h3 class="subsection-heading">核心清单与使用规则</h3>
+              <div class="recorder-boss-box">
+                <div class="recorder-boss-meta">
+                  <span class="mini-pill is-gold">随身补电装置（不接入工业电网）</span>
+                  <span>充能速率：<strong>6 能量 / 秒</strong> · 支持多名柯伊同时触摸充能</span>
+                </div>
+                <div class="ba-table-wrap" style="margin:10px 0 12px;">
+                  <table class="ba-table">
+                    <thead>
+                      <tr><th>核心类别</th><th>可用物品</th><th>充能额度</th><th>取出规则</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>永久核心</strong></td>
+                        <td><strong>启迪碎片</strong>（<code>alterguardianhatshard</code>，保留孢子色）<br><strong>天体宝珠</strong>（<code>lunar_seed</code>）</td>
+                        <td><strong>无限充能</strong>（永不消耗）</td>
+                        <td><code>Ctrl + 右键</code> 随时无损取出；锤拆（4 锤）或解构法杖也会安全掉落返还。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>消耗型核心</strong></td>
+                        <td>红宝石、蓝宝石、紫宝石、橙宝石、绿宝石、黄宝石（6 种普通宝石）</td>
+                        <td>连续充能 <strong>320 秒</strong><br>累计恢复 <strong>1,920 点能量</strong></td>
+                        <td>放入后不可取出；仅在实际充能时消耗，用尽后自动消散，可重新放入新核心。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="ba-list recorder-boss-list">
+                  <li><strong>装入与充能</strong>：部署到地面后，手持任意可用核心左键交给发电机装入；装入后柯伊（非休眠、非骑乘、能量未满时）<strong>左键点击「充能」</strong> 即可持续回电，充满或移动/执行动作时自动松手。</li>
+                  <li><strong>折叠随身携带</strong>：柯伊<strong>右键点击「收回」</strong>即可折叠收入物品栏，<strong>完整保留已装入的核心与剩余电量</strong>，重新部署后继续使用。</li>
+                  <li><strong>照明与皮肤</strong>：装入核心部署后自带随余电强弱变化的彩色微光；支持自然系皮肤「<strong>折瓣星莲环</strong>」（制作时可选或使用清洁扫把切换，保留核心与余电）。</li>
+                </ul>
+              </div>`;
           }
 
           detailSec.innerHTML = `
