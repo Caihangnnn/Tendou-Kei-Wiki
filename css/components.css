@@ -726,6 +726,63 @@ html[data-theme="night"] .mini-pill.is-gold {
   gap: 8px;
 }
 
+.protocol-meta-source {
+  color: var(--ba-cyan-deep);
+  font-weight: 600;
+}
+
+.recorder-boss-box {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: var(--ba-radius-md);
+  background: var(--ba-pill-bg);
+  border: 1px solid var(--ba-divider);
+  border-left: 4px solid var(--ba-gold);
+}
+
+.recorder-boss-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  color: var(--ba-navy-mid);
+}
+
+.recorder-boss-base {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--ba-navy);
+  font-weight: 600;
+}
+
+.recorder-boss-list {
+  margin: 0 0 12px;
+}
+
+.recorder-boss-common {
+  padding: 10px 12px;
+  border-radius: var(--ba-radius-sm);
+  background: var(--ba-card-bg);
+  border: 1px solid var(--ba-divider);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ba-navy-mid);
+}
+
+.recorder-boss-link {
+  text-decoration: none;
+  color: var(--ba-navy);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.recorder-boss-link:hover {
+  border-color: var(--ba-cyan);
+  color: var(--ba-cyan-deep);
+  transform: translateY(-1px);
+}
+
 /* Growth Milestone Timeline */
 .milestone-grid {
   display: grid;
@@ -1158,11 +1215,11 @@ html[data-theme="night"] .feedback-card .mini-pill.is-status-doing { color: #ffd
 .feedback-card-reply strong { color: var(--ba-navy); }
 .feedback-card-reply p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
 .feedback-card-reply {
-  border-left: 3px solid var(--ba-cyan);
   padding: 8px 12px;
   border-radius: var(--ba-radius-sm);
   background: var(--ba-pill-bg);
   border: 1px solid var(--ba-divider);
+  border-left: 3px solid var(--ba-cyan);
   font-size: 0.85rem;
   color: var(--ba-navy);
 }

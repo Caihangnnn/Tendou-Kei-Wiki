@@ -447,7 +447,7 @@
       let startX = 0;
       let startScroll = 0;
       viewport.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0) return;
+        if (e.button !== 0 || e.pointerType === "touch") return;
         cancelWheelSmooth();
         isDown = true;
         viewport.dataset.dragged = "0";

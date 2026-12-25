@@ -269,7 +269,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 3 秒的陷坑。",
+      "description": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 0.5 秒的陷坑。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
     },
@@ -451,7 +451,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "按 R 触发喷火技能，冷却 10 秒。",
+      "description": "按 Z 触发喷火技能，冷却 10 秒。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_mutatedwarg.png"
     },
@@ -529,7 +529,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 3 秒的陷坑，并使目标 3 秒内移速降至 10%。",
+      "description": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_daywalker.png"
     },
@@ -739,7 +739,7 @@
       "prefab": "kei_life_cd_trade_boost",
       "name": "伶牙俐齿",
       "source": "wanderingtrader",
-      "source_name": "流浪商人（购完当期 CD 后兑换）",
+      "source_name": "流浪商人：购完当期 CD 礼盒后耗 100 经验兑换",
       "stackable": false,
       "description": "与猪王 / 蚁狮交易时提升金子 / 石头价值；与鱼人王 / 寄居蟹隐士 / 大霜鲨交易时鱼视为大鱼。",
       "icon": "assets/icons/kei_life_cd_trade_boost.png"
@@ -758,7 +758,7 @@
       "id": "fullmoon_recipe",
       "prefab": "kei_life_cd_fullmoon_recipe",
       "name": "满月盈辉",
-      "source": "moonbase_fullmoon",
+      "source": "满月时的月台",
       "source_name": "调查光束扫描：满月时的月台",
       "stackable": false,
       "description": "装入后解锁同名配方，消耗 100 点经验可将当夜的月相调整为满月。",
@@ -768,8 +768,8 @@
       "id": "newmoon_recipe",
       "prefab": "kei_life_cd_newmoon_recipe",
       "name": "新月晦影",
-      "source": "shadow_triad_newmoon",
-      "source_name": "调查光束扫描：新月时的暗影雕塑底座",
+      "source": "新月时的暗影雕塑底座",
+      "source_name": "调查光束扫描：新月时的暗影雕塑底座（骑士/主教/战车任一）",
       "stackable": false,
       "description": "装入后解锁同名配方，消耗 100 点经验可将当夜的月相调整为新月。",
       "icon": "assets/icons/kei_life_cd_newmoon_recipe.png"

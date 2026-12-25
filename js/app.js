@@ -13,11 +13,27 @@
     fx: "kei_wiki_fx",
   };
 
+  function safeGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
   const state = {
-    theme: localStorage.getItem(STORAGE_KEYS.theme) || "day",
-    volume: Number(localStorage.getItem(STORAGE_KEYS.volume) ?? 45),
-    muted: localStorage.getItem(STORAGE_KEYS.muted) === "1",
-    fx: localStorage.getItem(STORAGE_KEYS.fx) !== "0",
+    theme: safeGet(STORAGE_KEYS.theme) || "day",
+    volume: Number(safeGet(STORAGE_KEYS.volume) ?? 45),
+    muted: safeGet(STORAGE_KEYS.muted) === "1",
+    fx: safeGet(STORAGE_KEYS.fx) !== "0",
     audioCtx: null,
   };
 
@@ -28,7 +44,7 @@
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+    safeSet(STORAGE_KEYS.theme, state.theme);
     document.querySelectorAll("[data-theme-choice]").forEach((el) => {
       el.classList.toggle("is-active", el.getAttribute("data-theme-choice") === state.theme);
     });
@@ -449,15 +465,15 @@
     volSlider.addEventListener("input", () => {
       state.volume = Number(volSlider.value);
       state.muted = state.volume === 0;
-      localStorage.setItem(STORAGE_KEYS.volume, String(state.volume));
-      localStorage.setItem(STORAGE_KEYS.muted, state.muted ? "1" : "0");
+      safeSet(STORAGE_KEYS.volume, String(state.volume));
+      safeSet(STORAGE_KEYS.muted, state.muted ? "1" : "0");
       volReadout.textContent = state.muted ? "静音" : state.volume + "%";
       muteBtn.textContent = state.muted ? "取消静音" : "静音";
     });
 
     muteBtn.addEventListener("click", () => {
       state.muted = !state.muted;
-      localStorage.setItem(STORAGE_KEYS.muted, state.muted ? "1" : "0");
+      safeSet(STORAGE_KEYS.muted, state.muted ? "1" : "0");
       volReadout.textContent = state.muted ? "静音" : state.volume + "%";
       muteBtn.textContent = state.muted ? "取消静音" : "静音";
     });
@@ -471,7 +487,7 @@
 
     toggleFxBtn.addEventListener("click", () => {
       state.fx = !state.fx;
-      localStorage.setItem(STORAGE_KEYS.fx, state.fx ? "1" : "0");
+      safeSet(STORAGE_KEYS.fx, state.fx ? "1" : "0");
       toggleFxBtn.textContent = state.fx ? "已开启" : "已关闭";
     });
   }
@@ -497,7 +513,7 @@
   function researchItems(node, items) {
     if (!node) return [];
     if (node.id === "kei_sensors") {
-      return items.filter((item) => /^kei_sensor_.+_item$/.test(item.id));
+      return items.filter((item) => /^kei_sensor_/.test(item.id));
     }
     const direct = items.filter((item) => item.research_id === node.id);
     if (direct.length) return direct;

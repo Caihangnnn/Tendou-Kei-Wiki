@@ -1,7 +1,7 @@
 [
   {
     "id": "kei_generator_wood_item",
-    "prefab": "kei_generator_wood_item",
+    "prefab": "kei_generator_wood",
     "name": "木料发电机",
     "category": "电力与建筑",
     "categories": [
@@ -45,7 +45,7 @@
   },
   {
     "id": "kei_rabbit_wheel_item",
-    "prefab": "kei_rabbit_wheel_item",
+    "prefab": "kei_rabbit_wheel",
     "name": "仓鼠轮发电机",
     "category": "电力与建筑",
     "categories": [
@@ -89,7 +89,7 @@
   },
   {
     "id": "kei_oil_well_item",
-    "prefab": "kei_oil_well_item",
+    "prefab": "kei_oil_well",
     "name": "油井",
     "category": "电力与建筑",
     "categories": [
@@ -133,7 +133,7 @@
   },
   {
     "id": "kei_data_miner_item",
-    "prefab": "kei_data_miner_item",
+    "prefab": "kei_data_miner",
     "name": "数据挖掘机",
     "category": "电力与建筑",
     "categories": [
@@ -181,7 +181,8 @@
     "name": "电池合成机",
     "category": "电力与建筑",
     "categories": [
-      "电力与建筑"
+      "电力与建筑",
+      "可制作"
     ],
     "craftable": true,
     "is_building": true,
@@ -220,7 +221,7 @@
   },
   {
     "id": "kei_disc_press_item",
-    "prefab": "kei_disc_press_item",
+    "prefab": "kei_disc_press",
     "name": "制碟机",
     "category": "电力与建筑",
     "categories": [
@@ -287,7 +288,7 @@
   },
   {
     "id": "kei_electrobank_charger_small_item",
-    "prefab": "kei_electrobank_charger_small_item",
+    "prefab": "kei_electrobank_charger_small",
     "name": "移动电源充电机",
     "category": "电力与建筑",
     "categories": [
@@ -331,7 +332,7 @@
   },
   {
     "id": "kei_research_center_item",
-    "prefab": "kei_research_center_item",
+    "prefab": "kei_research_center",
     "name": "晨露滴定台",
     "category": "电力与建筑",
     "categories": [
@@ -375,7 +376,7 @@
   },
   {
     "id": "kei_research_center2_item",
-    "prefab": "kei_research_center2_item",
+    "prefab": "kei_research_center2",
     "name": "风眼模拟舱",
     "category": "电力与建筑",
     "categories": [
@@ -419,7 +420,7 @@
   },
   {
     "id": "kei_material_research_centre_item",
-    "prefab": "kei_material_research_centre_item",
+    "prefab": "kei_material_research_centre",
     "name": "天枢演算阵列",
     "category": "电力与建筑",
     "categories": [
@@ -627,7 +628,7 @@
   },
   {
     "id": "kei_research_space_item",
-    "prefab": "kei_research_space_item",
+    "prefab": "kei_research_space",
     "name": "星弦谐振仪",
     "category": "电力与建筑",
     "categories": [
@@ -671,7 +672,7 @@
   },
   {
     "id": "kei_smartbattery_item",
-    "prefab": "kei_smartbattery_item",
+    "prefab": "kei_smartbattery",
     "name": "智能电池",
     "category": "电力与建筑",
     "categories": [
@@ -709,7 +710,7 @@
   },
   {
     "id": "kei_largebattery_item",
-    "prefab": "kei_largebattery_item",
+    "prefab": "kei_largebattery",
     "name": "大电池",
     "category": "电力与建筑",
     "categories": [
@@ -753,7 +754,7 @@
   },
   {
     "id": "kei_solar_panel_item",
-    "prefab": "kei_solar_panel_item",
+    "prefab": "kei_solar_panel",
     "name": "太阳能发电机",
     "category": "电力与建筑",
     "categories": [
@@ -797,7 +798,7 @@
   },
   {
     "id": "kei_star_gate_item",
-    "prefab": "kei_star_gate_item",
+    "prefab": "kei_star_gate",
     "name": "星环传送阵",
     "category": "电力与建筑",
     "categories": [
@@ -841,7 +842,7 @@
   },
   {
     "id": "kei_star_forge_item",
-    "prefab": "kei_star_forge_item",
+    "prefab": "kei_star_forge",
     "name": "星环凝珠机",
     "category": "电力与建筑",
     "categories": [
@@ -885,7 +886,7 @@
   },
   {
     "id": "kei_sky_field_item",
-    "prefab": "kei_sky_field_item",
+    "prefab": "kei_sky_field",
     "name": "天穹力场",
     "category": "电力与建筑",
     "categories": [
@@ -929,7 +930,7 @@
   },
   {
     "id": "kei_pulse_tower_item",
-    "prefab": "kei_pulse_tower_item",
+    "prefab": "kei_pulse_tower",
     "name": "脉冲电塔",
     "category": "电力与建筑",
     "categories": [
@@ -973,7 +974,7 @@
   },
   {
     "id": "kei_wind_turbine_item",
-    "prefab": "kei_wind_turbine_item",
+    "prefab": "kei_wind_turbine",
     "name": "风力发电机",
     "category": "电力与建筑",
     "categories": [
@@ -1017,7 +1018,7 @@
   },
   {
     "id": "kei_turbine_reef_item",
-    "prefab": "kei_turbine_reef_item",
+    "prefab": "kei_turbine_reef",
     "name": "潮汐发电机",
     "category": "电力与建筑",
     "categories": [
@@ -1061,7 +1062,7 @@
   },
   {
     "id": "kei_generator_petrol_item",
-    "prefab": "kei_generator_petrol_item",
+    "prefab": "kei_generator_petrol",
     "name": "石油发电机",
     "category": "电力与建筑",
     "categories": [
@@ -1105,7 +1106,7 @@
   },
   {
     "id": "kei_generator_nuclear_item",
-    "prefab": "kei_generator_nuclear_item",
+    "prefab": "kei_generator_nuclear",
     "name": "核能发电机",
     "category": "电力与建筑",
     "categories": [
@@ -1149,7 +1150,7 @@
   },
   {
     "id": "kei_electrobank_discharger_large_item",
-    "prefab": "kei_electrobank_discharger_large_item",
+    "prefab": "kei_electrobank_discharger_large",
     "name": "大型放电器",
     "category": "电力与建筑",
     "categories": [
@@ -1193,7 +1194,7 @@
   },
   {
     "id": "kei_logic_not_item",
-    "prefab": "kei_logic_not_item",
+    "prefab": "kei_logic_not",
     "name": "非门",
     "category": "电力与建筑",
     "categories": [
@@ -1204,8 +1205,8 @@
     "is_building": true,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_logic_wires_item",
+    "research_tier": 1,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -1231,7 +1232,7 @@
   },
   {
     "id": "kei_logic_filter_item",
-    "prefab": "kei_logic_filter_item",
+    "prefab": "kei_logic_filter",
     "name": "过滤门",
     "category": "电力与建筑",
     "categories": [
@@ -1242,8 +1243,8 @@
     "is_building": true,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_logic_wires_item",
+    "research_tier": 1,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -1269,7 +1270,7 @@
   },
   {
     "id": "kei_logic_buffer_item",
-    "prefab": "kei_logic_buffer_item",
+    "prefab": "kei_logic_buffer",
     "name": "缓冲门",
     "category": "电力与建筑",
     "categories": [
@@ -1280,8 +1281,8 @@
     "is_building": true,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_logic_wires_item",
+    "research_tier": 1,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -1307,7 +1308,7 @@
   },
   {
     "id": "kei_sensor_light_item",
-    "prefab": "kei_sensor_light_item",
+    "prefab": "kei_sensor_light",
     "name": "光敏传感器",
     "category": "电力与建筑",
     "categories": [
@@ -1345,7 +1346,7 @@
   },
   {
     "id": "kei_sensor_time_item",
-    "prefab": "kei_sensor_time_item",
+    "prefab": "kei_sensor_time",
     "name": "时间传感器",
     "category": "电力与建筑",
     "categories": [
@@ -1356,8 +1357,8 @@
     "is_building": true,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_sensors",
+    "research_tier": 1,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -1383,7 +1384,7 @@
   },
   {
     "id": "kei_sensor_cycle_item",
-    "prefab": "kei_sensor_cycle_item",
+    "prefab": "kei_sensor_cycle",
     "name": "周期传感器",
     "category": "电力与建筑",
     "categories": [
@@ -1394,8 +1395,8 @@
     "is_building": true,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_sensors",
+    "research_tier": 1,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -1427,7 +1428,7 @@
   },
   {
     "id": "kei_sensor_temperature_item",
-    "prefab": "kei_sensor_temperature_item",
+    "prefab": "kei_sensor_temperature",
     "name": "温度传感器",
     "category": "电力与建筑",
     "categories": [
@@ -1438,8 +1439,8 @@
     "is_building": true,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_sensors",
+    "research_tier": 1,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -1465,7 +1466,7 @@
   },
   {
     "id": "kei_floorlamp_bristle_blossom_item",
-    "prefab": "kei_floorlamp_bristle_blossom_item",
+    "prefab": "kei_floorlamp_bristle_blossom",
     "name": "落地灯",
     "category": "电力与建筑",
     "categories": [
@@ -1509,7 +1510,7 @@
   },
   {
     "id": "kei_space_heater_item",
-    "prefab": "kei_space_heater_item",
+    "prefab": "kei_space_heater",
     "name": "空间加热器",
     "category": "电力与建筑",
     "categories": [
@@ -1553,7 +1554,7 @@
   },
   {
     "id": "kei_fanice_item",
-    "prefab": "kei_fanice_item",
+    "prefab": "kei_fanice",
     "name": "冰风扇",
     "category": "电力与建筑",
     "categories": [
@@ -1597,7 +1598,7 @@
   },
   {
     "id": "kei_sun_lamp_item",
-    "prefab": "kei_sun_lamp_item",
+    "prefab": "kei_sun_lamp",
     "name": "日光灯",
     "category": "电力与建筑",
     "categories": [
@@ -1685,7 +1686,7 @@
         "is_experience": false
       }
     ],
-    "desc": "植物分析仪。耗电 400 W，放入未知变异种子后每 10 秒自动解析一颗并揭示其携带的作物变异词条，支持连续自动分析；断电保留进度。",
+    "desc": "功率 400 W，拥有 4 格输入 + 4 格输出托盘，自动连续分析未知变异种子（每颗耗时 10 秒）。",
     "examine": "植物基因分析工作站，额定 400 W。把未知变异种子交给我来解析吧。",
     "icon": "assets/icons/kei_genetic_analysis_station.png"
   },
@@ -2016,8 +2017,8 @@
     "is_building": false,
     "numtogive": 1,
     "tech": "随身制作",
-    "research_id": null,
-    "research_tier": null,
+    "research_id": "kei_ore_reconstructor",
+    "research_tier": 3,
     "research_scans": null,
     "research_duration": null,
     "filters": [
@@ -2071,11 +2072,11 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 1000,
         "is_experience": true
       }
     ],
-    "desc": "用于其他数据复制测试。",
+    "desc": "用于拷贝已有的战斗协议 CD。",
     "examine": "干干净净的空白光盘，准备写入什么数据好呢？",
     "icon": "assets/icons/kei_blank_cd.png"
   },
@@ -2310,7 +2311,7 @@
       }
     ],
     "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
-    "examine": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 3 秒的陷坑。",
+    "examine": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 0.5 秒的陷坑。",
     "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
   },
   {
@@ -2867,7 +2868,7 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 1000,
         "is_experience": true
       }
     ],
@@ -2915,7 +2916,7 @@
         "is_experience": false
       }
     ],
-    "desc": "定期修复物品栏与装备栏中的耐久物品（可叠加）。寄居蟹隐士好感度达到 6 级后，仅凯伊靠近寄居蟹隐士时可在其制作站制作（针线包 ×1 + 蜘蛛丝 ×6 + 建造护符 ×1）。",
+    "desc": "定期修复物品栏与装备栏中的耐久物品（可叠加）。寄居蟹隐士好感度达到 6 级后，仅柯伊靠近寄居蟹隐士时可在其制作站制作（针线包 ×1 + 蜘蛛丝 ×6 + 建造护符 ×1）。",
     "examine": "定期修复物品栏与装备栏中的耐久物品。",
     "icon": "assets/icons/kei_life_cd_durability_restore.png"
   },
@@ -2953,7 +2954,7 @@
         "is_experience": false
       }
     ],
-    "desc": "打开地图后右键可传送到指定位置，每次消耗 100 点经验。寄居蟹隐士好感度达到 10 级后，仅凯伊靠近寄居蟹隐士时可在其制作站制作（传送魔杖 ×1 + 懒人魔杖 ×1）。",
+    "desc": "打开地图后右键可传送到指定位置，每次消耗 100 点经验。寄居蟹隐士好感度达到 10 级后，仅柯伊靠近寄居蟹隐士时可在其制作站制作（传送魔杖 ×1 + 懒人魔杖 ×1）。",
     "examine": "打开地图后右键可传送到指定位置。",
     "icon": "assets/icons/kei_life_cd_map_teleport.png"
   },
@@ -2975,13 +2976,13 @@
     "research_scans": null,
     "research_duration": null,
     "filters": [
-      "KEI_ROTOR"
+      "CHARACTER"
     ],
     "ingredients": [
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 100,
         "is_experience": true
       }
     ],
@@ -3039,7 +3040,7 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "LOST",
+    "tech": "挂载「潮汐渔歌」解锁（无人机调查光束扫描大霜鲨获取）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -3051,11 +3052,11 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 100,
         "is_experience": true
       }
     ],
-    "desc": "在附近水域召唤鱼群",
+    "desc": "消耗 100 点经验在附近水域召唤鱼群。需先获取并挂载万象协议「潮汐渔歌」（使用无人机调查光束扫描大霜鲨获取）；首次施法消耗协议 CD 并永久保留配方。",
     "examine": "",
     "icon": "assets/icons/kei_life_cd_fish_call.png"
   },
@@ -3071,7 +3072,7 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "LOST",
+    "tech": "挂载「满月盈辉」解锁（无人机调查光束扫描满月月台获取）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -3083,11 +3084,11 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 100,
         "is_experience": true
       }
     ],
-    "desc": "将当天月相调整为满月",
+    "desc": "消耗 100 点经验将当夜月相调整为满月。需先获取并挂载万象协议「满月盈辉」（满月之夜使用无人机调查光束扫描月台获取）；首次施法消耗协议 CD 并永久保留配方。",
     "examine": "",
     "icon": "assets/icons/kei_life_cd_fullmoon_recipe.png"
   },
@@ -3103,7 +3104,7 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "LOST",
+    "tech": "挂载「新月晦影」解锁（无人机调查光束扫描新月暗影雕塑底座获取）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -3115,11 +3116,11 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 100,
         "is_experience": true
       }
     ],
-    "desc": "将当天月相调整为新月",
+    "desc": "消耗 100 点经验将当夜月相调整为新月。需先获取并挂载万象协议「新月晦影」（新月之夜使用无人机调查光束扫描骑士/主教/战车雕塑底座获取）；首次施法消耗协议 CD 并永久保留配方。",
     "examine": "",
     "icon": "assets/icons/kei_life_cd_newmoon_recipe.png"
   },
@@ -3135,7 +3136,7 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "LOST",
+    "tech": "挂载「沃野巨实」解锁（无人机调查光束扫描月亮码头女王获取）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -3147,11 +3148,11 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 100,
         "is_experience": true
       }
     ],
-    "desc": "推进周围可生长实体的生长阶段",
+    "desc": "消耗 100 点经验推进周围可生长实体的生长阶段并使农作物巨大化。需先获取并挂载万象协议「沃野巨实」（使用无人机调查光束扫描月亮码头女王获取）；首次施法消耗协议 CD 并永久保留配方。",
     "examine": "",
     "icon": "assets/icons/kei_life_cd_ripen.png"
   },
@@ -3167,7 +3168,7 @@
     "craftable": true,
     "is_building": false,
     "numtogive": 1,
-    "tech": "LOST",
+    "tech": "挂载「晴雨调律」解锁（无人机调查光束扫描雨雪绿洲湖泊获取）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -3179,11 +3180,11 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
+        "amount": 100,
         "is_experience": true
       }
     ],
-    "desc": "在晴天与雨雪之间切换",
+    "desc": "消耗 100 点经验在晴天与雨雪天气之间切换。需先获取并挂载万象协议「晴雨调律」（雨雪天气使用无人机调查光束扫描绿洲湖泊获取）；首次施法消耗协议 CD 并永久保留配方。",
     "examine": "",
     "icon": "assets/icons/kei_life_cd_weather.png"
   },
@@ -3279,11 +3280,12 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
-        "is_experience": true
+        "amount": 7000,
+        "is_experience": true,
+        "amount_label": "满经验（默认 7000，需满槽）"
       }
     ],
-    "desc": "消耗全部经验值，永久植入第一格协议槽中的战斗协议",
+    "desc": "消耗全部经验值（需协议槽全满），永久植入第一格协议槽中的战斗或基础属性协议。",
     "examine": "",
     "icon": "assets/icons/kei_implant.png"
   },
@@ -3311,8 +3313,9 @@
       {
         "id": "kei_experience",
         "name": "凯伊经验值",
-        "amount": 5,
-        "is_experience": true
+        "amount": 7000,
+        "is_experience": true,
+        "amount_label": "满经验（默认 7000，需满槽）"
       }
     ],
     "desc": "消耗全部经验值，进入持续四分钟的强化状态",
@@ -3387,15 +3390,8 @@
     "filters": [
       "CHARACTER"
     ],
-    "ingredients": [
-      {
-        "id": "kei_experience",
-        "name": "凯伊经验值",
-        "amount": 5,
-        "is_experience": true
-      }
-    ],
-    "desc": "回收第一格协议槽中的协议 CD，并按类别返还经验。",
+    "ingredients": [],
+    "desc": "免费回收多余协议 CD，按品阶返还 50 / 100 / 250 / 500 点经验。",
     "examine": "",
     "icon": "assets/icons/kei_blank_cd.png"
   },
@@ -3488,7 +3484,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "由数据挖掘机持续通电产出，可在科技研究时直接投入以大幅加速或完成研究。",
+    "desc": "由数据挖掘机通电产出（2000 W，960 秒/张，T4 校准后 720 秒/张）。研究时可替代全部材料消耗，也是解锁 T2–T4 实验室、原版科技及制碟机制作协议礼盒的核心消耗品。",
     "examine": "存满运算数据的磁盘。拿去实验室做研究，或者塞进制碟机都行。",
     "icon": "assets/icons/kei_data_disk.png"
   },
@@ -3511,7 +3507,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "由星辰锻造台通电合成的高能载体，可用于驱动高阶科技与特殊强化。",
+    "desc": "由星环凝珠机通电（800 W，每 480 秒）产出。随身右键可在大地图上选点，消耗 1 颗传送至同层任意通电的星环传送阵。",
     "examine": "握在手里暖暖的星环宝珠。右键打开地图，就能直接飞回通电的星环传送阵。",
     "icon": "assets/icons/kei_star_orb.png"
   },
@@ -3919,7 +3915,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。攻击附带冰冻，并免疫冰冻与过冷。",
     "examine": "攻击附带冰冻，并免疫冰冻与过冷。",
-    "icon": "assets/icons/kei_beast_purple_cd_deerclops.png"
+    "icon": "assets/icons/kei_beast_purple_cd_deerclops.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_deerclops_basic",
+      "input_name": "独眼巨鹿初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 独眼巨鹿",
+      "base_note": "基底：原版独眼巨鹿（基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "持久冰刺陷阱",
+          "detail": "普通攻击砸出的冰刺改为存在 30 秒的持久冰刺（不阻挡碰撞，同位置新冰刺顶替旧冰刺）；玩家触碰即碎裂并施加 10 点寒冷值（直接冰冻）。"
+        },
+        {
+          "title": "范围冰冻嘶吼（冷却 10 秒）",
+          "detail": "释放嘶吼熄灭自身周围 12 格内所有玩家身上的火焰，并施加 10 点寒冷值（冰冻时长等级 10）。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_mutateddeerclops",
@@ -3963,8 +3975,8 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "战斗协议 CD（高级头目）。按 R 触发喷火技能，冷却 10 秒。",
-    "examine": "按 R 触发喷火技能，冷却 10 秒。",
+    "desc": "战斗协议 CD（高级头目）。按 Z 触发喷火技能，冷却 10 秒。",
+    "examine": "按 Z 触发喷火技能，冷却 10 秒。",
     "icon": "assets/icons/kei_beast_purple_cd_mutatedwarg.png"
   },
   {
@@ -3988,7 +4000,27 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。攻击造成无衰减群体伤害。",
     "examine": "攻击造成无衰减群体伤害。",
-    "icon": "assets/icons/kei_beast_purple_cd_bearger.png"
+    "icon": "assets/icons/kei_beast_purple_cd_bearger.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_bearger_basic",
+      "input_name": "熊獾初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 熊獾",
+      "base_note": "基底：原版熊獾（基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "三向召蜂（每 20 秒）",
+          "detail": "在熊獾周围等角 3 个方向、距本体 20 格处，每点生成 6 只记录器蜜蜂（每波共 18 只）。"
+        },
+        {
+          "title": "记录器蜜蜂",
+          "detail": "每只 100 生命、0 攻击、无掉落，会主动飞向熊獾。"
+        },
+        {
+          "title": "优先吞蜂回血",
+          "detail": "熊獾最高优先级转为寻找并吃掉最近的记录器蜜蜂；每吃 1 只回复「蜜蜂当前生命值 × 10」点生命（满血蜜蜂单只回复 1000 血）。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_mutatedbearger",
@@ -4034,7 +4066,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。攻击会点燃目标，每秒造成最大生命值 0.1% 的伤害，并免疫过热与火焰伤害。",
     "examine": "攻击会点燃目标，每秒造成最大生命值 0.1% 的伤害，并免疫过热与火焰伤害。",
-    "icon": "assets/icons/kei_beast_purple_cd_dragonfly.png"
+    "icon": "assets/icons/kei_beast_purple_cd_dragonfly.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_dragonfly_basic",
+      "input_name": "龙蝇初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 龙蝇",
+      "base_note": "基底：原版龙蝇（基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "全场点燃（冷却 10 秒）",
+          "detail": "处于非暴怒状态时冷却推进，施放后直接点燃竞技场内所有存活玩家持续 5 秒，并在其脚下生成火环特效。"
+        },
+        {
+          "title": "自爆无敌熔岩虫",
+          "detail": "召唤出的熔岩虫不可被常规攻击命中且拥有 100% 减伤，移速翻倍至 11（原版 5.5），取消普通攻击改为持续追击最近目标，死亡时自爆造成 50 点爆炸伤害。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_moose",
@@ -4057,7 +4105,27 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。免疫潮湿；攻击有概率生成旋风，对敌方单位造成伤害。",
     "examine": "免疫潮湿；攻击有概率生成旋风，对敌方单位造成伤害。",
-    "icon": "assets/icons/kei_beast_purple_cd_moose.png"
+    "icon": "assets/icons/kei_beast_purple_cd_moose.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_moose_basic",
+      "input_name": "麋鹿鹅初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 麋鹿鹅",
+      "base_note": "基底：原版麋鹿鹅（不会随季节飞离，基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "潮湿减速光环",
+          "detail": "每 0.25 秒刷新，竞技场内玩家移速倍率降为 max(0.2, 1 − 潮湿度百分比)，潮湿度 ≥ 80% 时最低锁在 20% 移速。"
+        },
+        {
+          "title": "四象漩涡（进场即放，冷却 60 秒）",
+          "detail": "在距数据记录器 16 格的 4 个等角方位生成 4 个持续 40 秒的漩涡，每次施放阵型顺时针旋转 45°。"
+        },
+        {
+          "title": "漩涡牵引与扣血",
+          "detail": "每个漩涡影响半径 8 格，每秒使范围内玩家增加 5 点潮湿度并施加向心 + 旋转牵引力；进入中心 1.6 格内时每 0.5 秒受到 2 点持续扣血。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_eyeofterror",
@@ -4080,7 +4148,19 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。获得右键冲刺能力，冲刺会伤害路径上的敌方单位。",
     "examine": "获得右键冲刺能力，冲刺会伤害路径上的敌方单位。",
-    "icon": "assets/icons/kei_beast_purple_cd_eyeofterror.png"
+    "icon": "assets/icons/kei_beast_purple_cd_eyeofterror.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_eyeofterror_basic",
+      "input_name": "克眼初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 恐怖之眼",
+      "base_note": "基底：单体原版恐怖之眼（非双子魔眼，基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "前方凝视定身",
+          "detail": "每 0.1 秒检测恐怖之眼正前方 12 格、90° 扇形（半角 45°）内的竞技场玩家；处于扇区内的玩家会被立刻强制停步并将外部移速倍率设为 0（完全定身禁行）且附着暗影特效，脱离视线扇区后解除。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_daywalker",
@@ -4101,9 +4181,25 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "战斗协议 CD（高级头目）。右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 3 秒的陷坑，并使目标 3 秒内移速降至 10%。",
-    "examine": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 3 秒的陷坑，并使目标 3 秒内移速降至 10%。",
-    "icon": "assets/icons/kei_beast_purple_cd_daywalker.png"
+    "desc": "战斗协议 CD（高级头目）。右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
+    "examine": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
+    "icon": "assets/icons/kei_beast_purple_cd_daywalker.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_daywalker_basic",
+      "input_name": "梦魇疯猪初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 梦魇疯猪",
+      "base_note": "基底：原版梦魇疯猪（触发战败 / 最低血量事件即判定通关，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "暗影柱禁锢（冷却 60 秒）",
+          "detail": "对竞技场内所有尚未被禁锢的玩家，以玩家为中心生成 3 根等边三角形排列的暗影柱（柱间距 9 格，无原版掉落）并用锁链拴住玩家。"
+        },
+        {
+          "title": "软边界封锁",
+          "detail": "只要绑定的暗影柱还有任意 1 根存活，玩家就被限制在距每根存活柱子 12 格半径内（边缘 1.5 格渐进减速、抵边强制停步），须破坏全部 3 根柱子才能脱困。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_daywalker2",
@@ -4126,7 +4222,27 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。获得霸体，并获得 25% 免伤。",
     "examine": "获得霸体，并获得 25% 免伤。",
-    "icon": "assets/icons/kei_beast_purple_cd_daywalker2.png"
+    "icon": "assets/icons/kei_beast_purple_cd_daywalker2.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_daywalker2_basic",
+      "input_name": "拾荒疯猪初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 拾荒疯猪",
+      "base_note": "基底：原版拾荒疯猪（触发战败 / 最低血量事件即判定通关，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "专属大垃圾堆",
+          "detail": "在距拾荒疯猪 8 格处生成记录器大垃圾堆，完整激活其拾荒换装战斗流程。"
+        },
+        {
+          "title": "4 名无敌猪人精英助战",
+          "detail": "同步召唤 4 名记录器猪人精英（无满月/超时退场，拥有 100% 减伤免疫常规伤害、基础伤害 0）。"
+        },
+        {
+          "title": "无限补牌击飞",
+          "detail": "猪人精英从垃圾堆拿起道具木牌追击玩家（攻击距离 2.5 格），命中无伤害但会强力击飞玩家（击飞倍率 1.4）并震碎木牌，随后跑回垃圾堆重新补牌反复干扰。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_lordfruitfly",
@@ -4149,7 +4265,31 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。战斗协议和解析协议不再产生额外消耗。",
     "examine": "战斗协议和解析协议不再产生额外消耗。",
-    "icon": "assets/icons/kei_beast_purple_cd_lordfruitfly.png"
+    "icon": "assets/icons/kei_beast_purple_cd_lordfruitfly.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_lordfruitfly_basic",
+      "input_name": "果蝇王初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 果蝇王",
+      "base_note": "基底：果蝇王最大生命值提升至 6000（原版 1500，4 倍血量），取消普通攻击改为在距记录器 18.5 格内持续风筝躲避玩家，同时照常召唤小果蝇，享动态攻防镜像。",
+      "mechanics": [
+        {
+          "title": "全员定期种满级杂草（每 10 秒）",
+          "detail": "果蝇王及场上所有小果蝇每 10 秒在脚下随机种下 1 株直接成熟的杂草（必忘我 / 犁地草 / 火荨麻 / 针刺旋花），每株存在 30 秒。"
+        },
+        {
+          "title": "必忘我",
+          "detail": "每 10 秒生成 3 只无掉落杀人蜂追击玩家，杀人蜂 30 秒后自毁。"
+        },
+        {
+          "title": "犁地草",
+          "detail": "每 10 秒在随机竞技场玩家脚下顶出 1 株巨型农作物，造成 20 点伤害并强力击飞（半径 2.5、倍率 1.5）；随后迅速腐烂，30 秒后转化生成 1 只新的小果蝇继续参与种草。"
+        },
+        {
+          "title": "针刺旋花 & 火荨麻",
+          "detail": "果蝇王受击时场上所有针刺旋花立即触发藤蔓反击攻击者；火荨麻保留原版灼烧与升温效果。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_minotaur",
@@ -4172,7 +4312,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。攻击有概率触发暗影囚笼与暗影触手。",
     "examine": "攻击有概率触发暗影囚笼与暗影触手。",
-    "icon": "assets/icons/kei_beast_purple_cd_minotaur.png"
+    "icon": "assets/icons/kei_beast_purple_cd_minotaur.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_minotaur_basic",
+      "input_name": "远古守卫者初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 远古守卫者",
+      "base_note": "基底：原版远古守卫者（60% 血量以下保留跳跃攻击，基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "30 秒高速转向追踪冲锋（冷却 6 秒）",
+          "detail": "蓄力 1.5 秒锁定目标后进入最长 30 秒的连续冲锋，取消角色物理碰撞实现穿透冲撞，最大转向速度高达 480°/秒。"
+        },
+        {
+          "title": "连环换人 / 单人绕圈碾压",
+          "detail": "同一玩家每 0.9 秒可再次被撞伤；撞到玩家后优先改追其他未命中玩家，单人挑战时则以玩家旁侧 8 格为圆心沿切线高速回旋反复碾压。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_vault_pillar_guard",
@@ -4195,7 +4351,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。独立乘区攻击速度提高 20%；手持攻击距离为 1 的武器时，普通攻击变为旋转攻击。",
     "examine": "独立乘区攻击速度提高 20%；手持攻击距离为 1 的武器时，普通攻击变为旋转攻击。",
-    "icon": "assets/icons/kei_beast_purple_cd_vault_pillar_guard.png"
+    "icon": "assets/icons/kei_beast_purple_cd_vault_pillar_guard.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_vault_pillar_guard_basic",
+      "input_name": "远古戍卫塔初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 远古戍卫塔",
+      "base_note": "基底：初始（第 0 代）最大生命值提升至 10000（原版 6000）；每个分裂子体独立享动态攻防镜像。",
+      "mechanics": [
+        {
+          "title": "半血三轮二分裂（1 → 2 → 4 → 8）",
+          "detail": "第 0 / 1 / 2 代血量最低锁在 1 点，降至 50% 时无敌并分裂出 2 个下一代子体（0.8 秒后恢复行动）：第 0 代 10000 HP（1.0× 体型与攻距）→ 第 1 代 2 个各 5000 HP（0.8×）→ 第 2 代 4 个各 2500 HP（0.6×）→ 第 3 代 8 个各 1250 HP（0.4×，不再分裂）。"
+        },
+        {
+          "title": "友军免伤与通关判定",
+          "detail": "所有分裂体互为友军不会误伤；第 3 代最终体死亡掉落原版战利品数量的 50%（向下取整），须击杀全部 8 个最终体并在 2.5 秒后完成记录。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_wagboss_robot",
@@ -4241,7 +4413,31 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。每 2 秒增加 1 点潮湿度；在水面上改为每 2 秒增加 2 点潮湿度，且伤害和移动速度增加 50%。",
     "examine": "每 2 秒增加 1 点潮湿度；在水面上改为每 2 秒增加 2 点潮湿度，且伤害和移动速度增加 50%。",
-    "icon": "assets/icons/kei_beast_purple_cd_malbatross.png"
+    "icon": "assets/icons/kei_beast_purple_cd_malbatross.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_malbatross_basic",
+      "input_name": "邪天翁初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 邪天翁",
+      "base_note": "基底：原版邪天翁（陆地与海洋自由通行且永不飞离，基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "三选一海浪弹幕（进场即放，冷却 20 秒）",
+          "detail": "咆哮并随机施放以下 3 种阵型之一，带伤害的浪花命中玩家造成 20 点生命伤害并消散："
+        },
+        {
+          "title": "阵型① 向心汇聚浪花",
+          "detail": "半径 20 格处向施放点汇聚 5 层无伤害浪花（层间隔 1.5 秒，每层 12 道、速度 7）形成视觉与走位干扰。"
+        },
+        {
+          "title": "阵型② 三层旋转浪环（有伤害）",
+          "detail": "以施放点为中心生成半径 6.67 / 13.33 / 20 格的 3 圈同心旋转浪花（8 / 12 / 16 道，共 36 道），持续 10 秒并随机顺/逆时针旋转。"
+        },
+        {
+          "title": "阵型③ 五层外射散射（有伤害）",
+          "detail": "向随机角度连续发射 5 层浪花（层间隔 0.8 秒，每层 24 道、共 120 道，速度 7、射程 20 格）。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_klaus",
@@ -4264,7 +4460,27 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。攻击有概率抽落灵魂治疗友方，并追加目标最大生命值 1% 真实伤害；目标生命低于 5% 时斩杀，抽魂冷却 0.5 秒。",
     "examine": "攻击有概率抽落灵魂治疗友方，并追加目标最大生命值 1% 真实伤害；目标生命低于 5% 时斩杀，抽魂冷却 0.5 秒。",
-    "icon": "assets/icons/kei_beast_purple_cd_klaus.png"
+    "icon": "assets/icons/kei_beast_purple_cd_klaus.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_klaus_basic",
+      "input_name": "克劳斯初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 解链克劳斯",
+      "base_note": "基底：跳过第一阶段与双鹿，直接以解链第二阶段入场，初始血量 50%（5000 / 10000 HP），享动态攻防镜像。",
+      "mechanics": [
+        {
+          "title": "地狱呼唤（冷却 30 秒）",
+          "detail": "直接扣除竞技场内每名玩家 25 点生命（无视护甲），并在每人脚下抽出 1 个初始血量 0 / 50、持续 15 秒的灵魂。"
+        },
+        {
+          "title": "灵魂净化博弈",
+          "detail": "灵魂不可被攻击但可被治疗（含沃托克斯灵魂治疗，每颗固定回 25 血）：15 秒内奶满 50 血会化为「善良分身」协助玩家作战；超时未奶满则化为「邪恶分身」死锁追击该玩家。"
+        },
+        {
+          "title": "影分身属性",
+          "detail": "每名玩家善/恶分身共享上限 5 个；每个分身固定 50 HP、单次受击上限仅掉 10 血，固定攻击力 100（攻速 2 秒，对玩家 100% 伤害）。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_toadstool",
@@ -4287,7 +4503,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。攻击有概率向目标脚下投掷睡袋，并免疫催眠。",
     "examine": "攻击有概率向目标脚下投掷睡袋，并免疫催眠。",
-    "icon": "assets/icons/kei_beast_purple_cd_toadstool.png"
+    "icon": "assets/icons/kei_beast_purple_cd_toadstool.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_toadstool_basic",
+      "input_name": "蟾蜍初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 毒菌蟾蜍",
+      "base_note": "基底：普通毒菌蟾蜍（非苦难蟾蜍；移除原版蘑菇树叠加的自身减伤，保留等级外观与攻击成长，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "范围催眠咆哮（冷却 20 秒）",
+          "detail": "对周围 20 格内所有竞技场玩家施加 5 点困倦值（催眠时长 5 秒）。"
+        },
+        {
+          "title": "催眠孢子蘑菇树",
+          "detail": "召唤的蘑菇树砍伐工作量降至 1 次（一斧即倒），存在 30 秒后自动摧毁；每棵树根部持续附带 1 团半径 3.5 格的催眠孢子云（每秒施加 1 点困倦值 / 4 秒时长），须砍倒蘑菇树或待其消失才会消散。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_antlion",
@@ -4310,7 +4542,27 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。免疫沙尘暴、月亮风暴的减速和滤镜，以及瘴气减速；攻击有概率在目标脚下生成中心大沙刺和三枚小沙刺。",
     "examine": "免疫沙尘暴、月亮风暴的减速和滤镜，以及瘴气减速；攻击有概率在目标脚下生成中心大沙刺和三枚小沙刺。",
-    "icon": "assets/icons/kei_beast_purple_cd_antlion.png"
+    "icon": "assets/icons/kei_beast_purple_cd_antlion.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_antlion_basic",
+      "input_name": "蚁狮初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 蚁狮",
+      "base_note": "基底：原版蚁狮（进场即进入战斗状态，基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "强制全屏沙尘暴",
+          "detail": "每 0.5 秒刷新，强制竞技场内所有玩家处于满级沙尘暴状态（视野遮挡 + 减速；佩戴蚁狮协议或防风镜可正常抵抗）。"
+        },
+        {
+          "title": "六座护盾沙堡（无敌护盾）",
+          "detail": "进场在距蚁狮 12 格圆周生成 6 座 2 倍体型的大型沙堡（每座 200 HP，不会自然崩塌）；只要场上仍有任意 1 座沙堡存活，蚁狮免疫一切伤害并在受击时弹开攻击者。"
+        },
+        {
+          "title": "沙堡补全 & 全员沙刺",
+          "detail": "原版沙墙技能改为每 30 秒重新补全 6 个点位上被毁的沙堡以恢复无敌；施放沙刺时改为在竞技场内每名存活玩家脚下同时生成 6～7 根沙刺。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_beequeen",
@@ -4333,7 +4585,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。获得被动技能威压，受到攻击时释放恐惧光环。",
     "examine": "获得被动技能威压，受到攻击时释放恐惧光环。",
-    "icon": "assets/icons/kei_beast_purple_cd_beequeen.png"
+    "icon": "assets/icons/kei_beast_purple_cd_beequeen.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_beequeen_basic",
+      "input_name": "蜂后初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 蜂后",
+      "base_note": "基底：原版蜂后（本体基础三维沿用原版，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "毒蜜嗡嗡蜜蜂",
+          "detail": "蜂后召唤的护卫全部替换为记录器嗡嗡蜜蜂：拥有 50% 额外减伤，攻击力固定降至 1 点（聚焦后仍锁定为 1 点）。"
+        },
+        {
+          "title": "阵亡残留剧毒绿蜂蜜",
+          "detail": "每只蜜蜂死亡时在原地留下持续 240 秒（4 分钟）、半径 2.5 格的绿色蜂蜜尾迹；踏入的玩家移速降至 50%，并每秒受到 10 点中毒扣血。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_stalker_atrium",
@@ -4356,7 +4624,23 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。心神耗尽时，战斗协议仍然生效。攻击有 30% 概率触发影袭，造成本次伤害 50% 的额外伤害。",
     "examine": "心神耗尽时，战斗协议仍然生效。攻击有 30% 概率触发影袭，造成本次伤害 50% 的额外伤害。",
-    "icon": "assets/icons/kei_beast_purple_cd_atrium.png"
+    "icon": "assets/icons/kei_beast_purple_cd_atrium.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_stalker_atrium_basic",
+      "input_name": "织影者初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 远古织影者",
+      "base_note": "基底：原版远古织影者（覆写中庭判定，可在地表稳定作战且不衰变，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "梦魇抽取（冷却 30 秒）",
+          "detail": "施放咆哮触发 5 秒史诗级恐惧，瞬间清空竞技场内所有存活玩家的全部理智值（SAN 归 0）。"
+        },
+        {
+          "title": "按 SAN 召唤死锁影怪",
+          "detail": "依据清空前当前理智占上限的比例，每有 20% 理智就在玩家脚下生成 1 只死锁追击该玩家的暗影生物（满 SAN 一次最多召 5 只：50% 爬行恐惧、30% 巨喙梦魇、20% 潜伏梦魇）。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_alterguardian",
@@ -4379,7 +4663,27 @@
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。能量耗尽时，解析协议仍然生效。每 10 秒恢复 10 点能量。",
     "examine": "能量耗尽时，解析协议仍然生效。每 10 秒恢复 10 点能量。",
-    "icon": "assets/icons/kei_beast_purple_cd_alterguardian_phase3.png"
+    "icon": "assets/icons/kei_beast_purple_cd_alterguardian_phase3.png",
+    "recorder_challenge": {
+      "input_id": "kei_combat_data_cd_alterguardian_basic",
+      "input_name": "天体英雄初级战斗协议 CD",
+      "boss_name": "强化巨兽 · 天体英雄（第三阶段）",
+      "base_note": "基底：直接召唤第三阶段天体英雄（非三阶段连战，基础三维沿用原版三阶段，享动态攻防镜像）。",
+      "mechanics": [
+        {
+          "title": "强制启迪光环与回升反噬耗电",
+          "detail": "竞技场内所有存活玩家强制进入月岛启迪模式；启迪值每上升 X 点，立刻扣除等量 X 点电量（饥饿值）。"
+        },
+        {
+          "title": "满启迪持续耗电 & 受击强灌启迪",
+          "detail": "处于满启迪状态时每秒额外扣除 10 点电量（饥饿值）；被天体英雄本体、激光、陷阱或虚影弹幕命中时，固定灌注 +50 点启迪值（同步触发等量扣电）。"
+        },
+        {
+          "title": "曙光技能（冷却 30 秒）",
+          "detail": "施放时自身无敌，在所有竞技场玩家身上播放 4 秒档案馆特效并将所有人的启迪值直接补满至上限（瞬间引发巨额等量扣电与持续满启迪扣电）。"
+        }
+      ]
+    }
   },
   {
     "id": "kei_combat_data_cd_alterguardian_phase4_lunarrift",
@@ -4416,7 +4720,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（大树干）",
+    "tech": "无人机调查光束扫描：白天的大树干",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4439,7 +4743,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（怪皮弗娄牛）",
+    "tech": "流浪商人：购完当期 CD 礼盒后耗 100 经验兑换",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4462,7 +4766,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（大霜鲨）",
+    "tech": "无人机调查光束扫描：大霜鲨",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4485,7 +4789,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（moonbase_fullmoon）",
+    "tech": "无人机调查光束扫描：满月时的月台",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4508,7 +4812,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（shadow_triad_newmoon）",
+    "tech": "无人机调查光束扫描：新月时的暗影雕塑底座（骑士/主教/战车任一）",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4531,7 +4835,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（帝王蟹）",
+    "tech": "无人机调查光束扫描：帝王蟹",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4554,7 +4858,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（月亮码头女王）",
+    "tech": "无人机调查光束扫描：月亮码头女王",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4577,7 +4881,7 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "特殊获取（湖泊）",
+    "tech": "无人机调查光束扫描：雨雪时的绿洲湖泊",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
@@ -4998,7 +5302,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "无人机技能（T1 研究解锁）。",
+    "desc": "收集地面物品与巨大作物，并收入娇小爱丽丝。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_collect.png"
   },
@@ -5044,7 +5348,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "无人机技能（T2 研究解锁）。",
+    "desc": "额外解锁范围采集作物，并收入娇小爱丽丝。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_collect.png"
   },
@@ -5090,7 +5394,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "无人机技能（T2 研究解锁）。",
+    "desc": "抑制敌人主动攻击，并定时清除光束范围内玩家的仇恨。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_friendly.png"
   },
@@ -5113,7 +5417,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "无人机技能（T2 研究解锁）。",
+    "desc": "为范围内的农田补水并补满三种养分。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_nature.png"
   },
@@ -5136,7 +5440,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "无人机技能（T3 研究解锁）。",
+    "desc": "光束内待机的玩家无法被选中或锁定，移动、攻击或交互时立即现形。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_friendly.png"
   },
@@ -5159,7 +5463,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "无人机技能（T3 研究解锁）。",
+    "desc": "额外缩短范围内农作物当前阶段的剩余生长时间。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_nature.png"
   },

@@ -144,7 +144,10 @@
       }
 
       try {
-        const response = await fetch(source, {cache: "no-store", signal: AbortSignal.timeout(15000)});
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+        const response = await fetch(source, controller ? {cache: "no-store", signal: controller.signal} : {cache: "no-store"});
+        if (timer) clearTimeout(timer);
         if (!response.ok) throw Error();
         const rows = await response.json();
         if (!Array.isArray(rows)) throw Error();

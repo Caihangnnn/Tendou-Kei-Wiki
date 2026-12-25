@@ -56,7 +56,7 @@
                 <tr><td><a href="./items.html?id=kei_solar_panel_item">太阳能发电机</a></td><td><code>600 / 300 W</code></td><td>T3</td><td>地表白天 600 W、黄昏 300 W；夜晚与洞穴 0 W。</td></tr>
                 <tr><td><a href="./items.html?id=kei_wind_turbine_item">风力发电机</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>昼夜发电：春 400 / 夏 150 / 秋 300 / 冬 500 W（塔柱每亮 1 格 = 50 W）。</td></tr>
                 <tr><td><a href="./items.html?id=kei_turbine_reef_item">潮汐发电机</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>仅限海面：白天 100~200 / 黄昏 300~400 / 夜晚 500~600 W，月相越高越强。</td></tr>
-                <tr><td><a href="./items.html?id=kei_generator_nuclear_item">核能发电机</a></td><td><code>2,000 W</code></td><td>T4</td><td>装入 1 枚启迪碎片永久输出 2000 W，取出保留孢子。</td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_nuclear_item">核能发电机</a></td><td><code>2,000 W</code></td><td>T4</td><td>装入 1 枚启迪碎片永久输出 2000 W，碎片可随时取出，取出后停止发电。</td></tr>
                 <tr><td><a href="./items.html?id=kei_smartbattery_item">智能电池</a></td><td><code>24,000 J</code></td><td>T1</td><td>默认 ≤10% 发绿信号、≥100% 发红信号，配合信号线自动启停燃料发电机。</td></tr>
                 <tr><td><a href="./items.html?id=kei_largebattery_item">大电池</a></td><td><code>120,000 J</code></td><td>T2</td><td>大容量无信号缓冲储能站。</td></tr>
               </tbody>
@@ -72,7 +72,7 @@
             <li><strong><a href="./items.html?id=krr_depot">拾遗充电站</a>（待机 5 W / 回充 240 W）</strong>：每站绑定一辆拾遗号，巡逻半径 5 块地皮。电量降至约 25% 或断电时自动返航。<br><strong>研究</strong>：T2，耗时 120 秒。消耗废料 ×4、红宝石 ×1、铥矿 ×3，或数据磁盘 ×2。<br><strong>建造</strong>：在电力栏消耗电子元件 ×3、月亮碎片 ×4。<br><strong>作业</strong>：拾取、工作和种植可分别设置。拾取时优先把物品放进已有同类物品的箱子，放不下的运回本站。工作可选采矿、伐木和清桩。补种优先使用伐木掉落的树种，也可从本站取种。</li>
             <li><strong>脉冲电塔（600 W）& 全息诱饵（50 W）</strong>：脉冲电塔每 5 秒麻痹半径 6 地皮内野生生物 1 秒；全息舔盐器/肉饵器吸引半径 5 地皮内牛羊或肉食动物。</li>
             <li><strong>星环传送阵（200 W）& 星环凝珠机（800 W）</strong>：通电阵之间同层免费传送；凝珠机每 480 秒产 1 颗星环宝珠（满 20 暂停）。</li>
-            <li><strong>矿石重构台（800 W）& 冰风扇 / 空间加热器 / 日光灯（200 W）</strong>：矿脉记录仪记录矿脉后由重构台每 1 天重构 1 块矿石；冰风扇放冰鲷鱼可永久半径 10 降温。</li>
+            <li><strong>矿石重构台（1600 W）& 冰风扇 / 空间加热器 / 日光灯（200 W）</strong>：矿脉记录仪记录矿脉后由重构台每 1 天重构 1 块矿石；冰风扇放冰鲷鱼可永久半径 10 降温。</li>
           </ul>
         </section>
 
@@ -87,7 +87,7 @@
           </p>
           <ul class="ba-list">
             <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
-            <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（按天数周期脉冲输出）。</li>
+            <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（分别设定白天、黄昏和夜晚的自动化红绿信号）。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
           </ul>
         </section>
@@ -96,10 +96,10 @@
         <section class="wiki-card" id="drone">
           <h2 class="section-heading">
             <span>旋翼调查仪（无人机系统）</span>
-            <span class="section-heading-badge">地图操控 · 12 种光束</span>
+            <span class="section-heading-badge">地图操控 · 11 种光束</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            凯伊入场即获赠<a href="./items.html?id=kei_rotor_survey_controller">无人机控制器</a>，默认拥有<strong>启用、驾驶、目标锁定、跟随、生物调查扫描</strong> 5 项基础能力，并可在大地图上右键选中无人机直接规划远程航线！
+            柯伊入场即获赠<a href="./items.html?id=kei_rotor_survey_controller">无人机控制器</a>，默认拥有<strong>启用、驾驶、目标锁定、跟随、生物调查扫描</strong> 5 项基础能力，并可在大地图上右键选中无人机直接规划远程航线！
           </p>
           <div class="ba-table-wrap" style="margin-bottom:16px;">
             <table class="ba-table">
@@ -128,7 +128,7 @@
             <span class="section-heading-badge">7 种突变 · 冬季照常生长</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            农作物成熟产种时有概率出现未知基因变异（默认各词条基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，均可在模组配置调整）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station_item">植物分析仪（400 W）</a>可识别变异词条。变异种子不会自动堆叠。
+            农作物成熟产种时有概率出现未知基因变异（固定基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，同族邻近每株额外 +1%）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station">植物分析仪（400 W）</a>可识别变异词条（4 格输入 + 4 格输出，每颗分析耗时 10 秒）。变异种子不会自动堆叠。
           </p>
 
           <div class="milestone-grid" style="margin-bottom:18px;">
@@ -171,7 +171,7 @@
             <span class="section-heading-badge">清洁扫把可切换</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            制作时可选皮肤，建成后用<strong>清洁扫把</strong>更换，保留植株、燃料和进度。包含「年轮幻圃（植株投影仪）」、「露铃（植物分析仪）」、「流萤琴（天枢演算阵列）」、「星莲（便携发电机）」、「月莲（核能发电机）」、「霜莲（冰风扇）」、「炽竹（石油发电机）」、「烟盖（木料发电机）」、「琥珀果（油井）」、「亮核（数据挖掘机）」等全套自然风格皮肤。
+            制作时可选皮肤，建成后用<strong>清洁扫把</strong>更换，保留植株、燃料和进度。包含「年轮幻圃（植株投影仪）」、「铃露探芽（植物分析仪）」、「流萤抚琴（天枢演算阵列）」、「折瓣星莲环（便携发电机）」、「月核穹环莲（核能发电机）」、「霜轮冰莲（冰风扇）」、「鸣焰竹（石油发电机）」、「木烟孢炉菌（木料发电机）」、「琥珀松塔（油井）」、「悬浮光核（数据挖掘机）」等全套自然风格皮肤。
           </p>
         </section>
       </div>

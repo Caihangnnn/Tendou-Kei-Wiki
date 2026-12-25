@@ -378,8 +378,8 @@ html[data-theme="night"] .submenu a:hover {
   }
 
   .menu-category {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 0 auto;
+    min-width: 48px;
   }
 
   .menu-link,

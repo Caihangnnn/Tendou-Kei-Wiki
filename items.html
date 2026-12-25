@@ -68,7 +68,9 @@
       const targetId = params.get("id");
 
       if (targetId) {
-        const found = items.find((x) => x.id === targetId || x.prefab === targetId);
+        const found = items.find(
+          (x) => x.id === targetId || x.prefab === targetId || x.id === targetId + "_item"
+        );
         if (found) {
           document.title = `${found.name} — 天童 柯伊 Wiki`;
           document.getElementById("pageTitle").textContent = `物品详情 · ${found.name}`;
@@ -81,6 +83,7 @@
           const requested = nodeById[params.get("research")];
           const rnode = KeiWiki.researchItems(requested, items).includes(found)
             ? requested : nodeById[found.research_id];
+          const isNonCraftable = found.craftable === false && !found.experience_cost;
           const ingHtml = found.experience_cost
             ? `<div class="info-box"><strong>研究经验需求</strong>：${KeiWiki.escapeHtml(found.experience_cost)}<br>
                 开工时扣除经验和材料。磁盘只能代替材料，继续研究不重复扣费。</div>`
@@ -88,10 +91,14 @@
               ? `<div class="recipe-ing-list">${found.ingredients
                   .map(
                     (g) =>
-                      `<span class="ing-pill"><span>${KeiWiki.escapeHtml(g.name)}</span><span class="ing-amt">× ${g.amount}</span></span>`
+                      `<span class="ing-pill"><span>${KeiWiki.escapeHtml(g.name)}</span><span class="ing-amt">${
+                        g.amount_label ? KeiWiki.escapeHtml(g.amount_label) : "× " + g.amount
+                      }</span></span>`
                   )
                   .join("")}</div>`
-              : `<p style="color:var(--ba-muted);margin:6px 0 0;">此物品不可通过常规制作栏直接制作，需通过对应机制或设备获取。</p>`;
+              : isNonCraftable
+                ? ""
+                : `<p style="color:var(--ba-muted);margin:6px 0 0;">此物品不可通过常规制作栏直接制作，需通过对应机制或设备获取。</p>`;
 
           let researchHtml = "";
           if (rnode) {
@@ -103,6 +110,9 @@
               rnode.costs && rnode.costs.length > 0
                 ? rnode.costs.map((c) => `${c.name} ×${c.amount}`).join("、")
                 : "见科技页";
+            const showDiskAlt =
+              rnode.disk_cost &&
+              !(rnode.costs && rnode.costs.length === 1 && rnode.costs[0].prefab === "kei_data_disk");
             researchHtml = `
               <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
               <div class="info-box">
@@ -110,7 +120,53 @@
                 <strong>研究耗时</strong>：${rnode.duration || 0} 秒
                 ${rnode.scans ? ` · <strong>所需扫描</strong>：${rnode.scans} 种生物` : ""}<br>
                 ${prereqStr ? `<strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
-                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${rnode.disk_cost ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
+                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
+              </div>`;
+          }
+
+          let recorderHtml = "";
+          if (found.recorder_challenge) {
+            const rc = found.recorder_challenge;
+            const mechHtml = (rc.mechanics || [])
+              .map(
+                (m) =>
+                  `<li><strong>${KeiWiki.escapeHtml(m.title)}</strong>：${KeiWiki.escapeHtml(m.detail)}</li>`
+              )
+              .join("");
+            recorderHtml = `
+              <h3 class="subsection-heading">数据记录器挑战 · Boss 强化规则</h3>
+              <div class="recorder-boss-box">
+                <div class="recorder-boss-meta">
+                  <span class="mini-pill is-gold">${KeiWiki.escapeHtml(rc.boss_name)}</span>
+                  <span>需向 <a href="./items.html?id=kei_data_recorder_item">数据记录器</a> 提交 <a href="./items.html?id=${encodeURIComponent(rc.input_id)}">${KeiWiki.escapeHtml(rc.input_name)}</a></span>
+                </div>
+                <p class="recorder-boss-base">${KeiWiki.escapeHtml(rc.base_note)}</p>
+                <ul class="ba-list recorder-boss-list">${mechHtml}</ul>
+                <div class="recorder-boss-common">
+                  <strong>通用挑战与攻防镜像规则</strong>：提交初级协议并扫描 1.5 秒后展开竞技场力场（默认半径 35 格）召唤 Boss。每 3 秒扫描场内所有存活玩家，取最高攻击倍率（保底 1.0×）与最高综合减伤（含虚拟护甲、协议与基础减伤，封顶 80%）实时赋予 Boss。召唤者死亡或离线将导致挑战失败且<strong>不返还</strong>初级 CD；竞技场无人、手动中止或读档恢复会中止挑战并返还初级 CD。
+                </div>
+              </div>`;
+          } else if (found.id === "kei_data_recorder_item") {
+            const challengeItems = items.filter((x) => x.recorder_challenge);
+            const linksHtml = challengeItems
+              .map(
+                (x) =>
+                  `<a class="ing-pill recorder-boss-link" href="./items.html?id=${encodeURIComponent(x.id)}"><span>${KeiWiki.escapeHtml(x.name.replace("高级战斗协议 CD", ""))}</span></a>`
+              )
+              .join("");
+            recorderHtml = `
+              <h3 class="subsection-heading">数据记录器挑战 · 通用强化与可挑战巨兽（${challengeItems.length} 位）</h3>
+              <div class="recorder-boss-box">
+                <ul class="ba-list recorder-boss-list">
+                  <li><strong>准入限制</strong>：仅柯伊可提交 <strong>17 种初级巨兽协议 CD</strong> 挑战对应强化 Boss，通关右键收获对应高级巨兽协议 CD（5 种特殊巨兽与群系协议不可提交）。</li>
+                  <li><strong>竞技场力场</strong>：提交后扫描 1.5 秒并在周围展开竞技场力场围栏（默认判定半径 35 格），Boss 不存档（<code>persists = false</code>）。</li>
+                  <li><strong>全 Boss 共享动态攻防镜像（每 3 秒刷新）</strong>：实时扫描场内所有存活玩家，取最高伤害倍率（保底 1.0×）作为 Boss 攻击倍率，取最高综合减伤（护甲 + 虚拟护甲 + 协议减伤连乘，<strong>封顶 80%</strong>）作为 Boss 减伤。</li>
+                  <li><strong>结算与返还</strong>：召唤者死亡或离线立即失败且<strong>不返还</strong>初级 CD；竞技场无人（每 3 秒检测）、手动停止记录或读档恢复会中止挑战并返还初级 CD。</li>
+                </ul>
+                <div class="recorder-boss-common">
+                  <strong>点击查看各强化 Boss 专属规则</strong>：
+                  <div class="recipe-ing-list" style="margin-top:8px;">${linksHtml}</div>
+                </div>
               </div>`;
           }
 
@@ -132,10 +188,11 @@
               </div>
             </div>
 
-            <h3 class="subsection-heading">${found.experience_cost ? "研究升级" : "制作配方与科技要求"}</h3>
-            <p style="margin:0;color:var(--ba-navy-mid);"><strong>${found.experience_cost ? "升级方式" : "制作站要求"}</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
+            <h3 class="subsection-heading">${found.experience_cost ? "研究升级" : isNonCraftable ? "获取途径" : "制作配方与科技要求"}</h3>
+            <p style="margin:0;color:var(--ba-navy-mid);"><strong>${found.experience_cost ? "升级方式" : isNonCraftable ? "获取方式" : "制作站要求"}</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
             ${ingHtml}
             ${researchHtml}
+            ${recorderHtml}
 
             ${
               found.examine

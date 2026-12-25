@@ -460,7 +460,6 @@
       "tier": 1,
       "duration": 60,
       "scans": 0,
-      "description": "消耗 200 W，每通电 30 秒将 1 份硝石和 1 个金块合成为 1 节便携电池。断电保留进度。",
       "prerequisites": [],
       "costs": [
         {
@@ -480,7 +479,8 @@
         }
       ],
       "icon": "assets/icons/kei_battery_synth.png",
-      "disk_cost": 1
+      "disk_cost": 1,
+      "desc": "消耗 200 W，每通电 30 秒将 1 份硝石和 1 个金块合成为 1 节便携电池。断电保留进度。"
     },
     {
       "id": "researchlab",
@@ -623,7 +623,7 @@
           "name": "电线"
         }
       ],
-      "desc": "更高等级的测试电线。",
+      "desc": "最高承载 4000 W 负载的进阶导线。",
       "costs": [
         {
           "id": "transistor",
@@ -750,7 +750,7 @@
         }
       ],
       "icon": "assets/icons/kei_research_center2.png",
-      "disk_cost": 2
+      "disk_cost": null
     },
     {
       "id": "kei_protocol_slot_unlock@2",
@@ -1192,7 +1192,7 @@
           "name": "导线"
         }
       ],
-      "desc": "高压等级的测试电线。",
+      "desc": "最高承载 20000 W 负载的高压导线。",
       "costs": [
         {
           "id": "nightmarefuel",
@@ -1669,7 +1669,7 @@
         }
       ],
       "icon": "assets/icons/kei_research_space.png",
-      "disk_cost": 4
+      "disk_cost": null
     },
     {
       "id": "kei_protocol_slot_unlock@3",
@@ -2290,7 +2290,7 @@
         }
       ],
       "icon": "assets/icons/kei_material_research_centre.png",
-      "disk_cost": 8
+      "disk_cost": null
     },
     {
       "id": "kei_protocol_slot_unlock@4",
