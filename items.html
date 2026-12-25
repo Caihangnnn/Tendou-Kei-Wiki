@@ -168,6 +168,46 @@
                   <div class="recipe-ing-list" style="margin-top:8px;">${linksHtml}</div>
                 </div>
               </div>`;
+          } else if (found.id === "kei_analysis_tool") {
+            recorderHtml = `
+              <h3 class="subsection-heading">解析规则与使用方法</h3>
+              <div class="recorder-boss-box">
+                <div class="recorder-boss-meta">
+                  <span class="mini-pill is-gold">柯伊专属 · 支持骑乘操作</span>
+                  <span>开局自带 <strong>×1</strong> · 单组上限 <strong>40</strong> · 高动作优先级（防第三方 Mod 右键动作抢占）</span>
+                </div>
+                <div class="ba-table-wrap" style="margin:10px 0 12px;">
+                  <table class="ba-table">
+                    <thead>
+                      <tr><th>操作方式</th><th>目标物品</th><th>消耗与产出</th><th>配置与规则</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>右键解析装备</strong></td>
+                        <td>任意<strong>可装备、不可堆叠、非容器类</strong>物品<br>（手部武器/工具、头盔、护甲、多格扩展槽饰品、能力勋章）</td>
+                        <td>消耗 <strong>1 个解析工具</strong>，生成对应的「<a href="./items.html?id=kei_analysis_cd">解析 CD（数据化的 XX）</a>」；<strong>解析失败不消耗工具</strong>。</td>
+                        <td>默认<strong>不消耗原装备</strong>；在模组配置开启「解析装备消耗」后，解析成功会同时消耗原装备。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>右键拷贝解析 CD</strong></td>
+                        <td>已生成的任意 <a href="./items.html?id=kei_analysis_cd">解析 CD（数据化装备）</a></td>
+                        <td>消耗 <strong>1 个解析工具</strong>，完整克隆 1 份相同解析 CD（保留附魔、宝石、勋章等级与外观数据）。</td>
+                        <td>受模组配置「允许拷贝协议数据」控制（<strong>默认开启</strong>）。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="ba-list recorder-boss-list">
+                  <li><strong>手部装备解析与槽位差异</strong>：提取武器伤害、位面伤害、移速倍率以及工具动作与强力采集（<code>toughworker</code>）；<strong>攻击距离 ≥ 1 的远距离武器</strong>按 <code>伤害 ÷ 攻击距离</code> 摊薄面板伤害。放入协议槽<strong>第 1 格</strong>挂载为完整虚拟手部装备（保留特殊武器机制，并兼容常见跨角色 Mod 资源组件）；放入<strong>第 2 格及之后</strong>转为属性继承（多张基础伤害按 <code>均值 × (3.8 - 2.8 × e^(-0.25(n-1)))</code> 平滑增幅，位面伤害累加、移速相乘、空手自动继承工具动作与效率）。</li>
+                  <li><strong>头盔 / 护甲与扩展槽解析</strong>：挂载为<strong>无限耐久虚拟装备</strong>，不占用真实装备栏，自动适配四五六格等扩展装备栏模组的自定义槽位。护甲吸收率初始继承 <strong>50%</strong>，通过科技树「<a href="./items.html?id=kei_analysis_armor_upgrade">虚拟护甲强化</a>」（5 级，每级 +10%）最高升至 <strong>100%</strong>；建造材料减半效果受配置「虚拟装备建造减半」控制（默认启用）。</li>
+                  <li><strong>同源去重与运行能耗</strong>：协议槽内放入多张同款原装备的解析 CD 时，仅<strong>最靠前（槽位号最小）的 1 张</strong>生效。每张生效中的解析 CD 每 10 秒消耗 <strong>1 能量</strong>（单项周期总消耗封顶 5 点；果蝇王初级减半、高级免耗；能量归零暂停生效，天体英雄协议可豁免）。</li>
+                  <li><strong>多模组与外观联动</strong>：支持解析<strong>能力勋章</strong>（保留勋章等级、无限耐久与无限肥力，并与真实勋章栏同组互斥）；开启配置「解析装备是否附带附魔效果」（默认关闭）后自动记录<strong>附魔 1.0 / 2.0 词条与镶嵌宝石</strong>；数据化装备默认显示原装备图标与皮肤，可在配置「数据化装备显示」切换为统一 CD 外观。</li>
+                  <li><strong>不可解析对象（排除与黑名单）</strong>：所有<strong>可堆叠物品</strong>与<strong>自带容器的装备</strong>（如背包、融合勋章等）；原版黑名单 <strong>W.A.R.B.I.S. 盔甲</strong>（<code>armorwagpunk</code>）、<strong>W.A.R.B.I.S. 头戴齿轮</strong>（<code>wagpunkhat</code>）、<strong>牛奶帽</strong>（<code>batnosehat</code>）；本模组黑名单 <strong>旋翼无人机</strong>（<code>kei_rotor_surveyor</code>）、<strong>旋翼无人机控制器</strong>（<code>kei_rotor_survey_controller</code>）；第三方模组黑名单 <strong>空白勋章</strong>（<code>blank_certificate</code>）、<strong>仿制空白勋章</strong>（<code>copy_blank_certificate</code>）与 <code>tbat_eq_shake_cup</code>。</li>
+                </ul>
+                <div class="recorder-boss-common">
+                  更多协议槽机制与多模组兼容细则，请参阅 <a href="./protocols.html#analysis">协议与装备解析图鉴 →</a>
+                </div>
+              </div>`;
           } else if (found.id === "kei_portable_generator") {
             recorderHtml = `
               <h3 class="subsection-heading">核心清单与使用规则</h3>
@@ -238,6 +278,7 @@
           `;
 
           const RELATED_GROUPS = [
+            { label: "装备解析与协议工具", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
             { label: "万象协议", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
             { label: "发电机", test: (x) => /发电机|仓鼠轮/.test(x.name || "") && !/便携发电机/.test(x.name || "") },
             { label: "实验室", test: (x) => /^(kei_research_center|kei_research_center2|kei_research_space|kei_material_research_centre)/.test(x.prefab || "") },

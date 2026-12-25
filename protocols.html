@@ -87,8 +87,9 @@
             <span class="section-heading-badge">虚拟挂载 · 无限耐久</span>
           </h2>
           <ul class="ba-list">
-            <li><strong>手部武器/工具解析</strong>：放入第 1 格协议槽提供完整虚拟手部体验（含特殊武器机制）；放入多张手部解析光盘时，基础伤害按 <code>均值 × (3.8 - 2.8 × e^(-0.25(n-1)))</code> 平滑增幅，位面伤害累加、移速相乘、空手自动继承全部工具动作与效率。</li>
-            <li><strong>头盔/护甲虚拟挂载</strong>：不占用真实装备栏，耐久永久冻结；护甲吸收率初始继承原装备 <strong>50%</strong>，通过科技树「虚拟护甲升级」共 5 级每次 <strong>+10%</strong>，满级达 <strong>100%</strong>。</li>
+            <li><strong><a href="./items.html?id=kei_analysis_tool">解析工具</a>操作与限制</strong>：柯伊开局自带 1 个，也可随身消耗 <strong>1,000 经验</strong>制作。手持右键任意<strong>可装备、不可堆叠、非容器类</strong>装备即可消耗 1 个工具生成对应「<a href="./items.html?id=kei_analysis_cd">解析 CD</a>」（默认保留原装备，解析失败不消耗工具）；开启「允许拷贝协议数据」（默认开启）时，也可右键已有解析 CD 进行完整克隆。同款装备解析 CD 同时放入多张时仅最靠前 1 张生效；不可解析带容器装备及黑名单物品（W.A.R.B.I.S. 盔甲/头戴齿轮、牛奶帽、旋翼无人机及其控制器、空白/仿制空白勋章等）。</li>
+            <li><strong>手部武器/工具解析</strong>：放入协议槽<strong>第 1 格</strong>挂载为完整虚拟手部装备（含特殊武器机制与跨角色资源组件兼容）；放入<strong>第 2 格及之后</strong>进入属性继承，多张手部解析光盘的基础伤害按 <code>均值 × (3.8 - 2.8 × e^(-0.25(n-1)))</code> 平滑增幅，位面伤害累加、移速相乘、空手自动继承全部工具动作与效率（注：攻击距离 ≥ 1 的远距离武器按 <code>伤害 ÷ 攻击距离</code> 摊薄面板伤害）。</li>
+            <li><strong>头盔/护甲与扩展槽虚拟挂载</strong>：不占用真实装备栏，耐久永久冻结，自动适配多格装备栏扩展槽位；护甲吸收率初始继承原装备 <strong>50%</strong>，通过科技树「<a href="./items.html?id=kei_analysis_armor_upgrade">虚拟护甲强化</a>」共 5 级每次 <strong>+10%</strong>，满级达 <strong>100%</strong>。</li>
             <li><strong>能力勋章（Functional Medal）完整兼容</strong>：支持直接解析功能勋章（自动排除融合勋章与空白材料勋章），挂载后接入 <code>EquipMedalWith*</code> 查询链、保留<strong>无限耐久与肥力</strong>、继承<strong>勋章等级（<code>medal_level</code>）</strong>与移速加成，并与真实勋章栏保持同组互斥，防止互拆标签。</li>
             <li><strong>附魔 1.0 / 2.0 兼容</strong>：开启「解析装备附带附魔」配置后，自动记录并恢复附魔词条（<code>equip_buff_list</code>）及附魔 2.0 <strong>镶嵌宝石栏（<code>gems_list</code>）</strong>，并带有单次触发幂等锁防止双倍叠层。</li>
           </ul>
