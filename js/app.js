@@ -289,6 +289,12 @@
       icon: ICONS.info,
       short: "关于",
       long: "配置",
+      anchors: [
+        { href: "#info", label: "模组信息" },
+        { href: "#config", label: "模组配置" },
+        { href: "#commands", label: "测试指令" },
+        { href: "#compat", label: "模组兼容" },
+      ],
     },
   ];
 

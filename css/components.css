@@ -783,6 +783,41 @@ html[data-theme="night"] .mini-pill.is-gold {
   transform: translateY(-1px);
 }
 
+.cmd-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cmd-cell code {
+  word-break: break-all;
+}
+
+.cmd-copy-btn {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--ba-divider);
+  background: var(--ba-card-bg);
+  color: var(--ba-navy-mid);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.cmd-copy-btn:hover {
+  border-color: var(--ba-cyan);
+  color: var(--ba-cyan-deep);
+}
+
+.cmd-copy-btn.is-copied {
+  border-color: var(--ba-cyan);
+  background: rgba(18, 138, 250, 0.12);
+  color: var(--ba-cyan-deep);
+}
+
 /* Growth Milestone Timeline */
 .milestone-grid {
   display: grid;

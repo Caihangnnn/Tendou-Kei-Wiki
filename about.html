@@ -26,7 +26,7 @@
         </header>
 
         <!-- Mod Metadata -->
-        <section class="wiki-card">
+        <section class="wiki-card" id="info">
           <h2 class="section-heading">
             <span>模组基础信息</span>
             <span class="section-heading-badge" id="modVersionBadge">v1.0.0</span>
@@ -34,7 +34,7 @@
           <div class="charitem-grid">
             <div class="charitem">
               <div class="charitem-text">
-                <h4>Tendou Kei（工业革命版）</h4>
+                <h4>天童柯伊 / Tendou Kei（工业革命版）</h4>
                 <p>作者：<strong>Caihangnnn</strong> · 分支：<code>industrial-revolution</code> · API：<code>10</code> · 优先级：<code>0</code></p>
               </div>
               <div class="charitem-icon"><img src="./assets/portraits/modicon.png" alt="Mod Icon"></div>
@@ -53,7 +53,7 @@
         </section>
 
         <!-- Configuration Options -->
-        <section class="wiki-card">
+        <section class="wiki-card" id="config">
           <h2 class="section-heading">
             <span>模组配置项详解（modinfo.lua）</span>
             <span class="section-heading-badge" id="configCount">11 项</span>
@@ -74,8 +74,121 @@
           </div>
         </section>
 
+        <!-- Debug & Testing Commands -->
+        <section class="wiki-card" id="commands">
+          <h2 class="section-heading">
+            <span>测试与控制台指令</span>
+            <span class="section-heading-badge">管理员 / 远程控制台</span>
+          </h2>
+          <div class="info-box is-gold" style="margin-bottom:14px;">
+            <strong>使用提示</strong>：斜杠指令在聊天栏直接输入（需管理员权限）；控制台代码按 <code>~</code> 打开控制台并切换至 <strong>远程（Remote）</strong> 模式后执行。云服/专用服务器执行 <code>ThePlayer</code> 相关调试代码时，请将 <code>ThePlayer</code> 替换为 <code>AllPlayers[1]</code> 或 <code>UserToPlayer("KU_xxxx")</code>。点击任意指令右侧按钮可一键复制。
+          </div>
+
+          <h3 class="subsection-heading">一、内置科技解锁指令（斜杠 &amp; 控制台）</h3>
+          <div class="ba-table-wrap">
+            <table class="ba-table">
+              <thead>
+                <tr>
+                  <th>指令</th>
+                  <th>入口 / 权限</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="cmd-cell"><code>/keiunlockall</code><button type="button" class="cmd-copy-btn" data-copy="/keiunlockall">复制</button></div></td>
+                  <td>聊天栏 · 管理员</td>
+                  <td>一键解锁当前柯伊的全部已实装科技树研究（含实验室、工业设备、原版科技、角色升级与无人机能力，等价于 <code>/keiunlockall all</code>）。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>/keiunlockall drone</code><button type="button" class="cmd-copy-btn" data-copy="/keiunlockall drone">复制</button></div></td>
+                  <td>聊天栏 · 管理员</td>
+                  <td>仅解锁全部无人机光束技能与机体强化（不影响其他工业科技节点）。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>/keiunlockall all KU_xxxx</code><button type="button" class="cmd-copy-btn" data-copy="/keiunlockall all KU_xxxx">复制</button></div></td>
+                  <td>聊天栏 · 管理员</td>
+                  <td>为指定 <code>userid</code> 的在线柯伊解锁全部研究（范围可替换为 <code>drone</code>）。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_kei_unlockall()</code><button type="button" class="cmd-copy-btn" data-copy="c_kei_unlockall()">复制</button></div></td>
+                  <td>远程控制台</td>
+                  <td>在主机远程控制台为当前柯伊解锁全部已实装研究；支持 <code>c_kei_unlockall("drone")</code> 与 <code>c_kei_unlockall("all", "KU_xxxx")</code>。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subsection-heading">二、开发测试专用建筑（仅控制台生成）</h3>
+          <div class="ba-table-wrap">
+            <table class="ba-table">
+              <thead>
+                <tr>
+                  <th>指令</th>
+                  <th>参数 / 特性</th>
+                  <th>用途说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_spawn("kei_dev_generator")</code><button type="button" class="cmd-copy-btn" data-copy='c_spawn("kei_dev_generator")'>复制</button></div></td>
+                  <td><code>1,000,000 W</code>（无燃料）</td>
+                  <td>无限开发发电机，固定输出 1 MW 电力，不会出现在常规制作栏；也可用 <code>c_give("kei_dev_generator_item")</code> 获取部署包。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_spawn("kei_batterysm")</code><button type="button" class="cmd-copy-btn" data-copy='c_spawn("kei_batterysm")'>复制</button></div></td>
+                  <td><code>480 W</code> 固定负载</td>
+                  <td>电力系统测试用电器，用于测试电网负载、过载与信号启停；也可用 <code>c_give("kei_batterysm_item")</code> 获取部署包。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subsection-heading">三、常用调试与物品发放代码</h3>
+          <div class="ba-table-wrap">
+            <table class="ba-table">
+              <thead>
+                <tr>
+                  <th>指令</th>
+                  <th>用途说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="cmd-cell"><code>ThePlayer.components.kei_experience:DoDelta(5000)</code><button type="button" class="cmd-copy-btn" data-copy="ThePlayer.components.kei_experience:DoDelta(5000)">复制</button></div></td>
+                  <td>为当前柯伊直接增加 5000 点经验（当前经验受已解锁协议槽上限约束，累计经验同步累计，可用于测试成长里程碑）。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_give("kei_data_disk", 20)</code><button type="button" class="cmd-copy-btn" data-copy='c_give("kei_data_disk", 20)'>复制</button></div></td>
+                  <td>发放 20 张数据磁盘（用于替代研究材料、升级二/三/四阶实验室或投入制碟机）。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_give("kei_experience_pack", 5)</code><button type="button" class="cmd-copy-btn" data-copy='c_give("kei_experience_pack", 5)'>复制</button></div></td>
+                  <td>发放 5 个经验包。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_give("kei_blank_cd_random", 5)</code><button type="button" class="cmd-copy-btn" data-copy='c_give("kei_blank_cd_random", 5)'>复制</button></div></td>
+                  <td>发放白色 CD 礼盒（基础属性协议）；蓝 / 金 / 紫礼盒代码依次为 <code>kei_combat_cd_blue_random</code>、<code>kei_combat_cd_golden_random</code>、<code>kei_combat_cd_purple_random</code>。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_give("kei_data_recorder_item", 1)</code><button type="button" class="cmd-copy-btn" data-copy='c_give("kei_data_recorder_item", 1)'>复制</button></div></td>
+                  <td>发放数据记录器部署包，搭配任意初级巨兽协议 CD 即可测试强化巨兽挑战。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>c_give("kei_electrobank", 5)</code><button type="button" class="cmd-copy-btn" data-copy='c_give("kei_electrobank", 5)'>复制</button></div></td>
+                  <td>发放满电移动电池；便携电池为 <code>kei_battery</code>，修复核心为 <code>kei_repair_tool</code>。</td>
+                </tr>
+                <tr>
+                  <td><div class="cmd-cell"><code>local s=c_give("carrot_seeds",1); s.components.kei_cropmutation:SetMutations(127,true)</code><button type="button" class="cmd-copy-btn" data-copy='local s=c_give("carrot_seeds",1); s.components.kei_cropmutation:SetMutations(127,true)'>复制</button></div></td>
+                  <td>生成指定基因变异种子。第 1 参数为词条位掩码（<code>1</code> 盛开 / <code>2</code> 硕果 / <code>4</code> 绿叶 / <code>8</code> 富饶 / <code>16</code> 旺盛 / <code>32</code> 专化 / <code>64</code> 野化，相加组合，<code>127</code> 为全 7 词条）；第 2 参数 <code>true</code> 为已识别，改为 <code>false</code> 可测试植物分析仪。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <!-- Compatibility Notes -->
-        <section class="wiki-card">
+        <section class="wiki-card" id="compat">
           <h2 class="section-heading">
             <span>第三方模组兼容要点</span>
             <span class="section-heading-badge">联机实测通过</span>
@@ -120,6 +233,35 @@
           </tr>`
         )
         .join("");
+
+      document.querySelectorAll(".cmd-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy") || "";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            }
+            const old = btn.textContent;
+            btn.textContent = "已复制";
+            btn.classList.add("is-copied");
+            setTimeout(() => {
+              btn.textContent = old;
+              btn.classList.remove("is-copied");
+            }, 1400);
+          } catch {
+            btn.textContent = "请手动复制";
+          }
+        });
+      });
     });
   </script>
 </body>
