@@ -245,6 +245,58 @@
               </div>`;
           }
 
+          let animShowcaseHtml = "";
+          if (found.work_anim) {
+            const hasSkin = Boolean(found.skin && found.skin.anim);
+            const headingText = hasSkin ? "工作动画与植物皮肤" : "实机工作动画";
+            const defaultCard = `
+              <div class="anim-card">
+                <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.work_anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.name)} · 默认工作动画" data-lightbox-desc="建筑通电/运行时的循环工作动画（不含开始与结束动画）。">
+                  <span class="anim-stage-tag">默认外观 · 工作循环</span>
+                  <img src="./${KeiWiki.escapeHtml(found.work_anim)}" alt="${KeiWiki.escapeHtml(found.name)} 工作动画">
+                  <span class="anim-zoom-hint">点击放大</span>
+                </div>
+                <div class="anim-card-body">
+                  <div class="anim-card-title-row">
+                    <span class="anim-card-title">${KeiWiki.escapeHtml(found.name)}（默认）</span>
+                    <span class="mini-pill">循环工作动画</span>
+                  </div>
+                  <p class="anim-card-desc">展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。</p>
+                </div>
+              </div>`;
+            const skinCard = hasSkin
+              ? `
+              <div class="anim-card is-skin">
+                <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.skin.anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.skin.name)}（${KeiWiki.escapeHtml(found.name)} 皮肤）" data-lightbox-desc="${KeiWiki.escapeHtml(found.skin.desc || "")}">
+                  <span class="anim-stage-tag">植物系皮肤 · 工作循环</span>
+                  <img src="./${KeiWiki.escapeHtml(found.skin.anim)}" alt="${KeiWiki.escapeHtml(found.skin.name)} 皮肤动画">
+                  <span class="anim-zoom-hint">点击放大</span>
+                </div>
+                <div class="anim-card-body">
+                  <div class="anim-card-title-row">
+                    <span class="anim-card-title">${KeiWiki.escapeHtml(found.skin.name)}</span>
+                    <span class="mini-pill is-gold">植物系皮肤</span>
+                  </div>
+                  <p class="anim-card-desc">「${KeiWiki.escapeHtml(found.skin.desc)}」</p>
+                  <div class="anim-card-tip">制作时可选，建成后使用<strong>清洁扫把</strong>切换（保留燃料、植株与进度）。</div>
+                </div>
+              </div>`
+              : "";
+            animShowcaseHtml = `
+              <div class="anim-showcase-wrap" id="animShowcase">
+                <div class="anim-showcase-head">
+                  <h3 class="subsection-heading">${headingText}</h3>
+                  <div class="anim-showcase-tools">
+                    <button type="button" class="anim-tool-btn" id="animStageToggle">切换亮台背景</button>
+                  </div>
+                </div>
+                <div class="anim-showcase-grid ${hasSkin ? "" : "is-single"}">
+                  ${defaultCard}
+                  ${skinCard}
+                </div>
+              </div>`;
+          }
+
           detailSec.innerHTML = `
             <div class="detail-hero">
               <div class="detail-icon-box">
@@ -254,6 +306,7 @@
                 <h2 style="margin:0 0 6px;font-size:1.75rem;">${KeiWiki.escapeHtml(found.name)}</h2>
                 <div class="tag-row" style="margin-bottom:12px;">
                   ${(found.categories || []).map((c) => `<span class="category-tag">${KeiWiki.escapeHtml(c)}</span>`).join("")}
+                  ${found.skin ? `<span class="category-tag">植物皮肤 · ${KeiWiki.escapeHtml(found.skin.name)}</span>` : ""}
                   <span class="mini-pill">Prefab: <code>${KeiWiki.escapeHtml(found.prefab)}</code></span>
                   <span class="mini-pill is-gold">${found.experience_cost ? "每次升级 1 级" : "产出 ×" + (found.numtogive || 1)}</span>
                 </div>
@@ -262,6 +315,8 @@
                 </div>
               </div>
             </div>
+
+            ${animShowcaseHtml}
 
             <h3 class="subsection-heading">${found.experience_cost ? "研究升级" : isNonCraftable ? "获取途径" : "制作配方与科技要求"}</h3>
             <p style="margin:0;color:var(--ba-navy-mid);"><strong>${found.experience_cost ? "升级方式" : isNonCraftable ? "获取方式" : "制作站要求"}</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
@@ -276,6 +331,56 @@
                 : ""
             }
           `;
+
+          const animShowcase = document.getElementById("animShowcase");
+          if (animShowcase) {
+            const stageBtn = document.getElementById("animStageToggle");
+            stageBtn.addEventListener("click", () => {
+              const isLight = animShowcase.classList.toggle("is-light-stage");
+              stageBtn.classList.toggle("is-active", isLight);
+              stageBtn.textContent = isLight ? "切换暗台背景" : "切换亮台背景";
+            });
+
+            let lightbox = document.getElementById("animLightbox");
+            if (!lightbox) {
+              lightbox = document.createElement("div");
+              lightbox.className = "anim-lightbox-backdrop";
+              lightbox.id = "animLightbox";
+              lightbox.setAttribute("role", "dialog");
+              lightbox.setAttribute("aria-modal", "true");
+              lightbox.innerHTML = `
+                <div class="anim-lightbox-dialog">
+                  <div class="anim-lightbox-head">
+                    <h4 id="animLightboxTitle"></h4>
+                    <button type="button" class="icon-btn" id="animLightboxClose" aria-label="关闭">${KeiWiki.ICONS.close}</button>
+                  </div>
+                  <div class="anim-lightbox-stage" id="animLightboxStage">
+                    <img id="animLightboxImg" alt="">
+                  </div>
+                  <div class="anim-lightbox-foot" id="animLightboxDesc"></div>
+                </div>`;
+              document.body.appendChild(lightbox);
+              const closeBox = () => lightbox.classList.remove("is-open");
+              document.getElementById("animLightboxClose").addEventListener("click", closeBox);
+              lightbox.addEventListener("click", (ev) => { if (ev.target === lightbox) closeBox(); });
+              document.addEventListener("keydown", (ev) => {
+                if (ev.key === "Escape" && lightbox.classList.contains("is-open")) closeBox();
+              });
+            }
+
+            animShowcase.querySelectorAll(".anim-stage[data-lightbox-src]").forEach((el) => {
+              el.addEventListener("click", () => {
+                const isLight = animShowcase.classList.contains("is-light-stage");
+                document.getElementById("animLightboxTitle").textContent = el.dataset.lightboxTitle || "";
+                const img = document.getElementById("animLightboxImg");
+                img.src = el.dataset.lightboxSrc;
+                img.alt = el.dataset.lightboxTitle || "";
+                document.getElementById("animLightboxDesc").textContent = el.dataset.lightboxDesc || "";
+                document.getElementById("animLightboxStage").classList.toggle("is-light", isLight);
+                lightbox.classList.add("is-open");
+              });
+            });
+          }
 
           const RELATED_GROUPS = [
             { label: "装备解析与协议工具", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
@@ -320,7 +425,7 @@
       }
 
       // Full catalog list mode
-      const cats = ["全部", "电力与建筑", "协议与解析", "无人机", "工具与杂项"];
+      const cats = ["全部", "电力与建筑", "植物皮肤", "协议与解析", "无人机", "工具与杂项"];
       let activeCat = "全部";
       const filterBar = document.getElementById("itemFilters");
       const grid = document.getElementById("itemGrid");
@@ -334,9 +439,21 @@
       function render() {
         const q = search.value.trim().toLowerCase();
         const filtered = items.filter((it) => {
-          if (activeCat !== "全部" && !(it.categories && it.categories.includes(activeCat))) return false;
+          if (activeCat === "植物皮肤") {
+            if (!it.skin) return false;
+          } else if (activeCat !== "全部" && !(it.categories && it.categories.includes(activeCat))) {
+            return false;
+          }
           if (!q) return true;
-          return [it.name, it.id, it.prefab, it.desc, it.category, it.experience_cost && "凯伊经验值", ...(it.ingredients || []).map((g) => g.name)]
+          return [
+            it.name, it.id, it.prefab, it.desc, it.category,
+            it.experience_cost && "凯伊经验值",
+            it.work_anim && "工作动画",
+            it.skin && it.skin.name,
+            it.skin && it.skin.desc,
+            it.skin && "植物皮肤 皮肤",
+            ...(it.ingredients || []).map((g) => g.name),
+          ]
             .join(" ")
             .toLowerCase()
             .includes(q);
@@ -352,12 +469,21 @@
           <a class="item-card" href="./items.html?id=${encodeURIComponent(it.id)}">
             <div class="item-card-stage">
               <span class="item-card-corner">${KeiWiki.escapeHtml(it.category)}</span>
+              ${
+                it.skin
+                  ? `<span class="item-card-anim-badge is-skin">皮肤 · 动画</span>`
+                  : it.work_anim
+                  ? `<span class="item-card-anim-badge">工作动画</span>`
+                  : ""
+              }
               <img src="./${KeiWiki.escapeHtml(it.icon)}" alt="${KeiWiki.escapeHtml(it.name)}" loading="lazy">
             </div>
             <div class="item-card-body">
               <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
               <div class="item-card-sub">${
-                it.experience_cost
+                it.skin && activeCat === "植物皮肤"
+                  ? KeiWiki.escapeHtml("皮肤：" + it.skin.name)
+                  : it.experience_cost
                   ? KeiWiki.escapeHtml("经验：" + it.experience_cost)
                   : it.ingredients && it.ingredients.length
                   ? it.ingredients.map((g) => `${KeiWiki.escapeHtml(g.name)}×${g.amount}`).join(" · ")

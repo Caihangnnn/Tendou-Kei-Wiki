@@ -171,11 +171,12 @@
         <section class="wiki-card" id="skins">
           <h2 class="section-heading">
             <span>植物系建筑皮肤与换肤方式</span>
-            <span class="section-heading-badge">清洁扫把可切换</span>
+            <span class="section-heading-badge" id="skinGalleryCount">全套 24 款 · 清洁扫把可切换</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">
-            制作时可选皮肤，建成后用<strong>清洁扫把</strong>更换，保留植株、燃料和进度。包含「年轮幻圃（植株投影仪）」、「铃露探芽（植物分析仪）」、「流萤抚琴（天枢演算阵列）」、「折瓣星莲环（便携发电机）」、「月核穹环莲（核能发电机）」、「霜轮冰莲（冰风扇）」、「鸣焰竹（石油发电机）」、「木烟孢炉菌（木料发电机）」、「琥珀松塔（油井）」、「悬浮光核（数据挖掘机）」等全套自然风格皮肤。
+            制作时可选皮肤，建成后使用<strong>清洁扫把</strong>更换，保留植株、燃料和进度。点击下方任意皮肤可进入对应建筑详情页查看实机工作动画与皮肤动画：
           </p>
+          <div class="info-card-grid" id="skinGalleryGrid"></div>
         </section>
       </div>
     </main>
@@ -184,8 +185,29 @@
   <script src="./data/wiki_bundle.js"></script>
   <script src="./js/app.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("guide");
+      const items = await KeiWiki.loadWikiData("items");
+      const skinned = items.filter((it) => it.skin);
+      const grid = document.getElementById("skinGalleryGrid");
+      const countEl = document.getElementById("skinGalleryCount");
+      if (countEl) countEl.textContent = `全套 ${skinned.length} 款 · 清洁扫把可切换`;
+
+      grid.innerHTML = skinned
+        .map((it) => `
+          <a class="protocol-card is-life" href="./items.html?id=${encodeURIComponent(it.id)}" style="text-decoration:none;color:inherit;">
+            <div class="protocol-icon">
+              <img src="./assets/icons/${KeiWiki.escapeHtml(it.skin.id)}.png" alt="${KeiWiki.escapeHtml(it.skin.name)}" loading="lazy">
+            </div>
+            <div class="protocol-body">
+              <div class="protocol-title-row">
+                <span class="protocol-title">${KeiWiki.escapeHtml(it.skin.name)}</span>
+                <span class="mini-pill is-gold">${KeiWiki.escapeHtml(it.name)}</span>
+              </div>
+              <p class="protocol-desc">${KeiWiki.escapeHtml(it.skin.desc)}</p>
+            </div>
+          </a>`)
+        .join("");
     });
   </script>
 </body>

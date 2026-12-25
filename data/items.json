@@ -41,7 +41,14 @@
     ],
     "desc": "固定输出 400 W。木头、木炭各加 30 秒，木板加 120 秒，最多 480 秒。",
     "examine": "木料发电机，木头、木炭和木板都能拿来当燃料。",
-    "icon": "assets/icons/kei_generator_wood.png"
+    "icon": "assets/icons/kei_generator_wood.png",
+    "work_anim": "assets/anims/kei_generator_wood.webp",
+    "skin": {
+      "id": "kei_generator_wood_smokecap",
+      "name": "木烟孢炉菌",
+      "desc": "菌褶间藏着一炉暖火。右侧琥珀色的树汁越满，剩下的木料就越多。",
+      "anim": "assets/anims/kei_generator_wood_smokecap.webp"
+    }
   },
   {
     "id": "kei_rabbit_wheel_item",
@@ -85,7 +92,14 @@
     ],
     "desc": "放入一只活兔，接线发电 200 W。记得取出喂食。",
     "examine": "跑轮已经装好了，就差一位精力充沛的长耳朵选手了。",
-    "icon": "assets/icons/kei_rabbit_wheel.png"
+    "icon": "assets/icons/kei_rabbit_wheel.png",
+    "work_anim": "assets/anims/kei_rabbit_wheel.webp",
+    "skin": {
+      "id": "kei_rabbit_wheel_acornwheel",
+      "name": "橡果竹轮",
+      "desc": "兔子跑得正欢，轴心的橡果也亮了起来。",
+      "anim": "assets/anims/kei_rabbit_wheel_acornwheel.webp"
+    }
   },
   {
     "id": "kei_oil_well_item",
@@ -129,7 +143,14 @@
     ],
     "desc": "油井。必须架设在洞穴梦魇裂缝上，可阻止该裂缝再生绝望石矿苗。耗电 240 W，每累计通电 120 秒产出 1 份石油，断电或红信号暂停并保留进度。",
     "examine": "油井，得带到洞穴里架在梦魇裂缝上才行。",
-    "icon": "assets/icons/kei_geyser_oil_cap.png"
+    "icon": "assets/icons/kei_geyser_oil_cap.png",
+    "work_anim": "assets/anims/kei_geyser_oil_cap.webp",
+    "skin": {
+      "id": "kei_oil_well_ambercone",
+      "name": "琥珀松塔",
+      "desc": "松鳞一张一合，金色的树脂汇进左边的琥珀囊。每当它盛满，井里就多出一份原油。",
+      "anim": "assets/anims/kei_oil_well_ambercone.webp"
+    }
   },
   {
     "id": "kei_data_miner_item",
@@ -173,7 +194,14 @@
     ],
     "desc": "数据挖掘机。耗电 2000 W，每累计通电 960 秒自动写入 1 张数据磁盘；解锁 T4「高效磁盘写入」并部署或打开该机校准后，永久缩短至 720 秒/张。磁盘在专用输出格内无限堆叠，拔线/缺电/红信号均保留进度。",
     "examine": "数据挖掘机，得先确认电网能扛得住 2000 W 负载哦。",
-    "icon": "assets/icons/kei_data_miner.png"
+    "icon": "assets/icons/kei_data_miner.png",
+    "work_anim": "assets/anims/kei_data_miner.webp",
+    "skin": {
+      "id": "kei_data_miner_lightcore",
+      "name": "悬浮光核",
+      "desc": "根尖拾起微光，沿着叶脉凝成一颗光核。根间亮起金星时，就有磁盘可取了。",
+      "anim": "assets/anims/kei_data_miner_lightcore.webp"
+    }
   },
   {
     "id": "kei_battery_synth",
@@ -217,7 +245,8 @@
     ],
     "desc": "消耗 200 W，每通电 30 秒将 1 份硝石和 1 个金块合成为 1 节便携电池。断电保留进度。",
     "examine": "有它在，出门前就能备好口粮了。",
-    "icon": "assets/icons/kei_battery_synth.png"
+    "icon": "assets/icons/kei_battery_synth.png",
+    "work_anim": "assets/anims/kei_battery_synth.webp"
   },
   {
     "id": "kei_disc_press_item",
@@ -261,7 +290,8 @@
     ],
     "desc": "制碟机。耗电 800 W，装入数据磁盘后每累计通电 120 秒消耗 1 张磁盘并刻录出随机协议礼盒，断电或红信号暂停并保留进度。",
     "examine": "制碟机，摆好接线后再装入数据磁盘就能开工。",
-    "icon": "assets/icons/kei_disc_press.png"
+    "icon": "assets/icons/kei_disc_press.png",
+    "work_anim": "assets/anims/kei_disc_press.webp"
   },
   {
     "id": "kei_electrobank",
@@ -328,7 +358,14 @@
     ],
     "desc": "移动电源充电机。耗电 480 W，接入电网后逐节将「空的移动电池」充满为「移动电池」（60 秒/节）；断电或红信号暂停并保留当前充电进度。",
     "examine": "便携充电机，赶紧给它接进营地电网吧。",
-    "icon": "assets/icons/kei_electrobank_charger_small.png"
+    "icon": "assets/icons/kei_electrobank_charger_small.png",
+    "work_anim": "assets/anims/kei_electrobank_charger_small.webp",
+    "skin": {
+      "id": "kei_electrobank_charger_small_dewlotus",
+      "name": "凝露金莲",
+      "desc": "清水绕茎而上，莲子随充电进度一颗颗点亮。充满的金露停在右前方的荷叶上。",
+      "anim": "assets/anims/kei_electrobank_charger_small_dewlotus.webp"
+    }
   },
   {
     "id": "kei_research_center_item",
@@ -372,7 +409,14 @@
     ],
     "desc": "一级实验室（T1，开局解锁）。研究时耗电 400 W，待机不耗电；站在已供电实验室周围 8 单位内打开冒险手记「研究」页即可开工，常规耗时 60 秒/项。",
     "examine": "晨露滴定台，找块平整的地方把基础研究架起来吧。",
-    "icon": "assets/icons/kei_research_center.png"
+    "icon": "assets/icons/kei_research_center.png",
+    "work_anim": "assets/anims/kei_research_center.webp",
+    "skin": {
+      "id": "kei_research_center_songharp",
+      "name": "栖羽琴台",
+      "desc": "枝头歇着一位小小的演奏家。",
+      "anim": "assets/anims/kei_research_center_songharp.webp"
+    }
   },
   {
     "id": "kei_research_center2_item",
@@ -416,7 +460,14 @@
     ],
     "desc": "二级实验室（T2，需 2 张数据磁盘 + 扫描 20 种生物解锁）。研究时耗电 800 W，待机不耗电；在 8 单位内即可启动 T2 及以下研究，常规耗时 120 秒/项。",
     "examine": "风眼模拟舱，研究时要消耗 800 W，记得留够电哦。",
-    "icon": "assets/icons/kei_research_center2.png"
+    "icon": "assets/icons/kei_research_center2.png",
+    "work_anim": "assets/anims/kei_research_center2.webp",
+    "skin": {
+      "id": "kei_research_center2_honeyhorn",
+      "name": "蜂鸣花号",
+      "desc": "蜜蜂在花间绕了个结。",
+      "anim": "assets/anims/kei_research_center2_honeyhorn.webp"
+    }
   },
   {
     "id": "kei_material_research_centre_item",
@@ -466,7 +517,14 @@
     ],
     "desc": "四级实验室（T4，需 8 张数据磁盘 + 扫描 60 种生物解锁）。研究时耗电 1600 W，待机不耗电；在 8 单位内即可启动 T4 及以下全部研究，常规耗时 240 秒/项。",
     "examine": "天枢演算阵列，1600 W 额定功耗，准备好迎接终极科技了吗？",
-    "icon": "assets/icons/kei_material_research_centre.png"
+    "icon": "assets/icons/kei_material_research_centre.png",
+    "work_anim": "assets/anims/kei_material_research_centre.webp",
+    "skin": {
+      "id": "kei_material_research_centre_fireflyqin",
+      "name": "流萤抚琴",
+      "desc": "花间三点流萤，拨响五弦清音。",
+      "anim": "assets/anims/kei_material_research_centre_fireflyqin.webp"
+    }
   },
   {
     "id": "kei_utilities_electric_item",
@@ -668,7 +726,14 @@
     ],
     "desc": "三级实验室（T3，需 4 张数据磁盘 + 扫描 40 种生物解锁）。研究时耗电 1200 W，待机不耗电；在 8 单位内即可启动 T3 及以下研究，常规耗时 180 秒/项。",
     "examine": "星弦谐振仪，需要 1200 W 稳定供电才能开展研究。",
-    "icon": "assets/icons/kei_research_space.png"
+    "icon": "assets/icons/kei_research_space.png",
+    "work_anim": "assets/anims/kei_research_space.webp",
+    "skin": {
+      "id": "kei_research_space_wingchime",
+      "name": "蝶栖风铃",
+      "desc": "蝶翅轻扇，四朵花铃依次摇曳。",
+      "anim": "assets/anims/kei_research_space_wingchime.webp"
+    }
   },
   {
     "id": "kei_smartbattery_item",
@@ -706,7 +771,14 @@
     ],
     "desc": "可储存 24000 J。低电量发绿信号，高电量发红信号。",
     "examine": "智能电池，精细控电的必备组件。",
-    "icon": "assets/icons/kei_smartbattery.png"
+    "icon": "assets/icons/kei_smartbattery.png",
+    "work_anim": "assets/anims/kei_smartbattery.webp",
+    "skin": {
+      "id": "kei_smartbattery_bellfruit",
+      "name": "辉叶金晶",
+      "desc": "金光沿着晶面攀升，叶脉悄悄换了颜色。",
+      "anim": "assets/anims/kei_smartbattery_bellfruit.webp"
+    }
   },
   {
     "id": "kei_largebattery_item",
@@ -750,7 +822,14 @@
     ],
     "desc": "大型蓄电池，储电上限 120,000 J（相当于 5 台智能电池）。电网缺电时自动放电稳压，无信号线输出端口。",
     "examine": "双列电芯大电池，一台能顶五台智能电池。",
-    "icon": "assets/icons/kei_largebattery.png"
+    "icon": "assets/icons/kei_largebattery.png",
+    "work_anim": "assets/anims/kei_largebattery.webp",
+    "skin": {
+      "id": "kei_largebattery_fruitcluster",
+      "name": "金晶簇",
+      "desc": "三颗晶石一起蓄电，金光从叶间一路升到晶尖。",
+      "anim": "assets/anims/kei_largebattery_fruitcluster.webp"
+    }
   },
   {
     "id": "kei_solar_panel_item",
@@ -794,7 +873,14 @@
     ],
     "desc": "地表白天 600 W，黄昏 300 W。夜晚和洞穴停机。",
     "examine": "太阳能发电机，记得挑个采光好的露天位置。",
-    "icon": "assets/icons/kei_solar_panel.png"
+    "icon": "assets/icons/kei_solar_panel.png",
+    "work_anim": "assets/anims/kei_solar_panel.webp",
+    "skin": {
+      "id": "kei_solar_panel_sunseed",
+      "name": "含光叶",
+      "desc": "金光沿叶脉汇入花心。根部开两朵花时发电 300 W，四朵全开时发电 600 W。",
+      "anim": "assets/anims/kei_solar_panel_sunseed.webp"
+    }
   },
   {
     "id": "kei_star_gate_item",
@@ -838,7 +924,8 @@
     ],
     "desc": "星环传送阵。耗电 200 W，右键可选择世界上其他已通电的星环传送阵进行双向跃迁，阵间传送不消耗星环宝珠。",
     "examine": "星环传送阵，架起双翼再接上电就能开启跃迁了。",
-    "icon": "assets/icons/kei_star_gate.png"
+    "icon": "assets/icons/kei_star_gate.png",
+    "work_anim": "assets/anims/kei_star_gate.webp"
   },
   {
     "id": "kei_star_forge_item",
@@ -882,7 +969,8 @@
     ],
     "desc": "星环凝珠机。耗电 800 W，每累计通电 480 秒凝结 1 颗可随身使用的星环宝珠，输出格满后自动暂停；宝珠右键打开地图可传送回任意通电的星环传送阵。",
     "examine": "星环凝珠机，通上电就能慢慢凝出随身传送用的宝珠。",
-    "icon": "assets/icons/kei_star_forge.png"
+    "icon": "assets/icons/kei_star_forge.png",
+    "work_anim": "assets/anims/kei_star_forge.webp"
   },
   {
     "id": "kei_sky_field_item",
@@ -926,7 +1014,8 @@
     ],
     "desc": "天穹力场。耗电 600 W，展开半径 5.5 块地皮的高空屏障；地表阻挡雨水和月雹，防止玩家过热和范围内物体夏季自燃，洞穴阻挡酸雨与落石（无暗影伞滤镜与嗡鸣音效）。",
     "examine": "天穹力场，安在地皮中央就能护住一整片蓝圈区域。",
-    "icon": "assets/icons/kei_sky_field.png"
+    "icon": "assets/icons/kei_sky_field.png",
+    "work_anim": "assets/anims/kei_sky_field.webp"
   },
   {
     "id": "kei_pulse_tower_item",
@@ -970,7 +1059,8 @@
     ],
     "desc": "每 5 秒放电，麻痹半径 6 块地皮内的野生生物 1 秒。",
     "examine": "脉冲电塔，摆在地皮正中接上线就能值守。",
-    "icon": "assets/icons/kei_pulse_tower.png"
+    "icon": "assets/icons/kei_pulse_tower.png",
+    "work_anim": "assets/anims/kei_pulse_tower.webp"
   },
   {
     "id": "kei_wind_turbine_item",
@@ -1014,7 +1104,14 @@
     ],
     "desc": "昼夜发电。春 400 W，夏 150 W，秋 300 W，冬 500 W。",
     "examine": "三叶风力发电机，塔柱上每亮一格就是 50 W。",
-    "icon": "assets/icons/kei_wind_turbine.png"
+    "icon": "assets/icons/kei_wind_turbine.png",
+    "work_anim": "assets/anims/kei_wind_turbine.webp",
+    "skin": {
+      "id": "kei_wind_turbine_windbloom",
+      "name": "三叶听风",
+      "desc": "风过三叶，花从左边依次亮起。最右一朵半亮时发电 400 W，全亮时 500 W。",
+      "anim": "assets/anims/kei_wind_turbine_windbloom.webp"
+    }
   },
   {
     "id": "kei_turbine_reef_item",
@@ -1058,7 +1155,14 @@
     ],
     "desc": "潮汐发电机（仅可建于海面）。按时段与月相发电：白天 100～200 W、黄昏 300～400 W、夜晚 500～600 W，月相越圆输出越高（满月夜最高 600 W）。",
     "examine": "潮汐发电机，架在空旷海面上再把电线牵回岸边就行。",
-    "icon": "assets/icons/kei_turbine_reef.png"
+    "icon": "assets/icons/kei_turbine_reef.png",
+    "work_anim": "assets/anims/kei_turbine_reef.webp",
+    "skin": {
+      "id": "kei_turbine_reef_tidebloom",
+      "name": "潮息海莲",
+      "desc": "一呼一吸，盛起一颗潮汐。珠中水位越高，发出的电越多。",
+      "anim": "assets/anims/kei_turbine_reef_tidebloom.webp"
+    }
   },
   {
     "id": "kei_generator_petrol_item",
@@ -1102,7 +1206,14 @@
     ],
     "desc": "石油发电机。接入电网后固定输出 800 W；将油井产出的石油装入燃料格，每份石油可连续发电 480 秒，缺油或红信号暂停。",
     "examine": "石油发电机，铺好底座就能架起来。",
-    "icon": "assets/icons/kei_generator_petrol.png"
+    "icon": "assets/icons/kei_generator_petrol.png",
+    "work_anim": "assets/anims/kei_generator_petrol.webp",
+    "skin": {
+      "id": "kei_generator_petrol_emberbamboo",
+      "name": "鸣焰竹",
+      "desc": "左边的竹缝里藏着油量，金光越高，余油越多。发电时，三根斜口竹轮流吐烟。",
+      "anim": "assets/anims/kei_generator_petrol_emberbamboo.webp"
+    }
   },
   {
     "id": "kei_generator_nuclear_item",
@@ -1146,7 +1257,14 @@
     ],
     "desc": "核能发电机。装入 1 枚启迪碎片即可持续向电网稳定输出 2,000 W（取出碎片停止发电），是后期工业集群的主力电源。",
     "examine": "核能发电机，营地工业化的终极动力核心。",
-    "icon": "assets/icons/kei_generator_nuclear.png"
+    "icon": "assets/icons/kei_generator_nuclear.png",
+    "work_anim": "assets/anims/kei_generator_nuclear.webp",
+    "skin": {
+      "id": "kei_generator_nuclear_moonlotus",
+      "name": "月核穹环莲",
+      "desc": "一枚启迪碎片浮上莲心。星环转动时，藤上的四朵月光花一同亮起。",
+      "anim": "assets/anims/kei_generator_nuclear_moonlotus.webp"
+    }
   },
   {
     "id": "kei_electrobank_discharger_large_item",
@@ -1190,7 +1308,14 @@
     ],
     "desc": "上格存满电池，下格取空电池。每节可供电 60 秒，额定输出 400 W。",
     "examine": "大型放电器，找个方便换电池的位置安好。",
-    "icon": "assets/icons/kei_electrobank_discharger_large.png"
+    "icon": "assets/icons/kei_electrobank_discharger_large.png",
+    "work_anim": "assets/anims/kei_electrobank_discharger_large.webp",
+    "skin": {
+      "id": "kei_electrobank_discharger_large_rilllotus",
+      "name": "流泉青莲",
+      "desc": "莲子映出剩余电量。供电时，清泉沿花瓣落到荷叶上，再流回盆中。",
+      "anim": "assets/anims/kei_electrobank_discharger_large_rilllotus.webp"
+    }
   },
   {
     "id": "kei_logic_not_item",
@@ -1266,7 +1391,8 @@
     ],
     "desc": "绿信号持续够久才放行，转红立即关闭。",
     "examine": "过滤门，稳健电路不可或缺的小零件。",
-    "icon": "assets/icons/kei_logic_filter.png"
+    "icon": "assets/icons/kei_logic_filter.png",
+    "work_anim": "assets/anims/kei_logic_filter.webp"
   },
   {
     "id": "kei_logic_buffer_item",
@@ -1304,7 +1430,8 @@
     ],
     "desc": "绿信号立即放行，转红后延时关闭。",
     "examine": "缓冲门，用来做延时断电刚刚好。",
-    "icon": "assets/icons/kei_logic_buffer.png"
+    "icon": "assets/icons/kei_logic_buffer.png",
+    "work_anim": "assets/anims/kei_logic_buffer.webp"
   },
   {
     "id": "kei_sensor_light_item",
@@ -1342,7 +1469,8 @@
     ],
     "desc": "有光发绿信号，无光发红信号。",
     "examine": "光敏传感器，自动照明系统的好搭档。",
-    "icon": "assets/icons/kei_sensor_light.png"
+    "icon": "assets/icons/kei_sensor_light.png",
+    "work_anim": "assets/anims/kei_sensor_light.webp"
   },
   {
     "id": "kei_sensor_time_item",
@@ -1380,7 +1508,8 @@
     ],
     "desc": "左键设置每天输出绿信号的时段，可跨天。",
     "examine": "时间传感器，适合需要定时启停的产线。",
-    "icon": "assets/icons/kei_sensor_time.png"
+    "icon": "assets/icons/kei_sensor_time.png",
+    "work_anim": "assets/anims/kei_sensor_time.webp"
   },
   {
     "id": "kei_sensor_cycle_item",
@@ -1424,7 +1553,8 @@
     ],
     "desc": "分别设定白天、黄昏和夜晚的自动化信号。",
     "examine": "周期传感器，按昼夜节奏自动切换信号。",
-    "icon": "assets/icons/kei_sensor_cycle.png"
+    "icon": "assets/icons/kei_sensor_cycle.png",
+    "work_anim": "assets/anims/kei_sensor_cycle.webp"
   },
   {
     "id": "kei_sensor_temperature_item",
@@ -1462,7 +1592,8 @@
     ],
     "desc": "左键设置温度，高于设定值发绿信号，否则发红信号。",
     "examine": "温度传感器，自动温控就交给它了。",
-    "icon": "assets/icons/kei_sensor_temperature.png"
+    "icon": "assets/icons/kei_sensor_temperature.png",
+    "work_anim": "assets/anims/kei_sensor_temperature.webp"
   },
   {
     "id": "kei_floorlamp_bristle_blossom_item",
@@ -1506,7 +1637,14 @@
     ],
     "desc": "按墙格放置的工业照明灯。耗电 50 W，通电后发出半径 5.5 的柔和照明（支持接信号线控制开关）。",
     "examine": "找个顺眼的位置摆好再接线——布置据点也要讲究一点美感嘛。",
-    "icon": "assets/icons/kei_floorlamp_bristle_blossom.png"
+    "icon": "assets/icons/kei_floorlamp_bristle_blossom.png",
+    "work_anim": "assets/anims/kei_floorlamp_bristle_blossom.webp",
+    "skin": {
+      "id": "kei_floorlamp_bristle_blossom_glowbell",
+      "name": "萤花落地灯",
+      "desc": "一缕微光，藏在低垂的花瓣里。",
+      "anim": "assets/anims/kei_floorlamp_bristle_blossom_glowbell.webp"
+    }
   },
   {
     "id": "kei_space_heater_item",
@@ -1550,7 +1688,14 @@
     ],
     "desc": "空间加热器。耗电 200 W，通电后提供微光并持续向周围释放热量（目标最高 115°），用于冬季防冻与基地保温。",
     "examine": "便携空间加热器，天冷前赶紧找个通电的地方安好吧。",
-    "icon": "assets/icons/kei_space_heater.png"
+    "icon": "assets/icons/kei_space_heater.png",
+    "work_anim": "assets/anims/kei_space_heater.webp",
+    "skin": {
+      "id": "kei_space_heater_emberbloom",
+      "name": "炽苞暖莲",
+      "desc": "朱红的花瓣藏着一颗琥珀色的火种。通电后，花苞舒展，暖意也跟着冒了出来。",
+      "anim": "assets/anims/kei_space_heater_emberbloom.webp"
+    }
   },
   {
     "id": "kei_fanice_item",
@@ -1594,7 +1739,14 @@
     ],
     "desc": "功率200，消耗冰块提供范围降温与保鲜，放入冰鲷鱼可永久工作。",
     "examine": "便携冰风扇，趁气温飙升之前赶紧部署到电网上吧。",
-    "icon": "assets/icons/kei_fanice.png"
+    "icon": "assets/icons/kei_fanice.png",
+    "work_anim": "assets/anims/kei_fanice.webp",
+    "skin": {
+      "id": "kei_fanice_frostlotus",
+      "name": "霜轮冰莲",
+      "desc": "冰块凝成一高一低两颗冰晶，冰鱼在右侧结出一颗青蓝晶芽。",
+      "anim": "assets/anims/kei_fanice_frostlotus.webp"
+    }
   },
   {
     "id": "kei_sun_lamp_item",
@@ -1638,7 +1790,14 @@
     ],
     "desc": "日光灯（仅限地皮中心放置）。耗电 200 W，发出半径 12 的模拟日光照明，可让周围农作物在夜间正常生长。",
     "examine": "得放在地皮正中央，给灯臂留出展开的空间。",
-    "icon": "assets/icons/kei_sun_lamp.png"
+    "icon": "assets/icons/kei_sun_lamp.png",
+    "work_anim": "assets/anims/kei_sun_lamp.webp",
+    "skin": {
+      "id": "kei_sun_lamp_sunbloom",
+      "name": "扶光日光灯",
+      "desc": "两股藤蔓托起了一轮小太阳。",
+      "anim": "assets/anims/kei_sun_lamp_sunbloom.webp"
+    }
   },
   {
     "id": "kei_genetic_analysis_station",
@@ -1688,7 +1847,14 @@
     ],
     "desc": "功率 400 W，拥有 4 格输入 + 4 格输出托盘，自动连续分析未知变异种子（每颗耗时 10 秒）。",
     "examine": "植物基因分析工作站，额定 400 W。把未知变异种子交给我来解析吧。",
-    "icon": "assets/icons/kei_genetic_analysis_station.png"
+    "icon": "assets/icons/kei_genetic_analysis_station.png",
+    "work_anim": "assets/anims/kei_genetic_analysis_station.webp",
+    "skin": {
+      "id": "kei_genetic_analysis_station_dewbell",
+      "name": "铃露探芽",
+      "desc": "铃花垂下一滴露，照见种子里藏着的小秘密。",
+      "anim": "assets/anims/kei_genetic_analysis_station_dewbell.webp"
+    }
   },
   {
     "id": "kei_plant_projector",
@@ -1732,7 +1898,14 @@
     ],
     "desc": "耗电 400 W。投影植株冬季照常生长，成熟后自动收获。",
     "examine": "通上 400 W 电、塞进移植株再按下投影——种田也要讲效率嘛。",
-    "icon": "assets/icons/kei_plant_projector.png"
+    "icon": "assets/icons/kei_plant_projector.png",
+    "work_anim": "assets/anims/kei_plant_projector.webp",
+    "skin": {
+      "id": "kei_plant_projector_heartwood",
+      "name": "年轮幻圃",
+      "desc": "树桩托起翠绿的植影，木纹里的金芽随它一起生长。",
+      "anim": "assets/anims/kei_plant_projector_heartwood.webp"
+    }
   },
   {
     "id": "kei_salt_lure",
@@ -1776,7 +1949,8 @@
     ],
     "desc": "全息舔盐器。耗电 50 W，投射全息盐晶持续吸引半径 5 块地皮内的皮弗娄牛与电羊，无需消耗盐块补料。",
     "examine": "接上 50 W 电，牛羊就会被盐晶投影吸引过来。哼，很聪明的设计吧？",
-    "icon": "assets/icons/kei_salt_lure.png"
+    "icon": "assets/icons/kei_salt_lure.png",
+    "work_anim": "assets/anims/kei_salt_lure.webp"
   },
   {
     "id": "kei_meat_lure",
@@ -1820,7 +1994,8 @@
     ],
     "desc": "全息肉饵器。耗电 50 W，投射全息鲜肉持续吸引半径 5 块地皮内的猎犬、蜘蛛等肉食生物，适合配合炮塔或陷阱自动化刷材。",
     "examine": "需要 50 W 供电。千万别放在营地正中间，我可不想替大家善后。",
-    "icon": "assets/icons/kei_meat_lure.png"
+    "icon": "assets/icons/kei_meat_lure.png",
+    "work_anim": "assets/anims/kei_meat_lure.webp"
   },
   {
     "id": "kei_em_turret",
@@ -1864,7 +2039,8 @@
     ],
     "desc": "自动攻击附近的敌人。蓄能越久，伤害越高，最高 500 点。",
     "examine": "接上电就会自动蓄能。守卫据点这种事，还是电磁轨道最让人安心。",
-    "icon": "assets/icons/kei_em_turret.png"
+    "icon": "assets/icons/kei_em_turret.png",
+    "work_anim": "assets/anims/kei_em_turret.webp"
   },
   {
     "id": "kei_meteor_cannon",
@@ -1914,7 +2090,8 @@
     ],
     "desc": "陨石炮。耗电 400 W，自动在高空拦截半径 8 块地皮内的落石陨石，避免砸毁建筑并保留可拾取的石头、燧石与月岩碎片。",
     "examine": "只要不断电，营地上空就由它来守着。",
-    "icon": "assets/icons/kei_meteor_cannon.png"
+    "icon": "assets/icons/kei_meteor_cannon.png",
+    "work_anim": "assets/anims/kei_meteor_cannon.webp"
   },
   {
     "id": "krr_depot",
@@ -1952,7 +2129,8 @@
     ],
     "desc": "接通电网，安排拾遗号在半径 5 块地皮内归箱、采矿、伐木、清桩和种树。充电站待机 5 W，回充 240 W。",
     "examine": "它把找不到箱子的东西带到了这里。",
-    "icon": "assets/icons/krr_depot.png"
+    "icon": "assets/icons/krr_depot.png",
+    "work_anim": "assets/anims/krr_depot.webp"
   },
   {
     "id": "kei_ore_reconstructor",
@@ -2002,7 +2180,8 @@
     ],
     "desc": "占地 2×2，功率 1600 W。一天成形，挖完自动重构。",
     "examine": "",
-    "icon": "assets/icons/kei_ore_reconstructor.png"
+    "icon": "assets/icons/kei_ore_reconstructor.png",
+    "work_anim": "assets/anims/kei_ore_reconstructor.webp"
   },
   {
     "id": "kei_ore_scanner",
@@ -2798,7 +2977,8 @@
     ],
     "desc": "数据记录器。投入初级巨兽战斗协议 CD 后可召唤对应强化版巨兽，击败后掉落该巨兽的高级战斗协议 CD（5 种无记录器的特殊高级协议仅限紫色礼盒获取）。",
     "examine": "便携式数据记录器，找块宽敞安全的场地再部署吧。",
-    "icon": "assets/icons/kei_data_recorder_item.png"
+    "icon": "assets/icons/kei_data_recorder_item.png",
+    "work_anim": "assets/anims/kei_data_recorder.webp"
   },
   {
     "id": "kei_repair_tool",
@@ -3230,7 +3410,14 @@
     ],
     "desc": "部署后装入核心，柯伊左键触摸即可按 6 能量/秒补电（不接入工业电网）。支持红/蓝/紫/橙/绿/黄 6 种普通宝石（消耗型，每颗累计恢复 1,920 能量，不可取出），以及启迪碎片、天体宝珠 2 种永久核心（无限充能，Ctrl+右键随时无损取出）。右键收回可保留核心与余电。",
     "examine": "装上核心就能随时补电。有备无患，这可是行动铁则。",
-    "icon": "assets/icons/kei_portable_generator.png"
+    "icon": "assets/icons/kei_portable_generator.png",
+    "work_anim": "assets/anims/kei_portable_generator.webp",
+    "skin": {
+      "id": "kei_portable_generator_starlotus",
+      "name": "折瓣星莲环",
+      "desc": "收起时，一滴露珠藏在花苞上。展开后，三朵白莲托起一颗星。",
+      "anim": "assets/anims/kei_portable_generator_starlotus.webp"
+    }
   },
   {
     "id": "kei_protocol_slot_unlock",

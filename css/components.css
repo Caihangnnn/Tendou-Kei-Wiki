@@ -1643,3 +1643,348 @@ html[data-theme="night"] .rtree-prereq-btn {
     border-top: 1px solid rgba(130, 162, 178, 0.35);
   }
 }
+
+/* ==========================================================================
+   Building Working Animations & Botanical Skins Showcase
+   ========================================================================== */
+.item-card-anim-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(36, 140, 214, 0.14);
+  color: var(--ba-cyan-deep);
+  border: 1px solid rgba(72, 184, 240, 0.32);
+  backdrop-filter: blur(4px);
+}
+
+.item-card-anim-badge.is-skin {
+  background: rgba(46, 168, 115, 0.14);
+  color: #1f8a5b;
+  border-color: rgba(46, 168, 115, 0.34);
+}
+
+html[data-theme="night"] .item-card-anim-badge {
+  background: rgba(87, 200, 255, 0.16);
+  color: #8fd9ff;
+  border-color: rgba(87, 200, 255, 0.3);
+}
+
+html[data-theme="night"] .item-card-anim-badge.is-skin {
+  background: rgba(58, 192, 160, 0.18);
+  color: #7ee8c7;
+  border-color: rgba(58, 192, 160, 0.36);
+}
+
+.anim-showcase-wrap {
+  margin-top: 20px;
+}
+
+.anim-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.anim-showcase-head .subsection-heading {
+  margin: 0;
+}
+
+.anim-showcase-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.anim-tool-btn {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ba-btn-border);
+  background: var(--ba-btn-bg);
+  color: var(--ba-navy-mid);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.anim-tool-btn:hover,
+.anim-tool-btn.is-active {
+  border-color: var(--ba-cyan);
+  color: var(--ba-cyan-deep);
+  background: var(--ba-cyan-soft);
+}
+
+.anim-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.anim-showcase-grid.is-single {
+  grid-template-columns: minmax(0, 420px);
+}
+
+.anim-card {
+  border-radius: 14px;
+  background: var(--ba-infobox-bg);
+  border: 1px solid var(--ba-infobox-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.anim-card:hover {
+  border-color: var(--ba-cyan);
+  box-shadow: var(--ba-card-shadow);
+}
+
+.anim-card.is-skin {
+  border-color: rgba(46, 168, 115, 0.34);
+}
+
+.anim-card.is-skin:hover {
+  border-color: #2ea873;
+}
+
+.anim-stage {
+  position: relative;
+  height: 248px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  cursor: zoom-in;
+  background-color: #132236;
+  background-image:
+    radial-gradient(circle at 50% 62%, rgba(72, 184, 240, 0.16) 0%, rgba(19, 34, 54, 0) 68%),
+    linear-gradient(rgba(114, 189, 245, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(114, 189, 245, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  border-bottom: 1px solid var(--ba-divider);
+  transition: background-color 0.2s ease;
+}
+
+.anim-card.is-skin .anim-stage {
+  background-image:
+    radial-gradient(circle at 50% 62%, rgba(58, 192, 160, 0.18) 0%, rgba(19, 34, 54, 0) 68%),
+    linear-gradient(rgba(110, 214, 180, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 214, 180, 0.08) 1px, transparent 1px);
+}
+
+.is-light-stage .anim-stage {
+  background-color: #e4f3fc;
+  background-image:
+    radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.85) 0%, rgba(215, 239, 254, 0.15) 70%),
+    linear-gradient(rgba(36, 140, 214, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 140, 214, 0.09) 1px, transparent 1px);
+}
+
+.is-light-stage .anim-card.is-skin .anim-stage {
+  background-color: #e5f6ef;
+  background-image:
+    radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.85) 0%, rgba(214, 244, 232, 0.15) 70%),
+    linear-gradient(rgba(46, 168, 115, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 168, 115, 0.09) 1px, transparent 1px);
+}
+
+.anim-stage img {
+  max-width: 100%;
+  max-height: 214px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(4, 12, 24, 0.42));
+  transition: transform 0.2s ease;
+}
+
+.is-light-stage .anim-stage img {
+  filter: drop-shadow(0 10px 16px rgba(24, 68, 110, 0.22));
+}
+
+.anim-stage:hover img {
+  transform: scale(1.04);
+}
+
+.anim-stage-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(14, 28, 48, 0.72);
+  color: #bce6ff;
+  border: 1px solid rgba(87, 200, 255, 0.32);
+  backdrop-filter: blur(4px);
+}
+
+.anim-card.is-skin .anim-stage-tag {
+  color: #9bf0d2;
+  border-color: rgba(58, 192, 160, 0.42);
+}
+
+.is-light-stage .anim-stage-tag {
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ba-cyan-deep);
+  border-color: rgba(36, 140, 214, 0.28);
+}
+
+.is-light-stage .anim-card.is-skin .anim-stage-tag {
+  color: #1f8a5b;
+  border-color: rgba(46, 168, 115, 0.34);
+}
+
+.anim-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(14, 28, 48, 0.65);
+  color: rgba(220, 240, 255, 0.85);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.anim-stage:hover .anim-zoom-hint {
+  opacity: 1;
+}
+
+.anim-card-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.anim-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.anim-card-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ba-navy);
+}
+
+.anim-card-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ba-navy-mid);
+  line-height: 1.55;
+}
+
+.anim-card-tip {
+  font-size: 0.76rem;
+  color: var(--ba-muted);
+}
+
+/* Animation Lightbox Modal */
+.anim-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: var(--ba-modal-backdrop);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.anim-lightbox-backdrop.is-open {
+  display: flex;
+  animation: baFadeIn 0.16s ease;
+}
+
+.anim-lightbox-dialog {
+  width: min(520px, 94vw);
+  border-radius: 18px;
+  background: var(--ba-card-bg);
+  border: 1px solid var(--ba-card-border);
+  box-shadow: 0 24px 60px rgba(8, 22, 42, 0.42);
+  overflow: hidden;
+  animation: baPopIn 0.18s ease;
+}
+
+.anim-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ba-divider);
+}
+
+.anim-lightbox-head h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ba-navy);
+}
+
+.anim-lightbox-stage {
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #132236;
+  background-image:
+    radial-gradient(circle at 50% 60%, rgba(72, 184, 240, 0.18) 0%, rgba(19, 34, 54, 0) 70%),
+    linear-gradient(rgba(114, 189, 245, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(114, 189, 245, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.anim-lightbox-stage.is-light {
+  background-color: #e4f3fc;
+  background-image:
+    radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.9) 0%, rgba(215, 239, 254, 0.15) 70%),
+    linear-gradient(rgba(36, 140, 214, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 140, 214, 0.09) 1px, transparent 1px);
+}
+
+.anim-lightbox-stage img {
+  max-width: 100%;
+  max-height: 320px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(4, 12, 24, 0.45));
+}
+
+.anim-lightbox-foot {
+  padding: 12px 18px 16px;
+  font-size: 0.86rem;
+  color: var(--ba-navy-mid);
+  border-top: 1px solid var(--ba-divider);
+}
+
+@media (max-width: 720px) {
+  .anim-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .anim-stage {
+    height: 220px;
+  }
+}
