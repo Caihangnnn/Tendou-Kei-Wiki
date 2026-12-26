@@ -123,7 +123,7 @@
                 <ul class="ba-list">
                   <li><strong>收集光束 II 采集逻辑重构</strong>：改用与原版暗影镰刀一致的植物范围采集机制（按 <code>HARVESTABLE_PLANT_TARGET_TAGS</code> 筛选并调用 <code>pickable:Pick(TheWorld)</code>，掉落后再由光束收入娇小爱丽丝），同步兼容永不妥协测试版与为爽而虐等模组并消除采集期崩服隐患。</li>
                   <li><strong>科技与兼容修复</strong>：适配「为爽而虐」科技求取（<code>Harder Prototyper Level</code>）按最高科技等级结算，并将科技树评估包装延迟至研究组件初始化阶段；修复无其他地图模组时首次绑定角色跳过地图特殊动作包装的问题。</li>
-                  <li><strong>容器与 Boss 稳定性修复</strong>：修复「娇小爱丽丝」锁定格内物品被销毁时残留无效引用导致的崩溃；为数据记录器巨鹿补充 <code>nocorpse</code> / <code>nolunarmutate</code> 标记，避免死亡后触发异常月亮变异与尸体派生。</li>
+                  <li><strong>容器与 Boss 稳定性修复</strong>：修复「娇小爱丽丝」锁定格内物品被销毁时残留无效引用导致的崩溃；为数据记录器召唤的全部 Boss 与随从（含巨鹿、熊獾等）统一补充 <code>nocorpse</code> / <code>nolunarmutate</code> 标记，避免死亡后留下尸体或触发异常月亮变异。</li>
                 </ul>
               </div>
               <div class="changelog-item">
