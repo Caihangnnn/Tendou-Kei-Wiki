@@ -117,8 +117,19 @@
               <div class="changelog-item">
                 <div class="changelog-meta">
                   <span class="mini-pill is-gold">2026-12-27</span>
-                  <strong data-i18n="index.cl.v104.title">v1.0.4 · 深度植入拆分与线材增产</strong>
+                  <strong data-i18n="index.cl.v105.title">v1.0.5 · 协议槽快捷键、状态页排版优化与电网电池均衡</strong>
                   <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">最新更新</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v105.items">
+                  <li><strong>新增协议槽开合快捷键（默认 <code>左 Ctrl</code>）与一键重置</strong>：可在冒险手记「状态」页自定义协议槽侧栏开关热键（默认 <code>左 Ctrl</code> 仅在单按并松开时触发，不与物品栏拆分或战斗修饰键冲突，改绑其他按键后按下即切换）；同时将状态页左面板重构为「上 2×3 快捷键 + 下双栏对称」布局，并新增「恢复默认」键位重置按钮。</li>
+                  <li><strong>电网蓄电池充放电调度优化</strong>：电网充放电时统一优先调度<strong>大电池</strong>，再调度智能电池；同级电池充电时先补电量最低组、放电时先放电量最高组，拉平电量百分比后再按容量共同充放电，且不在电池间互相倒电。</li>
+                  <li><strong>修复梦魇疯猪跳劈瞄准圈异常</strong>：统一瞄准状态同步，修复本地主机渲染滞后、换装或手柄刷新时误重建跳劈指示圈以及重复叠加相机监听的问题，并补全切分片、死亡、卸下协议与休眠时的指示圈清理。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
+                  <span class="mini-pill">2026-12-27</span>
+                  <strong data-i18n="index.cl.v104.title">v1.0.4 · 深度植入拆分与线材增产</strong>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v104.items">
                   <li><strong>深度植入拆分为两种配方</strong>。将协议放入第一格协议槽后，选择「深度植入-基础协议」只需 1000 经验，无需解锁全部槽位。「深度植入-战斗协议」仍需解锁全部槽位并攒满经验，植入时消耗全部经验。选错类型会收到提示，不消耗经验或协议。</li>

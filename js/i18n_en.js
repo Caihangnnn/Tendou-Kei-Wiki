@@ -49,6 +49,11 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest",
+  "index.cl.v105.title": "v1.0.5 · Protocol Slot Hotkey, Status Layout & Balanced Batteries",
+  "index.cl.v105.items": `
+    <li><strong>Protocol Slot toggle hotkey (default <code>L Ctrl</code>) &amp; keybind reset</strong>: Added a customizable hotkey in the Adventure Log "Status" tab to expand/collapse the protocol sidebar (default <code>L Ctrl</code> triggers only on a solo press-and-release so it won't conflict with inventory split or combat modifiers; rebinding to another key toggles immediately on press). Also redesigned the left settings panel into a balanced 2×3 keybind grid above paired Display &amp; Right-Click Priority columns, with a new "Reset" button to restore default bindings.</li>
+    <li><strong>Balanced grid battery scheduling</strong>: Power networks now always prioritize <strong>Large Batteries</strong> over Smart Batteries when both charging and discharging. Within each tier, charging fills the lowest-percentage group first and discharging drains the highest-percentage group first until levels equalize, then shares load proportionally by capacity without transferring energy between batteries.</li>
+    <li><strong>Nightmare Werepig leap reticule fixes</strong>: Unified aiming state sync to fix local-host reticule lag, prevented vanilla gear/controller refreshes from erroneously recreating the leap reticule or stacking duplicate camera listeners, and ensured clean teardown on shard transitions, death, protocol removal, and Dormant Mode.</li>`,
   "index.cl.v104.title": "v1.0.4 · Split Deep Implantation & 4× Wire Output",
   "index.cl.v104.items": `
     <li><strong>Deep Implantation split into two recipes</strong>. After placing a protocol in Slot 1, "Deep Implantation - Basic Protocol" costs only 1,000 XP without needing all slots unlocked. "Deep Implantation - Combat Protocol" still requires all slots unlocked and full XP, consuming all XP on use. Picking the wrong recipe shows a prompt without consuming XP or the CD.</li>
