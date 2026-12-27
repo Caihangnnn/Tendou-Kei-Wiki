@@ -17,7 +17,7 @@
       <div class="content-container">
         <header class="content-header">
           <div class="content-header-title">
-            <h1>科技树与冒险手记</h1>
+            <h1 data-i18n="tech.h1">科技树与冒险手记</h1>
             <div class="gold-accent-bar"></div>
           </div>
           <div class="header-actions">
@@ -28,10 +28,10 @@
         <!-- 4-Tier Research Stations -->
         <section class="wiki-card" id="stations">
           <h2 class="section-heading">
-            <span>四阶实验室与研发规则</span>
+            <span data-i18n="tech.stations.heading">四阶实验室与研发规则</span>
             <span class="section-heading-badge">400 W → 1600 W</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="tech.stations.intro">
             在已供电的实验室周围 <strong>8 单位</strong>内打开冒险手记「研究」页即可开工；开工后离开不暂停（仅下线或切换地表/洞穴时暂停个人进度）。绝大多数科技支持<strong>材料交付</strong>或<strong>数据磁盘直付</strong>双轨解锁（材料自动从随身娇小爱丽丝中扣除）；升级下一阶实验室则必须支付数据磁盘并满足<strong>无人机生物扫描种类数</strong>。
           </p>
           <div class="charitem-grid" id="stationGrid"></div>
@@ -40,20 +40,20 @@
         <!-- Full Research Tech Tree (In-Game Blueprint Layout) -->
         <section class="wiki-card" id="tree">
           <h2 class="section-heading">
-            <span>完整科技研究树</span>
+            <span data-i18n="tech.tree.heading">完整科技研究树</span>
             <span class="section-heading-badge" id="techCount">82 个节点</span>
           </h2>
           <div class="catalog-toolbar">
             <div class="search-box">
-              <input type="search" id="techSearch" placeholder="搜索科技名称、前置条件、材料或效果（如：投影仪、光束、炮塔、发电机）…" autocomplete="off">
-              <button type="button" id="techSearchBtn">搜索</button>
+              <input type="search" id="techSearch" placeholder="搜索科技名称、前置条件、材料或效果（如：投影仪、光束、炮塔、发电机）…" data-i18n-placeholder="tech.tree.placeholder" autocomplete="off">
+              <button type="button" id="techSearchBtn" data-i18n="common.search">搜索</button>
             </div>
             <div class="category-filters" id="techFilters">
-              <button type="button" class="category-btn is-active" data-tier="all">全部阶位</button>
-              <button type="button" class="category-btn" data-tier="1">T1 晨露滴定台（400W）</button>
-              <button type="button" class="category-btn" data-tier="2">T2 风眼模拟舱（800W）</button>
-              <button type="button" class="category-btn" data-tier="3">T3 星弦谐振仪（1200W）</button>
-              <button type="button" class="category-btn" data-tier="4">T4 天枢演算阵列（1600W）</button>
+              <button type="button" class="category-btn is-active" data-tier="all" data-i18n="tech.tree.fAll">全部阶位</button>
+              <button type="button" class="category-btn" data-tier="1" data-i18n="tech.tree.f1">T1 晨露滴定台（400W）</button>
+              <button type="button" class="category-btn" data-tier="2" data-i18n="tech.tree.f2">T2 风眼模拟舱（800W）</button>
+              <button type="button" class="category-btn" data-tier="3" data-i18n="tech.tree.f3">T3 星弦谐振仪（1200W）</button>
+              <button type="button" class="category-btn" data-tier="4" data-i18n="tech.tree.f4">T4 天枢演算阵列（1600W）</button>
             </div>
           </div>
           <div class="rtree-frame">
@@ -61,22 +61,22 @@
               <div class="rtree-canvas" id="rtreeCanvas"></div>
             </div>
             <div class="rtree-panel" id="rtreePanel"></div>
-            <p class="rtree-hint">与游戏内冒险手记「研究」页相同布局：顶部横脊串联四阶实验室，垂直支线展开无人机光束 / 升级、角色强化与工业设施；支持鼠标拖拽或滚轮横向滚动，点击节点查看详情。</p>
+            <p class="rtree-hint" data-i18n="tech.tree.hint">与游戏内冒险手记「研究」页相同布局：顶部横脊串联四阶实验室，垂直支线展开无人机光束 / 升级、角色强化与工业设施；支持鼠标拖拽或滚轮横向滚动，点击节点查看详情。</p>
           </div>
         </section>
 
         <!-- Taskbook System -->
         <section class="wiki-card" id="taskbook">
           <h2 class="section-heading">
-            <span>冒险手记（任务书系统）</span>
-            <span class="section-heading-badge">动态委托 & 里程碑礼盒</span>
+            <span data-i18n="tech.tb.heading">冒险手记（任务书系统）</span>
+            <span class="section-heading-badge" data-i18n="tech.tb.badge">动态委托 & 里程碑礼盒</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n="tech.tb.intro">
             冒险手记会自动扫描全游戏图鉴生物（含其他模组生物），按稀有度动态刷新委托。完成任务不仅获得经验与掉落兑换物，还能累积领取循环礼盒！
           </p>
 
           <div class="ba-table-wrap" style="margin-bottom:16px;">
-            <table class="ba-table">
+            <table class="ba-table" data-i18n-html="tech.tb.table">
               <thead>
                 <tr>
                   <th>任务稀有度</th>
@@ -124,7 +124,7 @@
             </table>
           </div>
 
-          <ul class="ba-list">
+          <ul class="ba-list" data-i18n-html="tech.tb.list">
             <li><strong>三档份数兑换（1 / 2 / 3 份）</strong>：多掉落生物提交 1 份时偏向常见掉落（60%～80% 权重），2 份等概率，<strong>3 份镜像反转为偏向稀有掉落（60%～80% 权重）</strong>；单掉落生物则可兑换随机烹饪锅料理。</li>
             <li><strong>循环里程碑礼盒</strong>：每累计完成 <strong>5 / 10 / 20 / 40</strong> 个任务，自动循环发放 <strong>白色 / 蓝色 / 金色 / 紫色</strong> 协议礼盒！</li>
             <li><strong>拒绝惩罚（遇怪召唤）</strong>：拒绝已遭遇过的生物任务时，有 <strong>33%</strong> 概率在身边 3～5 格召唤该敌对目标（原掉落清空），击杀后有 <strong>50%</strong> 概率直接掉落对应稀有度礼盒。</li>
@@ -136,34 +136,23 @@
   </div>
 
   <script src="./data/wiki_bundle.js"></script>
+  <script src="./data/wiki_bundle_en.js"></script>
+  <script src="./js/i18n_en.js"></script>
   <script src="./js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("tech");
-      const [tech, items] = await Promise.all([
-        KeiWiki.loadWikiData("tech"), KeiWiki.loadWikiData("items"),
+      let [tech, items] = await Promise.all([
+        KeiWiki.loadWikiData("tech"),
+        KeiWiki.loadWikiData("items"),
       ]);
 
-      const TIER_INFO = {
-        1: { label: "T1 · 晨露滴定台", unlock: "开局默认解锁", baseDur: "60s" },
-        2: { label: "T2 · 风眼模拟舱", unlock: "2 张数据磁盘 + 扫描 20 种生物", baseDur: "120s" },
-        3: { label: "T3 · 星弦谐振仪", unlock: "4 张数据磁盘 + 扫描 40 种生物", baseDur: "180s" },
-        4: { label: "T4 · 天枢演算阵列", unlock: "8 张数据磁盘 + 扫描 60 种生物", baseDur: "240s" },
+      const TIER_UNLOCK = {
+        1: { zh: "开局默认解锁", en: "Unlocked at start", baseDur: "60s" },
+        2: { zh: "2 张数据磁盘 + 扫描 20 种生物", en: "2 Data Disks + 20 Scanned Creatures", baseDur: "120s" },
+        3: { zh: "4 张数据磁盘 + 扫描 40 种生物", en: "4 Data Disks + 40 Scanned Creatures", baseDur: "180s" },
+        4: { zh: "8 张数据磁盘 + 扫描 60 种生物", en: "8 Data Disks + 60 Scanned Creatures", baseDur: "240s" },
       };
-
-      document.getElementById("stationGrid").innerHTML = (tech.stations || [])
-        .map((st) => {
-          const info = TIER_INFO[st.tier] || {};
-          return `
-            <a class="charitem" href="./items.html?id=${encodeURIComponent(st.prefab + "_item")}">
-              <div class="charitem-text">
-                <h4>T${st.tier} ${KeiWiki.escapeHtml(st.name)}（${st.power} W）</h4>
-                <p>解锁条件：${info.unlock || ""}<br>常规研究时长：${info.baseDur || ""}</p>
-              </div>
-              <div class="charitem-icon"><img src="./${KeiWiki.escapeHtml(st.icon)}" alt="${KeiWiki.escapeHtml(st.name)}"></div>
-            </a>`;
-        })
-        .join("");
 
       const viewport = document.getElementById("rtreeViewport");
       const canvas = document.getElementById("rtreeCanvas");
@@ -172,15 +161,60 @@
       const filters = document.getElementById("techFilters");
       const countBadge = document.getElementById("techCount");
 
-      const nodeMap = {};
-      (tech.nodes || []).forEach((n) => { nodeMap[n.id] = n; });
-      const stationMap = {};
-      (tech.stations || []).forEach((st) => { stationMap[st.prefab] = st; });
+      let nodeMap = {};
+      let stationMap = {};
       const chart = tech.chart || { nodes: [], edges: [], taps: [], top: 38, start: 34, width: 1984, height: 383 };
       const chartNodeEls = {};
+      const chartLabCaps = {};
       const chartPointById = {};
       let selectedId = chart.nodes.length ? chart.nodes[0].id : null;
       let activeTier = "all";
+
+      function indexData() {
+        nodeMap = {};
+        (tech.nodes || []).forEach((n) => { nodeMap[n.id] = n; });
+        stationMap = {};
+        (tech.stations || []).forEach((st) => { stationMap[st.prefab] = st; });
+      }
+      indexData();
+
+      function renderStations() {
+        const isEn = KeiWiki.isEn();
+        document.getElementById("stationGrid").innerHTML = (tech.stations || [])
+          .map((st) => {
+            const info = TIER_UNLOCK[st.tier] || {};
+            return `
+              <a class="charitem" href="./items.html?id=${encodeURIComponent(st.prefab + "_item")}">
+                <div class="charitem-text">
+                  <h4>T${st.tier} ${KeiWiki.escapeHtml(st.name)}${isEn ? ` (${st.power} W)` : `（${st.power} W）`}</h4>
+                  <p>${isEn ? "Unlock: " : "解锁条件："}${isEn ? info.en : info.zh}<br>${isEn ? "Base Duration: " : "常规研究时长："}${info.baseDur || ""}</p>
+                </div>
+                <div class="charitem-icon"><img src="./${KeiWiki.escapeHtml(st.icon)}" alt="${KeiWiki.escapeHtml(st.name)}"></div>
+              </a>`;
+          })
+          .join("");
+      }
+
+      function syncChartLabels() {
+        const isEn = KeiWiki.isEn();
+        chart.nodes.forEach((pt) => {
+          const n = nodeMap[pt.id];
+          if (!n) return;
+          if (chartLabCaps[pt.id]) {
+            chartLabCaps[pt.id].textContent = `T${pt.tier} · ${n.name}`;
+          }
+          const btn = chartNodeEls[pt.id];
+          if (btn) {
+            btn.title = `${n.name}${
+              n.bootstrap
+                ? (isEn ? " (Unlocked at start)" : "（开局解锁）")
+                : (isEn ? ` (T${n.tier} · ${n.duration}s)` : `（T${n.tier} · ${n.duration}s）`)
+            }`;
+            const img = btn.querySelector("img");
+            if (img) img.alt = n.name;
+          }
+        });
+      }
 
       function buildChart() {
         canvas.style.width = `${chart.width}px`;
@@ -263,6 +297,7 @@
             cap.style.left = `${pt.x + 32}px`;
             cap.textContent = `T${pt.tier} · ${n.name}`;
             canvas.appendChild(cap);
+            chartLabCaps[pt.id] = cap;
           }
 
           const btn = document.createElement("button");
@@ -271,7 +306,6 @@
           btn.style.left = `${pt.x}px`;
           btn.style.top = `${pt.y}px`;
           btn.dataset.id = pt.id;
-          btn.title = `${n.name}${n.bootstrap ? "（开局解锁）" : `（T${n.tier} · ${n.duration}s）`}`;
           btn.innerHTML = `
             <img src="./${KeiWiki.escapeHtml(n.icon)}" alt="${KeiWiki.escapeHtml(n.name)}" loading="lazy">
             ${pt.rank ? `<span class="rtree-rank">${KeiWiki.escapeHtml(pt.rank)}</span>` : ""}
@@ -283,9 +317,11 @@
           canvas.appendChild(btn);
           chartNodeEls[pt.id] = btn;
         });
+        syncChartLabels();
       }
 
       function renderPanel(id) {
+        const isEn = KeiWiki.isEn();
         const n = nodeMap[id];
         if (!n) return;
         const st = stationMap[n.id];
@@ -298,30 +334,31 @@
             ).join(" ")
           : "";
 
+        const sep = isEn ? ", " : "、";
         const costParts = [];
         if (n.costs && n.costs.length) {
-          costParts.push(`研究需求：${n.costs.map((c) => `${c.name} ×${c.amount}`).join("、")}`);
+          costParts.push(`${isEn ? "Research Cost: " : "研究需求："}${n.costs.map((c) => `${c.name} ×${c.amount}`).join(sep)}`);
         }
         if (n.disk_cost && !st) {
-          costParts.push(`或 数据磁盘 ×${n.disk_cost}`);
+          costParts.push(isEn ? `or Data Disk ×${n.disk_cost}` : `或 数据磁盘 ×${n.disk_cost}`);
         }
-        const costText = costParts.join("　|　");
+        const costText = costParts.join(isEn ? "  |  " : "　|　");
         const targets = KeiWiki.researchItems(n, items);
         const xp = targets.find((item) => item.experience_cost)?.experience_cost;
         const recipes = targets
           .filter((item) => item.craftable && item.ingredients?.length)
           .map((item) => {
-            const ingredients = item.ingredients.map((g) => `${g.name} ×${g.amount}`).join("、");
+            const ingredients = item.ingredients.map((g) => `${g.name} ×${g.amount}`).join(sep);
             const showName = targets.length > 1 || n.id === "kei_research_data_decode";
-            return KeiWiki.escapeHtml(showName ? `${item.name}（${ingredients}）` : ingredients);
+            return KeiWiki.escapeHtml(showName ? (isEn ? `${item.name} (${ingredients})` : `${item.name}（${ingredients}）`) : ingredients);
           });
         const links = targets.map((item) => {
           const query = new URLSearchParams({ id: item.id, research: n.id });
-          const label = targets.length === 1 ? "查看物品详情" : item.name;
+          const label = targets.length === 1 ? (isEn ? "View Item Details" : "查看物品详情") : item.name;
           return `<a class="rtree-item-link" href="./items.html?${query}">${KeiWiki.escapeHtml(label)} →</a>`;
         });
         if (!links.length && n.id.startsWith("kei_rotor_upgrade_") && items.some((item) => item.id === "kei_rotor_surveyor")) {
-          links.push('<a class="rtree-item-link" href="./items.html?id=kei_rotor_surveyor">查看无人机控制器 →</a>');
+          links.push(`<a class="rtree-item-link" href="./items.html?id=kei_rotor_surveyor">${isEn ? "View Drone Controller →" : "查看无人机控制器 →"}</a>`);
         }
 
         panel.innerHTML = `
@@ -332,17 +369,17 @@
             <div class="rtree-panel-title-row">
               <h3 class="rtree-panel-title">${KeiWiki.escapeHtml(n.name)}</h3>
               <span class="mini-pill">T${n.tier}</span>
-              ${n.bootstrap ? '<span class="mini-pill is-gold">开局解锁</span>' : `<span class="mini-pill">${n.duration}s</span>`}
-              ${n.scans ? `<span class="mini-pill is-gold">扫描 ${n.scans} 种生物</span>` : ""}
+              ${n.bootstrap ? `<span class="mini-pill is-gold">${isEn ? "Unlocked at Start" : "开局解锁"}</span>` : `<span class="mini-pill">${n.duration}s</span>`}
+              ${n.scans ? `<span class="mini-pill is-gold">${isEn ? `Scan ${n.scans} Creatures` : `扫描 ${n.scans} 种生物`}</span>` : ""}
             </div>
-            <p class="rtree-panel-desc">${KeiWiki.escapeHtml(n.desc || "完成后解锁对应工业建筑、装备或机体能力。")}</p>
+            <p class="rtree-panel-desc">${KeiWiki.escapeHtml(n.desc || (isEn ? "Unlocks the corresponding industrial structure, gear, or capability." : "完成后解锁对应工业建筑、装备或机体能力。"))}</p>
             ${costText ? `<div class="rtree-panel-cost">${KeiWiki.escapeHtml(costText)}</div>` : ""}
-            ${xp ? `<div class="rtree-panel-cost">经验需求：${KeiWiki.escapeHtml(xp)}，使用磁盘仍需支付</div>` : ""}
-            ${recipes.length ? `<div class="rtree-panel-cost">制作需求：${recipes.join("<br>")}</div>` : ""}
+            ${xp ? `<div class="rtree-panel-cost">${isEn ? `XP Cost: ${KeiWiki.escapeHtml(xp)} (still required when using Data Disks)` : `经验需求：${KeiWiki.escapeHtml(xp)}，使用磁盘仍需支付`}</div>` : ""}
+            ${recipes.length ? `<div class="rtree-panel-cost">${isEn ? "Crafting Recipe: " : "制作需求："}${recipes.join("<br>")}</div>` : ""}
           </div>
           <div class="rtree-panel-side">
-            ${st ? `<div class="rtree-fact"><span class="rtree-fact-label">运行功率</span><span>${st.power} W</span></div>` : ""}
-            ${prereqs.length ? `<div class="rtree-fact"><span class="rtree-fact-label">前置科技</span>${prereqHtml}</div>` : ""}
+            ${st ? `<div class="rtree-fact"><span class="rtree-fact-label">${isEn ? "Active Power" : "运行功率"}</span><span>${st.power} W</span></div>` : ""}
+            ${prereqs.length ? `<div class="rtree-fact"><span class="rtree-fact-label">${isEn ? "Prerequisites" : "前置科技"}</span>${prereqHtml}</div>` : ""}
             ${links.join("")}
           </div>
         `;
@@ -374,6 +411,7 @@
       }
 
       function applyFilter() {
+        const isEn = KeiWiki.isEn();
         const q = search.value.trim().toLowerCase();
         let matched = 0;
         let firstMatchId = null;
@@ -403,7 +441,9 @@
           }
         });
 
-        countBadge.textContent = `显示 ${matched} / ${chart.nodes.length} 个节点`;
+        countBadge.textContent = isEn
+          ? `Showing ${matched} / ${chart.nodes.length} nodes`
+          : `显示 ${matched} / ${chart.nodes.length} 个节点`;
         if (q && firstMatchId) {
           selectNode(firstMatchId, true);
         }
@@ -501,9 +541,22 @@
       search.addEventListener("input", applyFilter);
       document.getElementById("techSearchBtn").addEventListener("click", applyFilter);
 
+      renderStations();
       buildChart();
       applyFilter();
       if (selectedId) selectNode(selectedId, false);
+
+      KeiWiki.onLangChange(async () => {
+        [tech, items] = await Promise.all([
+          KeiWiki.loadWikiData("tech"),
+          KeiWiki.loadWikiData("items"),
+        ]);
+        indexData();
+        renderStations();
+        syncChartLabels();
+        applyFilter();
+        if (selectedId) renderPanel(selectedId);
+      });
     });
   </script>
 </body>

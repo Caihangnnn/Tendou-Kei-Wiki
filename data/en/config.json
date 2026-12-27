@@ -1,0 +1,326 @@
+{
+  "name": "Tendou Kei (Blue Archive · Industrial Revolution)",
+  "author": "Caihangnnn",
+  "version": "1.0.4",
+  "priority": 0,
+  "character": {
+    "name": "Tendou Kei",
+    "title": "Super Phenomenon Task Force Member",
+    "survivability": "Scalable",
+    "quote": "\"My name is Kei — I am who I am.\"",
+    "description": "*Replenishes Energy with batteries; normal food has very weak recovery\n*Equips Combat, Myriad, and Equipment Analysis protocols in Protocol Slots\n*Commands a 4-tier industrial power grid, signal automation, and a Rotor Drone"
+  },
+  "options": [
+    {
+      "default": "auto",
+      "hover": "Auto follows each player’s game language. Chinese and English override it for everyone.",
+      "label": "Language",
+      "name": "KEI_LANGUAGE",
+      "options": [
+        {
+          "data": "auto",
+          "description": "Auto",
+          "hover": "Follow the game language (Chinese or English)."
+        },
+        {
+          "data": "zh",
+          "description": "Chinese",
+          "hover": "Force Simplified Chinese for mod text."
+        },
+        {
+          "data": "en",
+          "description": "English",
+          "hover": "Force English for mod text."
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "Whether successfully analyzing an item consumes the original equipment.",
+      "label": "Consume Analyzed Equipment",
+      "name": "KEI_ANALYSIS_CONSUME_EQUIPMENT",
+      "options": [
+        {
+          "data": false,
+          "description": "Keep",
+          "hover": "Keep the original equipment after successful analysis."
+        },
+        {
+          "data": true,
+          "description": "Consume",
+          "hover": "Consume the original equipment upon successful analysis."
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "When enabled alongside an Enchantment mod, equipment analysis also records enchantments and displays/applies them on virtual gear.",
+      "label": "Record Enchantments on Analysis",
+      "name": "KEI_ANALYSIS_RECORD_ENCHANT",
+      "options": [
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Do not record enchantments when analyzing equipment."
+        },
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Record enchantments during analysis and restore them on virtual equipment."
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "Whether Analysis CDs display the original equipment inventory icon and ground drop animation.",
+      "label": "Digitized Equipment Appearance",
+      "name": "KEI_ANALYSIS_USE_EQUIPMENT_VISUAL",
+      "options": [
+        {
+          "data": true,
+          "description": "Original Equipment",
+          "hover": "Display digitized gear using the original equipment visuals (some modded items may lose ground animations)."
+        },
+        {
+          "data": false,
+          "description": "Default CD",
+          "hover": "Display all digitized equipment using the standard CD icon."
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "Whether virtual equipment in Protocol Slots can grant half-cost crafting discounts (e.g. Construction Amulet).",
+      "label": "Virtual Gear Crafting Discount",
+      "name": "KEI_VIRTUAL_EQUIPMENT_BUILD_DISCOUNT",
+      "options": [
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Allow virtual equipment to provide crafting material discounts."
+        },
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Disable crafting discounts from all virtual equipment; real equipment is unaffected."
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "When enabled, Blank CDs can copy Combat Protocol CDs and Equipment Analyzers can clone Analysis CDs.",
+      "label": "Allow Protocol Data Copying",
+      "name": "KEI_ALLOW_DATA_COPY",
+      "options": [
+        {
+          "data": true,
+          "description": "Allowed",
+          "hover": "Allow copying existing Protocol CDs by consuming the required item."
+        },
+        {
+          "data": false,
+          "description": "Forbidden",
+          "hover": "Disable right-click cloning of existing Protocol CDs."
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "Whether to play an audio cue every 10 seconds when Combat or Analysis Protocols drain Power or Stability.",
+      "label": "Protocol Drain Sound",
+      "name": "KEI_PROTOCOL_DRAIN_SOUND",
+      "options": [
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Play a sound effect on periodic protocol resource drain."
+        },
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Mute the resource drain sound effect."
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "When enabled, opening Combat Protocol gift boxes prioritizes Combat Protocols you have not yet recorded.",
+      "label": "Prioritize Uncollected Protocols",
+      "name": "KEI_PREFER_UNRECORDED_COMBAT",
+      "options": [
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Gift boxes prioritize unrecorded Combat Protocols."
+        },
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Gift boxes roll Combat Protocols completely at random."
+        }
+      ]
+    },
+    {
+      "default": 7,
+      "hover": "Total number of Protocol Slots available for Kei to unlock.",
+      "label": "Max Protocol Slots",
+      "name": "KEI_PROTOCOL_SLOT_MAX",
+      "options": [
+        {
+          "data": 1,
+          "description": "1",
+          "hover": ""
+        },
+        {
+          "data": 2,
+          "description": "2",
+          "hover": ""
+        },
+        {
+          "data": 3,
+          "description": "3",
+          "hover": ""
+        },
+        {
+          "data": 4,
+          "description": "4",
+          "hover": ""
+        },
+        {
+          "data": 5,
+          "description": "5",
+          "hover": ""
+        },
+        {
+          "data": 6,
+          "description": "6",
+          "hover": ""
+        },
+        {
+          "data": 7,
+          "description": "7",
+          "hover": ""
+        }
+      ]
+    },
+    {
+      "default": 0,
+      "hover": "Number of extra Protocol Slots unlocked at the start. Each extra slot also raises max Power, Stability, and Integrity.",
+      "label": "Starting Extra Protocol Slots",
+      "name": "KEI_PROTOCOL_INITIAL_EXTRA_SLOTS",
+      "options": [
+        {
+          "data": 0,
+          "description": "0",
+          "hover": ""
+        },
+        {
+          "data": 1,
+          "description": "1",
+          "hover": ""
+        },
+        {
+          "data": 2,
+          "description": "2",
+          "hover": ""
+        },
+        {
+          "data": 3,
+          "description": "3",
+          "hover": ""
+        },
+        {
+          "data": 4,
+          "description": "4",
+          "hover": ""
+        },
+        {
+          "data": 5,
+          "description": "5",
+          "hover": ""
+        },
+        {
+          "data": 6,
+          "description": "6",
+          "hover": ""
+        }
+      ]
+    },
+    {
+      "default": 6,
+      "hover": "Expanded via research (default 6 pages, up to 10). Each upgrade costs unlocked pages × 1,000 XP; XP cap depends on Protocol Slots.",
+      "label": "Mini Aris Max Pages",
+      "name": "KEI_MINI_ALICE_MAX_PAGES",
+      "options": [
+        {
+          "data": 1,
+          "description": "1",
+          "hover": ""
+        },
+        {
+          "data": 2,
+          "description": "2",
+          "hover": ""
+        },
+        {
+          "data": 3,
+          "description": "3",
+          "hover": ""
+        },
+        {
+          "data": 4,
+          "description": "4",
+          "hover": ""
+        },
+        {
+          "data": 5,
+          "description": "5",
+          "hover": ""
+        },
+        {
+          "data": 6,
+          "description": "6",
+          "hover": ""
+        },
+        {
+          "data": 7,
+          "description": "7",
+          "hover": ""
+        },
+        {
+          "data": 8,
+          "description": "8",
+          "hover": ""
+        },
+        {
+          "data": 9,
+          "description": "9",
+          "hover": ""
+        },
+        {
+          "data": 10,
+          "description": "10",
+          "hover": ""
+        }
+      ]
+    },
+    {
+      "default": true,
+      "hover": "Whether to display a dedicated icon for the Wandering Trader on the world map.",
+      "label": "Wandering Trader Map Marker",
+      "name": "KEI_WANDERING_TRADER_MAP_MARKER",
+      "options": [
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Show a dedicated map marker for the Wandering Trader."
+        },
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Do not add a map marker for the Wandering Trader."
+        }
+      ]
+    }
+  ]
+}

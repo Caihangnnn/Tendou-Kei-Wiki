@@ -17,7 +17,7 @@
       <div class="content-container">
         <header class="content-header">
           <div class="content-header-title">
-            <h1>工业玩法指南</h1>
+            <h1 data-i18n="guide.h1">工业玩法指南</h1>
             <div class="gold-accent-bar"></div>
           </div>
           <div class="header-actions">
@@ -28,14 +28,14 @@
         <!-- Power Grid -->
         <section class="wiki-card" id="power">
           <h2 class="section-heading">
-            <span>工业电力网络与发电体系</span>
+            <span data-i18n="guide.power.heading">工业电力网络与发电体系</span>
             <span class="section-heading-badge">1,000 W ~ 20,000 W</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.power.intro">
             电网以 <code>W</code>（瓦 = 每秒能量）计量功率、以 <code>J</code>（焦 = W·秒）计量储能，服务器每 <strong>0.2 秒</strong>统一结算全网。同一连通电网的承载上限由<strong>最弱的一段线路</strong>决定（单段最长跨 32 墙格，交叉不导通）；一旦总负载超限或供电不足，整网自动暂停保护，恢复后自动重启。
           </p>
 
-          <div class="tag-row" style="margin-bottom:16px;">
+          <div class="tag-row" style="margin-bottom:16px;" data-i18n-html="guide.power.wireRow">
             <span class="tag-row-label">每次制作 4 份：</span>
             <a class="category-tag" href="./items.html?id=kei_utilities_electric_item">普通电线 · 1,000 W</a>
             <a class="category-tag" href="./items.html?id=kei_utilities_electric_conduct_item">导线 · 4,000 W</a>
@@ -43,9 +43,9 @@
             <a class="category-tag" href="./items.html?id=kei_logic_wires_item">信号线 · 仅传信号</a>
           </div>
 
-          <h3 class="subsection-heading">发电与储电设备速查</h3>
+          <h3 class="subsection-heading" data-i18n="guide.power.genSub">发电与储电设备速查</h3>
           <div class="ba-table-wrap">
-            <table class="ba-table">
+            <table class="ba-table" data-i18n-html="guide.power.genTable">
               <thead>
                 <tr><th>设备名称</th><th>输出 / 储电</th><th>解锁阶位</th><th>运行与燃料规则</th></tr>
               </thead>
@@ -63,12 +63,12 @@
               </tbody>
             </table>
           </div>
-          <div class="info-box is-gold" style="margin:12px 0 16px;">
+          <div class="info-box is-gold" style="margin:12px 0 16px;" data-i18n-html="guide.power.portableTip">
             <strong>随身补电提示（<a href="./items.html?id=kei_portable_generator">便携发电机</a>）</strong>：便携发电机专为柯伊本人左键触摸补电（<strong>6 能量/秒</strong>，不接入工业电网）。可装入 <strong>6 种普通宝石</strong>（红/蓝/紫/橙/绿/黄，每颗累计恢复 <strong>1,920 能量</strong>，不可取出），或装入 <strong>启迪碎片 / 天体宝珠</strong>作为<strong>永久核心</strong>（无限充能，<code>Ctrl + 右键</code> 随时无损取出）；右键收回会完整保留核心与余电。
           </div>
 
-          <h3 class="subsection-heading">特种工业用电器速查</h3>
-          <ul class="ba-list">
+          <h3 class="subsection-heading" data-i18n="guide.power.machSub">特种工业用电器速查</h3>
+          <ul class="ba-list" data-i18n-html="guide.power.machList">
             <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
             <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井架在洞穴梦魇裂缝上，每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
             <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒造成 100 点伤害，10 秒满蓄造成 500 点伤害。</li>
@@ -83,13 +83,13 @@
         <!-- Signal Automation -->
         <section class="wiki-card" id="signal">
           <h2 class="section-heading">
-            <span>信号线路与自动化逻辑</span>
-            <span class="section-heading-badge">缺氧风红绿信号</span>
+            <span data-i18n="guide.signal.heading">信号线路与自动化逻辑</span>
+            <span class="section-heading-badge" data-i18n="guide.signal.badge">缺氧风红绿信号</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n="guide.signal.intro">
             T1 解锁「信号线路」和「传感器」。信号网络不耗电，红灯停机，绿灯运行。
           </p>
-          <ul class="ba-list">
+          <ul class="ba-list" data-i18n-html="guide.signal.list">
             <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
             <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（分别设定白天、黄昏和夜晚的自动化红绿信号）。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
@@ -99,14 +99,14 @@
         <!-- Rotor Drone -->
         <section class="wiki-card" id="drone">
           <h2 class="section-heading">
-            <span>旋翼调查仪（无人机系统）</span>
-            <span class="section-heading-badge">地图操控 · 11 种光束</span>
+            <span data-i18n="guide.drone.heading">旋翼调查仪（无人机系统）</span>
+            <span class="section-heading-badge" data-i18n="guide.drone.badge">地图操控 · 11 种光束</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.drone.intro">
             柯伊入场即获赠<a href="./items.html?id=kei_rotor_survey_controller">无人机控制器</a>，默认拥有<strong>启用、驾驶、目标锁定、跟随、生物调查扫描</strong> 5 项基础能力，并可在大地图上右键选中无人机直接规划远程航线！
           </p>
           <div class="ba-table-wrap" style="margin-bottom:16px;">
-            <table class="ba-table">
+            <table class="ba-table" data-i18n-html="guide.drone.table">
               <thead>
                 <tr><th>升级方向</th><th>最高等级</th><th>初始值</th><th>每级增幅</th><th>满级数值</th></tr>
               </thead>
@@ -118,7 +118,7 @@
               </tbody>
             </table>
           </div>
-          <ul class="ba-list">
+          <ul class="ba-list" data-i18n-html="guide.drone.list">
             <li><strong>T1 光束</strong>：<strong>苏生光束</strong>（耗 120 电，5 秒延迟复活队友）、<strong>治愈光束</strong>（耗电 2/秒，每秒为半径 8 内玩家回 +1 生命与 +1 理智）、<strong>收集光束 I</strong>（自动捡地面物品与巨大作物进娇小爱丽丝）。</li>
             <li><strong>T2 光束</strong>：<strong>捕捞光束</strong>（远程海钓捕鱼）、<strong>收集光束 II</strong>（范围自动采收作物进娇小爱丽丝）、<strong>禁锢光束</strong>（敌怪移速与动画速度 ×0.5）、<strong>隐匿光束 I</strong>（抑制敌怪主动仇恨并每 5 秒清仇恨）、<strong>自然光束 I</strong>（农田补水 + 补满 3 种养分）。</li>
             <li><strong>T3 光束</strong>：<strong>隐匿光束 II</strong>（光束内待机玩家彻底不可选中）、<strong>自然光束 II</strong>（将农作物当前生长阶段剩余时间压缩至 15 秒）、<strong>强化光束</strong>（队友伤害 ×1.5 + 5 秒 CD 护盾）、<strong>死亡光束</strong>（持续激光输出）、<strong>传送光束</strong>（打开空间裂隙供自己与队友双向传送）。</li>
@@ -128,29 +128,29 @@
         <!-- Crop Mutations & Plant Projector -->
         <section class="wiki-card" id="crops">
           <h2 class="section-heading">
-            <span>作物基因变异与植株投影仪</span>
-            <span class="section-heading-badge">7 种突变 · 冬季照常生长</span>
+            <span data-i18n="guide.crops.heading">作物基因变异与植株投影仪</span>
+            <span class="section-heading-badge" data-i18n="guide.crops.badge">7 种突变 · 冬季照常生长</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.crops.intro">
             农作物成熟产种时有概率出现未知基因变异（固定基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，同族邻近每株额外 +1%）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station">植物分析仪（400 W）</a>可识别变异词条（4 格输入 + 4 格输出，每颗分析耗时 10 秒）。变异种子不会自动堆叠。
           </p>
 
           <div class="milestone-grid" style="margin-bottom:18px;">
-            <div class="milestone-card"><span class="milestone-xp">BLOOM</span><span class="milestone-name">盛开</span><p class="milestone-desc">成熟收获后自动回到种子阶段循环生长。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">AUTOHARVEST</span><span class="milestone-name">硕果</span><p class="milestone-desc">成熟后自动掉落全部产物；配合「盛开」全自动循环产出。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">LEAFY</span><span class="milestone-name">绿叶</span><p class="milestone-desc">成熟前各阶段的生长时间减半。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">FERTILE</span><span class="milestone-name">富饶</span><p class="milestone-desc">每次生长结算后累计压力值 -1（最低 0），轻松出巨大作物。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">VIGOROUS</span><span class="milestone-name">旺盛</span><p class="milestone-desc">夜间无光也能生长。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">SPECIALIZED</span><span class="milestone-name">专化</span><p class="milestone-desc">收获时额外获得 +1 果实（巨大作物不生效）。</p></div>
-            <div class="milestone-card"><span class="milestone-xp">WILD</span><span class="milestone-name">野化</span><p class="milestone-desc">生长完全不消耗土地养分，也不做养分转换。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">BLOOM</span><span class="milestone-name" data-i18n="guide.crops.m1Name">盛开</span><p class="milestone-desc" data-i18n="guide.crops.m1Desc">成熟收获后自动回到种子阶段循环生长。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">AUTOHARVEST</span><span class="milestone-name" data-i18n="guide.crops.m2Name">硕果</span><p class="milestone-desc" data-i18n="guide.crops.m2Desc">成熟后自动掉落全部产物；配合「盛开」全自动循环产出。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">LEAFY</span><span class="milestone-name" data-i18n="guide.crops.m3Name">绿叶</span><p class="milestone-desc" data-i18n="guide.crops.m3Desc">成熟前各阶段的生长时间减半。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">FERTILE</span><span class="milestone-name" data-i18n="guide.crops.m4Name">富饶</span><p class="milestone-desc" data-i18n="guide.crops.m4Desc">每次生长结算后累计压力值 -1（最低 0），轻松出巨大作物。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">VIGOROUS</span><span class="milestone-name" data-i18n="guide.crops.m5Name">旺盛</span><p class="milestone-desc" data-i18n="guide.crops.m5Desc">夜间无光也能生长。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">SPECIALIZED</span><span class="milestone-name" data-i18n="guide.crops.m6Name">专化</span><p class="milestone-desc" data-i18n="guide.crops.m6Desc">收获时额外获得 +1 果实（巨大作物不生效）。</p></div>
+            <div class="milestone-card"><span class="milestone-xp">WILD</span><span class="milestone-name" data-i18n="guide.crops.m7Name">野化</span><p class="milestone-desc" data-i18n="guide.crops.m7Desc">生长完全不消耗土地养分，也不做养分转换。</p></div>
           </div>
 
-          <h3 class="subsection-heading">植株投影仪（400 W · 兼容棱镜 7.7.2）</h3>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <h3 class="subsection-heading" data-i18n="guide.crops.projSub">植株投影仪（400 W · 兼容棱镜 7.7.2）</h3>
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.crops.projIntro">
             T3 解锁，固定耗电 <strong>400 W</strong>。放入最多 10 株原版移植株或 <strong>40 份</strong>棱镜繁殖材料，点击「投影」。植株冬季照常生长，不枯萎、不耗肥。成熟后产物自动进入下方 6 格收获仓，支持超堆叠。
           </p>
           <div class="ba-table-wrap">
-            <table class="ba-table">
+            <table class="ba-table" data-i18n-html="guide.crops.projTable">
               <thead>
                 <tr><th>支持植株 / 繁殖材料</th><th>常规生长周期</th><th>每株每轮主要产出与副产物</th></tr>
               </thead>
@@ -171,10 +171,10 @@
         <!-- Skins -->
         <section class="wiki-card" id="skins">
           <h2 class="section-heading">
-            <span>植物系建筑皮肤与换肤方式</span>
+            <span data-i18n="guide.skins.heading">植物系建筑皮肤与换肤方式</span>
             <span class="section-heading-badge" id="skinGalleryCount">全套 24 款 · 清洁扫把可切换</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.skins.intro">
             制作时可选皮肤，建成后使用<strong>清洁扫把</strong>更换，保留植株、燃料和进度。点击下方任意皮肤可进入对应建筑详情页查看实机工作动画与皮肤动画：
           </p>
           <div class="info-card-grid" id="skinGalleryGrid"></div>
@@ -184,31 +184,44 @@
   </div>
 
   <script src="./data/wiki_bundle.js"></script>
+  <script src="./data/wiki_bundle_en.js"></script>
+  <script src="./js/i18n_en.js"></script>
   <script src="./js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("guide");
-      const items = await KeiWiki.loadWikiData("items");
-      const skinned = items.filter((it) => it.skin);
-      const grid = document.getElementById("skinGalleryGrid");
-      const countEl = document.getElementById("skinGalleryCount");
-      if (countEl) countEl.textContent = `全套 ${skinned.length} 款 · 清洁扫把可切换`;
 
-      grid.innerHTML = skinned
-        .map((it) => `
-          <a class="protocol-card is-life" href="./items.html?id=${encodeURIComponent(it.id)}" style="text-decoration:none;color:inherit;">
-            <div class="protocol-icon">
-              <img src="./assets/icons/${KeiWiki.escapeHtml(it.skin.id)}.png" alt="${KeiWiki.escapeHtml(it.skin.name)}" loading="lazy">
-            </div>
-            <div class="protocol-body">
-              <div class="protocol-title-row">
-                <span class="protocol-title">${KeiWiki.escapeHtml(it.skin.name)}</span>
-                <span class="mini-pill is-gold">${KeiWiki.escapeHtml(it.name)}</span>
+      async function renderSkinGallery() {
+        const isEn = KeiWiki.isEn();
+        const items = await KeiWiki.loadWikiData("items");
+        const skinned = items.filter((it) => it.skin);
+        const grid = document.getElementById("skinGalleryGrid");
+        const countEl = document.getElementById("skinGalleryCount");
+        if (countEl) {
+          countEl.textContent = isEn
+            ? `${skinned.length} Skins · Switchable via Clean Sweeper`
+            : `全套 ${skinned.length} 款 · 清洁扫把可切换`;
+        }
+
+        grid.innerHTML = skinned
+          .map((it) => `
+            <a class="protocol-card is-life" href="./items.html?id=${encodeURIComponent(it.id)}" style="text-decoration:none;color:inherit;">
+              <div class="protocol-icon">
+                <img src="./assets/icons/${KeiWiki.escapeHtml(it.skin.id)}.png" alt="${KeiWiki.escapeHtml(it.skin.name)}" loading="lazy">
               </div>
-              <p class="protocol-desc">${KeiWiki.escapeHtml(it.skin.desc)}</p>
-            </div>
-          </a>`)
-        .join("");
+              <div class="protocol-body">
+                <div class="protocol-title-row">
+                  <span class="protocol-title">${KeiWiki.escapeHtml(it.skin.name)}</span>
+                  <span class="mini-pill is-gold">${KeiWiki.escapeHtml(it.name)}</span>
+                </div>
+                <p class="protocol-desc">${KeiWiki.escapeHtml(it.skin.desc)}</p>
+              </div>
+            </a>`)
+          .join("");
+      }
+
+      await renderSkinGallery();
+      KeiWiki.onLangChange(renderSkinGallery);
     });
   </script>
 </body>

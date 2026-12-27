@@ -318,6 +318,110 @@ html[data-theme="night"] .submenu a:hover {
   height: 20px;
 }
 
+/* Language Toggle Button (Header) */
+.lang-toggle-btn {
+  height: 42px;
+  padding: 0 11px 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--ba-btn-border);
+  background: var(--ba-btn-bg);
+  color: var(--ba-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 10px rgba(24, 92, 152, 0.08);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.lang-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--ba-cyan);
+  background: var(--ba-cyan-soft);
+  color: var(--ba-cyan-deep);
+}
+
+.lang-toggle-btn svg {
+  width: 17px;
+  height: 17px;
+  color: var(--ba-cyan-deep);
+  flex-shrink: 0;
+}
+
+.lang-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.lang-toggle-opt {
+  padding: 2px 6px;
+  border-radius: 7px;
+  color: var(--ba-muted);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.lang-toggle-opt.is-active {
+  background: var(--ba-cyan-pill);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(48, 162, 232, 0.28);
+}
+
+.lang-toggle-sep {
+  opacity: 0.38;
+  font-weight: 500;
+}
+
+.lang-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.lang-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 11px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--ba-card-border);
+  background: var(--ba-btn-bg);
+  color: var(--ba-navy);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+}
+
+.lang-choice-card small {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ba-muted);
+}
+
+.lang-choice-card:hover {
+  border-color: var(--ba-cyan);
+  transform: translateY(-1px);
+}
+
+.lang-choice-card.is-active {
+  border-color: var(--ba-cyan);
+  background: var(--ba-cyan-soft);
+  box-shadow: 0 4px 12px rgba(48, 162, 232, 0.2);
+}
+
+.lh-mobile {
+  display: none;
+}
+
 /* Responsive Mobile Layout (matches leaf_hoshino sticky compact top bar) */
 @media (max-width: 860px) {
   .wiki-shell {
@@ -400,8 +504,29 @@ html[data-theme="night"] .submenu a:hover {
 
   .menu-chevron,
   .submenu,
-  .lh-long {
+  .lh-long,
+  .lh-desktop {
     display: none !important;
+  }
+
+  .lh-mobile {
+    display: inline;
+  }
+
+  .lang-toggle-btn {
+    height: 36px;
+    padding: 0 8px;
+    font-size: 0.78rem;
+  }
+
+  .lang-toggle-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
   }
 
   .main-content {

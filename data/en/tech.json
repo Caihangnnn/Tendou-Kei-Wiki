@@ -1,0 +1,4165 @@
+{
+  "stations": [
+    {
+      "prefab": "kei_research_center",
+      "name": "Morning Dew Titration Bench",
+      "tier": 1,
+      "power": 400,
+      "icon": "assets/icons/kei_research_center.png"
+    },
+    {
+      "prefab": "kei_research_center2",
+      "name": "Eye-of-the-Storm Chamber",
+      "tier": 2,
+      "power": 800,
+      "icon": "assets/icons/kei_research_center2.png"
+    },
+    {
+      "prefab": "kei_research_space",
+      "name": "Astral String Resonator",
+      "tier": 3,
+      "power": 1200,
+      "icon": "assets/icons/kei_research_space.png"
+    },
+    {
+      "prefab": "kei_material_research_centre",
+      "name": "Celestial Pivot Compute Array",
+      "tier": 4,
+      "power": 1600,
+      "icon": "assets/icons/kei_material_research_centre.png"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kei_research_center",
+      "prefab": "kei_research_center",
+      "recipe": "kei_research_center_item",
+      "name": "Morning Dew Titration Bench",
+      "tier": 1,
+      "duration": 0,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Tier 1 Lab. Consumes 400 W while researching; 0 W on standby.",
+      "costs": [],
+      "icon": "assets/icons/kei_research_center.png"
+    },
+    {
+      "id": "kei_protocol_slot_unlock@1",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "Protocol Slot Unlock",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Unlocks the next Protocol Slot and raises max XP.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        },
+        {
+          "id": "boards",
+          "name": "Boards",
+          "amount": 1
+        },
+        {
+          "id": "papyrus",
+          "name": "Papyrus",
+          "amount": 1
+        },
+        {
+          "id": "featherpencil",
+          "name": "Feather Pencil",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@1",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "Mini Aris Upgrade",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "costs": [
+        {
+          "id": "boards",
+          "name": "Boards",
+          "amount": 4
+        },
+        {
+          "id": "cutstone",
+          "name": "Cut Stone",
+          "amount": 4
+        },
+        {
+          "id": "silk",
+          "name": "Silk",
+          "amount": 2
+        },
+        {
+          "id": "papyrus",
+          "name": "Papyrus",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@1",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "Virtual Armor Upgrade",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Increases armor absorption inheritance for digitized head and body equipment.",
+      "costs": [
+        {
+          "id": "armorgrass",
+          "name": "Grass Suit",
+          "amount": 1
+        },
+        {
+          "id": "armorwood",
+          "name": "Log Suit",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_upgrade_power_reduction",
+      "prefab": "kei_rotor_upgrade_power_reduction",
+      "recipe": null,
+      "name": "Power Saver",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Piloting, following, and target-locking consume 0 battery; only active beams draw power.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_power_reduction.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_1",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "Thruster Boost I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Increases Drone flight speed by +3 units/sec.",
+      "costs": [
+        {
+          "id": "twigs",
+          "name": "Twigs",
+          "amount": 6
+        },
+        {
+          "id": "silk",
+          "name": "Silk",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_mobility.png",
+      "rank": "I",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_1",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "Battery Expansion I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Increases Drone Controller max battery by +600.",
+      "costs": [
+        {
+          "id": "goldnugget",
+          "name": "Gold Nugget",
+          "amount": 2
+        },
+        {
+          "id": "nitre",
+          "name": "Nitre",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_battery.png",
+      "rank": "I",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_upgrade_signal_1",
+      "prefab": "kei_rotor_upgrade_signal",
+      "recipe": null,
+      "name": "Signal Boost I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Increases Drone control radius by +500.",
+      "costs": [
+        {
+          "id": "compass",
+          "name": "Compass",
+          "amount": 1
+        },
+        {
+          "id": "twigs",
+          "name": "Twigs",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_signal.png",
+      "rank": "I",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_2",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "Thruster Boost II",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_mobility_1",
+          "name": "Thruster Boost I"
+        }
+      ],
+      "desc": "Increases Drone flight speed by +3 units/sec.",
+      "costs": [
+        {
+          "id": "feather_crow",
+          "name": "Jet Feather",
+          "amount": 1
+        },
+        {
+          "id": "rope",
+          "name": "Rope",
+          "amount": 1
+        },
+        {
+          "id": "twigs",
+          "name": "Twigs",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_mobility.png",
+      "rank": "II",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_2",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "Battery Expansion II",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_battery_1",
+          "name": "Battery Expansion I"
+        }
+      ],
+      "desc": "Increases Drone Controller max battery by +600.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        },
+        {
+          "id": "nitre",
+          "name": "Nitre",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_battery.png",
+      "rank": "II",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_skill_resurrection",
+      "prefab": "kei_rotor_skill_resurrection",
+      "recipe": null,
+      "name": "Revival Beam",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Projects a beam capable of reviving ghost players.",
+      "costs": [
+        {
+          "id": "reviver",
+          "name": "Telltale Heart",
+          "amount": 1
+        },
+        {
+          "id": "lifeinjector",
+          "name": "Booster Shot",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_resurrection.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_skill_heal",
+      "prefab": "kei_rotor_skill_heal",
+      "recipe": null,
+      "name": "Healing Beam",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Projects a healing beam restoring +1 Health and +1 Sanity per second to living players within radius 8 (+2 battery/s).",
+      "costs": [
+        {
+          "id": "healingsalve",
+          "name": "Healing Salve",
+          "amount": 1
+        },
+        {
+          "id": "bandage",
+          "name": "Honey Poultice",
+          "amount": 1
+        },
+        {
+          "id": "healingsalve_fumarole",
+          "name": "Thermal Balm",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_heal.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_skill_collect_1",
+      "prefab": "kei_rotor_skill_collect",
+      "recipe": null,
+      "name": "Collection Beam I",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Collects ground items and giant crops directly into Mini Aris.",
+      "costs": [
+        {
+          "id": "trap",
+          "name": "Trap",
+          "amount": 1
+        },
+        {
+          "id": "bugnet",
+          "name": "Bug Net",
+          "amount": 1
+        },
+        {
+          "id": "birdtrap",
+          "name": "Bird Trap",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_collect.png",
+      "rank": "I",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_genetic_analysis_station",
+      "prefab": "kei_genetic_analysis_station",
+      "recipe": "kei_genetic_analysis_station",
+      "name": "Plant Genetic Analyzer",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "400 W. Automatically and continuously analyzes unidentified mutated seeds.",
+      "costs": [
+        {
+          "id": "seeds",
+          "name": "Seeds",
+          "amount": 4
+        },
+        {
+          "id": "petals",
+          "name": "Petals",
+          "amount": 2
+        },
+        {
+          "id": "petals_evil",
+          "name": "Dark Petals",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_genetic_analysis_station.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_battery_synth",
+      "prefab": "kei_battery_synth",
+      "recipe": "kei_battery_synth",
+      "name": "Battery Synthesizer",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "prerequisites": [],
+      "costs": [
+        {
+          "id": "papyrus",
+          "name": "Papyrus",
+          "amount": 2
+        },
+        {
+          "id": "flint",
+          "name": "Flint",
+          "amount": 3
+        },
+        {
+          "id": "log",
+          "name": "Log",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_battery_synth.png",
+      "disk_cost": 1,
+      "desc": "200 W. Synthesizes 1 Nitre + 1 Gold Nugget into 1 Portable Battery every 30s of power. Progress persists on outage."
+    },
+    {
+      "id": "researchlab",
+      "prefab": "researchlab",
+      "recipe": null,
+      "name": "Science Machine",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Permanently grants Science Machine prototyping (Tier 1 Science & Tier 1 Magic anywhere).",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/vanilla_researchlab.png"
+    },
+    {
+      "id": "kei_generator_wood",
+      "prefab": "kei_generator_wood",
+      "recipe": null,
+      "name": "Wood Generator",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Outputs a steady 400 W. Logs/Charcoal add 30s each, Boards add 120s (up to 480s stored).",
+      "costs": [],
+      "icon": "assets/icons/kei_generator_wood.png"
+    },
+    {
+      "id": "kei_rabbit_wheel",
+      "prefab": "kei_rabbit_wheel",
+      "recipe": null,
+      "name": "Hamster Wheel Generator",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Generates 200 W with 1 live Rabbit inside. Starts running once wired; take the rabbit out to feed anytime.",
+      "costs": [],
+      "icon": "assets/icons/kei_rabbit_wheel.png"
+    },
+    {
+      "id": "kei_floorlamp_bristle_blossom_item",
+      "prefab": "kei_floorlamp_bristle_blossom_item",
+      "recipe": "kei_floorlamp_bristle_blossom_item",
+      "name": "Floor Lamp",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Snaps to wall grid and illuminates nearby area when powered. 50 W.",
+      "costs": [
+        {
+          "id": "fireflies",
+          "name": "Fireflies",
+          "amount": 1
+        },
+        {
+          "id": "petals",
+          "name": "Petals",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/kei_floorlamp_bristle_blossom.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_data_miner",
+      "prefab": "kei_data_miner",
+      "recipe": "kei_data_miner_item",
+      "name": "Data Miner",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "2,000 W. Writes 1 Data Disk every 960s of cumulative power. Output slot stacks infinitely.",
+      "costs": [
+        {
+          "id": "papyrus",
+          "name": "Papyrus",
+          "amount": 2
+        },
+        {
+          "id": "waterballoon",
+          "name": "Waterballoon",
+          "amount": 4
+        },
+        {
+          "id": "moonrocknugget",
+          "name": "Moon Rock",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_data_miner.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_utilities_electric_item",
+      "prefab": "kei_utilities_electric_item",
+      "recipe": null,
+      "name": "Wire",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": true,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Places basic wire nodes (1,000 W max) to connect generators, batteries, and consumers.",
+      "costs": [],
+      "icon": "assets/icons/kei_utilities_electric.png"
+    },
+    {
+      "id": "kei_utilities_electric_conduct_item",
+      "prefab": "kei_utilities_electric_conduct_item",
+      "recipe": "kei_utilities_electric_conduct_item",
+      "name": "Conductive Wire",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_utilities_electric_item",
+          "name": "Wire"
+        }
+      ],
+      "desc": "Upgraded power cable supporting up to 4,000 W grid load.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "boards",
+          "name": "Boards",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_utilities_electric_conduct.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_logic_wires_item",
+      "prefab": "kei_logic_wires_item",
+      "recipe": null,
+      "name": "Automation Wires",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Unlocks Automation Wire, NOT Gate, FILTER Gate, and BUFFER Gate. Right-click sender first, then receiver.",
+      "costs": [
+        {
+          "id": "stinger",
+          "name": "Stinger",
+          "amount": 2
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_logic_wires.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_smartbattery_item",
+      "prefab": "kei_smartbattery_item",
+      "recipe": "kei_smartbattery_item",
+      "name": "Smart Battery",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Stores 24,000 J. Pillar LEDs display Red/Green automation signal; base displays charge level.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "nitre",
+          "name": "Nitre",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/kei_smartbattery.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_sensors",
+      "prefab": "kei_sensor_light_item",
+      "recipe": null,
+      "name": "Sensors",
+      "tier": 1,
+      "duration": 60,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_logic_wires_item",
+          "name": "Automation Wires"
+        }
+      ],
+      "desc": "Unlocks Light, Time, Temperature, and Cycle Sensor recipes.",
+      "costs": [
+        {
+          "id": "lightbulb",
+          "name": "Light Bulb",
+          "amount": 1
+        },
+        {
+          "id": "mosquitosack",
+          "name": "Mosquito Sack",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_sensor_light.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_research_center2",
+      "prefab": "kei_research_center2",
+      "recipe": "kei_research_center2_item",
+      "name": "Eye-of-the-Storm Chamber",
+      "tier": 1,
+      "duration": 120,
+      "scans": 20,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Tier 2 Lab. Consumes 800 W while researching; 0 W on standby.",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_research_center2.png",
+      "disk_cost": null
+    },
+    {
+      "id": "kei_protocol_slot_unlock@2",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "Protocol Slot Unlock",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_protocol_slot_unlock@1",
+          "name": "Protocol Slot Unlock"
+        }
+      ],
+      "desc": "Unlocks the next Protocol Slot and raises max XP.",
+      "costs": [
+        {
+          "id": "gunpowder",
+          "name": "Gunpowder",
+          "amount": 1
+        },
+        {
+          "id": "purplemooneye",
+          "name": "Purple Moonlens",
+          "amount": 1
+        },
+        {
+          "id": "nightmarefuel",
+          "name": "Nightmare Fuel",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@2",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "Mini Aris Upgrade",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_mini_alice_page_unlock@1",
+          "name": "Mini Aris Upgrade"
+        }
+      ],
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "costs": [
+        {
+          "id": "pigskin",
+          "name": "Pig Skin",
+          "amount": 2
+        },
+        {
+          "id": "beefalowool",
+          "name": "Beefalo Wool",
+          "amount": 2
+        },
+        {
+          "id": "tentaclespots",
+          "name": "Tentacle Spots",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@2",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "Virtual Armor Upgrade",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_analysis_armor_upgrade@1",
+          "name": "Virtual Armor Upgrade"
+        }
+      ],
+      "desc": "Increases armor absorption inheritance for digitized head and body equipment.",
+      "costs": [
+        {
+          "id": "footballhat",
+          "name": "Football Helmet",
+          "amount": 1
+        },
+        {
+          "id": "armormarble",
+          "name": "Marble Suit",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_upgrade_signal_2",
+      "prefab": "kei_rotor_upgrade_signal",
+      "recipe": null,
+      "name": "Signal Boost II",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_signal_1",
+          "name": "Signal Boost I"
+        }
+      ],
+      "desc": "Increases Drone control radius by +500.",
+      "costs": [
+        {
+          "id": "compass",
+          "name": "Compass",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        },
+        {
+          "id": "batwing",
+          "name": "Batilisk Wing",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_signal.png",
+      "rank": "II",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_3",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "Thruster Boost III",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_mobility_2",
+          "name": "Thruster Boost II"
+        }
+      ],
+      "desc": "Increases Drone flight speed by +3 units/sec.",
+      "costs": [
+        {
+          "id": "gears",
+          "name": "Gears",
+          "amount": 1
+        },
+        {
+          "id": "froglegs",
+          "name": "Frog Legs",
+          "amount": 2
+        },
+        {
+          "id": "malbatross_feather",
+          "name": "Malbatross Feather",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_mobility.png",
+      "rank": "III",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_3",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "Battery Expansion III",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_battery_2",
+          "name": "Battery Expansion II"
+        }
+      ],
+      "desc": "Increases Drone Controller max battery by +600.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 1
+        },
+        {
+          "id": "slurtleslime",
+          "name": "Slurtle Slime",
+          "amount": 2
+        },
+        {
+          "id": "nitre",
+          "name": "Nitre",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_battery.png",
+      "rank": "III",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_skill_fishing",
+      "prefab": "kei_rotor_skill_fishing",
+      "recipe": null,
+      "name": "Fishing Beam",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Catches ocean fish remotely from above.",
+      "costs": [
+        {
+          "id": "oceanfishingrod",
+          "name": "Sea Fishing Rod",
+          "amount": 1
+        },
+        {
+          "id": "fishingrod",
+          "name": "Freshwater Fishing Rod",
+          "amount": 1
+        },
+        {
+          "id": "ocean_trawler_kit",
+          "name": "Ocean Trawler Kit",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_fishing.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_rotor_skill_collect_2",
+      "prefab": "kei_rotor_skill_collect",
+      "recipe": null,
+      "name": "Collection Beam II",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_skill_collect_1",
+          "name": "Collection Beam I"
+        }
+      ],
+      "desc": "Additionally unlocks area crop/plant harvesting directly into Mini Aris.",
+      "costs": [
+        {
+          "id": "golden_farm_hoe",
+          "name": "Splendid Garden Hoe",
+          "amount": 1
+        },
+        {
+          "id": "dug_grass",
+          "name": "Grass Tuft",
+          "amount": 4
+        },
+        {
+          "id": "dug_sapling",
+          "name": "Sapling",
+          "amount": 4
+        },
+        {
+          "id": "dug_berrybush",
+          "name": "Berry Bush",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_collect.png",
+      "rank": "II",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_skill_confinement",
+      "prefab": "kei_rotor_skill_confinement",
+      "recipe": null,
+      "name": "Confinement Beam",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Projects a beam that slows enemy movement and action speed.",
+      "costs": [
+        {
+          "id": "rope",
+          "name": "Rope",
+          "amount": 2
+        },
+        {
+          "id": "purplegem",
+          "name": "Purple Gem",
+          "amount": 1
+        },
+        {
+          "id": "honey",
+          "name": "Honey",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_confinement.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_skill_friendly_1",
+      "prefab": "kei_rotor_skill_friendly",
+      "recipe": null,
+      "name": "Stealth Beam I",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Suppresses enemy aggro and periodically clears threat on players inside the beam.",
+      "costs": [
+        {
+          "id": "foliage",
+          "name": "Foliage",
+          "amount": 3
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "amount": 2
+        },
+        {
+          "id": "nightmarefuel",
+          "name": "Nightmare Fuel",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_friendly.png",
+      "rank": "I",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_rotor_skill_nature_1",
+      "prefab": "kei_rotor_skill_nature",
+      "recipe": null,
+      "name": "Nature Beam I",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Waters farmland and refills all three soil nutrients within range.",
+      "costs": [
+        {
+          "id": "poop",
+          "name": "Manure",
+          "amount": 4
+        },
+        {
+          "id": "spoiled_food",
+          "name": "Rot",
+          "amount": 4
+        },
+        {
+          "id": "livinglog",
+          "name": "Living Log",
+          "amount": 2
+        },
+        {
+          "id": "compost",
+          "name": "Compost",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_nature.png",
+      "rank": "I",
+      "disk_cost": 1
+    },
+    {
+      "id": "researchlab2",
+      "prefab": "researchlab2",
+      "recipe": null,
+      "name": "Alchemy Engine",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "researchlab",
+          "name": "Science Machine"
+        }
+      ],
+      "desc": "Permanently grants Alchemy Engine prototyping (Tier 2 Science & Tier 1 Magic anywhere).",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/vanilla_researchlab2.png"
+    },
+    {
+      "id": "kei_utilities_electric_conduct_hiwatt_item",
+      "prefab": "kei_utilities_electric_conduct_hiwatt_item",
+      "recipe": "kei_utilities_electric_conduct_hiwatt_item",
+      "name": "High-Voltage Wire",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_utilities_electric_conduct_item",
+          "name": "Conductive Wire"
+        }
+      ],
+      "desc": "Industrial heavy cable supporting up to 20,000 W grid load.",
+      "costs": [
+        {
+          "id": "nightmarefuel",
+          "name": "Nightmare Fuel",
+          "amount": 4
+        },
+        {
+          "id": "moonglass",
+          "name": "Moon Shard",
+          "amount": 4
+        },
+        {
+          "id": "mitegland",
+          "name": "Heat Gland",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_oil_well_item",
+      "prefab": "kei_oil_well_item",
+      "recipe": "kei_oil_well_item",
+      "name": "Oil Well",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Built over cave Nightmare Fissures, blocking Dreadstone outcrop regrowth. 240 W; produces 1 Crude Oil every 120s.",
+      "costs": [
+        {
+          "id": "dreadstone",
+          "name": "Dreadstone",
+          "amount": 2
+        },
+        {
+          "id": "gears",
+          "name": "Gears",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_geyser_oil_cap.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_generator_petrol",
+      "prefab": "kei_generator_petrol",
+      "recipe": "kei_generator_petrol_item",
+      "name": "Petroleum Generator",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_oil_well_item",
+          "name": "Oil Well"
+        }
+      ],
+      "desc": "Unlocks Petroleum Generator. Burns Crude Oil for a steady 800 W (480s per oil).",
+      "costs": [
+        {
+          "id": "kei_crude_oil",
+          "name": "Crude Oil",
+          "amount": 2
+        },
+        {
+          "id": "horrorfuel",
+          "name": "Pure Horror",
+          "amount": 2
+        },
+        {
+          "id": "wagpunk_bits",
+          "name": "Scrap",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_generator_petrol.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_data_recorder",
+      "prefab": "kei_data_recorder",
+      "recipe": "kei_data_recorder_item",
+      "name": "Data Recorder",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Submit a Basic Boss Protocol CD to summon an empowered boss; defeat it to harvest the Advanced CD.",
+      "costs": [
+        {
+          "id": "papyrus",
+          "name": "Papyrus",
+          "amount": 2
+        },
+        {
+          "id": "thulecite_pieces",
+          "name": "Thulecite Fragments",
+          "amount": 4
+        },
+        {
+          "id": "moonglass",
+          "name": "Moon Shard",
+          "amount": 4
+        },
+        {
+          "id": "moonrocknugget",
+          "name": "Moon Rock",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_data_recorder_item.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_electrobank_charger_small_item",
+      "prefab": "kei_electrobank_charger_small_item",
+      "recipe": "kei_electrobank_charger_small_item",
+      "name": "Electrobank Charger",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Unlocks both the Charger and Empty Electrobank. Recharges Electrobanks sequentially on the grid.",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "trinket_6",
+          "name": "Frazzled Wires",
+          "amount": 2
+        },
+        {
+          "id": "thulecite",
+          "name": "Thulecite",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_electrobank_charger_small.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_electrobank_discharger_large",
+      "prefab": "kei_electrobank_discharger_large",
+      "recipe": "kei_electrobank_discharger_large_item",
+      "name": "Large Discharger",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "High-capacity discharging station for Electrobanks (400 W).",
+      "costs": [
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "trinket_6",
+          "name": "Frazzled Wires",
+          "amount": 2
+        },
+        {
+          "id": "thulecite",
+          "name": "Thulecite",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_electrobank_discharger_large.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_largebattery_item",
+      "prefab": "kei_largebattery_item",
+      "recipe": "kei_largebattery_item",
+      "name": "Large Battery",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Stores 120,000 J. Automatically discharges during grid shortfalls; no automation signal port.",
+      "costs": [
+        {
+          "id": "goldnugget",
+          "name": "Gold Nugget",
+          "amount": 8
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 4
+        },
+        {
+          "id": "cutstone",
+          "name": "Cut Stone",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_largebattery.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_space_heater_item",
+      "prefab": "kei_space_heater_item",
+      "recipe": "kei_space_heater_item",
+      "name": "Space Heater",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "200 W. Emits soft light and radiates warmth to nearby areas.",
+      "costs": [
+        {
+          "id": "redgem",
+          "name": "Red Gem",
+          "amount": 1
+        },
+        {
+          "id": "dragon_scales",
+          "name": "Scales",
+          "amount": 1
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "amount": 10
+        }
+      ],
+      "icon": "assets/icons/kei_space_heater.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_fanice_item",
+      "prefab": "kei_fanice_item",
+      "recipe": "kei_fanice_item",
+      "name": "Ice Fan",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "200 W. Consumes Ice for area cooling and food preservation; insert an Ice Bream for permanent operation.",
+      "costs": [
+        {
+          "id": "icehat",
+          "name": "Ice Cube",
+          "amount": 1
+        },
+        {
+          "id": "watermelonicle",
+          "name": "Melonsicle",
+          "amount": 1
+        },
+        {
+          "id": "sweettea",
+          "name": "Soothing Tea",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_fanice.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_sun_lamp_item",
+      "prefab": "kei_sun_lamp_item",
+      "recipe": "kei_sun_lamp_item",
+      "name": "Sun Lamp",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Turf-center placement only. 200 W; allows crops to grow through the night.",
+      "costs": [
+        {
+          "id": "fireflies",
+          "name": "Fireflies",
+          "amount": 1
+        },
+        {
+          "id": "lightbulb",
+          "name": "Light Bulb",
+          "amount": 3
+        },
+        {
+          "id": "wormlight_lesser",
+          "name": "Lesser Glow Berry",
+          "amount": 2
+        },
+        {
+          "id": "wormlight",
+          "name": "Glow Berry",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_sun_lamp.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_salt_lure",
+      "prefab": "kei_salt_lure",
+      "recipe": "kei_salt_lure",
+      "name": "Holo Salt Lick",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "50 W. Attracts Beefalo and Volt Goats within 5 tiles without consuming salt.",
+      "costs": [
+        {
+          "id": "beefalowool",
+          "name": "Beefalo Wool",
+          "amount": 2
+        },
+        {
+          "id": "lightninggoathorn",
+          "name": "Volt Goat Horn",
+          "amount": 1
+        },
+        {
+          "id": "manrabbit_tail",
+          "name": "Bunny Puff",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_salt_lure.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_meat_lure",
+      "prefab": "kei_meat_lure",
+      "recipe": "kei_meat_lure",
+      "name": "Holo Meat Lure",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "50 W. Attracts Hounds, Spiders, and other carnivores within 5 tiles.",
+      "costs": [
+        {
+          "id": "monstermeat",
+          "name": "Monster Meat",
+          "amount": 2
+        },
+        {
+          "id": "meat",
+          "name": "Meat",
+          "amount": 2
+        },
+        {
+          "id": "smallmeat",
+          "name": "Morsel",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_meat_lure.png",
+      "disk_cost": 1
+    },
+    {
+      "id": "kei_meteor_cannon",
+      "prefab": "kei_meteor_cannon",
+      "recipe": "kei_meteor_cannon",
+      "name": "Meteor Cannon",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "400 W. Intercepts meteors mid-air within 8 tiles while preserving mineral drops.",
+      "costs": [
+        {
+          "id": "purplegem",
+          "name": "Purple Gem",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "moonrocknugget",
+          "name": "Moon Rock",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_meteor_cannon.png",
+      "disk_cost": 4
+    },
+    {
+      "id": "krr_depot",
+      "prefab": "krr_depot",
+      "recipe": "krr_depot",
+      "name": "Scav-Bot Depot",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Deploys a Scav-Bot to store loot, mine, chop, dig stumps, and replant trees.",
+      "costs": [
+        {
+          "id": "wagpunk_bits",
+          "name": "Scrap",
+          "amount": 4
+        },
+        {
+          "id": "redgem",
+          "name": "Red Gem",
+          "amount": 1
+        },
+        {
+          "id": "thulecite",
+          "name": "Thulecite",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/krr_depot.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_research_space",
+      "prefab": "kei_research_space",
+      "recipe": "kei_research_space_item",
+      "name": "Astral String Resonator",
+      "tier": 2,
+      "duration": 240,
+      "scans": 40,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_research_center2",
+          "name": "Eye-of-the-Storm Chamber"
+        }
+      ],
+      "desc": "Tier 3 Lab. Consumes 1,200 W while researching; 0 W on standby.",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_research_space.png",
+      "disk_cost": null
+    },
+    {
+      "id": "kei_protocol_slot_unlock@3",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "Protocol Slot Unlock",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_protocol_slot_unlock@2",
+          "name": "Protocol Slot Unlock"
+        }
+      ],
+      "desc": "Unlocks the next Protocol Slot and raises max XP.",
+      "costs": [
+        {
+          "id": "thulecite",
+          "name": "Thulecite",
+          "amount": 4
+        },
+        {
+          "id": "alterguardianhatshard",
+          "name": "Enlightened Shard",
+          "amount": 1
+        },
+        {
+          "id": "thurible",
+          "name": "Shadow Thurible",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@3",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "Mini Aris Upgrade",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_mini_alice_page_unlock@2",
+          "name": "Mini Aris Upgrade"
+        }
+      ],
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "costs": [
+        {
+          "id": "mandrake",
+          "name": "Mandrake",
+          "amount": 1
+        },
+        {
+          "id": "tacklecontainer",
+          "name": "Tackle Box",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@3",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "Virtual Armor Upgrade",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_analysis_armor_upgrade@2",
+          "name": "Virtual Armor Upgrade"
+        }
+      ],
+      "desc": "Increases armor absorption inheritance for digitized head and body equipment.",
+      "costs": [
+        {
+          "id": "armorruins",
+          "name": "Thulecite Suit",
+          "amount": 1
+        },
+        {
+          "id": "armordreadstone",
+          "name": "Dreadstone Armor",
+          "amount": 1
+        },
+        {
+          "id": "armorwagpunk",
+          "name": "W.A.R.B.I.S. Armor",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_rotor_upgrade_mobility_4",
+      "prefab": "kei_rotor_upgrade_mobility",
+      "recipe": null,
+      "name": "Thruster Boost IV",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_mobility_3",
+          "name": "Thruster Boost III"
+        }
+      ],
+      "desc": "Increases Drone flight speed by +3 units/sec.",
+      "costs": [
+        {
+          "id": "wagpunk_bits",
+          "name": "Scrap",
+          "amount": 4
+        },
+        {
+          "id": "townportaltalisman",
+          "name": "Desert Stone",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_mobility.png",
+      "rank": "IV",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_rotor_upgrade_battery_4",
+      "prefab": "kei_rotor_upgrade_battery",
+      "recipe": null,
+      "name": "Battery Expansion IV",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_battery_3",
+          "name": "Battery Expansion III"
+        }
+      ],
+      "desc": "Increases Drone Controller max battery by +600.",
+      "costs": [
+        {
+          "id": "redmooneye",
+          "name": "Red Moonlens",
+          "amount": 1
+        },
+        {
+          "id": "opalpreciousgem",
+          "name": "Iridescent Gem",
+          "amount": 1
+        },
+        {
+          "id": "messagebottleempty",
+          "name": "Empty Bottle",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_battery.png",
+      "rank": "IV",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_rotor_skill_friendly_2",
+      "prefab": "kei_rotor_skill_friendly",
+      "recipe": null,
+      "name": "Stealth Beam II",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_skill_friendly_1",
+          "name": "Stealth Beam I"
+        }
+      ],
+      "desc": "Idle players inside the beam become untargetable; moving, attacking, or interacting breaks stealth.",
+      "costs": [
+        {
+          "id": "armorsnurtleshell",
+          "name": "Snurtle Shell Armor",
+          "amount": 1
+        },
+        {
+          "id": "nightmarefuel",
+          "name": "Nightmare Fuel",
+          "amount": 4
+        },
+        {
+          "id": "purplegem",
+          "name": "Purple Gem",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_friendly.png",
+      "rank": "II",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_rotor_skill_nature_2",
+      "prefab": "kei_rotor_skill_nature",
+      "recipe": null,
+      "name": "Nature Beam II",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_skill_nature_1",
+          "name": "Nature Beam I"
+        }
+      ],
+      "desc": "Compresses remaining growth stage time of nearby crops down to 15 seconds.",
+      "costs": [
+        {
+          "id": "shroom_skin",
+          "name": "Shroom Skin",
+          "amount": 2
+        },
+        {
+          "id": "soil_amender_fermented",
+          "name": "Super Growth Formula",
+          "amount": 1
+        },
+        {
+          "id": "fertilizer",
+          "name": "Bucket-o-poop",
+          "amount": 1
+        },
+        {
+          "id": "greenmooneye",
+          "name": "Green Moonlens",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_nature.png",
+      "rank": "II",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_rotor_skill_strengthen",
+      "prefab": "kei_rotor_skill_strengthen",
+      "recipe": null,
+      "name": "Empower Beam",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Projects a beam that empowers allies (+50% damage + periodic shield).",
+      "costs": [
+        {
+          "id": "armorskeleton",
+          "name": "Bone Armor",
+          "amount": 1
+        },
+        {
+          "id": "ruins_bat",
+          "name": "Thulecite Club",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_strengthen.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_rotor_skill_dead",
+      "prefab": "kei_rotor_skill_dead",
+      "recipe": null,
+      "name": "Death Beam",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Projects a continuous laser beam that damages enemies.",
+      "costs": [
+        {
+          "id": "horrorfuel",
+          "name": "Pure Horror",
+          "amount": 4
+        },
+        {
+          "id": "yellowmooneye",
+          "name": "Yellow Moonlens",
+          "amount": 1
+        },
+        {
+          "id": "nightmarefuel",
+          "name": "Nightmare Fuel",
+          "amount": 10
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_dead.png",
+      "disk_cost": 4
+    },
+    {
+      "id": "kei_rotor_skill_teleport",
+      "prefab": "kei_rotor_skill_teleport",
+      "recipe": null,
+      "name": "Teleport Beam",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": true,
+      "prerequisites": [],
+      "desc": "Click the rift while piloting to teleport to the Drone; allies can jump into the rift to warp to you.",
+      "costs": [
+        {
+          "id": "telestaff",
+          "name": "Telelocator Staff",
+          "amount": 1
+        },
+        {
+          "id": "orangestaff",
+          "name": "The Lazy Explorer",
+          "amount": 1
+        },
+        {
+          "id": "vault_orb_refined",
+          "name": "Portation Orb Fragment",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/kei_drone_skill_teleport.png",
+      "disk_cost": 4
+    },
+    {
+      "id": "researchlab4",
+      "prefab": "researchlab4",
+      "recipe": null,
+      "name": "Prestihatitator",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "researchlab2",
+          "name": "Alchemy Engine"
+        }
+      ],
+      "desc": "Permanently grants Prestihatitator prototyping (Tier 2 Magic anywhere).",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 8
+        }
+      ],
+      "icon": "assets/icons/vanilla_researchlab4.png"
+    },
+    {
+      "id": "kei_solar_panel",
+      "prefab": "kei_solar_panel",
+      "recipe": "kei_solar_panel_item",
+      "name": "Solar Panel",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Outputs 600 W during surface daytime and 300 W at dusk; 0 W at night or in caves.",
+      "costs": [
+        {
+          "id": "yellowstaff",
+          "name": "Star Caller's Staff",
+          "amount": 1
+        },
+        {
+          "id": "opalstaff",
+          "name": "Moon Caller's Staff",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_solar_panel.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_wind_turbine",
+      "prefab": "kei_wind_turbine",
+      "recipe": "kei_wind_turbine_item",
+      "name": "Wind Turbine",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Runs day and night: 400 W Spring, 150 W Summer, 300 W Autumn, 500 W Winter.",
+      "costs": [
+        {
+          "id": "staff_tornado",
+          "name": "Weather Pain",
+          "amount": 1
+        },
+        {
+          "id": "rainhat",
+          "name": "Rain Hat",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_wind_turbine.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_turbine_reef",
+      "prefab": "kei_turbine_reef",
+      "recipe": "kei_turbine_reef_item",
+      "name": "Tidal Generator",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Ocean-only. 100–200 W Day, 300–400 W Dusk, 500–600 W Night; fuller moon phases yield more power.",
+      "costs": [
+        {
+          "id": "driftwood_log",
+          "name": "Driftwood Piece",
+          "amount": 3
+        },
+        {
+          "id": "cookiecuttershell",
+          "name": "Cookie Cutter Shell",
+          "amount": 1
+        },
+        {
+          "id": "gears",
+          "name": "Gears",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_turbine_reef.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_sky_field",
+      "prefab": "kei_sky_field",
+      "recipe": "kei_sky_field_item",
+      "name": "Sky Field Generator",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "600 W, 5.5-tile radius. Blocks rain, lunar hail, overheating, and summer smoldering on surface; blocks acid rain and quakes in caves.",
+      "costs": [
+        {
+          "id": "bluegem",
+          "name": "Blue Gem",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "moon_cap",
+          "name": "Moon Shroom",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_sky_field.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_pulse_tower",
+      "prefab": "kei_pulse_tower",
+      "recipe": "kei_pulse_tower_item",
+      "name": "Pulse Tower",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "600 W. Discharges every 5s, stunning wild creatures within 6 tiles for 1s.",
+      "costs": [
+        {
+          "id": "purplegem",
+          "name": "Purple Gem",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "nightstick",
+          "name": "Morning Star",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_pulse_tower.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_plant_projector",
+      "prefab": "kei_plant_projector",
+      "recipe": "kei_plant_projector",
+      "name": "Plant Projector",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "400 W. Projected plants grow even in winter and auto-harvest upon maturity.",
+      "costs": [
+        {
+          "id": "greengem",
+          "name": "Green Gem",
+          "amount": 1
+        },
+        {
+          "id": "dug_monkeytail",
+          "name": "Monkeytails",
+          "amount": 1
+        },
+        {
+          "id": "dug_sapling_moon",
+          "name": "Sapling",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_plant_projector.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_ore_reconstructor",
+      "prefab": "kei_ore_reconstructor",
+      "recipe": null,
+      "name": "Ore Reconstruction",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Unlocks Ore Vein Scanner and Ore Reconstructor. 1,600 W; reconstructs 1 ore vein per day.",
+      "costs": [
+        {
+          "id": "orangegem",
+          "name": "Orange Gem",
+          "amount": 1
+        },
+        {
+          "id": "greengem",
+          "name": "Green Gem",
+          "amount": 1
+        },
+        {
+          "id": "yellowgem",
+          "name": "Yellow Gem",
+          "amount": 1
+        },
+        {
+          "id": "opalpreciousgem",
+          "name": "Iridescent Gem",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_ore_reconstructor.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_material_research_centre",
+      "prefab": "kei_material_research_centre",
+      "recipe": "kei_material_research_centre_item",
+      "name": "Celestial Pivot Compute Array",
+      "tier": 3,
+      "duration": 360,
+      "scans": 60,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_research_space",
+          "name": "Astral String Resonator"
+        }
+      ],
+      "desc": "Tier 4 Lab. Consumes 1,600 W while researching; 0 W on standby.",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 8
+        }
+      ],
+      "icon": "assets/icons/kei_material_research_centre.png",
+      "disk_cost": null
+    },
+    {
+      "id": "kei_protocol_slot_unlock@4",
+      "prefab": "kei_protocol_slot_unlock",
+      "recipe": null,
+      "name": "Protocol Slot Unlock",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_protocol_slot_unlock@3",
+          "name": "Protocol Slot Unlock"
+        }
+      ],
+      "desc": "Unlocks the next Protocol Slot and raises max XP.",
+      "costs": [
+        {
+          "id": "coolant",
+          "name": "Nucleation Fluid",
+          "amount": 1
+        },
+        {
+          "id": "lunar_seed",
+          "name": "Celestial Jewel",
+          "amount": 1
+        },
+        {
+          "id": "shadowheart_infused",
+          "name": "Possessed Shadow Atrium",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_protocol_slot_unlock.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_mini_alice_page_unlock@4",
+      "prefab": "kei_mini_alice_page_unlock",
+      "recipe": null,
+      "name": "Mini Aris Upgrade",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_mini_alice_page_unlock@3",
+          "name": "Mini Aris Upgrade"
+        }
+      ],
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "costs": [
+        {
+          "id": "supertacklecontainer",
+          "name": "Spectackler Box",
+          "amount": 1
+        },
+        {
+          "id": "gelblob_bottle",
+          "name": "Icker Jar",
+          "amount": 3
+        },
+        {
+          "id": "moonglass_charged",
+          "name": "Infused Moon Shard",
+          "amount": 5
+        }
+      ],
+      "icon": "assets/hud/kei_mini_alice_page_unlock.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "kei_analysis_armor_upgrade@4",
+      "prefab": "kei_analysis_armor_upgrade",
+      "recipe": null,
+      "name": "Virtual Armor Upgrade",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_analysis_armor_upgrade@3",
+          "name": "Virtual Armor Upgrade"
+        }
+      ],
+      "desc": "Increases armor absorption inheritance for digitized head and body equipment.",
+      "costs": [
+        {
+          "id": "armor_lunarplant",
+          "name": "Brightshade Armor",
+          "amount": 1
+        },
+        {
+          "id": "armor_voidcloth",
+          "name": "Void Robe",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/hud/kei_analysis_armor_upgrade.png",
+      "disk_cost": 3
+    },
+    {
+      "id": "researchlab3",
+      "prefab": "researchlab3",
+      "recipe": null,
+      "name": "Shadow Manipulator",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "researchlab4",
+          "name": "Prestihatitator"
+        }
+      ],
+      "desc": "Permanently grants Shadow Manipulator prototyping (Tier 3 Magic anywhere).",
+      "costs": [
+        {
+          "id": "kei_data_disk",
+          "name": "Data Disk",
+          "amount": 16
+        }
+      ],
+      "icon": "assets/icons/vanilla_researchlab3.png"
+    },
+    {
+      "id": "kei_research_data_decode",
+      "prefab": "kei_data_miner",
+      "recipe": null,
+      "name": "High-Speed Disk Writing",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_data_miner",
+          "name": "Data Miner"
+        }
+      ],
+      "desc": "Permanently calibrates Data Miners when deployed or opened, cutting disk write time to 720s.",
+      "costs": [
+        {
+          "id": "purebrilliance",
+          "name": "Pure Brilliance",
+          "amount": 4
+        },
+        {
+          "id": "voidcloth",
+          "name": "Dark Tatters",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_data_miner.png",
+      "rank": "II",
+      "disk_cost": 4
+    },
+    {
+      "id": "kei_disc_press",
+      "prefab": "kei_disc_press",
+      "recipe": "kei_disc_press_item",
+      "name": "Disc Press",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "800 W. Consumes 1 Data Disk every 120s to press a random Protocol gift box.",
+      "costs": [
+        {
+          "id": "purplegem",
+          "name": "Purple Gem",
+          "amount": 1
+        },
+        {
+          "id": "bluegem",
+          "name": "Blue Gem",
+          "amount": 1
+        },
+        {
+          "id": "yellowgem",
+          "name": "Yellow Gem",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_disc_press.png",
+      "disk_cost": 4
+    },
+    {
+      "id": "kei_generator_nuclear",
+      "prefab": "kei_generator_nuclear",
+      "recipe": "kei_generator_nuclear_item",
+      "name": "Nuclear Generator",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Insert 1 Enlightened Shard for continuous 2,000 W output; stops when removed.",
+      "costs": [
+        {
+          "id": "queen_torch",
+          "name": "Queen's Torch",
+          "amount": 1
+        },
+        {
+          "id": "king_cane",
+          "name": "King's Staff",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_generator_nuclear.png",
+      "disk_cost": 6
+    },
+    {
+      "id": "kei_star_gate",
+      "prefab": "kei_star_gate",
+      "recipe": "kei_star_gate_item",
+      "name": "Star Ring Gate",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "200 W. Right-click to warp freely between any powered Star Ring Gates on the same shard.",
+      "costs": [
+        {
+          "id": "purplegem",
+          "name": "Purple Gem",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "moonrocknugget",
+          "name": "Moon Rock",
+          "amount": 3
+        }
+      ],
+      "icon": "assets/icons/kei_star_gate.png",
+      "disk_cost": 4
+    },
+    {
+      "id": "kei_star_forge",
+      "prefab": "kei_star_forge",
+      "recipe": "kei_star_forge_item",
+      "name": "Star Ring Forge",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "800 W. Produces 1 Star Ring Orb every 480s of power; pauses when output is full.",
+      "costs": [
+        {
+          "id": "purebrilliance",
+          "name": "Pure Brilliance",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        },
+        {
+          "id": "moonglass",
+          "name": "Moon Shard",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_star_forge.png",
+      "disk_cost": 4
+    },
+    {
+      "id": "kei_em_turret",
+      "prefab": "kei_em_turret",
+      "recipe": "kei_em_turret",
+      "name": "EM Rail Turret",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Auto-targets enemies within 5 tiles. 600 W charging / 50 W standby; deals 100–500 damage.",
+      "costs": [
+        {
+          "id": "bluegem",
+          "name": "Blue Gem",
+          "amount": 1
+        },
+        {
+          "id": "gears",
+          "name": "Gears",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_em_turret.png",
+      "disk_cost": 3
+    }
+  ],
+  "task_rarities": [
+    {
+      "active_limit": 15,
+      "lifetime_days": 3,
+      "max_count": 9,
+      "min_count": 6
+    },
+    {
+      "active_limit": 9,
+      "lifetime_days": 6,
+      "max_count": 6,
+      "min_count": 3
+    },
+    {
+      "active_limit": 4,
+      "lifetime_days": 9,
+      "max_count": 3,
+      "min_count": 1
+    }
+  ],
+  "task_target_count": 2,
+  "chart": {
+    "nodes": [
+      {
+        "id": "kei_research_center",
+        "x": 34,
+        "y": 38,
+        "lab": true,
+        "tier": 1,
+        "family": "lab"
+      },
+      {
+        "id": "kei_rotor_skill_resurrection",
+        "x": 69,
+        "y": 122.5,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_skill_heal",
+        "x": 69,
+        "y": 179.5,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_skill_collect_1",
+        "x": 69,
+        "y": 236.5,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": "I"
+      },
+      {
+        "id": "kei_rotor_upgrade_power_reduction",
+        "x": 147,
+        "y": 94.0,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_upgrade_mobility_1",
+        "x": 147,
+        "y": 151.0,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": "I"
+      },
+      {
+        "id": "kei_rotor_upgrade_mobility_2",
+        "x": 219,
+        "y": 151.0,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
+        "id": "kei_rotor_upgrade_battery_1",
+        "x": 147,
+        "y": 208.0,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": "I"
+      },
+      {
+        "id": "kei_rotor_upgrade_battery_2",
+        "x": 219,
+        "y": 208.0,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
+        "id": "kei_rotor_upgrade_signal_1",
+        "x": 147,
+        "y": 265.0,
+        "lab": false,
+        "tier": 1,
+        "family": "drone",
+        "rank": "I"
+      },
+      {
+        "id": "kei_protocol_slot_unlock@1",
+        "x": 308,
+        "y": 94.0,
+        "lab": false,
+        "tier": 1,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_mini_alice_page_unlock@1",
+        "x": 308,
+        "y": 151.0,
+        "lab": false,
+        "tier": 1,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_analysis_armor_upgrade@1",
+        "x": 308,
+        "y": 208.0,
+        "lab": false,
+        "tier": 1,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_genetic_analysis_station",
+        "x": 378,
+        "y": 94.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_battery_synth",
+        "x": 378,
+        "y": 151.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "researchlab",
+        "x": 378,
+        "y": 208.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_generator_wood",
+        "x": 378,
+        "y": 265.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_rabbit_wheel",
+        "x": 378,
+        "y": 322.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_floorlamp_bristle_blossom_item",
+        "x": 456,
+        "y": 94.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_data_miner",
+        "x": 456,
+        "y": 151.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_utilities_electric_item",
+        "x": 456,
+        "y": 208.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_utilities_electric_conduct_item",
+        "x": 528,
+        "y": 208.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_logic_wires_item",
+        "x": 456,
+        "y": 265.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_sensors",
+        "x": 528,
+        "y": 265.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_smartbattery_item",
+        "x": 456,
+        "y": 322.0,
+        "lab": false,
+        "tier": 1,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_research_center2",
+        "x": 587,
+        "y": 38,
+        "lab": true,
+        "tier": 2,
+        "family": "lab"
+      },
+      {
+        "id": "kei_rotor_skill_fishing",
+        "x": 622,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_skill_collect_2",
+        "x": 622,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
+        "id": "kei_rotor_skill_confinement",
+        "x": 622,
+        "y": 208.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_skill_friendly_1",
+        "x": 622,
+        "y": 265.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": "I"
+      },
+      {
+        "id": "kei_rotor_skill_nature_1",
+        "x": 622,
+        "y": 322.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": "I"
+      },
+      {
+        "id": "kei_rotor_upgrade_signal_2",
+        "x": 700,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
+        "id": "kei_rotor_upgrade_mobility_3",
+        "x": 700,
+        "y": 208.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": "III"
+      },
+      {
+        "id": "kei_rotor_upgrade_battery_3",
+        "x": 700,
+        "y": 265.0,
+        "lab": false,
+        "tier": 2,
+        "family": "drone",
+        "rank": "III"
+      },
+      {
+        "id": "kei_protocol_slot_unlock@2",
+        "x": 789,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_mini_alice_page_unlock@2",
+        "x": 789,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_analysis_armor_upgrade@2",
+        "x": 789,
+        "y": 208.0,
+        "lab": false,
+        "tier": 2,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "researchlab2",
+        "x": 859,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_utilities_electric_conduct_hiwatt_item",
+        "x": 859,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_data_recorder",
+        "x": 859,
+        "y": 208.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_electrobank_charger_small_item",
+        "x": 859,
+        "y": 265.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_electrobank_discharger_large",
+        "x": 859,
+        "y": 322.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_oil_well_item",
+        "x": 937,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_generator_petrol",
+        "x": 1009,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_largebattery_item",
+        "x": 937,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_space_heater_item",
+        "x": 937,
+        "y": 208.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_fanice_item",
+        "x": 937,
+        "y": 265.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_sun_lamp_item",
+        "x": 937,
+        "y": 322.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_salt_lure",
+        "x": 1079,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_meat_lure",
+        "x": 1079,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_meteor_cannon",
+        "x": 1157,
+        "y": 94.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "krr_depot",
+        "x": 1157,
+        "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_research_space",
+        "x": 1216,
+        "y": 38,
+        "lab": true,
+        "tier": 3,
+        "family": "lab"
+      },
+      {
+        "id": "kei_rotor_skill_friendly_2",
+        "x": 1251,
+        "y": 94.0,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
+        "id": "kei_rotor_skill_nature_2",
+        "x": 1251,
+        "y": 151.0,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
+        "id": "kei_rotor_skill_strengthen",
+        "x": 1251,
+        "y": 208.0,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_skill_dead",
+        "x": 1251,
+        "y": 265.0,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_skill_teleport",
+        "x": 1251,
+        "y": 322.0,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": null
+      },
+      {
+        "id": "kei_rotor_upgrade_mobility_4",
+        "x": 1329,
+        "y": 179.5,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": "IV"
+      },
+      {
+        "id": "kei_rotor_upgrade_battery_4",
+        "x": 1329,
+        "y": 236.5,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": "IV"
+      },
+      {
+        "id": "kei_protocol_slot_unlock@3",
+        "x": 1418,
+        "y": 94.0,
+        "lab": false,
+        "tier": 3,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_mini_alice_page_unlock@3",
+        "x": 1418,
+        "y": 151.0,
+        "lab": false,
+        "tier": 3,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_analysis_armor_upgrade@3",
+        "x": 1418,
+        "y": 208.0,
+        "lab": false,
+        "tier": 3,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "researchlab4",
+        "x": 1488,
+        "y": 94.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_solar_panel",
+        "x": 1488,
+        "y": 151.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_wind_turbine",
+        "x": 1488,
+        "y": 208.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_turbine_reef",
+        "x": 1488,
+        "y": 265.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_sky_field",
+        "x": 1566,
+        "y": 94.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_pulse_tower",
+        "x": 1566,
+        "y": 151.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_plant_projector",
+        "x": 1566,
+        "y": 208.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_ore_reconstructor",
+        "x": 1566,
+        "y": 265.0,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_material_research_centre",
+        "x": 1625,
+        "y": 38,
+        "lab": true,
+        "tier": 4,
+        "family": "lab"
+      },
+      {
+        "id": "kei_protocol_slot_unlock@4",
+        "x": 1702,
+        "y": 94.0,
+        "lab": false,
+        "tier": 4,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_mini_alice_page_unlock@4",
+        "x": 1702,
+        "y": 151.0,
+        "lab": false,
+        "tier": 4,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "kei_analysis_armor_upgrade@4",
+        "x": 1702,
+        "y": 208.0,
+        "lab": false,
+        "tier": 4,
+        "family": "character",
+        "rank": null
+      },
+      {
+        "id": "researchlab3",
+        "x": 1772,
+        "y": 94.0,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_research_data_decode",
+        "x": 1772,
+        "y": 151.0,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": "II"
+      },
+      {
+        "id": "kei_disc_press",
+        "x": 1772,
+        "y": 208.0,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_generator_nuclear",
+        "x": 1772,
+        "y": 265.0,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_star_gate",
+        "x": 1850,
+        "y": 122.5,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_star_forge",
+        "x": 1850,
+        "y": 179.5,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_em_turret",
+        "x": 1850,
+        "y": 236.5,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "kei_rotor_upgrade_mobility_1",
+        "to": "kei_rotor_upgrade_mobility_2",
+        "fromX": 147,
+        "fromY": 151.0,
+        "toX": 219,
+        "toY": 151.0
+      },
+      {
+        "from": "kei_rotor_upgrade_battery_1",
+        "to": "kei_rotor_upgrade_battery_2",
+        "fromX": 147,
+        "fromY": 208.0,
+        "toX": 219,
+        "toY": 208.0
+      },
+      {
+        "from": "kei_utilities_electric_item",
+        "to": "kei_utilities_electric_conduct_item",
+        "fromX": 456,
+        "fromY": 208.0,
+        "toX": 528,
+        "toY": 208.0
+      },
+      {
+        "from": "kei_logic_wires_item",
+        "to": "kei_sensors",
+        "fromX": 456,
+        "fromY": 265.0,
+        "toX": 528,
+        "toY": 265.0
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_skill_resurrection",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 69,
+        "toY": 122.5,
+        "tap": 108,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_skill_heal",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 69,
+        "toY": 179.5,
+        "tap": 108,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_skill_collect_1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 69,
+        "toY": 236.5,
+        "tap": 108,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_upgrade_power_reduction",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 147,
+        "toY": 94.0,
+        "tap": 108,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_upgrade_mobility_1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 147,
+        "toY": 151.0,
+        "tap": 108,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_upgrade_battery_1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 147,
+        "toY": 208.0,
+        "tap": 108,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rotor_upgrade_signal_1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 147,
+        "toY": 265.0,
+        "tap": 108,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_protocol_slot_unlock@1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 308,
+        "toY": 94.0,
+        "tap": 269,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_mini_alice_page_unlock@1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 308,
+        "toY": 151.0,
+        "tap": 269,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_analysis_armor_upgrade@1",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 308,
+        "toY": 208.0,
+        "tap": 269,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_genetic_analysis_station",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 378,
+        "toY": 94.0,
+        "tap": 417,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_battery_synth",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 378,
+        "toY": 151.0,
+        "tap": 417,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "researchlab",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 378,
+        "toY": 208.0,
+        "tap": 417,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_generator_wood",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 378,
+        "toY": 265.0,
+        "tap": 417,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_rabbit_wheel",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 378,
+        "toY": 322.0,
+        "tap": 417,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_floorlamp_bristle_blossom_item",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 456,
+        "toY": 94.0,
+        "tap": 417,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_data_miner",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 456,
+        "toY": 151.0,
+        "tap": 417,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_utilities_electric_item",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 456,
+        "toY": 208.0,
+        "tap": 417,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_logic_wires_item",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 456,
+        "toY": 265.0,
+        "tap": 417,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center",
+        "to": "kei_smartbattery_item",
+        "fromX": 34,
+        "fromY": 38,
+        "toX": 456,
+        "toY": 322.0,
+        "tap": 417,
+        "direction": 1
+      },
+      {
+        "from": "kei_oil_well_item",
+        "to": "kei_generator_petrol",
+        "fromX": 937,
+        "fromY": 94.0,
+        "toX": 1009,
+        "toY": 94.0
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_skill_fishing",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 622,
+        "toY": 94.0,
+        "tap": 661,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_skill_collect_2",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 622,
+        "toY": 151.0,
+        "tap": 661,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_skill_confinement",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 622,
+        "toY": 208.0,
+        "tap": 661,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_skill_friendly_1",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 622,
+        "toY": 265.0,
+        "tap": 661,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_skill_nature_1",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 622,
+        "toY": 322.0,
+        "tap": 661,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_upgrade_signal_2",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 700,
+        "toY": 151.0,
+        "tap": 661,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_upgrade_mobility_3",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 700,
+        "toY": 208.0,
+        "tap": 661,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_rotor_upgrade_battery_3",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 700,
+        "toY": 265.0,
+        "tap": 661,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_protocol_slot_unlock@2",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 789,
+        "toY": 94.0,
+        "tap": 750,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_mini_alice_page_unlock@2",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 789,
+        "toY": 151.0,
+        "tap": 750,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_analysis_armor_upgrade@2",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 789,
+        "toY": 208.0,
+        "tap": 750,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "researchlab2",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 859,
+        "toY": 94.0,
+        "tap": 898,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_utilities_electric_conduct_hiwatt_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 859,
+        "toY": 151.0,
+        "tap": 898,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_data_recorder",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 859,
+        "toY": 208.0,
+        "tap": 898,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_electrobank_charger_small_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 859,
+        "toY": 265.0,
+        "tap": 898,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_electrobank_discharger_large",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 859,
+        "toY": 322.0,
+        "tap": 898,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_oil_well_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 937,
+        "toY": 94.0,
+        "tap": 898,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_largebattery_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 937,
+        "toY": 151.0,
+        "tap": 898,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_space_heater_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 937,
+        "toY": 208.0,
+        "tap": 898,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_fanice_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 937,
+        "toY": 265.0,
+        "tap": 898,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_sun_lamp_item",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 937,
+        "toY": 322.0,
+        "tap": 898,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_salt_lure",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1079,
+        "toY": 94.0,
+        "tap": 1118,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_meat_lure",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1079,
+        "toY": 151.0,
+        "tap": 1118,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_meteor_cannon",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1157,
+        "toY": 94.0,
+        "tap": 1118,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "krr_depot",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1157,
+        "toY": 151.0,
+        "tap": 1118,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_skill_friendly_2",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1251,
+        "toY": 94.0,
+        "tap": 1290,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_skill_nature_2",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1251,
+        "toY": 151.0,
+        "tap": 1290,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_skill_strengthen",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1251,
+        "toY": 208.0,
+        "tap": 1290,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_skill_dead",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1251,
+        "toY": 265.0,
+        "tap": 1290,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_skill_teleport",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1251,
+        "toY": 322.0,
+        "tap": 1290,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_upgrade_mobility_4",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1329,
+        "toY": 179.5,
+        "tap": 1290,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_rotor_upgrade_battery_4",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1329,
+        "toY": 236.5,
+        "tap": 1290,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_protocol_slot_unlock@3",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1418,
+        "toY": 94.0,
+        "tap": 1379,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_mini_alice_page_unlock@3",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1418,
+        "toY": 151.0,
+        "tap": 1379,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_analysis_armor_upgrade@3",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1418,
+        "toY": 208.0,
+        "tap": 1379,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "researchlab4",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1488,
+        "toY": 94.0,
+        "tap": 1527,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_solar_panel",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1488,
+        "toY": 151.0,
+        "tap": 1527,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_wind_turbine",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1488,
+        "toY": 208.0,
+        "tap": 1527,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_turbine_reef",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1488,
+        "toY": 265.0,
+        "tap": 1527,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_sky_field",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1566,
+        "toY": 94.0,
+        "tap": 1527,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_pulse_tower",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1566,
+        "toY": 151.0,
+        "tap": 1527,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_plant_projector",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1566,
+        "toY": 208.0,
+        "tap": 1527,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
+        "to": "kei_ore_reconstructor",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1566,
+        "toY": 265.0,
+        "tap": 1527,
+        "direction": 1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_protocol_slot_unlock@4",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1702,
+        "toY": 94.0,
+        "tap": 1663,
+        "direction": 1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_mini_alice_page_unlock@4",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1702,
+        "toY": 151.0,
+        "tap": 1663,
+        "direction": 1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_analysis_armor_upgrade@4",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1702,
+        "toY": 208.0,
+        "tap": 1663,
+        "direction": 1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "researchlab3",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1772,
+        "toY": 94.0,
+        "tap": 1811,
+        "direction": -1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_research_data_decode",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1772,
+        "toY": 151.0,
+        "tap": 1811,
+        "direction": -1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_disc_press",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1772,
+        "toY": 208.0,
+        "tap": 1811,
+        "direction": -1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_generator_nuclear",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1772,
+        "toY": 265.0,
+        "tap": 1811,
+        "direction": -1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_star_gate",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1850,
+        "toY": 122.5,
+        "tap": 1811,
+        "direction": 1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_star_forge",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1850,
+        "toY": 179.5,
+        "tap": 1811,
+        "direction": 1
+      },
+      {
+        "from": "kei_material_research_centre",
+        "to": "kei_em_turret",
+        "fromX": 1625,
+        "fromY": 38,
+        "toX": 1850,
+        "toY": 236.5,
+        "tap": 1811,
+        "direction": 1
+      }
+    ],
+    "taps": [
+      108,
+      269,
+      417,
+      661,
+      750,
+      898,
+      1118,
+      1290,
+      1379,
+      1527,
+      1663,
+      1811
+    ],
+    "top": 38,
+    "start": 34,
+    "width": 1895,
+    "height": 383
+  }
+}

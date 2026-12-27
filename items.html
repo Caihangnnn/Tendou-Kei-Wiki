@@ -17,11 +17,11 @@
       <div class="content-container">
         <header class="content-header">
           <div class="content-header-title">
-            <h1 id="pageTitle">物品清单</h1>
+            <h1 id="pageTitle" data-i18n="items.h1">物品清单</h1>
             <div class="gold-accent-bar"></div>
           </div>
           <div class="header-actions">
-            <a class="ba-btn" id="backToAllBtn" href="./items.html" style="display:none;">返回全部物品</a>
+            <a class="ba-btn" id="backToAllBtn" href="./items.html" style="display:none;" data-i18n="items.backBtn">返回全部物品</a>
             <a class="icon-btn" href="https://chiyuegongcheng.github.io/DST_BlueArchive_wiki/" title="返回蔚蓝档案 Wiki 首页" data-home-btn></a>
           </div>
         </header>
@@ -31,20 +31,20 @@
 
         <!-- Related Items (shown in detail mode) -->
         <section class="wiki-card" id="relatedSection" style="display:none;">
-          <h2 class="section-heading"><span>同分类相关物品</span></h2>
+          <h2 class="section-heading"><span id="relatedHeadingText" data-i18n="items.relatedHeading">同分类相关物品</span></h2>
           <div class="catalog-grid" id="relatedGrid"></div>
         </section>
 
         <!-- Full Searchable Catalog View (shown when no ?id=) -->
         <section class="wiki-card" id="listSection">
           <h2 class="section-heading">
-            <span>全物品与建筑目录</span>
-            <span class="section-heading-badge" id="listCount">加载中…</span>
+            <span data-i18n="items.listHeading">全物品与建筑目录</span>
+            <span class="section-heading-badge" id="listCount" data-i18n="common.loading">加载中…</span>
           </h2>
           <div class="catalog-toolbar">
             <div class="search-box">
-              <input type="search" id="itemSearch" placeholder="按名称、Prefab ID、材料或说明筛选…" autocomplete="off">
-              <button type="button" id="itemSearchBtn">搜索</button>
+              <input type="search" id="itemSearch" placeholder="按名称、Prefab ID、材料或说明筛选…" data-i18n-placeholder="items.searchPlaceholder" autocomplete="off">
+              <button type="button" id="itemSearchBtn" data-i18n="common.search">搜索</button>
             </div>
             <div class="category-filters" id="itemFilters"></div>
           </div>
@@ -55,86 +55,50 @@
   </div>
 
   <script src="./data/wiki_bundle.js"></script>
+  <script src="./data/wiki_bundle_en.js"></script>
+  <script src="./js/i18n_en.js"></script>
   <script src="./js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("items");
-      const items = await KeiWiki.loadWikiData("items");
-      const tech = await KeiWiki.loadWikiData("tech");
-      const nodeById = {};
-      for (const n of tech.nodes || []) nodeById[n.id] = n;
 
       const params = new URLSearchParams(window.location.search);
       const targetId = params.get("id");
 
-      if (targetId) {
-        const found = items.find(
-          (x) => x.id === targetId || x.prefab === targetId || x.id === targetId + "_item"
-        );
-        if (found) {
-          document.title = `${found.name} — 天童 柯伊 Wiki`;
-          document.getElementById("pageTitle").textContent = `物品详情 · ${found.name}`;
-          document.getElementById("backToAllBtn").style.display = "";
-          document.getElementById("listSection").style.display = "none";
+      const RELATED_GROUPS = [
+        { zh: "深度植入", en: "Deep Implantation", test: (x) => x.id === "kei_basic_implant" || x.id === "kei_deep_implant" },
+        { zh: "装备解析与协议工具", en: "Analysis & Protocol Tools", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
+        { zh: "万象协议", en: "Myriad Protocols", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
+        { zh: "发电机", en: "Generators", test: (x) => /^(kei_generator_|kei_rabbit_wheel|kei_solar_panel|kei_wind_turbine|kei_turbine_reef)/.test(x.prefab || "") },
+        { zh: "实验室", en: "Research Labs", test: (x) => /^(kei_research_center|kei_research_center2|kei_research_space|kei_material_research_centre)/.test(x.prefab || "") },
+        { zh: "电池与充放电", en: "Batteries & Chargers", test: (x) => /^(kei_smartbattery|kei_largebattery|kei_electrobank|kei_emptyelectrobank|kei_battery)/.test(x.prefab || "") },
+        { zh: "传感器与逻辑门", en: "Sensors & Logic Gates", test: (x) => /^(kei_sensor_|kei_logic_)/.test(x.prefab || "") },
+        { zh: "电力线缆", en: "Power Cables", test: (x) => /^kei_utilities_electric/.test(x.id || "") },
+        { zh: "无人机光束", en: "Drone Beams", test: (x) => /^kei_rotor_skill_/.test(x.id || "") && !/^(kei_rotor_skill_pilot|kei_rotor_skill_follow|kei_rotor_skill_target_lock)$/.test(x.id || "") },
+        { zh: "星环设施", en: "Star Ring Facilities", test: (x) => /^kei_star_/.test(x.prefab || "") },
+      ];
 
-          const detailSec = document.getElementById("detailSection");
-          detailSec.style.display = "";
-
-          const requested = nodeById[params.get("research")];
-          const rnode = KeiWiki.researchItems(requested, items).includes(found)
-            ? requested : nodeById[found.research_id];
-          const isImplant = found.id === "kei_basic_implant" || found.id === "kei_deep_implant";
-          const isNonCraftable = found.craftable === false && !found.experience_cost;
-          const ingHtml = found.experience_cost
-            ? `<div class="info-box"><strong>研究经验需求</strong>：${KeiWiki.escapeHtml(found.experience_cost)}<br>
-                开工时扣除经验和材料。磁盘只能代替材料，继续研究不重复扣费。</div>`
-            : found.ingredients && found.ingredients.length > 0
-              ? `<div class="recipe-ing-list">${found.ingredients
-                  .map(
-                    (g) =>
-                      `<span class="ing-pill"><span>${KeiWiki.escapeHtml(g.name)}</span><span class="ing-amt">${
-                        g.amount_label ? KeiWiki.escapeHtml(g.amount_label) : "× " + g.amount
-                      }</span></span>`
-                  )
-                  .join("")}</div>`
-              : isNonCraftable
-                ? ""
-                : `<p style="color:var(--ba-muted);margin:6px 0 0;">此物品不可通过常规制作栏直接制作，需通过对应机制或设备获取。</p>`;
-
-          let researchHtml = "";
-          if (rnode) {
-            const prereqStr =
-              rnode.prerequisites && rnode.prerequisites.length > 0
-                ? rnode.prerequisites.map((p) => p.name).join("、")
-                : "";
-            const costStr =
-              rnode.costs && rnode.costs.length > 0
-                ? rnode.costs.map((c) => `${c.name} ×${c.amount}`).join("、")
-                : "见科技页";
-            const showDiskAlt =
-              rnode.disk_cost &&
-              !(rnode.costs && rnode.costs.length === 1 && rnode.costs[0].prefab === "kei_data_disk");
-            researchHtml = `
-              <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
-              <div class="info-box">
-                <strong>所属层级</strong>：T${rnode.tier} 实验室 ·
-                <strong>研究耗时</strong>：${rnode.duration || 0} 秒
-                ${rnode.scans ? ` · <strong>所需扫描</strong>：${rnode.scans} 种生物` : ""}<br>
-                ${prereqStr ? `<strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
-                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
-              </div>`;
-          }
-
-          let recorderHtml = "";
-          if (found.recorder_challenge) {
-            const rc = found.recorder_challenge;
-            const mechHtml = (rc.mechanics || [])
-              .map(
-                (m) =>
-                  `<li><strong>${KeiWiki.escapeHtml(m.title)}</strong>：${KeiWiki.escapeHtml(m.detail)}</li>`
-              )
-              .join("");
-            recorderHtml = `
+      function buildSpecialDetailHtml(found, items, isEn) {
+        if (found.recorder_challenge) {
+          const rc = found.recorder_challenge;
+          const mechHtml = (rc.mechanics || [])
+            .map((m) => `<li><strong>${KeiWiki.escapeHtml(m.title)}</strong>${isEn ? ": " : "："}${KeiWiki.escapeHtml(m.detail)}</li>`)
+            .join("");
+          return isEn
+            ? `
+              <h3 class="subsection-heading">Data Recorder Challenge · Empowered Boss Mechanics</h3>
+              <div class="recorder-boss-box">
+                <div class="recorder-boss-meta">
+                  <span class="mini-pill is-gold">${KeiWiki.escapeHtml(rc.boss_name)}</span>
+                  <span>Submit <a href="./items.html?id=${encodeURIComponent(rc.input_id)}">${KeiWiki.escapeHtml(rc.input_name)}</a> to a <a href="./items.html?id=kei_data_recorder_item">Data Recorder</a></span>
+                </div>
+                <p class="recorder-boss-base">${KeiWiki.escapeHtml(rc.base_note)}</p>
+                <ul class="ba-list recorder-boss-list">${mechHtml}</ul>
+                <div class="recorder-boss-common">
+                  <strong>Shared Arena &amp; Dynamic Mirroring Rules</strong>: After scanning for 1.5s, an arena forcefield (default radius 35) deploys and summons the boss. Every 3s it scans all living players inside, copying the highest damage multiplier (min 1.0×) and highest combined damage reduction (including virtual armor, protocols, and base reduction; capped at 80%) onto the boss. If the summoner dies or disconnects, the challenge fails and the Basic CD is <strong>not refunded</strong>; leaving the arena empty, aborting manually, or reloading cancels the fight and refunds the Basic CD.
+                </div>
+              </div>`
+            : `
               <h3 class="subsection-heading">数据记录器挑战 · Boss 强化规则</h3>
               <div class="recorder-boss-box">
                 <div class="recorder-boss-meta">
@@ -147,15 +111,34 @@
                   <strong>通用挑战与攻防镜像规则</strong>：提交初级协议并扫描 1.5 秒后展开竞技场力场（默认半径 35 格）召唤 Boss。每 3 秒扫描场内所有存活玩家，取最高攻击倍率（保底 1.0×）与最高综合减伤（含虚拟护甲、协议与基础减伤，封顶 80%）实时赋予 Boss。召唤者死亡或离线将导致挑战失败且<strong>不返还</strong>初级 CD；竞技场无人、手动中止或读档恢复会中止挑战并返还初级 CD。
                 </div>
               </div>`;
-          } else if (found.id === "kei_data_recorder_item") {
-            const challengeItems = items.filter((x) => x.recorder_challenge);
-            const linksHtml = challengeItems
-              .map(
-                (x) =>
-                  `<a class="ing-pill recorder-boss-link" href="./items.html?id=${encodeURIComponent(x.id)}"><span>${KeiWiki.escapeHtml(x.name.replace("高级战斗协议 CD", ""))}</span></a>`
-              )
-              .join("");
-            recorderHtml = `
+        }
+
+        if (found.id === "kei_data_recorder_item") {
+          const challengeItems = items.filter((x) => x.recorder_challenge);
+          const linksHtml = challengeItems
+            .map((x) => {
+              const shortName = isEn
+                ? x.name.replace(" (Advanced) Combat Protocol CD", "").replace(" Combat Protocol CD", "")
+                : x.name.replace("高级战斗协议 CD", "");
+              return `<a class="ing-pill recorder-boss-link" href="./items.html?id=${encodeURIComponent(x.id)}"><span>${KeiWiki.escapeHtml(shortName)}</span></a>`;
+            })
+            .join("");
+          return isEn
+            ? `
+              <h3 class="subsection-heading">Data Recorder Challenge · Shared Rules &amp; Eligible Bosses (${challengeItems.length})</h3>
+              <div class="recorder-boss-box">
+                <ul class="ba-list recorder-boss-list">
+                  <li><strong>Eligibility</strong>: Only Kei can submit the <strong>17 Basic Boss Protocol CDs</strong> to summon empowered bosses and harvest the matching Advanced CD upon victory (5 special bosses and biome protocols cannot be submitted).</li>
+                  <li><strong>Arena Forcefield</strong>: Scans for 1.5s and projects an arena fence (default radius 35); bosses do not persist across saves (<code>persists = false</code>).</li>
+                  <li><strong>Dynamic Offense/Defense Mirroring (Every 3s)</strong>: Scans all living players in the arena, granting the boss the highest damage multiplier (min 1.0×) and highest combined damage reduction (real armor + virtual armor + protocols multiplicatively, <strong>capped at 80%</strong>).</li>
+                  <li><strong>Outcome &amp; Refunds</strong>: Summoner death or disconnect fails immediately with <strong>no CD refund</strong>; empty arena (checked every 3s), manual stop, or world reload cancels and refunds the Basic CD.</li>
+                </ul>
+                <div class="recorder-boss-common">
+                  <strong>Click a boss to view its empowered mechanics</strong>:
+                  <div class="recipe-ing-list" style="margin-top:8px;">${linksHtml}</div>
+                </div>
+              </div>`
+            : `
               <h3 class="subsection-heading">数据记录器挑战 · 通用强化与可挑战巨兽（${challengeItems.length} 位）</h3>
               <div class="recorder-boss-box">
                 <ul class="ba-list recorder-boss-list">
@@ -169,8 +152,50 @@
                   <div class="recipe-ing-list" style="margin-top:8px;">${linksHtml}</div>
                 </div>
               </div>`;
-          } else if (found.id === "kei_analysis_tool") {
-            recorderHtml = `
+        }
+
+        if (found.id === "kei_analysis_tool") {
+          return isEn
+            ? `
+              <h3 class="subsection-heading">Analysis Rules &amp; Usage</h3>
+              <div class="recorder-boss-box">
+                <div class="recorder-boss-meta">
+                  <span class="mini-pill is-gold">Kei-Exclusive · Usable While Mounted</span>
+                  <span>Starts with <strong>×1</strong> · Stack size <strong>40</strong> · High action priority (avoids third-party right-click conflicts)</span>
+                </div>
+                <div class="ba-table-wrap" style="margin:10px 0 12px;">
+                  <table class="ba-table">
+                    <thead>
+                      <tr><th>Action</th><th>Target Item</th><th>Cost &amp; Output</th><th>Config &amp; Rules</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Right-click Equipment</strong></td>
+                        <td>Any <strong>equippable, non-stackable, non-container</strong> item<br>(weapons/tools, headgear, body armor, extra-slot accessories, Functional Medals)</td>
+                        <td>Consumes <strong>1 Equipment Analyzer</strong> to create a matching <a href="./items.html?id=kei_analysis_cd">Analysis CD (Digitized Gear)</a>; <strong>failed attempts consume nothing</strong>.</td>
+                        <td><strong>Keeps original gear</strong> by default; enable "Consume Analyzed Equipment" in mod config to consume it on success.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Right-click Analysis CD</strong></td>
+                        <td>Any existing <a href="./items.html?id=kei_analysis_cd">Analysis CD (Digitized Gear)</a></td>
+                        <td>Consumes <strong>1 Equipment Analyzer</strong> to clone the Analysis CD (preserving enchantments, gems, medal level, and skin).</td>
+                        <td>Controlled by "Allow Protocol Data Copying" (<strong>enabled by default</strong>).</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="ba-list recorder-boss-list">
+                  <li><strong>Hand Gear &amp; Slot Difference</strong>: Extracts weapon damage, planar damage, movement speed, tool actions, and <code>toughworker</code>; <strong>ranged weapons (range ≥ 1)</strong> scale base damage by <code>damage ÷ range</code>. <strong>Slot 1</strong> mounts full virtual hand gear (retaining special mechanics &amp; cross-mod resource components); <strong>Slot 2+</strong> inherits stats (multiple hand CDs scale base damage via <code>avg × (3.8 − 2.8 × e^(−0.25(n−1)))</code>, stack planar damage, multiply move speed, and grant bare-handed tool actions).</li>
+                  <li><strong>Headgear, Body Armor &amp; Extra Slots</strong>: Mounted as <strong>infinite-durability virtual gear</strong> without occupying real slots, adapting to 4/5/6-slot mods. Armor absorption starts at <strong>50%</strong> inheritance and upgrades via "<a href="./items.html?id=kei_analysis_armor_upgrade">Virtual Armor Reinforcement</a>" (5 levels, +10% each) up to <strong>100%</strong>; crafting discounts obey "Virtual Gear Crafting Discount" (enabled by default).</li>
+                  <li><strong>Deduplication &amp; Energy Drain</strong>: Multiple Analysis CDs from the same source item only activate the <strong>earliest slot</strong>. Each active Analysis CD drains <strong>1 Energy every 10s</strong> (capped at 5/cycle; halved by Lord of the Fruit Flies Basic, zeroed by Advanced; pauses at 0 Energy unless Celestial Champion is active).</li>
+                  <li><strong>Mod Integration &amp; Visuals</strong>: Supports <strong>Functional Medals</strong> (infinite durability/fertility, preserved level, mutual exclusion with real slots); enabling "Record Enchantments on Analysis" (default off) saves <strong>Enchantment 1.0/2.0 affixes &amp; socketed gems</strong>; displays original item icon/skin by default (switchable to standard CD via config).</li>
+                  <li><strong>Non-Analyzable Items (Exclusions &amp; Blacklist)</strong>: All <strong>stackable items</strong> and <strong>container gear</strong> (backpacks, fusion medals, etc.); vanilla blacklist: <strong>W.A.R.B.I.S. Armor</strong> (<code>armorwagpunk</code>), <strong>W.A.R.B.I.S. Head Gear</strong> (<code>wagpunkhat</code>), <strong>Milkmade Hat</strong> (<code>batnosehat</code>); mod blacklist: <strong>Rotor Drone</strong> (<code>kei_rotor_surveyor</code>), <strong>Drone Controller</strong> (<code>kei_rotor_survey_controller</code>); third-party blacklist: <strong>Blank Medal</strong> (<code>blank_certificate</code>), <strong>Copy Blank Medal</strong> (<code>copy_blank_certificate</code>), and <code>tbat_eq_shake_cup</code>.</li>
+                </ul>
+                <div class="recorder-boss-common">
+                  For complete Protocol Slot rules and multi-mod notes, see the <a href="./protocols.html#analysis">Protocols &amp; Equipment Analysis Guide →</a>
+                </div>
+              </div>`
+            : `
               <h3 class="subsection-heading">解析规则与使用方法</h3>
               <div class="recorder-boss-box">
                 <div class="recorder-boss-meta">
@@ -209,8 +234,45 @@
                   更多协议槽机制与多模组兼容细则，请参阅 <a href="./protocols.html#analysis">协议与装备解析图鉴 →</a>
                 </div>
               </div>`;
-          } else if (found.id === "kei_portable_generator") {
-            recorderHtml = `
+        }
+
+        if (found.id === "kei_portable_generator") {
+          return isEn
+            ? `
+              <h3 class="subsection-heading">Supported Cores &amp; Usage Rules</h3>
+              <div class="recorder-boss-box">
+                <div class="recorder-boss-meta">
+                  <span class="mini-pill is-gold">Personal Recharger (Off-Grid)</span>
+                  <span>Charge rate: <strong>6 Energy / sec</strong> · Multiple Keis can recharge simultaneously</span>
+                </div>
+                <div class="ba-table-wrap" style="margin:10px 0 12px;">
+                  <table class="ba-table">
+                    <thead>
+                      <tr><th>Core Type</th><th>Eligible Items</th><th>Charge Capacity</th><th>Removal Rules</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Permanent Cores</strong></td>
+                        <td><strong>Enlightened Shard</strong> (<code>alterguardianhatshard</code>, preserves spore color)<br><strong>Celestial Orb</strong> (<code>lunar_seed</code>)</td>
+                        <td><strong>Infinite</strong> (never consumed)</td>
+                        <td><code>Ctrl + Right-click</code> to extract safely anytime; hammering (4 hits) or Deconstruction Staff also returns it safely.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Consumable Cores</strong></td>
+                        <td>Red, Blue, Purple, Orange, Green, and Yellow Gems (6 standard gems)</td>
+                        <td><strong>320s</strong> continuous charging<br><strong>1,920 total Energy</strong></td>
+                        <td>Cannot be removed once inserted; consumed only while actively charging, vanishes when depleted so a new core can be loaded.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul class="ba-list recorder-boss-list">
+                  <li><strong>Loading &amp; Recharging</strong>: Deploy on the ground, hand any eligible core via left-click to load, then <strong>left-click "Charge"</strong> as Kei (while awake, unmounted, and below max Energy) to recharge continuously until full or moving.</li>
+                  <li><strong>Fold &amp; Carry</strong>: <strong>Right-click "Pack Up"</strong> as Kei to fold it back into inventory, <strong>preserving the inserted core and remaining charge</strong> across deployments.</li>
+                  <li><strong>Glow &amp; Skin</strong>: Emits colored glow scaling with remaining charge while loaded; supports the botanical skin "<strong>Starlotus Ring</strong>" (selectable when crafting or via Clean Sweeper while keeping core &amp; charge).</li>
+                </ul>
+              </div>`
+            : `
               <h3 class="subsection-heading">核心清单与使用规则</h3>
               <div class="recorder-boss-box">
                 <div class="recorder-boss-meta">
@@ -244,226 +306,364 @@
                   <li><strong>照明与皮肤</strong>：装入核心部署后自带随余电强弱变化的彩色微光；支持自然系皮肤「<strong>折瓣星莲环</strong>」（制作时可选或使用清洁扫把切换，保留核心与余电）。</li>
                 </ul>
               </div>`;
-          }
+        }
 
-          let animShowcaseHtml = "";
-          if (found.work_anim) {
-            const hasSkin = Boolean(found.skin && found.skin.anim);
-            const headingText = hasSkin ? "工作动画与植物皮肤" : "实机工作动画";
-            const defaultCard = `
-              <div class="anim-card">
-                <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.work_anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.name)} · 默认工作动画" data-lightbox-desc="建筑通电/运行时的循环工作动画（不含开始与结束动画）。">
-                  <span class="anim-stage-tag">默认外观 · 工作循环</span>
-                  <img src="./${KeiWiki.escapeHtml(found.work_anim)}" alt="${KeiWiki.escapeHtml(found.name)} 工作动画">
-                  <span class="anim-zoom-hint">点击放大</span>
-                </div>
-                <div class="anim-card-body">
-                  <div class="anim-card-title-row">
-                    <span class="anim-card-title">${KeiWiki.escapeHtml(found.name)}（默认）</span>
-                    <span class="mini-pill">循环工作动画</span>
-                  </div>
-                  <p class="anim-card-desc">展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。</p>
-                </div>
-              </div>`;
-            const skinCard = hasSkin
-              ? `
-              <div class="anim-card is-skin">
-                <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.skin.anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.skin.name)}（${KeiWiki.escapeHtml(found.name)} 皮肤）" data-lightbox-desc="${KeiWiki.escapeHtml(found.skin.desc || "")}">
-                  <span class="anim-stage-tag">植物系皮肤 · 工作循环</span>
-                  <img src="./${KeiWiki.escapeHtml(found.skin.anim)}" alt="${KeiWiki.escapeHtml(found.skin.name)} 皮肤动画">
-                  <span class="anim-zoom-hint">点击放大</span>
-                </div>
-                <div class="anim-card-body">
-                  <div class="anim-card-title-row">
-                    <span class="anim-card-title">${KeiWiki.escapeHtml(found.skin.name)}</span>
-                    <span class="mini-pill is-gold">植物系皮肤</span>
-                  </div>
-                  <p class="anim-card-desc">「${KeiWiki.escapeHtml(found.skin.desc)}」</p>
-                  <div class="anim-card-tip">制作时可选，建成后使用<strong>清洁扫把</strong>切换（保留燃料、植株与进度）。</div>
-                </div>
-              </div>`
+        return "";
+      }
+
+      async function renderDetailView() {
+        const isEn = KeiWiki.isEn();
+        const [items, tech] = await Promise.all([
+          KeiWiki.loadWikiData("items"),
+          KeiWiki.loadWikiData("tech"),
+        ]);
+        const nodeById = {};
+        for (const n of tech.nodes || []) nodeById[n.id] = n;
+
+        const found = items.find(
+          (x) => x.id === targetId || x.prefab === targetId || x.id === targetId + "_item"
+        );
+        if (!found) return false;
+
+        document.title = isEn ? `${found.name} — Tendou Kei Wiki` : `${found.name} — 天童 柯伊 Wiki`;
+        document.getElementById("pageTitle").textContent = isEn ? `Item Detail · ${found.name}` : `物品详情 · ${found.name}`;
+        document.getElementById("backToAllBtn").style.display = "";
+        document.getElementById("listSection").style.display = "none";
+
+        const detailSec = document.getElementById("detailSection");
+        detailSec.style.display = "";
+
+        const requested = nodeById[params.get("research")];
+        const rnode = KeiWiki.researchItems(requested, items).includes(found)
+          ? requested : nodeById[found.research_id];
+        const isImplant = found.id === "kei_basic_implant" || found.id === "kei_deep_implant";
+        const isNonCraftable = found.craftable === false && !found.experience_cost;
+
+        const ingHtml = found.experience_cost
+          ? (isEn
+              ? `<div class="info-box"><strong>Research XP Cost</strong>: ${KeiWiki.escapeHtml(found.experience_cost)}<br>Deducted alongside materials when starting research. Data Disks only substitute materials; resuming does not double-charge.</div>`
+              : `<div class="info-box"><strong>研究经验需求</strong>：${KeiWiki.escapeHtml(found.experience_cost)}<br>开工时扣除经验和材料。磁盘只能代替材料，继续研究不重复扣费。</div>`)
+          : found.ingredients && found.ingredients.length > 0
+            ? `<div class="recipe-ing-list">${found.ingredients
+                .map(
+                  (g) =>
+                    `<span class="ing-pill"><span>${KeiWiki.escapeHtml(g.name)}</span><span class="ing-amt">${
+                      g.amount_label ? KeiWiki.escapeHtml(g.amount_label) : "× " + g.amount
+                    }</span></span>`
+                )
+                .join("")}</div>`
+            : isNonCraftable
+              ? ""
+              : `<p style="color:var(--ba-muted);margin:6px 0 0;">${
+                  isEn
+                    ? "Cannot be crafted directly via the crafting menu; obtained through dedicated mechanics or structures."
+                    : "此物品不可通过常规制作栏直接制作，需通过对应机制或设备获取。"
+                }</p>`;
+
+        let researchHtml = "";
+        if (rnode) {
+          const sep = isEn ? ", " : "、";
+          const prereqStr =
+            rnode.prerequisites && rnode.prerequisites.length > 0
+              ? rnode.prerequisites.map((p) => p.name).join(sep)
               : "";
-            animShowcaseHtml = `
-              <div class="anim-showcase-wrap" id="animShowcase">
-                <div class="anim-showcase-head">
-                  <h3 class="subsection-heading">${headingText}</h3>
-                  <div class="anim-showcase-tools">
-                    <button type="button" class="anim-tool-btn" id="animStageToggle">切换亮台背景</button>
-                  </div>
-                </div>
-                <div class="anim-showcase-grid ${hasSkin ? "" : "is-single"}">
-                  ${defaultCard}
-                  ${skinCard}
-                </div>
+          const costStr =
+            rnode.costs && rnode.costs.length > 0
+              ? rnode.costs.map((c) => `${c.name} ×${c.amount}`).join(sep)
+              : (isEn ? "See Tech Tree" : "见科技页");
+          const showDiskAlt =
+            rnode.disk_cost &&
+            !(rnode.costs && rnode.costs.length === 1 && rnode.costs[0].prefab === "kei_data_disk");
+          researchHtml = isEn
+            ? `
+              <h3 class="subsection-heading">Tech Tree Research · ${KeiWiki.escapeHtml(rnode.name)}</h3>
+              <div class="info-box">
+                <strong>Lab Tier</strong>: T${rnode.tier} Lab ·
+                <strong>Duration</strong>: ${rnode.duration || 0}s
+                ${rnode.scans ? ` · <strong>Scans Required</strong>: ${rnode.scans} creatures` : ""}<br>
+                ${prereqStr ? `<strong>Prerequisites</strong>: ${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
+                <strong>Research Cost</strong>: ${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` or Data Disk ×${rnode.disk_cost}` : ""} (<a href="./tech.html#tree">View full Tech Tree →</a>)
+              </div>`
+            : `
+              <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
+              <div class="info-box">
+                <strong>所属层级</strong>：T${rnode.tier} 实验室 ·
+                <strong>研究耗时</strong>：${rnode.duration || 0} 秒
+                ${rnode.scans ? ` · <strong>所需扫描</strong>：${rnode.scans} 种生物` : ""}<br>
+                ${prereqStr ? `<strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
+                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
               </div>`;
-          }
+        }
 
-          detailSec.innerHTML = `
-            <div class="detail-hero">
-              <div class="detail-icon-box">
-                <img src="./${KeiWiki.escapeHtml(found.icon)}" alt="${KeiWiki.escapeHtml(found.name)}">
+        const recorderHtml = buildSpecialDetailHtml(found, items, isEn);
+
+        let animShowcaseHtml = "";
+        if (found.work_anim) {
+          const hasSkin = Boolean(found.skin && found.skin.anim);
+          const headingText = isEn
+            ? (hasSkin ? "Work Animation & Botanical Skin" : "In-Game Work Animation")
+            : (hasSkin ? "工作动画与植物皮肤" : "实机工作动画");
+          const defaultCard = `
+            <div class="anim-card">
+              <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.work_anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.name)} · ${isEn ? "Default Work Loop" : "默认工作动画"}" data-lightbox-desc="${isEn ? "Looping work animation while powered/operating (excluding startup and shutdown frames)." : "建筑通电/运行时的循环工作动画（不含开始与结束动画）。"}">
+                <span class="anim-stage-tag">${isEn ? "Default · Work Loop" : "默认外观 · 工作循环"}</span>
+                <img src="./${KeiWiki.escapeHtml(found.work_anim)}" alt="${KeiWiki.escapeHtml(found.name)}">
+                <span class="anim-zoom-hint">${isEn ? "Click to Zoom" : "点击放大"}</span>
               </div>
-              <div>
-                <h2 style="margin:0 0 6px;font-size:1.75rem;">${KeiWiki.escapeHtml(found.name)}</h2>
-                <div class="tag-row" style="margin-bottom:12px;">
-                  ${(found.categories || []).map((c) => `<span class="category-tag">${KeiWiki.escapeHtml(c)}</span>`).join("")}
-                  ${found.skin ? `<span class="category-tag">植物皮肤 · ${KeiWiki.escapeHtml(found.skin.name)}</span>` : ""}
-                  <span class="mini-pill">Prefab: <code>${KeiWiki.escapeHtml(found.prefab)}</code></span>
-                  <span class="mini-pill is-gold">${isImplant ? "永久植入" : found.experience_cost ? "每次升级 1 级" : "产出 ×" + (found.numtogive || 1)}</span>
+              <div class="anim-card-body">
+                <div class="anim-card-title-row">
+                  <span class="anim-card-title">${KeiWiki.escapeHtml(found.name)}${isEn ? " (Default)" : "（默认）"}</span>
+                  <span class="mini-pill">${isEn ? "Work Loop" : "循环工作动画"}</span>
                 </div>
-                <div class="info-box">
-                  ${KeiWiki.escapeHtml(found.desc || "暂无制作栏描述。")}
+                <p class="anim-card-desc">${isEn ? "Displays the continuous operating loop animation while active." : "展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。"}</p>
+              </div>
+            </div>`;
+          const skinCard = hasSkin
+            ? `
+            <div class="anim-card is-skin">
+              <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.skin.anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.skin.name)} (${KeiWiki.escapeHtml(found.name)} ${isEn ? "Skin" : "皮肤"})" data-lightbox-desc="${KeiWiki.escapeHtml(found.skin.desc || "")}">
+                <span class="anim-stage-tag">${isEn ? "Botanical Skin · Work Loop" : "植物系皮肤 · 工作循环"}</span>
+                <img src="./${KeiWiki.escapeHtml(found.skin.anim)}" alt="${KeiWiki.escapeHtml(found.skin.name)}">
+                <span class="anim-zoom-hint">${isEn ? "Click to Zoom" : "点击放大"}</span>
+              </div>
+              <div class="anim-card-body">
+                <div class="anim-card-title-row">
+                  <span class="anim-card-title">${KeiWiki.escapeHtml(found.skin.name)}</span>
+                  <span class="mini-pill is-gold">${isEn ? "Botanical Skin" : "植物系皮肤"}</span>
                 </div>
+                <p class="anim-card-desc">${isEn ? `"${KeiWiki.escapeHtml(found.skin.desc)}"` : `「${KeiWiki.escapeHtml(found.skin.desc)}」`}</p>
+                <div class="anim-card-tip">${isEn ? "Selectable when crafting, or switch after building with a <strong>Clean Sweeper</strong> (keeps fuel, plants, and progress)." : "制作时可选，建成后使用<strong>清洁扫把</strong>切换（保留燃料、植株与进度）。"}</div>
+              </div>
+            </div>`
+            : "";
+          animShowcaseHtml = `
+            <div class="anim-showcase-wrap" id="animShowcase">
+              <div class="anim-showcase-head">
+                <h3 class="subsection-heading">${headingText}</h3>
+                <div class="anim-showcase-tools">
+                  <button type="button" class="anim-tool-btn" id="animStageToggle">${isEn ? "Light Backdrop" : "切换亮台背景"}</button>
+                </div>
+              </div>
+              <div class="anim-showcase-grid ${hasSkin ? "" : "is-single"}">
+                ${defaultCard}
+                ${skinCard}
+              </div>
+            </div>`;
+        }
+
+        const yieldLabel = isImplant
+          ? (isEn ? "Permanent Implant" : "永久植入")
+          : found.experience_cost
+            ? (isEn ? "+1 Level per Research" : "每次升级 1 级")
+            : (isEn ? "Yield ×" + (found.numtogive || 1) : "产出 ×" + (found.numtogive || 1));
+
+        const recipeHeading = found.experience_cost
+          ? (isEn ? "Research Upgrade" : "研究升级")
+          : isNonCraftable
+            ? (isEn ? "Acquisition" : "获取途径")
+            : (isEn ? "Recipe & Tech Requirement" : "制作配方与科技要求");
+
+        const stationLabel = found.experience_cost
+          ? (isEn ? "Upgrade Method" : "升级方式")
+          : isNonCraftable
+            ? (isEn ? "How to Obtain" : "获取方式")
+            : (isEn ? "Crafting Station" : "制作站要求");
+
+        detailSec.innerHTML = `
+          <div class="detail-hero">
+            <div class="detail-icon-box">
+              <img src="./${KeiWiki.escapeHtml(found.icon)}" alt="${KeiWiki.escapeHtml(found.name)}">
+            </div>
+            <div>
+              <h2 style="margin:0 0 6px;font-size:1.75rem;">${KeiWiki.escapeHtml(found.name)}</h2>
+              <div class="tag-row" style="margin-bottom:12px;">
+                ${(found.categories || []).map((c) => `<span class="category-tag">${KeiWiki.escapeHtml(c)}</span>`).join("")}
+                ${found.skin ? `<span class="category-tag">${isEn ? "Botanical Skin" : "植物皮肤"} · ${KeiWiki.escapeHtml(found.skin.name)}</span>` : ""}
+                <span class="mini-pill">Prefab: <code>${KeiWiki.escapeHtml(found.prefab)}</code></span>
+                <span class="mini-pill is-gold">${yieldLabel}</span>
+              </div>
+              <div class="info-box">
+                ${KeiWiki.escapeHtml(found.desc || (isEn ? "No crafting description available." : "暂无制作栏描述。"))}
               </div>
             </div>
+          </div>
 
-            ${animShowcaseHtml}
+          ${animShowcaseHtml}
 
-            <h3 class="subsection-heading">${found.experience_cost ? "研究升级" : isNonCraftable ? "获取途径" : "制作配方与科技要求"}</h3>
-            <p style="margin:0;color:var(--ba-navy-mid);"><strong>${found.experience_cost ? "升级方式" : isNonCraftable ? "获取方式" : "制作站要求"}</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
-            ${ingHtml}
-            ${found.id.startsWith("kei_basic_attribute_cd_") ? `<p><a href="./items.html?id=kei_basic_implant">深度植入-基础协议</a>每次消耗 1000 经验。装槽与植入的合计变化可在游戏内「冒险手记 → 数据 → 已生效」查看。</p>` : ""}
-            ${researchHtml}
-            ${recorderHtml}
+          <h3 class="subsection-heading">${recipeHeading}</h3>
+          <p style="margin:0;color:var(--ba-navy-mid);"><strong>${stationLabel}</strong>${isEn ? ": " : "："}${KeiWiki.escapeHtml(found.tech)}</p>
+          ${ingHtml}
+          ${
+            found.id.startsWith("kei_basic_attribute_cd_")
+              ? (isEn
+                  ? `<p><a href="./items.html?id=kei_basic_implant">Deep Implantation - Basic Protocol</a> costs 1,000 XP per use. Check combined slotted + implanted totals in-game under "Adventure Log → Data → Active".</p>`
+                  : `<p><a href="./items.html?id=kei_basic_implant">深度植入-基础协议</a>每次消耗 1000 经验。装槽与植入的合计变化可在游戏内「冒险手记 → 数据 → 已生效」查看。</p>`)
+              : ""
+          }
+          ${researchHtml}
+          ${recorderHtml}
 
-            ${
-              found.examine
-                ? `<h3 class="subsection-heading">天童 柯伊 检查台词</h3>
-                   <div class="info-box is-gold">「${KeiWiki.escapeHtml(found.examine)}」</div>`
-                : ""
-            }
-          `;
+          ${
+            found.examine
+              ? `<h3 class="subsection-heading">${isEn ? "Tendou Kei Examine Quote" : "天童 柯伊 检查台词"}</h3>
+                 <div class="info-box is-gold">${isEn ? `"${KeiWiki.escapeHtml(found.examine)}"` : `「${KeiWiki.escapeHtml(found.examine)}」`}</div>`
+              : ""
+          }
+        `;
 
-          const animShowcase = document.getElementById("animShowcase");
-          if (animShowcase) {
-            const stageBtn = document.getElementById("animStageToggle");
-            stageBtn.addEventListener("click", () => {
-              const isLight = animShowcase.classList.toggle("is-light-stage");
-              stageBtn.classList.toggle("is-active", isLight);
-              stageBtn.textContent = isLight ? "切换暗台背景" : "切换亮台背景";
-            });
+        const animShowcase = document.getElementById("animShowcase");
+        if (animShowcase) {
+          const stageBtn = document.getElementById("animStageToggle");
+          stageBtn.addEventListener("click", () => {
+            const isLight = animShowcase.classList.toggle("is-light-stage");
+            stageBtn.classList.toggle("is-active", isLight);
+            stageBtn.textContent = KeiWiki.isEn()
+              ? (isLight ? "Dark Backdrop" : "Light Backdrop")
+              : (isLight ? "切换暗台背景" : "切换亮台背景");
+          });
 
-            let lightbox = document.getElementById("animLightbox");
-            if (!lightbox) {
-              lightbox = document.createElement("div");
-              lightbox.className = "anim-lightbox-backdrop";
-              lightbox.id = "animLightbox";
-              lightbox.setAttribute("role", "dialog");
-              lightbox.setAttribute("aria-modal", "true");
-              lightbox.innerHTML = `
-                <div class="anim-lightbox-dialog">
-                  <div class="anim-lightbox-head">
-                    <h4 id="animLightboxTitle"></h4>
-                    <button type="button" class="icon-btn" id="animLightboxClose" aria-label="关闭">${KeiWiki.ICONS.close}</button>
-                  </div>
-                  <div class="anim-lightbox-stage" id="animLightboxStage">
-                    <img id="animLightboxImg" alt="">
-                  </div>
-                  <div class="anim-lightbox-foot" id="animLightboxDesc"></div>
-                </div>`;
-              document.body.appendChild(lightbox);
-              const closeBox = () => lightbox.classList.remove("is-open");
-              document.getElementById("animLightboxClose").addEventListener("click", closeBox);
-              lightbox.addEventListener("click", (ev) => { if (ev.target === lightbox) closeBox(); });
-              document.addEventListener("keydown", (ev) => {
-                if (ev.key === "Escape" && lightbox.classList.contains("is-open")) closeBox();
-              });
-            }
-
-            animShowcase.querySelectorAll(".anim-stage[data-lightbox-src]").forEach((el) => {
-              el.addEventListener("click", () => {
-                const isLight = animShowcase.classList.contains("is-light-stage");
-                document.getElementById("animLightboxTitle").textContent = el.dataset.lightboxTitle || "";
-                const img = document.getElementById("animLightboxImg");
-                img.src = el.dataset.lightboxSrc;
-                img.alt = el.dataset.lightboxTitle || "";
-                document.getElementById("animLightboxDesc").textContent = el.dataset.lightboxDesc || "";
-                document.getElementById("animLightboxStage").classList.toggle("is-light", isLight);
-                lightbox.classList.add("is-open");
-              });
+          let lightbox = document.getElementById("animLightbox");
+          if (!lightbox) {
+            lightbox = document.createElement("div");
+            lightbox.className = "anim-lightbox-backdrop";
+            lightbox.id = "animLightbox";
+            lightbox.setAttribute("role", "dialog");
+            lightbox.setAttribute("aria-modal", "true");
+            lightbox.innerHTML = `
+              <div class="anim-lightbox-dialog">
+                <div class="anim-lightbox-head">
+                  <h4 id="animLightboxTitle"></h4>
+                  <button type="button" class="icon-btn" id="animLightboxClose" aria-label="Close">${KeiWiki.ICONS.close}</button>
+                </div>
+                <div class="anim-lightbox-stage" id="animLightboxStage">
+                  <img id="animLightboxImg" alt="">
+                </div>
+                <div class="anim-lightbox-foot" id="animLightboxDesc"></div>
+              </div>`;
+            document.body.appendChild(lightbox);
+            const closeBox = () => lightbox.classList.remove("is-open");
+            document.getElementById("animLightboxClose").addEventListener("click", closeBox);
+            lightbox.addEventListener("click", (ev) => { if (ev.target === lightbox) closeBox(); });
+            document.addEventListener("keydown", (ev) => {
+              if (ev.key === "Escape" && lightbox.classList.contains("is-open")) closeBox();
             });
           }
 
-          const RELATED_GROUPS = [
-            { label: "深度植入", test: (x) => x.id === "kei_basic_implant" || x.id === "kei_deep_implant" },
-            { label: "装备解析与协议工具", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
-            { label: "万象协议", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
-            { label: "发电机", test: (x) => /发电机|仓鼠轮/.test(x.name || "") && !/便携发电机/.test(x.name || "") },
-            { label: "实验室", test: (x) => /^(kei_research_center|kei_research_center2|kei_research_space|kei_material_research_centre)/.test(x.prefab || "") },
-            { label: "电池与充放电", test: (x) => /电池|放电器/.test(x.name || "") },
-            { label: "传感器与逻辑门", test: (x) => /传感器|非门|过滤门|缓冲门|信号线/.test(x.name || "") },
-            { label: "电力线缆", test: (x) => /^(电线|导线|高压线)$/.test(x.name || "") },
-            { label: "无人机光束", test: (x) => /光束/.test(x.name || "") },
-            { label: "星环设施", test: (x) => /星环/.test(x.name || "") },
-          ];
-          const matchedGroup = RELATED_GROUPS.find((g) => g.test(found));
-          const related = (
-            matchedGroup
-              ? items.filter((x) => x.id !== found.id && matchedGroup.test(x))
-              : items.filter((x) => x.id !== found.id && x.category === found.category)
-          ).slice(0, 8);
-          if (related.length > 0) {
-            const relSec = document.getElementById("relatedSection");
-            relSec.style.display = "";
-            if (matchedGroup) {
-              relSec.querySelector(".section-heading span").textContent = `相关物品 · ${matchedGroup.label}`;
-            }
-            document.getElementById("relatedGrid").innerHTML = related
-              .map(
-                (it) => `
-              <a class="item-card" href="./items.html?id=${encodeURIComponent(it.id)}">
-                <div class="item-card-stage">
-                  <img src="./${KeiWiki.escapeHtml(it.icon)}" alt="${KeiWiki.escapeHtml(it.name)}" loading="lazy">
-                </div>
-                <div class="item-card-body">
-                  <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
-                  <div class="item-card-sub">${KeiWiki.escapeHtml(matchedGroup ? matchedGroup.label : it.category)}</div>
-                </div>
-              </a>`
-              )
-              .join("");
+          animShowcase.querySelectorAll(".anim-stage[data-lightbox-src]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const isLight = animShowcase.classList.contains("is-light-stage");
+              document.getElementById("animLightboxTitle").textContent = el.dataset.lightboxTitle || "";
+              const img = document.getElementById("animLightboxImg");
+              img.src = el.dataset.lightboxSrc;
+              img.alt = el.dataset.lightboxTitle || "";
+              document.getElementById("animLightboxDesc").textContent = el.dataset.lightboxDesc || "";
+              document.getElementById("animLightboxStage").classList.toggle("is-light", isLight);
+              lightbox.classList.add("is-open");
+            });
+          });
+        }
+
+        const matchedGroup = RELATED_GROUPS.find((g) => g.test(found));
+        const related = (
+          matchedGroup
+            ? items.filter((x) => x.id !== found.id && matchedGroup.test(x))
+            : items.filter((x) => x.id !== found.id && x.category === found.category)
+        ).slice(0, 8);
+        const relSec = document.getElementById("relatedSection");
+        if (related.length > 0) {
+          relSec.style.display = "";
+          const headingSpan = document.getElementById("relatedHeadingText");
+          if (matchedGroup) {
+            headingSpan.textContent = isEn ? `Related · ${matchedGroup.en}` : `相关物品 · ${matchedGroup.zh}`;
+          } else {
+            headingSpan.textContent = isEn ? "Related Items in Category" : "同分类相关物品";
           }
+          document.getElementById("relatedGrid").innerHTML = related
+            .map(
+              (it) => `
+            <a class="item-card" href="./items.html?id=${encodeURIComponent(it.id)}">
+              <div class="item-card-stage">
+                <img src="./${KeiWiki.escapeHtml(it.icon)}" alt="${KeiWiki.escapeHtml(it.name)}" loading="lazy">
+              </div>
+              <div class="item-card-body">
+                <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
+                <div class="item-card-sub">${KeiWiki.escapeHtml(matchedGroup ? (isEn ? matchedGroup.en : matchedGroup.zh) : it.category)}</div>
+              </div>
+            </a>`
+            )
+            .join("");
+        } else {
+          relSec.style.display = "none";
+        }
+        return true;
+      }
+
+      if (targetId) {
+        const matched = await renderDetailView();
+        if (matched) {
+          KeiWiki.onLangChange(() => {
+            renderDetailView();
+          });
           return;
         }
       }
 
       // Full catalog list mode
-      const cats = ["全部", "电力与建筑", "植物皮肤", "协议与解析", "无人机", "工具与杂项"];
-      let activeCat = "全部";
+      const CAT_DEFS = [
+        { key: "all", zh: "全部", en: "All", matchZh: null, matchEn: null },
+        { key: "power", zh: "电力与建筑", en: "Power & Structures", matchZh: "电力与建筑", matchEn: "Power & Structures" },
+        { key: "skin", zh: "植物皮肤", en: "Botanical Skins", matchZh: null, matchEn: null },
+        { key: "protocols", zh: "协议与解析", en: "Protocols & Analysis", matchZh: "协议与解析", matchEn: "Protocols & Analysis" },
+        { key: "drone", zh: "无人机", en: "Drone", matchZh: "无人机", matchEn: "Drone" },
+        { key: "misc", zh: "工具与杂项", en: "Tools & Misc", matchZh: "工具与杂项", matchEn: "Tools & Misc" },
+      ];
+      let activeCatKey = "all";
       const filterBar = document.getElementById("itemFilters");
       const grid = document.getElementById("itemGrid");
       const search = document.getElementById("itemSearch");
       const badge = document.getElementById("listCount");
+      let items = await KeiWiki.loadWikiData("items");
 
-      filterBar.innerHTML = cats
-        .map((c) => `<button type="button" class="category-btn ${c === "全部" ? "is-active" : ""}" data-cat="${c}">${c}</button>`)
-        .join("");
+      function renderFilterBar() {
+        const isEn = KeiWiki.isEn();
+        filterBar.innerHTML = CAT_DEFS
+          .map((c) => `<button type="button" class="category-btn ${c.key === activeCatKey ? "is-active" : ""}" data-cat="${c.key}">${isEn ? c.en : c.zh}</button>`)
+          .join("");
+      }
 
-      function render() {
+      function renderList() {
+        const isEn = KeiWiki.isEn();
         const q = search.value.trim().toLowerCase();
+        const catDef = CAT_DEFS.find((c) => c.key === activeCatKey) || CAT_DEFS[0];
         const filtered = items.filter((it) => {
-          if (activeCat === "植物皮肤") {
+          if (activeCatKey === "skin") {
             if (!it.skin) return false;
-          } else if (activeCat !== "全部" && !(it.categories && it.categories.includes(activeCat))) {
-            return false;
+          } else if (activeCatKey !== "all") {
+            if (!(it.categories && (it.categories.includes(catDef.matchZh) || it.categories.includes(catDef.matchEn)))) {
+              return false;
+            }
           }
           if (!q) return true;
           return [
             it.name, it.id, it.prefab, it.desc, it.category,
-            it.experience_cost && "凯伊经验值",
-            it.work_anim && "工作动画",
+            it.experience_cost && (isEn ? "kei xp experience" : "凯伊经验值"),
+            it.work_anim && (isEn ? "work animation" : "工作动画"),
             it.skin && it.skin.name,
             it.skin && it.skin.desc,
-            it.skin && "植物皮肤 皮肤",
+            it.skin && (isEn ? "botanical skin" : "植物皮肤 皮肤"),
             ...(it.ingredients || []).map((g) => g.name),
           ]
             .join(" ")
             .toLowerCase()
             .includes(q);
         });
-        badge.textContent = `共 ${filtered.length} / ${items.length} 项`;
+        badge.textContent = isEn
+          ? `${filtered.length} / ${items.length} items`
+          : `共 ${filtered.length} / ${items.length} 项`;
         if (filtered.length === 0) {
-          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">没有匹配项~</div>';
+          grid.innerHTML = isEn
+            ? '<div class="empty-state" style="grid-column:1/-1;">No matching items found.</div>'
+            : '<div class="empty-state" style="grid-column:1/-1;">没有匹配项~</div>';
           return;
         }
         grid.innerHTML = filtered
@@ -474,11 +674,11 @@
               <span class="item-card-corner">${KeiWiki.escapeHtml(it.category)}</span>
               ${
                 it.numtogive > 1
-                  ? `<span class="item-card-anim-badge">产出 ×${it.numtogive}</span>`
+                  ? `<span class="item-card-anim-badge">${isEn ? "Yield" : "产出"} ×${it.numtogive}</span>`
                   : it.skin
-                  ? `<span class="item-card-anim-badge is-skin">皮肤 · 动画</span>`
+                  ? `<span class="item-card-anim-badge is-skin">${isEn ? "Skin · Anim" : "皮肤 · 动画"}</span>`
                   : it.work_anim
-                  ? `<span class="item-card-anim-badge">工作动画</span>`
+                  ? `<span class="item-card-anim-badge">${isEn ? "Animated" : "工作动画"}</span>`
                   : ""
               }
               <img src="./${KeiWiki.escapeHtml(it.icon)}" alt="${KeiWiki.escapeHtml(it.name)}" loading="lazy">
@@ -486,10 +686,10 @@
             <div class="item-card-body">
               <div class="item-card-title">${KeiWiki.escapeHtml(it.name)}</div>
               <div class="item-card-sub">${
-                it.skin && activeCat === "植物皮肤"
-                  ? KeiWiki.escapeHtml("皮肤：" + it.skin.name)
+                it.skin && activeCatKey === "skin"
+                  ? KeiWiki.escapeHtml((isEn ? "Skin: " : "皮肤：") + it.skin.name)
                   : it.experience_cost
-                  ? KeiWiki.escapeHtml("经验：" + it.experience_cost)
+                  ? KeiWiki.escapeHtml((isEn ? "XP: " : "经验：") + it.experience_cost)
                   : it.ingredients && it.ingredients.length
                   ? it.ingredients.map((g) => `${KeiWiki.escapeHtml(g.name)}×${g.amount}`).join(" · ")
                   : KeiWiki.escapeHtml(it.tech)
@@ -503,13 +703,20 @@
       filterBar.addEventListener("click", (e) => {
         const btn = e.target.closest(".category-btn");
         if (!btn) return;
-        activeCat = btn.dataset.cat;
+        activeCatKey = btn.dataset.cat;
         filterBar.querySelectorAll(".category-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-        render();
+        renderList();
       });
-      search.addEventListener("input", render);
-      document.getElementById("itemSearchBtn").addEventListener("click", render);
-      render();
+      search.addEventListener("input", renderList);
+      document.getElementById("itemSearchBtn").addEventListener("click", renderList);
+      renderFilterBar();
+      renderList();
+
+      KeiWiki.onLangChange(async () => {
+        items = await KeiWiki.loadWikiData("items");
+        renderFilterBar();
+        renderList();
+      });
     });
   </script>
 </body>

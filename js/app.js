@@ -1,6 +1,6 @@
 /* ==========================================================================
    Tendou Kei Wiki — Core App: Sidebar Shell, Settings Modal, Theme,
-   WebAudio UI SFX, Canvas Click FX & Dual-Mode Data Loader
+   Bilingual (ZH / EN) Engine, WebAudio UI SFX, Canvas Click FX & Data Loader
    ========================================================================== */
 
 (function () {
@@ -11,6 +11,7 @@
     volume: "kei_wiki_volume",
     muted: "kei_wiki_muted",
     fx: "kei_wiki_fx",
+    lang: "kei_wiki_lang",
   };
 
   function safeGet(key) {
@@ -29,13 +30,50 @@
     }
   }
 
+  function detectInitialLang() {
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (urlLang === "en" || urlLang === "zh") {
+        safeSet(STORAGE_KEYS.lang, urlLang);
+        return urlLang;
+      }
+    } catch {
+      // Ignore URL parse issues
+    }
+    const saved = safeGet(STORAGE_KEYS.lang);
+    return saved === "en" ? "en" : "zh";
+  }
+
   const state = {
     theme: safeGet(STORAGE_KEYS.theme) || "day",
     volume: Number(safeGet(STORAGE_KEYS.volume) ?? 45),
     muted: safeGet(STORAGE_KEYS.muted) === "1",
     fx: safeGet(STORAGE_KEYS.fx) !== "0",
+    lang: detectInitialLang(),
+    pageName: "index",
     audioCtx: null,
   };
+
+  const langListeners = [];
+  const origTextCache = new WeakMap();
+  const origHtmlCache = new WeakMap();
+  const origAttrCache = new WeakMap();
+  let origDocTitle = null;
+  let scrollSpyHandler = null;
+
+  function getDict() {
+    return window.KEI_WIKI_I18N_EN || {};
+  }
+
+  function t(key, fallbackZh) {
+    if (state.lang === "en") {
+      const dict = getDict();
+      if (Object.prototype.hasOwnProperty.call(dict, key)) {
+        return dict[key];
+      }
+    }
+    return fallbackZh !== undefined ? fallbackZh : key;
+  }
 
   function applyTheme(theme) {
     state.theme = theme === "night" ? "night" : "day";
@@ -50,8 +88,14 @@
     });
   }
 
-  // Apply saved theme immediately to prevent FOUC
+  function syncHtmlLang() {
+    document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+    document.documentElement.setAttribute("data-lang", state.lang);
+  }
+
+  // Apply saved theme and lang immediately to prevent FOUC
   applyTheme(state.theme);
+  syncHtmlLang();
 
   // Synthesized Blue Archive–style crisp UI feedback sound (zero external audio files)
   function playUiSound(type) {
@@ -184,7 +228,7 @@
 
     document.addEventListener("pointerdown", (e) => {
       spawnBurst(e.clientX, e.clientY);
-      if (e.target.closest("a, button, .item-card, .protocol-card, .theme-choice-card")) {
+      if (e.target.closest("a, button, .item-card, .protocol-card, .theme-choice-card, .lang-choice-card")) {
         playUiSound("click");
       }
     });
@@ -194,6 +238,7 @@
   const ICONS = {
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
@@ -212,88 +257,88 @@
       page: "index",
       href: "./index.html",
       icon: ICONS.user,
-      short: "人物",
-      long: "详情",
+      zh: { desktop: "人物详情", mobile: "人物" },
+      en: { desktop: "Profile", mobile: "Kei" },
       anchors: [
-        { href: "#data", label: "面板数据" },
-        { href: "#lore", label: "更新日志 / 档案" },
-        { href: "#ability", label: "角色被动" },
-        { href: "#growth", label: "成长里程碑" },
-        { href: "#info", label: "核心机制" },
-        { href: "#item", label: "物品总览" },
+        { href: "#data", zh: "面板数据", en: "Stats & Bio" },
+        { href: "#lore", zh: "更新日志 / 档案", en: "Changelog / Lore" },
+        { href: "#ability", zh: "角色被动", en: "Passives" },
+        { href: "#growth", zh: "成长里程碑", en: "XP Milestones" },
+        { href: "#info", zh: "核心机制", en: "Core Systems" },
+        { href: "#item", zh: "物品总览", en: "Item Catalog" },
       ],
     },
     {
       page: "items",
       href: "./items.html",
       icon: ICONS.box,
-      short: "物品",
-      long: "清单",
+      zh: { desktop: "物品清单", mobile: "物品" },
+      en: { desktop: "Items", mobile: "Items" },
     },
     {
       page: "protocols",
       href: "./protocols.html",
       icon: ICONS.disc,
-      short: "协议",
-      long: "图鉴",
+      zh: { desktop: "协议图鉴", mobile: "协议" },
+      en: { desktop: "Protocols", mobile: "Data" },
       anchors: [
-        { href: "#combat", label: "战斗协议" },
-        { href: "#life", label: "万象协议" },
-        { href: "#basic", label: "基础协议" },
-        { href: "#analysis", label: "装备解析" },
+        { href: "#combat", zh: "战斗协议", en: "Combat" },
+        { href: "#life", zh: "万象协议", en: "Myriad" },
+        { href: "#basic", zh: "基础协议", en: "Basic" },
+        { href: "#analysis", zh: "装备解析", en: "Analysis" },
       ],
     },
     {
       page: "tech",
       href: "./tech.html",
       icon: ICONS.flask,
-      short: "科技",
-      long: "手记",
+      zh: { desktop: "科技手记", mobile: "科技" },
+      en: { desktop: "Tech & Log", mobile: "Tech" },
       anchors: [
-        { href: "#stations", label: "四阶实验室" },
-        { href: "#tree", label: "科技研究树" },
-        { href: "#taskbook", label: "冒险手记" },
+        { href: "#stations", zh: "四阶实验室", en: "4-Tier Labs" },
+        { href: "#tree", zh: "科技研究树", en: "Tech Tree" },
+        { href: "#taskbook", zh: "冒险手记", en: "Adventure Log" },
       ],
     },
     {
       page: "guide",
       href: "./guide.html",
       icon: ICONS.bolt,
-      short: "工业",
-      long: "指南",
+      zh: { desktop: "工业指南", mobile: "工业" },
+      en: { desktop: "Industrial Guide", mobile: "Guide" },
       anchors: [
-        { href: "#power", label: "电力网络" },
-        { href: "#signal", label: "信号自动化" },
-        { href: "#drone", label: "旋翼无人机" },
-        { href: "#crops", label: "作物基因变异" },
-        { href: "#skins", label: "皮肤与衍生" },
+        { href: "#power", zh: "电力网络", en: "Power Grid" },
+        { href: "#signal", zh: "信号自动化", en: "Automation" },
+        { href: "#drone", zh: "旋翼无人机", en: "Rotor Drone" },
+        { href: "#crops", zh: "作物基因变异", en: "Crop Mutations" },
+        { href: "#skins", zh: "皮肤与衍生", en: "Botanical Skins" },
       ],
     },
     {
       page: "feedback",
       href: "./feedback.html",
       icon: ICONS.chat,
-      short: "意见",
-      long: "反馈",
+      zh: { desktop: "意见反馈", mobile: "意见" },
+      en: { desktop: "Feedback", mobile: "Report" },
     },
     {
       page: "license",
       href: "./license.html",
       icon: ICONS.license,
-      short: "版权",
-      long: "与授权",
+      zh: { desktop: "版权与授权", mobile: "版权" },
+      en: { desktop: "License", mobile: "Rights" },
     },
     {
       page: "about",
       href: "./about.html",
       icon: ICONS.info,
-      short: "关于",
-      long: "配置",
+      zh: { desktop: "关于配置", mobile: "关于" },
+      en: { desktop: "About & Config", mobile: "About" },
       anchors: [
-        { href: "#info", label: "模组信息" },
-        { href: "#config", label: "模组配置" },
-        { href: "#commands", label: "测试指令" },
-        { href: "#compat", label: "模组兼容" },
+        { href: "#info", zh: "模组信息", en: "Mod Info" },
+        { href: "#config", zh: "模组配置", en: "Config Options" },
+        { href: "#commands", zh: "测试指令", en: "Commands" },
+        { href: "#compat", zh: "模组兼容", en: "Compatibility" },
       ],
     },
   ];
@@ -302,19 +347,22 @@
     const mount = document.getElementById("wiki-sidebar");
     if (!mount) return;
 
-    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.0";
+    const isEn = state.lang === "en";
+    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.4";
     let navHtml = "";
     for (const item of NAV_ITEMS) {
       const isActive = item.page === activePage;
       const hasAnchors = isActive && item.anchors && item.anchors.length > 0;
+      const labels = isEn ? item.en : item.zh;
+      const labelHtml = `<span class="lh-desktop">${labels.desktop}</span><span class="lh-mobile">${labels.mobile}</span>`;
       if (hasAnchors) {
         const subHtml = item.anchors
-          .map((a, idx) => `<a href="${a.href}" class="${idx === 0 ? "active-anchor" : ""}">${a.label}</a>`)
+          .map((a, idx) => `<a href="${a.href}" class="${idx === 0 ? "active-anchor" : ""}">${isEn ? a.en : a.zh}</a>`)
           .join("");
         navHtml += `
           <div class="menu-category is-active is-open">
             <button type="button" class="menu-toggle" aria-expanded="true">
-              <span class="menu-label">${item.icon}<span>${item.short}<span class="lh-long">${item.long}</span></span></span>
+              <span class="menu-label">${item.icon}<span>${labelHtml}</span></span>
               ${ICONS.chevron}
             </button>
             <div class="submenu">${subHtml}</div>
@@ -323,7 +371,7 @@
         navHtml += `
           <div class="menu-category ${isActive ? "is-active" : ""}">
             <a class="menu-link" href="${item.href}">
-              <span class="menu-label">${item.icon}<span>${item.short}<span class="lh-long">${item.long}</span></span></span>
+              <span class="menu-label">${item.icon}<span>${labelHtml}</span></span>
             </a>
           </div>`;
       }
@@ -333,17 +381,30 @@
       <div class="sidebar-header">
         <a class="sidebar-brand" href="./index.html">
           ${ICONS.book}
-          <span>知识库导航</span>
+          <span>${isEn ? "Wiki Navigation" : "知识库导航"}</span>
         </a>
-        <button type="button" class="wiki-settings-trigger" id="openSettingsBtn" aria-label="设置" aria-haspopup="dialog">
+        <button type="button" class="wiki-settings-trigger" id="openSettingsBtn" aria-label="${isEn ? "Settings" : "设置"}" aria-haspopup="dialog">
           ${ICONS.gear}
         </button>
       </div>
-      <nav class="menu" aria-label="主导航">${navHtml}</nav>
+      <nav class="menu" aria-label="${isEn ? "Main navigation" : "主导航"}">${navHtml}</nav>
       <div class="sidebar-footer">
-        <span>天童柯伊·工业革命</span>
+        <span>${isEn ? "Tendou Kei · Ind. Rev." : "天童柯伊·工业革命"}</span>
         <span class="sidebar-ver-pill">v${ver}</span>
       </div>`;
+
+    const openBtn = document.getElementById("openSettingsBtn");
+    if (openBtn) {
+      openBtn.addEventListener("click", () => {
+        const modal = document.getElementById("wikiSettingsModal");
+        if (modal) {
+          modal.classList.add("is-open");
+          applyTheme(state.theme);
+          syncLangControls();
+          playUiSound("open");
+        }
+      });
+    }
 
     mount.querySelectorAll(".menu-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -352,6 +413,11 @@
         btn.setAttribute("aria-expanded", open ? "true" : "false");
       });
     });
+
+    if (scrollSpyHandler) {
+      window.removeEventListener("scroll", scrollSpyHandler);
+      scrollSpyHandler = null;
+    }
 
     // Scrollspy for submenu anchors
     const anchorLinks = Array.from(mount.querySelectorAll(".submenu a"));
@@ -367,7 +433,7 @@
         });
       });
 
-      const onScroll = () => {
+      scrollSpyHandler = () => {
         const y = window.scrollY + 140;
         let current = sections[0];
         for (const s of sections) {
@@ -377,89 +443,86 @@
           anchorLinks.forEach((l) => l.classList.toggle("active-anchor", l === current.a));
         }
       };
-      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("scroll", scrollSpyHandler, { passive: true });
+      scrollSpyHandler();
     }
   }
 
-  function renderSettingsModal() {
-    const backdrop = document.createElement("div");
-    backdrop.className = "wiki-settings-backdrop";
-    backdrop.id = "wikiSettingsModal";
-    backdrop.setAttribute("role", "dialog");
-    backdrop.setAttribute("aria-modal", "true");
-    backdrop.setAttribute("aria-label", "Wiki 设置");
-
+  function renderSettingsModalContent(backdrop) {
+    const isEn = state.lang === "en";
+    backdrop.setAttribute("aria-label", isEn ? "Wiki Settings" : "Wiki 设置");
     backdrop.innerHTML = `
       <div class="wiki-settings-dialog">
         <div class="wiki-settings-head">
           <div>
-            <h3>设置</h3>
+            <h3>${isEn ? "Settings" : "设置"}</h3>
             <div class="gold-accent-bar" style="margin-top:6px;width:36px;"></div>
           </div>
-          <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="关闭">${ICONS.close}</button>
+          <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="${isEn ? "Close" : "关闭"}">${ICONS.close}</button>
         </div>
         <div class="wiki-settings-body">
           <div>
-            <div class="setting-group-label"><span>界面配色</span><span>昼 / 夜主题</span></div>
+            <div class="setting-group-label"><span>${isEn ? "Language" : "显示语言"}</span><span>中文 / English</span></div>
+            <div class="lang-choice-grid">
+              <button type="button" class="lang-choice-card ${state.lang === "zh" ? "is-active" : ""}" data-lang-choice="zh">
+                <span>简体中文</span>
+                <small>Chinese</small>
+              </button>
+              <button type="button" class="lang-choice-card ${state.lang === "en" ? "is-active" : ""}" data-lang-choice="en">
+                <span>English</span>
+                <small>英文模式</small>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="setting-group-label"><span>${isEn ? "Color Theme" : "界面配色"}</span><span>${isEn ? "Day / Night" : "昼 / 夜主题"}</span></div>
             <div class="theme-choice-grid">
               <button type="button" class="theme-choice-card" data-theme-choice="day">
                 <div class="theme-swatch is-day"></div>
-                <span>蔚蓝昼间</span>
+                <span>${isEn ? "Blue Archive Day" : "蔚蓝昼间"}</span>
               </button>
               <button type="button" class="theme-choice-card" data-theme-choice="night">
                 <div class="theme-swatch is-night"></div>
-                <span>千年夜间</span>
+                <span>${isEn ? "Millennium Night" : "千年夜间"}</span>
               </button>
             </div>
           </div>
 
           <div>
             <div class="setting-group-label">
-              <span>交互音效</span>
-              <span id="volReadout">${state.muted ? "静音" : state.volume + "%"}</span>
+              <span>${isEn ? "UI Sound Effects" : "交互音效"}</span>
+              <span id="volReadout">${state.muted ? (isEn ? "Muted" : "静音") : state.volume + "%"}</span>
             </div>
             <div class="audio-row">
               <input type="range" id="volSlider" min="0" max="100" value="${state.volume}">
-              <button type="button" class="ba-btn" id="muteBtn">${state.muted ? "取消静音" : "静音"}</button>
-              <button type="button" class="ba-btn is-primary" id="testSfxBtn">试听</button>
+              <button type="button" class="ba-btn" id="muteBtn">${state.muted ? (isEn ? "Unmute" : "取消静音") : (isEn ? "Mute" : "静音")}</button>
+              <button type="button" class="ba-btn is-primary" id="testSfxBtn">${isEn ? "Test" : "试听"}</button>
             </div>
           </div>
 
           <div>
             <div class="setting-group-label">
-              <span>点击光效（Canvas FX）</span>
-              <button type="button" class="ba-btn" id="toggleFxBtn">${state.fx ? "已开启" : "已关闭"}</button>
+              <span>${isEn ? "Click Effects (Canvas FX)" : "点击光效（Canvas FX）"}</span>
+              <button type="button" class="ba-btn" id="toggleFxBtn">${state.fx ? (isEn ? "On" : "已开启") : (isEn ? "Off" : "已关闭")}</button>
             </div>
           </div>
         </div>
       </div>`;
 
-    document.body.appendChild(backdrop);
+    const closeBtn = backdrop.querySelector("#closeSettingsBtn");
+    const volSlider = backdrop.querySelector("#volSlider");
+    const volReadout = backdrop.querySelector("#volReadout");
+    const muteBtn = backdrop.querySelector("#muteBtn");
+    const testSfxBtn = backdrop.querySelector("#testSfxBtn");
+    const toggleFxBtn = backdrop.querySelector("#toggleFxBtn");
 
-    const openBtn = document.getElementById("openSettingsBtn");
-    const closeBtn = document.getElementById("closeSettingsBtn");
-    const volSlider = document.getElementById("volSlider");
-    const volReadout = document.getElementById("volReadout");
-    const muteBtn = document.getElementById("muteBtn");
-    const testSfxBtn = document.getElementById("testSfxBtn");
-    const toggleFxBtn = document.getElementById("toggleFxBtn");
+    closeBtn.addEventListener("click", () => backdrop.classList.remove("is-open"));
 
-    function open() {
-      backdrop.classList.add("is-open");
-      applyTheme(state.theme);
-      playUiSound("open");
-    }
-    function close() {
-      backdrop.classList.remove("is-open");
-    }
-
-    if (openBtn) openBtn.addEventListener("click", open);
-    closeBtn.addEventListener("click", close);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) close();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && backdrop.classList.contains("is-open")) close();
+    backdrop.querySelectorAll("[data-lang-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setLang(btn.getAttribute("data-lang-choice"));
+      });
     });
 
     backdrop.querySelectorAll("[data-theme-choice]").forEach((btn) => {
@@ -469,19 +532,21 @@
     });
 
     volSlider.addEventListener("input", () => {
+      const en = state.lang === "en";
       state.volume = Number(volSlider.value);
       state.muted = state.volume === 0;
       safeSet(STORAGE_KEYS.volume, String(state.volume));
       safeSet(STORAGE_KEYS.muted, state.muted ? "1" : "0");
-      volReadout.textContent = state.muted ? "静音" : state.volume + "%";
-      muteBtn.textContent = state.muted ? "取消静音" : "静音";
+      volReadout.textContent = state.muted ? (en ? "Muted" : "静音") : state.volume + "%";
+      muteBtn.textContent = state.muted ? (en ? "Unmute" : "取消静音") : (en ? "Mute" : "静音");
     });
 
     muteBtn.addEventListener("click", () => {
+      const en = state.lang === "en";
       state.muted = !state.muted;
       safeSet(STORAGE_KEYS.muted, state.muted ? "1" : "0");
-      volReadout.textContent = state.muted ? "静音" : state.volume + "%";
-      muteBtn.textContent = state.muted ? "取消静音" : "静音";
+      volReadout.textContent = state.muted ? (en ? "Muted" : "静音") : state.volume + "%";
+      muteBtn.textContent = state.muted ? (en ? "Unmute" : "取消静音") : (en ? "Mute" : "静音");
     });
 
     testSfxBtn.addEventListener("click", () => {
@@ -492,10 +557,156 @@
     });
 
     toggleFxBtn.addEventListener("click", () => {
+      const en = state.lang === "en";
       state.fx = !state.fx;
       safeSet(STORAGE_KEYS.fx, state.fx ? "1" : "0");
-      toggleFxBtn.textContent = state.fx ? "已开启" : "已关闭";
+      toggleFxBtn.textContent = state.fx ? (en ? "On" : "已开启") : (en ? "Off" : "已关闭");
     });
+
+    applyTheme(state.theme);
+  }
+
+  function renderSettingsModal() {
+    let backdrop = document.getElementById("wikiSettingsModal");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.className = "wiki-settings-backdrop";
+      backdrop.id = "wikiSettingsModal";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("is-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+          backdrop.classList.remove("is-open");
+        }
+      });
+    }
+    renderSettingsModalContent(backdrop);
+  }
+
+  function syncLangControls() {
+    const isEn = state.lang === "en";
+    const toggleBtn = document.getElementById("wikiLangToggle");
+    if (toggleBtn) {
+      toggleBtn.setAttribute("title", isEn ? "Switch to Chinese (切换到中文)" : "Switch to English (切换为英文)");
+      toggleBtn.setAttribute("aria-label", isEn ? "Switch language to Chinese" : "Switch language to English");
+      toggleBtn.querySelectorAll("[data-lang-opt]").forEach((el) => {
+        el.classList.toggle("is-active", el.getAttribute("data-lang-opt") === state.lang);
+      });
+    }
+    document.querySelectorAll("[data-lang-choice]").forEach((el) => {
+      el.classList.toggle("is-active", el.getAttribute("data-lang-choice") === state.lang);
+    });
+    document.querySelectorAll("[data-home-btn]").forEach((el) => {
+      el.setAttribute("title", isEn ? "Back to Blue Archive DST Wiki Home" : "返回蔚蓝档案 Wiki 首页");
+    });
+  }
+
+  function initHeaderActions() {
+    document.querySelectorAll("[data-home-btn]").forEach((el) => {
+      el.innerHTML = ICONS.home;
+    });
+
+    const headerActions = document.querySelector(".content-header .header-actions");
+    if (headerActions && !document.getElementById("wikiLangToggle")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "wikiLangToggle";
+      btn.className = "lang-toggle-btn";
+      btn.innerHTML = `${ICONS.globe}<span class="lang-toggle-pill"><span class="lang-toggle-opt" data-lang-opt="zh">中文</span><span class="lang-toggle-sep">/</span><span class="lang-toggle-opt" data-lang-opt="en">EN</span></span>`;
+      btn.addEventListener("click", () => {
+        setLang(state.lang === "en" ? "zh" : "en");
+      });
+      const homeBtn = headerActions.querySelector("[data-home-btn]");
+      if (homeBtn) {
+        headerActions.insertBefore(btn, homeBtn);
+      } else {
+        headerActions.appendChild(btn);
+      }
+    }
+    syncLangControls();
+  }
+
+  function applyDomTranslations() {
+    const dict = getDict();
+    const isEn = state.lang === "en";
+
+    if (origDocTitle === null) {
+      origDocTitle = document.title;
+    }
+    const titleKey = `title.${state.pageName}`;
+    if (isEn && dict[titleKey]) {
+      document.title = dict[titleKey];
+    } else if (!isEn && origDocTitle) {
+      document.title = origDocTitle;
+    }
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (!origTextCache.has(el)) origTextCache.set(el, el.textContent);
+      const key = el.getAttribute("data-i18n");
+      el.textContent = isEn && Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : origTextCache.get(el);
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      if (!origHtmlCache.has(el)) origHtmlCache.set(el, el.innerHTML);
+      const key = el.getAttribute("data-i18n-html");
+      el.innerHTML = isEn && Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : origHtmlCache.get(el);
+    });
+
+    const attrBindings = [
+      ["data-i18n-placeholder", "placeholder"],
+      ["data-i18n-title", "title"],
+      ["data-i18n-aria-label", "aria-label"],
+      ["data-i18n-caption", "data-caption"],
+    ];
+
+    for (const [dataAttr, realAttr] of attrBindings) {
+      document.querySelectorAll(`[${dataAttr}]`).forEach((el) => {
+        let map = origAttrCache.get(el);
+        if (!map) {
+          map = {};
+          origAttrCache.set(el, map);
+        }
+        if (!Object.prototype.hasOwnProperty.call(map, realAttr)) {
+          map[realAttr] = el.getAttribute(realAttr) || "";
+        }
+        const key = el.getAttribute(dataAttr);
+        const val = isEn && Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : map[realAttr];
+        el.setAttribute(realAttr, val);
+      });
+    }
+  }
+
+  function setLang(nextLang) {
+    const normalized = nextLang === "en" ? "en" : "zh";
+    if (state.lang === normalized) return;
+    state.lang = normalized;
+    safeSet(STORAGE_KEYS.lang, state.lang);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", normalized);
+      try {
+        window.history.replaceState(window.history.state, "", url);
+      } catch {
+        // Some file:// viewers disallow history changes.
+      }
+    }
+    syncHtmlLang();
+    renderSidebar(state.pageName);
+    renderSettingsModal();
+    syncLangControls();
+    applyDomTranslations();
+    for (const cb of langListeners) {
+      try {
+        cb(state.lang);
+      } catch (err) {
+        console.error("KeiWiki onLangChange error:", err);
+      }
+    }
   }
 
   function escapeHtml(str) {
@@ -506,7 +717,15 @@
       .replace(/"/g, "&quot;");
   }
 
-  async function loadWikiData(key) {
+  async function loadWikiData(key, langOverride) {
+    const lang = langOverride || state.lang;
+    if (lang === "en") {
+      if (window.KEI_WIKI_DATA_EN && window.KEI_WIKI_DATA_EN[key]) {
+        return window.KEI_WIKI_DATA_EN[key];
+      }
+      const resp = await fetch("./data/en/" + key + ".json");
+      if (resp.ok) return resp.json();
+    }
     if (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA[key]) {
       return window.KEI_WIKI_DATA[key];
     }
@@ -531,22 +750,31 @@
     return [];
   }
 
-  function initHeaderHomeButton() {
-    document.querySelectorAll("[data-home-btn]").forEach((el) => {
-      el.innerHTML = ICONS.home;
-    });
-  }
-
   window.KeiWiki = {
     ICONS,
     escapeHtml,
     loadWikiData,
     researchItems,
     playUiSound,
+    t,
+    getLang() {
+      return state.lang;
+    },
+    isEn() {
+      return state.lang === "en";
+    },
+    setLang,
+    onLangChange(cb) {
+      if (typeof cb === "function") langListeners.push(cb);
+    },
+    applyDomTranslations,
     init(pageName) {
-      renderSidebar(pageName);
+      state.pageName = pageName || "index";
+      syncHtmlLang();
+      renderSidebar(state.pageName);
       renderSettingsModal();
-      initHeaderHomeButton();
+      initHeaderActions();
+      applyDomTranslations();
       initCanvasFx();
     },
   };

@@ -17,7 +17,7 @@
       <div class="content-container">
         <header class="content-header">
           <div class="content-header-title">
-            <h1>意见反馈</h1>
+            <h1 data-i18n="feedback.h1">意见反馈</h1>
             <div class="gold-accent-bar"></div>
           </div>
           <div class="header-actions">
@@ -28,13 +28,13 @@
         <!-- How to submit feedback -->
         <section class="wiki-card">
           <h2 class="section-heading">
-            <span>提交方式</span>
-            <span class="section-heading-badge">QQ 小鲸联动 · 审核后同步</span>
+            <span data-i18n="feedback.submit.heading">提交方式</span>
+            <span class="section-heading-badge" data-i18n="feedback.submit.badge">QQ 小鲸联动 · 审核后同步</span>
           </h2>
-          <p style="margin-top:0;color:var(--ba-navy-mid);">
+          <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="feedback.submit.intro">
             在天童柯伊模组反馈群 <strong>@小鲸</strong>，再发送以下指令。请注明模组版本和复现步骤，审核后公开摘要、进度和开发者回复，不显示昵称或 QQ 号。
           </p>
-          <div class="info-box is-gold whale-commands">
+          <div class="info-box is-gold whale-commands" data-i18n-html="feedback.submit.cmds">
             <code>反馈 kei 复现步骤与报错现象</code><code>建议 kei 玩法或平衡性想法</code><code>查询 kei 反馈编号</code>
           </div>
         </section>
@@ -42,27 +42,28 @@
         <!-- Feedback list -->
         <section class="wiki-card" id="list">
           <h2 class="section-heading">
-            <span>反馈清单</span>
-            <span class="section-heading-badge" id="feedbackCount" aria-live="polite">加载中…</span>
+            <span data-i18n="feedback.list.heading">反馈清单</span>
+            <span class="section-heading-badge" id="feedbackCount" aria-live="polite" data-i18n="common.loading">加载中…</span>
           </h2>
+          <div class="info-box" id="feedbackLangNote" style="display:none;margin-bottom:14px;" data-i18n-html="feedback.langNote"></div>
           <div class="catalog-toolbar">
             <div class="search-box">
-              <input type="search" id="feedbackSearch" aria-label="搜索反馈" placeholder="搜索编号、分类、摘要、进度或开发者回复…" autocomplete="off">
-              <button type="button" id="feedbackSearchBtn">搜索</button>
+              <input type="search" id="feedbackSearch" aria-label="搜索反馈" data-i18n-aria-label="feedback.searchAria" placeholder="搜索编号、分类、摘要、进度或开发者回复…" data-i18n-placeholder="feedback.searchPlaceholder" autocomplete="off">
+              <button type="button" id="feedbackSearchBtn" data-i18n="common.search">搜索</button>
             </div>
             <div class="category-filters" id="feedbackCatFilters">
-              <button type="button" class="category-btn is-active" data-cat="all">全部分类</button>
-              <button type="button" class="category-btn" data-cat="bug">Bug</button>
-              <button type="button" class="category-btn" data-cat="suggestion">建议</button>
-              <button type="button" class="category-btn" data-cat="balance">平衡性</button>
-              <button type="button" class="category-btn" data-cat="other">其他</button>
+              <button type="button" class="category-btn is-active" data-cat="all" data-i18n="feedback.cat.all">全部分类</button>
+              <button type="button" class="category-btn" data-cat="bug" data-i18n="feedback.cat.bug">Bug</button>
+              <button type="button" class="category-btn" data-cat="suggestion" data-i18n="feedback.cat.suggestion">建议</button>
+              <button type="button" class="category-btn" data-cat="balance" data-i18n="feedback.cat.balance">平衡性</button>
+              <button type="button" class="category-btn" data-cat="other" data-i18n="feedback.cat.other">其他</button>
             </div>
             <div class="category-filters" id="feedbackStatusFilters">
-              <button type="button" class="category-btn is-active" data-status="all">全部状态</button>
-              <button type="button" class="category-btn" data-status="open">待处理</button>
-              <button type="button" class="category-btn" data-status="doing">处理中</button>
-              <button type="button" class="category-btn" data-status="done">已修复 / 已采纳</button>
-              <button type="button" class="category-btn" data-status="closed">不予采纳</button>
+              <button type="button" class="category-btn is-active" data-status="all" data-i18n="feedback.status.all">全部状态</button>
+              <button type="button" class="category-btn" data-status="open" data-i18n="feedback.status.open">待处理</button>
+              <button type="button" class="category-btn" data-status="doing" data-i18n="feedback.status.doing">处理中</button>
+              <button type="button" class="category-btn" data-status="done" data-i18n="feedback.status.done">已修复 / 已采纳</button>
+              <button type="button" class="category-btn" data-status="closed" data-i18n="feedback.status.closed">不予采纳</button>
             </div>
           </div>
           <div class="feedback-list" id="feedbackList"></div>
@@ -72,6 +73,8 @@
   </div>
 
   <script src="./data/wiki_bundle.js"></script>
+  <script src="./data/wiki_bundle_en.js"></script>
+  <script src="./js/i18n_en.js"></script>
   <script src="./js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
@@ -82,41 +85,88 @@
         : "./data/kei-feedback.json";
       const statusMap = { 已收录: "open", 待处理: "open", 修复中: "doing", 处理中: "doing",
         已计划: "doing", 已修复: "done", 已采纳: "done", 不予采纳: "closed" };
+      const progressEnMap = {
+        已收录: "Open",
+        待处理: "Open",
+        修复中: "Fixing",
+        处理中: "In Progress",
+        已计划: "Planned",
+        已修复: "Fixed",
+        已采纳: "Adopted",
+        不予采纳: "Declined",
+      };
       function normalize({id, kind, status, summary, reply}) {
         const category = kind === "平衡性" || (kind === "建议" && /平衡|削弱|加强|过强|过弱|数值调整/.test(summary))
           ? "balance" : kind === "建议" ? "suggestion" : ["反馈", "Bug"].includes(kind) ? "bug" : "other";
         return {id, category, kind, reply: typeof reply === "string" ? reply.trim() : "", content: summary, status: statusMap[status] || "open", progress: status};
       }
       let items = [];
-      const CAT_LABELS = { bug: "Bug", suggestion: "建议", balance: "平衡性", other: "其他" };
-      const STATUS_LABELS = { open: "待处理", doing: "处理中", done: "已修复 / 已采纳", closed: "不予采纳" };
+      let loadFailed = false;
+      const CAT_LABELS_ZH = { bug: "Bug", suggestion: "建议", balance: "平衡性", other: "其他" };
+      const CAT_LABELS_EN = { bug: "Bug", suggestion: "Suggestion", balance: "Balance", other: "Other" };
+      const STATUS_LABELS_ZH = { open: "待处理", doing: "处理中", done: "已修复 / 已采纳", closed: "不予采纳" };
+      const STATUS_LABELS_EN = { open: "Open", doing: "In Progress", done: "Fixed / Adopted", closed: "Declined" };
 
       const listEl = document.getElementById("feedbackList");
       const countEl = document.getElementById("feedbackCount");
       const searchEl = document.getElementById("feedbackSearch");
       const catBar = document.getElementById("feedbackCatFilters");
       const statusBar = document.getElementById("feedbackStatusFilters");
+      const langNoteEl = document.getElementById("feedbackLangNote");
       let activeCat = "all";
       let activeStatus = "all";
 
+      function syncLangNote() {
+        if (langNoteEl) langNoteEl.style.display = KeiWiki.isEn() ? "" : "none";
+      }
+
+      function renderError() {
+        const isEn = KeiWiki.isEn();
+        countEl.textContent = isEn ? "Load failed" : "加载失败";
+        listEl.innerHTML = isEn
+          ? '<div class="empty-state">Unable to load the community feedback list right now. Please check your connection and reload.<button class="category-btn" type="button">Retry</button></div>'
+          : '<div class="empty-state">暂时无法读取小鲸的反馈清单，请检查网络后刷新页面。<button class="category-btn" type="button">重试</button></div>';
+        listEl.querySelector("button").onclick = () => location.reload();
+      }
+
       function render() {
+        syncLangNote();
+        if (loadFailed) {
+          renderError();
+          return;
+        }
+        const isEn = KeiWiki.isEn();
+        const CAT_LABELS = isEn ? CAT_LABELS_EN : CAT_LABELS_ZH;
+        const STATUS_LABELS = isEn ? STATUS_LABELS_EN : STATUS_LABELS_ZH;
+
         const q = searchEl.value.trim().toLowerCase();
         const filtered = items.filter((it) => {
           if (activeCat !== "all" && it.category !== activeCat) return false;
           if (activeStatus !== "all" && it.status !== activeStatus) return false;
           if (!q) return true;
-          return ["#" + it.id, it.kind, it.content, it.reply, it.progress, CAT_LABELS[it.category], STATUS_LABELS[it.status]]
+          return [
+            "#" + it.id, it.kind, it.content, it.reply, it.progress,
+            CAT_LABELS_ZH[it.category], CAT_LABELS_EN[it.category],
+            STATUS_LABELS_ZH[it.status], STATUS_LABELS_EN[it.status],
+            progressEnMap[it.progress],
+          ]
             .filter(Boolean)
             .join(" ")
             .toLowerCase()
             .includes(q);
         });
 
-        countEl.textContent = `显示 ${filtered.length} / ${items.length} 条`;
+        countEl.textContent = isEn
+          ? `Showing ${filtered.length} / ${items.length}`
+          : `显示 ${filtered.length} / ${items.length} 条`;
         if (filtered.length === 0) {
           listEl.innerHTML = items.length === 0
-            ? '<div class="empty-state">暂无公开反馈。在反馈群 @小鲸 发送 <code>反馈 kei 问题描述</code>，审核通过后会显示在这里。</div>'
-            : '<div class="empty-state">没有找到匹配的反馈记录~</div>';
+            ? (isEn
+                ? '<div class="empty-state">No public feedback yet. Mention @小鲸 in the feedback group with <code>反馈 kei issue details</code> to submit.</div>'
+                : '<div class="empty-state">暂无公开反馈。在反馈群 @小鲸 发送 <code>反馈 kei 问题描述</code>，审核通过后会显示在这里。</div>')
+            : (isEn
+                ? '<div class="empty-state">No matching feedback records found.</div>'
+                : '<div class="empty-state">没有找到匹配的反馈记录~</div>');
           return;
         }
 
@@ -124,8 +174,10 @@
           .map((it) => {
             const cat = it.category || "other";
             const status = it.status || "open";
-            const catLabel = CAT_LABELS[cat] || "其他";
-            const statusLabel = it.progress === "已收录" ? "待处理" : it.progress || STATUS_LABELS[status];
+            const catLabel = CAT_LABELS[cat] || (isEn ? "Other" : "其他");
+            const statusLabel = isEn
+              ? (progressEnMap[it.progress] || STATUS_LABELS[status])
+              : (it.progress === "已收录" ? "待处理" : it.progress || STATUS_LABELS[status]);
             return `
               <article class="feedback-card is-status-${KeiWiki.escapeHtml(status)}">
                 <div class="feedback-card-head">
@@ -134,14 +186,17 @@
                     <span class="mini-pill is-cat-${KeiWiki.escapeHtml(cat)}">${KeiWiki.escapeHtml(catLabel)}</span>
                     <span class="mini-pill is-status-badge is-status-${KeiWiki.escapeHtml(status)}">${KeiWiki.escapeHtml(statusLabel)}</span>
                   </div>
-                  <span class="feedback-card-meta">小鲸同步 · kei</span>
+                  <span class="feedback-card-meta">${isEn ? "Synced via 小鲸 · kei" : "小鲸同步 · kei"}</span>
                 </div>
                 <p class="feedback-card-content">${KeiWiki.escapeHtml(it.content)}</p>
-                ${it.reply ? `<div class="feedback-card-reply"><strong>开发者回复</strong><p>${KeiWiki.escapeHtml(it.reply)}</p></div>` : ""}
+                ${it.reply ? `<div class="feedback-card-reply"><strong>${isEn ? "Developer Reply" : "开发者回复"}</strong><p>${KeiWiki.escapeHtml(it.reply)}</p></div>` : ""}
               </article>`;
           })
           .join("");
       }
+
+      syncLangNote();
+      KeiWiki.onLangChange(render);
 
       try {
         const controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -153,9 +208,8 @@
         if (!Array.isArray(rows)) throw Error();
         items = rows.filter(row => row && Number.isInteger(row.id) && typeof row.summary === "string" && row.summary.trim()).map(normalize);
       } catch {
-        countEl.textContent = "加载失败";
-        listEl.innerHTML = '<div class="empty-state">暂时无法读取小鲸的反馈清单，请检查网络后刷新页面。<button class="category-btn" type="button">重试</button></div>';
-        listEl.querySelector("button").onclick = () => location.reload();
+        loadFailed = true;
+        renderError();
         return;
       }
       catBar.addEventListener("click", (e) => {

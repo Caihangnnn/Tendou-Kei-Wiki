@@ -12,6 +12,29 @@
   },
   "options": [
     {
+      "default": "auto",
+      "hover": "自动模式跟随每位玩家的游戏语言。选择中文或英文会统一所有玩家的模组显示语言。",
+      "label": "语言模式",
+      "name": "KEI_LANGUAGE",
+      "options": [
+        {
+          "data": "auto",
+          "description": "自动",
+          "hover": "根据游戏当前语言自动切换中文或英文。"
+        },
+        {
+          "data": "zh",
+          "description": "中文",
+          "hover": "强制使用简体中文显示模组文本。"
+        },
+        {
+          "data": "en",
+          "description": "英文",
+          "hover": "强制使用英文显示模组文本。"
+        }
+      ]
+    },
+    {
       "default": false,
       "hover": "设置装备解析成功后，是否消耗被解析的原装备。",
       "label": "解析装备消耗",
