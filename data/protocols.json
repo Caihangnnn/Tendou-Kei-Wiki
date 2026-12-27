@@ -739,9 +739,9 @@
       "prefab": "kei_life_cd_trade_boost",
       "name": "伶牙俐齿",
       "source": "wanderingtrader",
-      "source_name": "流浪商人：购完当期 CD 礼盒后耗 100 经验兑换",
+      "source_name": "流浪商人 · 买空当轮 6 盒后花 100 经验兑换，每轮限一次",
       "stackable": false,
-      "description": "与猪王 / 蚁狮交易时提升金子 / 石头价值；与鱼人王 / 寄居蟹隐士 / 大霜鲨交易时鱼视为大鱼。",
+      "description": "猪王交易获得的金子翻倍。蚁狮交易获得的砂之石和新增平息时间翻倍。与鱼人王、寄居蟹奶奶或大霜鲨交易时，海鱼视为大鱼。",
       "icon": "assets/icons/kei_life_cd_trade_boost.png"
     },
     {

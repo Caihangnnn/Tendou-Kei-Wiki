@@ -3770,6 +3770,144 @@
     "icon": "assets/icons/kei_emptyelectrobank.png"
   },
   {
+    "id": "wanderingtrader",
+    "prefab": "wanderingtrader",
+    "name": "Wandering Trader",
+    "category": "Tools & Misc",
+    "categories": [
+      "Tools & Misc",
+      "NPC"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": null,
+    "tech": "Kei shop · Restocks every 5 days",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Approach the Wandering Trader as Kei to buy CD Gift Boxes. Each Kei has separate stock across all traders. Stock and prices reset every 5 world days. Buy all six boxes in one cycle to unlock Silver Tongue.",
+    "examine": "",
+    "icon": "assets/icons/wanderingtrader.png",
+    "shop": [
+      {
+        "id": "kei_blank_cd_random",
+        "prices": [
+          250,
+          500,
+          1000
+        ]
+      },
+      {
+        "id": "kei_combat_cd_blue_random",
+        "prices": [
+          500,
+          1000
+        ]
+      },
+      {
+        "id": "kei_combat_cd_golden_random",
+        "prices": [
+          1000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kei_blank_cd_random",
+    "prefab": "kei_blank_cd_random",
+    "name": "White CD Gift Box",
+    "category": "Protocols & Analysis",
+    "categories": [
+      "Non-Craftable",
+      "Protocols & Analysis"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Every 5 tasks · Disc Press (50%) · Wandering Trader · Refused tasks",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Right-click to open one box for a random Basic Attribute Protocol CD. The Wandering Trader stocks 3 per restock. Each costs 1 Blank CD plus EXP, starting at 250 EXP and doubling with each purchase of this color until restock. Creatures summoned by refusing a tier 1 task have a 50% chance to drop this box on death.",
+    "examine": "Right-click to open for a random Protocol CD.",
+    "icon": "assets/icons/kei_blank_cd_random.png"
+  },
+  {
+    "id": "kei_combat_cd_blue_random",
+    "prefab": "kei_combat_cd_blue_random",
+    "name": "Blue CD Gift Box",
+    "category": "Protocols & Analysis",
+    "categories": [
+      "Non-Craftable",
+      "Protocols & Analysis"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Every 10 tasks · Disc Press (25%) · Wandering Trader · Refused tasks",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Right-click to open one box for a random Biome Combat Protocol CD. The Wandering Trader stocks 2 per restock. Each costs 1 Blank CD plus EXP, starting at 500 EXP and doubling with each purchase of this color until restock. Creatures summoned by refusing a tier 2 task have a 50% chance to drop this box on death.",
+    "examine": "Right-click to open for a random Protocol CD.",
+    "icon": "assets/icons/kei_combat_cd_blue_random.png"
+  },
+  {
+    "id": "kei_combat_cd_golden_random",
+    "prefab": "kei_combat_cd_golden_random",
+    "name": "Gold CD Gift Box",
+    "category": "Protocols & Analysis",
+    "categories": [
+      "Non-Craftable",
+      "Protocols & Analysis"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Every 20 tasks · Disc Press (16.7%) · Wandering Trader · Refused tasks",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Right-click to open one box for a random Basic Boss Protocol CD. The Wandering Trader stocks 1 per restock. Each costs 1 Blank CD plus EXP, starting at 1000 EXP and doubling with each purchase of this color until restock. Creatures summoned by refusing a tier 3 task have a 50% chance to drop this box on death.",
+    "examine": "Right-click to open for a random Protocol CD.",
+    "icon": "assets/icons/kei_combat_cd_golden_random.png"
+  },
+  {
+    "id": "kei_combat_cd_purple_random",
+    "prefab": "kei_combat_cd_purple_random",
+    "name": "Purple CD Gift Box",
+    "category": "Protocols & Analysis",
+    "categories": [
+      "Non-Craftable",
+      "Protocols & Analysis"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Every 40 tasks · Disc Press (8.3%)",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Right-click to open one box for a random Advanced or Special Boss Protocol CD. The Wandering Trader does not sell purple boxes. Opening one does not require a Data Recorder challenge.",
+    "examine": "Right-click to open for a random Protocol CD.",
+    "icon": "assets/icons/kei_combat_cd_purple_random.png"
+  },
+  {
     "id": "kei_combat_data_cd_spider",
     "prefab": "kei_combat_data_cd_spider",
     "name": "Spider Combat Protocol CD",
@@ -4963,15 +5101,15 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "Wandering Trader: Buy out current CD boxes, then trade for 100 XP",
+    "tech": "Wandering Trader · Buy all 6 boxes, then pay 100 XP once per restock",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "Increases Gold/Trinket value with Pig King & Antlion; fish traded to Merm King, Pearl, or Frostjaw count as heavy fish. Buy out the Wandering Trader's current CD boxes, then trade for 100 XP (1 per stock).",
-    "examine": "Boosts Pig King/Antlion trade values and treats fish as heavy fish for Merm King/Pearl/Frostjaw.",
+    "desc": "Doubles Pig King gold, Antlion Desert Stones and added appeasement time. Ocean fish count as heavy for the Merm King, Pearl and Frostjaw.",
+    "examine": "",
     "icon": "assets/icons/kei_life_cd_trade_boost.png"
   },
   {

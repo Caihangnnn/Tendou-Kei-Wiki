@@ -66,6 +66,7 @@
       const targetId = params.get("id");
 
       const RELATED_GROUPS = [
+        { zh: "CD 礼盒", en: "CD Gift Boxes", test: (x) => /^kei_(blank_cd|combat_cd_(blue|golden|purple))_random$/.test(x.id) },
         { zh: "深度植入", en: "Deep Implantation", test: (x) => x.id === "kei_basic_implant" || x.id === "kei_deep_implant" },
         { zh: "装备解析与协议工具", en: "Analysis & Protocol Tools", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
         { zh: "万象协议", en: "Myriad Protocols", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
@@ -79,6 +80,28 @@
       ];
 
       function buildSpecialDetailHtml(found, items, isEn) {
+        if (found.shop) {
+          const link = id => {
+            const item = items.find(x => x.id === id);
+            return `<a href="./items.html?id=${id}">${KeiWiki.escapeHtml(item.name)}</a>`;
+          };
+          const total = found.shop.reduce((sum, row) => sum + row.prices.reduce((a, b) => a + b, 0), 0);
+          const rows = found.shop.map(({id, prices}) =>
+            `<tr><td>${link(id)}</td><td>${prices.length}</td><td>${prices.join(" → ")}</td></tr>`
+          ).join("");
+          return `
+            <p>${isEn ? "Each box costs 1 " : "每盒消耗 1 张"}${link("kei_blank_cd")}${isEn ? " plus XP. Each color has its own price progression." : "和经验。同色礼盒每买一盒，下一盒的经验价格翻倍，其他颜色不受影响。"}</p>
+            <div class="ba-table-wrap"><table class="ba-table">
+              <thead><tr>${(isEn ? ["Gift box", "Stock", "XP per purchase"] : ["礼盒", "每轮库存", "逐盒经验价格"]).map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead>
+              <tbody>${rows}</tbody>
+            </table></div>
+            <p>${isEn ? `All six boxes cost 6 Blank CDs and ${total} XP. Spend another 100 XP to buy ` : `买空 6 盒共需 6 张空白 CD 和 ${total} 经验。再花 100 经验即可兑换`}${link("kei_life_cd_trade_boost")}${isEn ? " once per cycle. No extra Blank CD is required." : "，每轮限一次，无需额外空白 CD。"}</p>
+            <h3 class="subsection-heading">${isEn ? "Finding the trader" : "如何找到商人"}</h3>
+            <p>${isEn ? "The Wandering Trader Map Marker is on by default. Even with it off, equipping a compass reveals the trader on the map." : "「流浪商人地图标记」默认开启。关闭该选项后，装备指南针仍可在地图上查看商人的位置。"}</p>`;
+        }
+        if (found.id === "kei_life_cd_trade_boost" || found.id === "kei_blank_cd_random" || /^kei_combat_cd_(blue|golden)_random$/.test(found.id)) {
+          return `<p><a href="./items.html?id=wanderingtrader">${isEn ? "Wandering Trader stock and prices →" : "查看流浪商人库存与价格 →"}</a></p>`;
+        }
         if (found.recorder_challenge) {
           const rc = found.recorder_challenge;
           const mechHtml = (rc.mechanics || [])
@@ -451,19 +474,19 @@
             </div>`;
         }
 
-        const yieldLabel = isImplant
+        const yieldLabel = found.shop ? (isEn ? "Personal stock" : "个人库存") : isImplant
           ? (isEn ? "Permanent Implant" : "永久植入")
           : found.experience_cost
             ? (isEn ? "+1 Level per Research" : "每次升级 1 级")
             : (isEn ? "Yield ×" + (found.numtogive || 1) : "产出 ×" + (found.numtogive || 1));
 
-        const recipeHeading = found.experience_cost
+        const recipeHeading = found.shop ? (isEn ? "Kei’s wares" : "专属商品") : found.experience_cost
           ? (isEn ? "Research Upgrade" : "研究升级")
           : isNonCraftable
             ? (isEn ? "Acquisition" : "获取途径")
             : (isEn ? "Recipe & Tech Requirement" : "制作配方与科技要求");
 
-        const stationLabel = found.experience_cost
+        const stationLabel = found.shop ? (isEn ? "Restock" : "补货规则") : found.experience_cost
           ? (isEn ? "Upgrade Method" : "升级方式")
           : isNonCraftable
             ? (isEn ? "How to Obtain" : "获取方式")

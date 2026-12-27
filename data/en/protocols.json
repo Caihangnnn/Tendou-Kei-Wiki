@@ -739,9 +739,9 @@
       "prefab": "kei_life_cd_trade_boost",
       "name": "Silver Tongue",
       "source": "wanderingtrader",
-      "source_name": "Wandering Trader: Buy out current CD boxes, then trade for 100 XP",
+      "source_name": "Wandering Trader · Buy all 6 boxes, then pay 100 XP once per restock",
       "stackable": false,
-      "description": "Increases Gold/Trinket value with Pig King & Antlion; fish traded to Merm King, Pearl, or Frostjaw count as heavy fish.",
+      "description": "Doubles Pig King gold, Antlion Desert Stones and added appeasement time. Ocean fish count as heavy for the Merm King, Pearl and Frostjaw.",
       "icon": "assets/icons/kei_life_cd_trade_boost.png"
     },
     {

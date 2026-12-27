@@ -3770,6 +3770,144 @@
     "icon": "assets/icons/kei_emptyelectrobank.png"
   },
   {
+    "id": "wanderingtrader",
+    "prefab": "wanderingtrader",
+    "name": "流浪商人",
+    "category": "工具与杂项",
+    "categories": [
+      "工具与杂项",
+      "NPC"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": null,
+    "tech": "凯伊专属商店 · 每 5 天补货",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "凯伊靠近流浪商人即可购买 CD 礼盒。每位凯伊的库存独立，同一角色在不同商人处共用库存。每 5 个世界日补货并重置价格，当轮买空 6 盒即可兑换「伶牙俐齿」。",
+    "examine": "",
+    "icon": "assets/icons/wanderingtrader.png",
+    "shop": [
+      {
+        "id": "kei_blank_cd_random",
+        "prices": [
+          250,
+          500,
+          1000
+        ]
+      },
+      {
+        "id": "kei_combat_cd_blue_random",
+        "prices": [
+          500,
+          1000
+        ]
+      },
+      {
+        "id": "kei_combat_cd_golden_random",
+        "prices": [
+          1000
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kei_blank_cd_random",
+    "prefab": "kei_blank_cd_random",
+    "name": "白色CD礼盒",
+    "category": "协议与解析",
+    "categories": [
+      "不可制作",
+      "协议与解析"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "每完成 5 个任务 · 制碟机（50%） · 流浪商人 · 拒绝任务掉落",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "右键拆开一盒，随机获得 1 张基础属性协议 CD。流浪商人每轮供应 3 盒。每盒消耗 1 张空白 CD，首盒另需 250 经验，补货前每再买一盒同色礼盒，经验消耗翻倍。拒绝 1 级任务后生成的生物死亡时，有 50% 概率掉落此礼盒。",
+    "examine": "右键拆开，获得一个随机协议 CD。",
+    "icon": "assets/icons/kei_blank_cd_random.png"
+  },
+  {
+    "id": "kei_combat_cd_blue_random",
+    "prefab": "kei_combat_cd_blue_random",
+    "name": "蓝色CD礼盒",
+    "category": "协议与解析",
+    "categories": [
+      "不可制作",
+      "协议与解析"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "每完成 10 个任务 · 制碟机（25%） · 流浪商人 · 拒绝任务掉落",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "右键拆开一盒，随机获得 1 张生态群系战斗协议 CD。流浪商人每轮供应 2 盒。每盒消耗 1 张空白 CD，首盒另需 500 经验，补货前每再买一盒同色礼盒，经验消耗翻倍。拒绝 2 级任务后生成的生物死亡时，有 50% 概率掉落此礼盒。",
+    "examine": "右键拆开，获得一个随机协议 CD。",
+    "icon": "assets/icons/kei_combat_cd_blue_random.png"
+  },
+  {
+    "id": "kei_combat_cd_golden_random",
+    "prefab": "kei_combat_cd_golden_random",
+    "name": "金色CD礼盒",
+    "category": "协议与解析",
+    "categories": [
+      "不可制作",
+      "协议与解析"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "每完成 20 个任务 · 制碟机（16.7%） · 流浪商人 · 拒绝任务掉落",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "右键拆开一盒，随机获得 1 张初级巨兽协议 CD。流浪商人每轮供应 1 盒。每盒消耗 1 张空白 CD，首盒另需 1000 经验，补货前每再买一盒同色礼盒，经验消耗翻倍。拒绝 3 级任务后生成的生物死亡时，有 50% 概率掉落此礼盒。",
+    "examine": "右键拆开，获得一个随机协议 CD。",
+    "icon": "assets/icons/kei_combat_cd_golden_random.png"
+  },
+  {
+    "id": "kei_combat_cd_purple_random",
+    "prefab": "kei_combat_cd_purple_random",
+    "name": "紫色CD礼盒",
+    "category": "协议与解析",
+    "categories": [
+      "不可制作",
+      "协议与解析"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "每完成 40 个任务 · 制碟机（8.3%）",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "右键拆开一盒，随机获得 1 张高级或特殊巨兽协议 CD。流浪商人不出售紫色礼盒。开盒无需完成数据记录器挑战。",
+    "examine": "右键拆开，获得一个随机协议 CD。",
+    "icon": "assets/icons/kei_combat_cd_purple_random.png"
+  },
+  {
     "id": "kei_combat_data_cd_spider",
     "prefab": "kei_combat_data_cd_spider",
     "name": "蜘蛛战斗协议 CD",
@@ -4963,15 +5101,15 @@
     "craftable": false,
     "is_building": false,
     "numtogive": 1,
-    "tech": "流浪商人：购完当期 CD 礼盒后耗 100 经验兑换",
+    "tech": "流浪商人 · 买空当轮 6 盒后花 100 经验兑换，每轮限一次",
     "research_id": null,
     "research_tier": null,
     "research_scans": null,
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "与猪王 / 蚁狮交易时提升金子 / 石头价值；与鱼人王 / 寄居蟹隐士 / 大霜鲨交易时鱼视为大鱼。在流浪商人（wanderingtrader）处购完当期其他 CD 商品后，可消耗 100 点经验兑换（限购 1 次）。",
-    "examine": "与猪王/蚁狮交易时提升金子/石头价值；与鱼人王/寄居蟹奶奶/大霜鲨交易时鱼视为大鱼。",
+    "desc": "猪王交易获得的金子翻倍。蚁狮交易获得的砂之石和新增平息时间翻倍。与鱼人王、寄居蟹奶奶或大霜鲨交易时，海鱼视为大鱼。",
+    "examine": "",
     "icon": "assets/icons/kei_life_cd_trade_boost.png"
   },
   {
