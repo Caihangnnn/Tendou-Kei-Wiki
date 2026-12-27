@@ -844,7 +844,8 @@
       "range_min": 5,
       "range_max": 15,
       "description": "减缓能量消耗。",
-      "icon": "assets/icons/kei_blank_cd.png"
+      "icon": "assets/icons/kei_blank_cd.png",
+      "is_percent": true
     },
     {
       "id": "fixed_damage_bonus",
@@ -874,7 +875,8 @@
       "range_min": -10,
       "range_max": 20,
       "description": "随机增加或降低百分比伤害。",
-      "icon": "assets/icons/kei_blank_cd.png"
+      "icon": "assets/icons/kei_blank_cd.png",
+      "is_percent": true
     },
     {
       "id": "percent_speed_bonus",
@@ -884,7 +886,8 @@
       "range_min": -10,
       "range_max": 20,
       "description": "随机增加或降低百分比移速。",
-      "icon": "assets/icons/kei_blank_cd.png"
+      "icon": "assets/icons/kei_blank_cd.png",
+      "is_percent": true
     },
     {
       "id": "fixed_damage_reduction",
@@ -914,7 +917,8 @@
       "range_min": -5,
       "range_max": 10,
       "description": "随机增加或降低百分比伤害减免。",
-      "icon": "assets/icons/kei_blank_cd.png"
+      "icon": "assets/icons/kei_blank_cd.png",
+      "is_percent": true
     }
   ]
 }

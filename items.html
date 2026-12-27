@@ -83,6 +83,7 @@
           const requested = nodeById[params.get("research")];
           const rnode = KeiWiki.researchItems(requested, items).includes(found)
             ? requested : nodeById[found.research_id];
+          const isImplant = found.id === "kei_basic_implant" || found.id === "kei_deep_implant";
           const isNonCraftable = found.craftable === false && !found.experience_cost;
           const ingHtml = found.experience_cost
             ? `<div class="info-box"><strong>研究经验需求</strong>：${KeiWiki.escapeHtml(found.experience_cost)}<br>
@@ -308,7 +309,7 @@
                   ${(found.categories || []).map((c) => `<span class="category-tag">${KeiWiki.escapeHtml(c)}</span>`).join("")}
                   ${found.skin ? `<span class="category-tag">植物皮肤 · ${KeiWiki.escapeHtml(found.skin.name)}</span>` : ""}
                   <span class="mini-pill">Prefab: <code>${KeiWiki.escapeHtml(found.prefab)}</code></span>
-                  <span class="mini-pill is-gold">${found.experience_cost ? "每次升级 1 级" : "产出 ×" + (found.numtogive || 1)}</span>
+                  <span class="mini-pill is-gold">${isImplant ? "永久植入" : found.experience_cost ? "每次升级 1 级" : "产出 ×" + (found.numtogive || 1)}</span>
                 </div>
                 <div class="info-box">
                   ${KeiWiki.escapeHtml(found.desc || "暂无制作栏描述。")}
@@ -321,6 +322,7 @@
             <h3 class="subsection-heading">${found.experience_cost ? "研究升级" : isNonCraftable ? "获取途径" : "制作配方与科技要求"}</h3>
             <p style="margin:0;color:var(--ba-navy-mid);"><strong>${found.experience_cost ? "升级方式" : isNonCraftable ? "获取方式" : "制作站要求"}</strong>：${KeiWiki.escapeHtml(found.tech)}</p>
             ${ingHtml}
+            ${found.id.startsWith("kei_basic_attribute_cd_") ? `<p><a href="./items.html?id=kei_basic_implant">深度植入-基础协议</a>每次消耗 1000 经验。装槽与植入的合计变化可在游戏内「冒险手记 → 数据 → 已生效」查看。</p>` : ""}
             ${researchHtml}
             ${recorderHtml}
 
@@ -383,6 +385,7 @@
           }
 
           const RELATED_GROUPS = [
+            { label: "深度植入", test: (x) => x.id === "kei_basic_implant" || x.id === "kei_deep_implant" },
             { label: "装备解析与协议工具", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
             { label: "万象协议", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
             { label: "发电机", test: (x) => /发电机|仓鼠轮/.test(x.name || "") && !/便携发电机/.test(x.name || "") },
@@ -470,7 +473,9 @@
             <div class="item-card-stage">
               <span class="item-card-corner">${KeiWiki.escapeHtml(it.category)}</span>
               ${
-                it.skin
+                it.numtogive > 1
+                  ? `<span class="item-card-anim-badge">产出 ×${it.numtogive}</span>`
+                  : it.skin
                   ? `<span class="item-card-anim-badge is-skin">皮肤 · 动画</span>`
                   : it.work_anim
                   ? `<span class="item-card-anim-badge">工作动画</span>`

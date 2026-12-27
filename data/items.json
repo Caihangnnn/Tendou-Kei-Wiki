@@ -537,7 +537,7 @@
     ],
     "craftable": true,
     "is_building": true,
-    "numtogive": 1,
+    "numtogive": 4,
     "tech": "随身制作",
     "research_id": "kei_utilities_electric_item",
     "research_tier": 1,
@@ -581,7 +581,7 @@
     ],
     "craftable": true,
     "is_building": true,
-    "numtogive": 1,
+    "numtogive": 4,
     "tech": "随身制作",
     "research_id": "kei_utilities_electric_conduct_item",
     "research_tier": 1,
@@ -619,7 +619,7 @@
     ],
     "craftable": true,
     "is_building": true,
-    "numtogive": 1,
+    "numtogive": 4,
     "tech": "随身制作",
     "research_id": "kei_utilities_electric_conduct_hiwatt_item",
     "research_tier": 2,
@@ -657,7 +657,7 @@
     ],
     "craftable": true,
     "is_building": true,
-    "numtogive": 1,
+    "numtogive": 4,
     "tech": "随身制作",
     "research_id": "kei_logic_wires_item",
     "research_tier": 1,
@@ -3444,9 +3444,42 @@
     "experience_cost": "已解锁槽位数 × 1000（经验须满）"
   },
   {
+    "id": "kei_basic_implant",
+    "prefab": "kei_basic_implant",
+    "name": "深度植入-基础协议",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [
+      {
+        "id": "kei_experience",
+        "name": "凯伊经验值",
+        "amount": 1000,
+        "is_experience": true,
+        "amount_label": "× 1000"
+      }
+    ],
+    "desc": "将基础协议放入第一格协议槽，消耗 1000 经验永久植入。无需解锁全部槽位，也无需攒满经验。同类基础协议可重复植入，数值叠加。",
+    "examine": "",
+    "icon": "assets/icons/kei_implant.png"
+  },
+  {
     "id": "kei_deep_implant",
     "prefab": "kei_deep_implant",
-    "name": "深度植入",
+    "name": "深度植入-战斗协议",
     "category": "协议与解析",
     "categories": [
       "可制作",
@@ -3469,10 +3502,10 @@
         "name": "凯伊经验值",
         "amount": 7000,
         "is_experience": true,
-        "amount_label": "满经验（默认 7000，需满槽）"
+        "amount_label": "满经验（默认 7000）"
       }
     ],
-    "desc": "消耗全部经验值（需协议槽全满），永久植入第一格协议槽中的战斗或基础属性协议。",
+    "desc": "解锁全部协议槽并攒满经验后，将战斗协议放入第一格，消耗全部经验永久植入。同款战斗协议只能植入一次。",
     "examine": "",
     "icon": "assets/icons/kei_implant.png"
   },
@@ -5167,7 +5200,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "基础协议 CD。减缓能量消耗。（随机范围：5 ~ +15）",
+    "desc": "基础协议 CD。减缓能量消耗。（随机范围：5% ~ +15%）",
     "examine": "减缓能量消耗。",
     "icon": "assets/icons/kei_blank_cd.png"
   },
@@ -5236,7 +5269,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "基础协议 CD。随机增加或降低百分比伤害。（随机范围：-10 ~ +20）",
+    "desc": "基础协议 CD。随机增加或降低百分比伤害。（随机范围：-10% ~ +20%）",
     "examine": "随机增加或降低百分比伤害。",
     "icon": "assets/icons/kei_blank_cd.png"
   },
@@ -5259,7 +5292,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "基础协议 CD。随机增加或降低百分比移速。（随机范围：-10 ~ +20）",
+    "desc": "基础协议 CD。随机增加或降低百分比移速。（随机范围：-10% ~ +20%）",
     "examine": "随机增加或降低百分比移速。",
     "icon": "assets/icons/kei_blank_cd.png"
   },
@@ -5328,7 +5361,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "基础协议 CD。随机增加或降低百分比伤害减免。（随机范围：-5 ~ +10）",
+    "desc": "基础协议 CD。随机增加或降低百分比伤害减免。（随机范围：-5% ~ +10%）",
     "examine": "随机增加或降低百分比伤害减免。",
     "icon": "assets/icons/kei_blank_cd.png"
   },

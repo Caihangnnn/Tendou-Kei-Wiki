@@ -35,7 +35,12 @@
             <li><strong>槽位与上限</strong>：初始 <strong>1 槽</strong>（配置可设额外 0～6 槽），默认最大 <strong>7 槽</strong>；每解锁 1 个额外协议槽，生命/能量/心神上限各 <strong>+10</strong>，经验上限 <strong>+1000</strong>。使用<a href="./items.html?id=kei_protocol_binder">协议预设盒</a>可一键整组切换协议。</li>
             <li><strong>周期消耗（每 10 秒）</strong>：每张生效中的<strong>解析协议</strong>耗 <strong>1 能量</strong>，每张生效中的<strong>战斗协议</strong>耗 <strong>1 心神</strong>；单项每周期消耗上限 <strong>5 点</strong>。果蝇王初级减半，果蝇王高级完全免除消耗。</li>
             <li><strong>失效阈值</strong>：能量归零时解析协议暂停（天体英雄协议可豁免）；心神归零时战斗协议暂停（织影者协议可豁免）。</li>
-            <li><strong>深度植入（满槽满经验）</strong>：可将第 1 格中的<strong>战斗协议</strong>或<strong>基础协议</strong>永久写入本体，不再占用协议槽（同款战斗协议不可重复植入）。</li>
+            <li><strong>深度植入</strong>：把协议放入第一格，再选择对应配方。植入后永久生效，不再占用槽位。选错类型不会消耗经验或协议。
+              <ul class="ba-list">
+                <li><a href="./items.html?id=kei_basic_implant">深度植入-基础协议</a>：每次消耗 <strong>1000 经验</strong>，无需解锁全部槽位。同类协议可重复植入，数值叠加。</li>
+                <li><a href="./items.html?id=kei_deep_implant">深度植入-战斗协议</a>：需解锁全部槽位并攒满经验，每次消耗<strong>全部经验（默认 7000）</strong>。同款只能植入一次。</li>
+              </ul>
+            </li>
           </ul>
         </section>
 
@@ -77,6 +82,7 @@
             <span class="section-heading-badge" id="basicCount">11 种</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);">拆开白色协议礼盒获得，生成时在区间内随机抽取词条数值；能量消耗减免上限 <strong>90%</strong>，基础属性总减伤上限 <strong>90%</strong>。</p>
+          <p>卡片标注的是单张 CD 的随机范围。打开游戏内「冒险手记 → 数据」，选择基础协议，在「已生效」栏查看装槽和永久植入合计后的实际变化。例如，植入的能量上限为 +8，装槽再加 5，就会显示 +13。未生效时显示「暂无」。</p>
           <div class="info-card-grid" id="basicGrid"></div>
         </section>
 
@@ -200,7 +206,7 @@
             <div class="protocol-body">
               <div class="protocol-title-row">
                 <span class="protocol-title">${KeiWiki.escapeHtml(p.name)}</span>
-                <span class="mini-pill is-gold">${p.range_min} ~ ${p.range_max}</span>
+                <span class="mini-pill is-gold">${p.range_min}${p.is_percent ? "%" : ""} ~ ${p.range_max}${p.is_percent ? "%" : ""}</span>
               </div>
               <p class="protocol-desc">${KeiWiki.escapeHtml(p.description)}</p>
               <div class="protocol-meta"><span>字段：${KeiWiki.escapeHtml(p.attribute)}</span></div>
