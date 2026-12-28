@@ -53,6 +53,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.cl.v107.items": `
     <li>Added Power Efficiency II to Tier 3 research. Drones now recharge while Follow is the only active mode.</li>
     <li>Updated Tier 3 Virtual Armor Upgrade materials: replaced W.A.R.B.I.S. Armor with Night Armor.</li>
+    <li>Added the Analysis CD Recycling recipe to free-recycle the Analysis CD (virtual gear) in Slot 1 for 200 EXP.</li>
     <li>Airborne drones no longer intercept clicks when building, tilling or planting.</li>
     <li>Fixed cave fissures blocking Oil Well construction or deployment and wells failing to connect to fissures.</li>
     <li>Fixed Data Recorder challenges interfering with normal Scrappy Werepig spawns. Improved data sync between shards and compatibility with other mods.</li>`,

@@ -3616,6 +3616,31 @@
     "icon": "assets/icons/kei_blank_cd.png"
   },
   {
+    "id": "kei_analysis_cd_recycle",
+    "prefab": "kei_analysis_cd_recycle",
+    "name": "虚拟装备回收",
+    "category": "协议与解析",
+    "categories": [
+      "可制作",
+      "协议与解析"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [],
+    "desc": "免费回收第一格协议槽中的解析 CD（虚拟装备），并返还 200 点经验。",
+    "examine": "",
+    "icon": "assets/icons/kei_analysis_cd.png"
+  },
+  {
     "id": "kei_mini_alice",
     "prefab": "kei_mini_alice",
     "name": "娇小爱丽丝",

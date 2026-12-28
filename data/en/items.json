@@ -3616,6 +3616,31 @@
     "icon": "assets/icons/kei_blank_cd.png"
   },
   {
+    "id": "kei_analysis_cd_recycle",
+    "prefab": "kei_analysis_cd_recycle",
+    "name": "Analysis CD Recycling",
+    "category": "Protocols & Analysis",
+    "categories": [
+      "Craftable",
+      "Protocols & Analysis"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [
+      "CHARACTER"
+    ],
+    "ingredients": [],
+    "desc": "Free-recycles the Analysis CD (virtual gear) in Slot 1 for 200 XP.",
+    "examine": "",
+    "icon": "assets/icons/kei_analysis_cd.png"
+  },
+  {
     "id": "kei_mini_alice",
     "prefab": "kei_mini_alice",
     "name": "Mini Aris",

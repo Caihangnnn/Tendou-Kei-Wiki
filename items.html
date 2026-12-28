@@ -68,7 +68,7 @@
       const RELATED_GROUPS = [
         { zh: "CD 礼盒", en: "CD Gift Boxes", test: (x) => /^kei_(blank_cd|combat_cd_(blue|golden|purple))_random$/.test(x.id) },
         { zh: "深度植入", en: "Deep Implantation", test: (x) => x.id === "kei_basic_implant" || x.id === "kei_deep_implant" },
-        { zh: "装备解析与协议工具", en: "Analysis & Protocol Tools", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle)$/.test(x.id || "") },
+        { zh: "装备解析与协议工具", en: "Analysis & Protocol Tools", test: (x) => /^(kei_analysis_tool|kei_analysis_cd|kei_analysis_armor_upgrade|kei_blank_cd|kei_protocol_binder|kei_protocol_cd_recycle|kei_analysis_cd_recycle)$/.test(x.id || "") },
         { zh: "万象协议", en: "Myriad Protocols", test: (x) => /^kei_life_cd_/.test(x.prefab || "") },
         { zh: "发电机", en: "Generators", test: (x) => /^(kei_generator_|kei_rabbit_wheel|kei_solar_panel|kei_wind_turbine|kei_turbine_reef)/.test(x.prefab || "") },
         { zh: "实验室", en: "Research Labs", test: (x) => /^(kei_research_center|kei_research_center2|kei_research_space|kei_material_research_centre)/.test(x.prefab || "") },
