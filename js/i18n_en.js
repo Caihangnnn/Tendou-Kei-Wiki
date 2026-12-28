@@ -49,6 +49,11 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest",
+  "index.cl.v106.title": "v1.0.6 · Data Recorder Compatibility, Myriad Protocols & Riding Controls",
+  "index.cl.v106.items": `
+    <li><strong>Data Recorder</strong> — Improved compatibility with boss enhancement mods and fixed a server crash during the Scrappy Werepig challenge with certain mods enabled.</li>
+    <li><strong>Myriad Protocols</strong> — Silver Tongue once again doubles gold from the Pig King and now doubles Desert Stones from the Antlion.</li>
+    <li><strong>Controls</strong> — Right-clicking yourself now prioritizes Hibernate over the Nightmare Werepig leap. Leap Slam, Dash, Parry and Hibernate are disabled while mounted to prevent getting stuck.</li>`,
   "index.cl.v105.title": "v1.0.5 · Protocol Slot Hotkey, Status Layout & Balanced Batteries",
   "index.cl.v105.items": `
     <li><strong>Protocol Slot toggle hotkey (default <code>L Ctrl</code>) &amp; keybind reset</strong>: Added a customizable hotkey in the Adventure Log "Status" tab to expand/collapse the protocol sidebar (default <code>L Ctrl</code> triggers only on a solo press-and-release so it won't conflict with inventory split or combat modifiers; rebinding to another key toggles immediately on press). Also redesigned the left settings panel into a balanced 2×3 keybind grid above paired Display &amp; Right-Click Priority columns, with a new "Reset" button to restore default bindings.</li>
