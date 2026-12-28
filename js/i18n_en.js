@@ -172,7 +172,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.sys1.desc": "14 slots per page, up to 6 pages (84 slots) by default; permanent freshness at max level. Supports paging, expanded/merged views, and direct research draw.",
   "index.sys2.title": "Protocol Slots & Gear Analysis (75+ Protocols)",
   "index.sys2.desc": "Equip Combat, Myriad, Basic, and Equipment Analysis protocols (including infinite-durability Functional Medals & Enchantment 2.0 gems).",
-  "index.sys3.title": "4-Tier Tech Tree & Adventure Log (82 Nodes)",
+  "index.sys3.title": "4-Tier Tech Tree & Adventure Log (83 Nodes)",
   "index.sys3.desc": "Advance from the 400 W Morning Dew Titration Bench to the 1,600 W Celestial Pivot Compute Array via materials or Data Disks.",
   "index.sys4.title": "Power Grid, Drone & Genetic Farming",
   "index.sys4.desc": "Up to 20,000 W high-voltage grids, logic gates, 11 drone beams, 7 crop mutations, and the Plant Projector.",
@@ -327,7 +327,7 @@ window.KEI_WIKI_I18N_EN = {
       <tr><td><strong>Signal Boost (Control Radius)</strong></td><td>Lv. 2</td><td><code>500</code></td><td>+500</td><td><code>1,500</code></td></tr>
       <tr><td><strong>Thruster Boost (Flight Speed)</strong></td><td>Lv. 4</td><td><code>3 / s</code></td><td>+3 / s</td><td><code>15 / s</code></td></tr>
       <tr><td><strong>Battery Expansion (Max Charge)</strong></td><td>Lv. 4</td><td><code>240</code></td><td>+600</td><td><code>2,640</code></td></tr>
-      <tr><td><strong>Power Saver</strong></td><td>Lv. 1</td><td>All states drain</td><td>—</td><td><strong>0 drain</strong> while Piloting/Following/Locking; only Beams draw power</td></tr>
+      <tr><td><strong>Power Efficiency</strong></td><td>Lv. 2</td><td>Piloting, following and target lock drain power</td><td>Rank I removes these costs. Beam costs stay the same.</td><td>Rank II also restores charge when only Follow is active.</td></tr>
     </tbody>`,
   "guide.drone.list": `
     <li><strong>T1 Beams</strong>: <strong>Revival Beam</strong> (120 battery, revives ghosts after 5s), <strong>Healing Beam</strong> (2/s drain, +1 Health &amp; +1 Sanity/s to players within radius 8), <strong>Collection Beam I</strong> (gathers ground loot &amp; giant crops into Mini Aris).</li>

@@ -150,7 +150,7 @@
       "id": "kei_rotor_upgrade_power_reduction",
       "prefab": "kei_rotor_upgrade_power_reduction",
       "recipe": null,
-      "name": "功耗降低",
+      "name": "功耗降低 I",
       "tier": 1,
       "duration": 60,
       "scans": 0,
@@ -171,7 +171,8 @@
         }
       ],
       "icon": "assets/icons/kei_drone_upgrade_power_reduction.png",
-      "disk_cost": 2
+      "disk_cost": 2,
+      "rank": "I"
     },
     {
       "id": "kei_rotor_upgrade_mobility_1",
@@ -1778,6 +1779,44 @@
       "disk_cost": 3
     },
     {
+      "id": "kei_rotor_upgrade_power_reduction_2",
+      "prefab": "kei_rotor_upgrade_power_reduction",
+      "recipe": null,
+      "name": "功耗降低 II",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_rotor_upgrade_power_reduction",
+          "name": "功耗降低 I"
+        }
+      ],
+      "desc": "仅开启跟随模式时，既不耗电也能继续自然回电。",
+      "costs": [
+        {
+          "id": "wagpunk_bits",
+          "name": "废料",
+          "amount": 2
+        },
+        {
+          "id": "horrorfuel",
+          "name": "纯粹恐惧",
+          "amount": 2
+        },
+        {
+          "id": "walrus_tusk",
+          "name": "海象牙",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_drone_upgrade_power_reduction.png",
+      "disk_cost": 3,
+      "rank": "II"
+    },
+    {
       "id": "kei_rotor_upgrade_mobility_4",
       "prefab": "kei_rotor_upgrade_mobility",
       "recipe": null,
@@ -2678,7 +2717,7 @@
         "lab": false,
         "tier": 1,
         "family": "drone",
-        "rank": null
+        "rank": "I"
       },
       {
         "id": "kei_rotor_upgrade_mobility_1",
@@ -3156,9 +3195,18 @@
         "rank": null
       },
       {
+        "id": "kei_rotor_upgrade_power_reduction_2",
+        "x": 1329,
+        "y": 151.0,
+        "lab": false,
+        "tier": 3,
+        "family": "drone",
+        "rank": "II"
+      },
+      {
         "id": "kei_rotor_upgrade_mobility_4",
         "x": 1329,
-        "y": 179.5,
+        "y": 208.0,
         "lab": false,
         "tier": 3,
         "family": "drone",
@@ -3167,7 +3215,7 @@
       {
         "id": "kei_rotor_upgrade_battery_4",
         "x": 1329,
-        "y": 236.5,
+        "y": 265.0,
         "lab": false,
         "tier": 3,
         "family": "drone",
@@ -3914,11 +3962,21 @@
       },
       {
         "from": "kei_research_space",
+        "to": "kei_rotor_upgrade_power_reduction_2",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1329,
+        "toY": 151.0,
+        "tap": 1290,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
         "to": "kei_rotor_upgrade_mobility_4",
         "fromX": 1216,
         "fromY": 38,
         "toX": 1329,
-        "toY": 179.5,
+        "toY": 208.0,
         "tap": 1290,
         "direction": 1
       },
@@ -3928,7 +3986,7 @@
         "fromX": 1216,
         "fromY": 38,
         "toX": 1329,
-        "toY": 236.5,
+        "toY": 265.0,
         "tap": 1290,
         "direction": 1
       },
