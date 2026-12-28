@@ -117,13 +117,28 @@
               <div class="changelog-item">
                 <div class="changelog-meta">
                   <span class="mini-pill is-gold">2026-12-28</span>
-                  <strong data-i18n="index.cl.v107.title">v1.0.7 · 无人机升级、油井与联机修复</strong>
+                  <strong data-i18n="index.cl.v108.title">v1.0.8 · 无人机供电与发电机调整</strong>
                   <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">最新更新</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v108.items">
+                  <li>手持电池右键无人机控制器即可充电。便携电池恢复 33% 电量，移动电池直接充满并返还空电池。满电时不消耗电池。</li>
+                  <li>光束按技能种类和等级每秒额外耗电 1、2 或 3 点。研究升级后，正在使用的光束也会立即按新功耗计算。</li>
+                  <li>木料发电机维持 400 W 输出，燃料续航翻倍。木头、木炭每份可发电 60 秒，木板每块 240 秒，最多储存 960 秒。</li>
+                  <li>便携发电机新增金块核心，储电量为标准核心的 10%。</li>
+                  <li>架设油井后，梦魇裂缝在平静期和停电时也会保持开启，不生成影怪，不阻挡通行。拆除油井后恢复正常周期。</li>
+                  <li>新增「虚拟装备回收」配方，可免费回收第一格协议槽中的解析 CD，返还 200 点经验。</li>
+                  <li>修复远程驾驶时角色阴影、光源和协议特效跟随无人机移动的问题。</li>
+                  <li>修复收集搁浅海带后娇小爱丽丝的储物格显示异常。空间不足时，海带根会掉落在地面。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
+                  <span class="mini-pill is-gold">2026-12-28</span>
+                  <strong data-i18n="index.cl.v107.title">v1.0.7 · 无人机升级、油井与联机修复</strong>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v107.items">
                   <li>新增三级研究「功耗降低 II」。无人机仅开启跟随时也能自然回电。</li>
                   <li>三级研究「虚拟护甲升级」材料调整：将「W.A.R.B.I.S.盔甲」替换为「暗夜甲」。</li>
-                  <li>新增「虚拟装备回收」配方，可免费回收第一格协议槽中的解析 CD（虚拟装备）并返还 200 点经验。</li>
                   <li>飞行中的无人机不再挡住鼠标，方便放置建筑、耕地和种植。</li>
                   <li>修复洞穴裂缝阻挡油井建造和部署，以及建成后油井未能连接裂缝的问题。</li>
                   <li>修复记录器挑战干扰原版拾荒疯猪刷新的问题，改善切层数据同步和多模组兼容性。</li>
@@ -272,7 +287,7 @@
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n="index.ability.intro">天童柯伊作为机械少女，拥有独立的能源循环、心神隔离与自我维护系统：</p>
           <ul class="ba-list" data-i18n-html="index.ability.list">
-            <li><strong>能源补给与饮食限制</strong>：食用普通食物<strong>不回复生命与心神</strong>，且饥饿值吸收率仅为 <strong>20%</strong>；可食用专属能源道具——<a href="./items.html?id=kei_battery">便携电池</a>回复 <strong>33%</strong> 能量、<a href="./items.html?id=kei_repair_tool">修复核心</a>回复 <strong>33%</strong> 生命、<a href="./items.html?id=kei_electrobank">移动电池</a>直接回满 <strong>100%</strong> 能量并返还空壳。</li>
+            <li><strong>能源补给与饮食限制</strong>：食用普通食物<strong>不回复生命与心神</strong>，且饥饿值吸收率仅为 <strong>20%</strong>；可食用专属能源道具——<a href="./items.html?id=kei_battery">便携电池</a>回复 <strong>33%</strong> 能量（手持右键<a href="./items.html?id=kei_rotor_survey_controller">无人机控制器</a>可为其回复 <strong>33%</strong> 电量）、<a href="./items.html?id=kei_repair_tool">修复核心</a>回复 <strong>33%</strong> 生命、<a href="./items.html?id=kei_electrobank">移动电池</a>直接回满 <strong>100%</strong> 能量并返还空壳（也可手持右键无人机控制器充满 <strong>100%</strong> 电量并返还空壳）。</li>
             <li><strong>心神完全隔离</strong>：免疫黑夜、潮湿、怪物疯狂光环与幽灵玩家导致的理智流失；三维上限免疫黑血与理智上限惩罚，且每解锁 <strong>1 个额外协议槽</strong>，生命 / 能量 / 心神上限各永久 <strong>+10</strong>。</li>
             <li><strong>免疫电击与诅咒</strong>：天生自带 <code>electricdamageimmune</code>（免疫电击伤害）与诅咒物品免疫；清醒存活时自带<abbr title="半径 1、衰减 0.6、强度 0.35 的粉白色微光，休眠或死亡时熄灭">粉白微光</abbr>。</li>
             <li><strong>能量耗尽惩罚</strong>：每 3 秒检测一次；能量归零时移速降至 <strong>10%</strong>，若强行移动每 3 秒受到 <strong>9 点</strong>过载伤害（挂载「天体英雄」协议可豁免）。</li>

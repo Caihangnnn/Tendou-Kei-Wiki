@@ -367,7 +367,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Radius 8; restores +1 Health and +1 Sanity per second to all living players in range (beam drains 2 battery/s).",
+      "desc": "Radius 8; restores +1 Health and +1 Sanity per second to all living players in range (beam drains 1 battery/s).",
       "costs": [
         {
           "id": "healingsalve",
@@ -399,7 +399,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Radius 8; gathers ground loot and giant crops (converting them into drops while preserving/rolling crop mutations) into unlocked Mini Aris slots; overflow stays or drops (beam drains 2 battery/s).",
+      "desc": "Radius 8; gathers ground loot and giant crops (converting them into drops while preserving/rolling crop mutations) into unlocked Mini Aris slots; overflow stays or drops (beam drains 1 battery/s).",
       "costs": [
         {
           "id": "trap",
@@ -1903,7 +1903,7 @@
           "name": "Stealth Beam I"
         }
       ],
-      "desc": "Includes Stealth Beam I and halves the aggro-clear interval to 2.5s; idle players (or players remotely piloting the Drone) inside become untargetable and shed existing aggro, revealing instantly on moving, attacking, building, equipping, or interacting (beam drains 2 battery/s).",
+      "desc": "Includes Stealth Beam I and halves the aggro-clear interval to 2.5s; idle players (or players remotely piloting the Drone) inside become untargetable and shed existing aggro, revealing instantly on moving, attacking, building, equipping, or interacting (beam drains 3 battery/s).",
       "costs": [
         {
           "id": "armorsnurtleshell",
@@ -1941,7 +1941,7 @@
           "name": "Nature Beam I"
         }
       ],
-      "desc": "Includes all Nature Beam I effects, plus compresses the remaining time of the current growth stage for modern farm crops within radius 8 down to 15s (does not affect wild plants or trees; drains 2 battery/s).",
+      "desc": "Includes all Nature Beam I effects, plus compresses the remaining time of the current growth stage for modern farm crops within radius 8 down to 15s (does not affect wild plants or trees; drains 3 battery/s).",
       "costs": [
         {
           "id": "shroom_skin",
@@ -1979,7 +1979,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Radius 8; grants all living players inside 1.5× damage and an independent single-hit shield (blocks 1 hit, recharges after a 5s cooldown; beam drains 2 battery/s).",
+      "desc": "Radius 8; grants all living players inside 1.5× damage and an independent single-hit shield (blocks 1 hit, recharges after a 5s cooldown; beam drains 3 battery/s).",
       "costs": [
         {
           "id": "armorskeleton",
@@ -2006,7 +2006,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Radius 8; instantly kills 9 shadow creatures inside (does not affect normal enemies): Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, and Parasitic Shadeling (beam drains 2 battery/s).",
+      "desc": "Radius 8; instantly kills 9 shadow creatures inside (does not affect normal enemies): Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, and Parasitic Shadeling (beam drains 3 battery/s).",
       "costs": [
         {
           "id": "horrorfuel",
@@ -2038,7 +2038,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Opens a moving two-way spatial rift linking the Drone and owner: click the rift while piloting to teleport to the Drone (auto-exits piloting via an isolated channel unaffected by allies or power loss); other players can jump into the Drone-side rift to warp to the owner. Closing the beam closes the rift (drains 2 battery/s).",
+      "desc": "Opens a moving two-way spatial rift linking the Drone and owner: click the rift while piloting to teleport to the Drone (auto-exits piloting via an isolated channel unaffected by allies or power loss); other players can jump into the Drone-side rift to warp to the owner. Closing the beam closes the rift (drains 3 battery/s).",
       "costs": [
         {
           "id": "telestaff",

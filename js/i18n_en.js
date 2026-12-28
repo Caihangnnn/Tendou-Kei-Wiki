@@ -49,11 +49,21 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest",
+  "index.cl.v108.title": "v1.0.8 · Drone Power and Generators",
+  "index.cl.v108.items": `
+    <li>Right-click the Drone Controller with a Portable Battery to restore 33% charge or an Electrobank to fully recharge the drone and get an Empty Electrobank back. A fully charged drone accepts neither.</li>
+    <li>Active beams draw 1, 2 or 3 extra power per second depending on the skill and its level. Research upgrades take effect even while the beam is active.</li>
+    <li>The 400 W wood generator now runs twice as long per fuel item. Logs and charcoal add 60 seconds each, boards add 240 seconds, and the maximum reserve is 960 seconds.</li>
+    <li>Portable generators now accept gold nuggets as cores. A gold core holds 10% of the standard charge.</li>
+    <li>An oil well keeps its nightmare fissure open even without power. The fissure stays passable and spawns no nightmares. Removing the well restores normal cycles.</li>
+    <li>Use the new recycling recipe to reclaim 200 EXP from the Analysis CD in the first protocol slot.</li>
+    <li>Fixed the player's shadow, light and protocol effects moving with the drone during remote flight.</li>
+    <li>Fixed incorrect slot displays in Mini Aris after collecting beached kelp. If storage is full, the root drops on the ground.</li>
+  `,
   "index.cl.v107.title": "v1.0.7 · Drone Upgrade, Oil Well & Multiplayer Fixes",
   "index.cl.v107.items": `
     <li>Added Power Efficiency II to Tier 3 research. Drones now recharge while Follow is the only active mode.</li>
     <li>Updated Tier 3 Virtual Armor Upgrade materials: replaced W.A.R.B.I.S. Armor with Night Armor.</li>
-    <li>Added the Analysis CD Recycling recipe to free-recycle the Analysis CD (virtual gear) in Slot 1 for 200 EXP.</li>
     <li>Airborne drones no longer intercept clicks when building, tilling or planting.</li>
     <li>Fixed cave fissures blocking Oil Well construction or deployment and wells failing to connect to fissures.</li>
     <li>Fixed Data Recorder challenges interfering with normal Scrappy Werepig spawns. Improved data sync between shards and compatibility with other mods.</li>`,
@@ -127,7 +137,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.ability.badge": "Core Mechanics",
   "index.ability.intro": "As a mechanical student, Tendou Kei operates on an independent energy loop, mental isolation, and self-maintenance routines:",
   "index.ability.list": `
-    <li><strong>Energy Supply &amp; Diet</strong>: Ordinary food restores <strong>no Integrity or Stability</strong> and provides only <strong>20%</strong> hunger efficiency. Use dedicated energy items instead—<a href="./items.html?id=kei_battery">Portable Battery</a> restores <strong>33%</strong> Energy, <a href="./items.html?id=kei_repair_tool">Repair Core</a> restores <strong>33%</strong> Integrity, and <a href="./items.html?id=kei_electrobank">Electrobank</a> restores <strong>100%</strong> Energy and returns an empty casing.</li>
+    <li><strong>Energy Supply &amp; Diet</strong>: Ordinary food restores <strong>no Integrity or Stability</strong> and provides only <strong>20%</strong> hunger efficiency. Use dedicated energy items instead—<a href="./items.html?id=kei_battery">Portable Battery</a> restores <strong>33%</strong> Energy (or right-click the <a href="./items.html?id=kei_rotor_survey_controller">Drone Controller</a> while holding it to restore <strong>33%</strong> Drone charge), <a href="./items.html?id=kei_repair_tool">Repair Core</a> restores <strong>33%</strong> Integrity, and <a href="./items.html?id=kei_electrobank">Electrobank</a> restores <strong>100%</strong> Energy and returns an empty casing (or right-click the Drone Controller to restore <strong>100%</strong> charge and return an empty casing).</li>
     <li><strong>Complete Stability Isolation</strong>: Immune to Sanity drain from darkness, wetness, monster auras, and ghost players. Max vitals ignore black-health and sanity penalties, and each unlocked <strong>extra Protocol Slot</strong> permanently adds <strong>+10</strong> max Integrity, Energy, and Stability.</li>
     <li><strong>Shock &amp; Curse Immunity</strong>: Innately has <code>electricdamageimmune</code> and curse-item immunity; emits a <abbr title="Radius 1, falloff 0.6, intensity 0.35 pink-white glow while awake and alive; extinguishes while dormant or dead">soft pink-white glow</abbr> while awake.</li>
     <li><strong>Energy Depletion Penalty</strong>: Checked every 3s. At 0 Energy, movement speed drops to <strong>10%</strong> and moving deals <strong>9</strong> overload damage every 3s (negated by the "Celestial Champion" protocol).</li>
@@ -332,11 +342,11 @@ window.KEI_WIKI_I18N_EN = {
       <tr><td><strong>Power Efficiency</strong></td><td>Lv. 2</td><td>Piloting, following and target lock drain power</td><td>Rank I removes these costs. Beam costs stay the same.</td><td>Rank II also restores charge when only Follow is active.</td></tr>
     </tbody>`,
   "guide.drone.list": `
-    <li><strong>General Rules</strong>: All beams cover radius <code>8</code>. Except for <strong>Survey Beam</strong> and <strong>Revival Beam</strong>, the other 9 active beams drain <code>2/s</code> (unaffected by Power Efficiency).</li>
+    <li><strong>General Rules</strong>: All beams cover radius <code>8</code>. Except for <strong>Survey Beam</strong> and <strong>Revival Beam</strong>, the other 9 active beams drain power by research tier (unaffected by Power Efficiency): <strong>T1 <code>1/s</code>, T2 <code>2/s</code>, T3 <code>3/s</code></strong>. Right-click the <a href="./items.html?id=kei_rotor_survey_controller">Drone Controller</a> while holding a <a href="./items.html?id=kei_battery">Portable Battery</a> to restore <strong>33%</strong> charge, or an <a href="./items.html?id=kei_electrobank">Electrobank</a> to restore <strong>100%</strong> charge and return an empty casing (both work while mounted).</li>
     <li><strong>Built-in Skills</strong>: <strong>Survey Beam</strong> (0/s; scan for 10s to log task creatures or 7 Myriad Protocol targets, 40 min cooldown each), <strong>Pilot</strong> (1/s), <strong>Follow</strong> (2/s), <strong>Target Lock</strong> (radius 20, 1/s; these three are waived by Power Efficiency I).</li>
-    <li><strong>T1 Beams</strong>: <strong>Revival Beam</strong> (0/s; lock a ghost for 5s and spend 120 battery to revive), <strong>Healing Beam</strong> (2/s; +1 Health &amp; +1 Sanity/s to living players inside radius 8), <strong>Collection Beam I</strong> (2/s; gathers ground loot &amp; giant crops into Mini Aris, preserving/rolling crop mutations).</li>
+    <li><strong>T1 Beams</strong>: <strong>Revival Beam</strong> (0/s; lock a ghost for 5s and spend 120 battery to revive), <strong>Healing Beam</strong> (1/s; +1 Health &amp; +1 Sanity/s to living players inside radius 8), <strong>Collection Beam I</strong> (1/s; gathers ground loot &amp; giant crops into Mini Aris, preserving/rolling crop mutations).</li>
     <li><strong>T2 Beams</strong>: <strong>Fishing Beam</strong> (2/s; launches ocean fish to the operator with ownership assigned), <strong>Collection Beam II</strong> (2/s; also auto-harvests crops using vanilla Shadow Reaper rules into Mini Aris), <strong>Confinement Beam</strong> (2/s; 0.5× enemy speed &amp; animation rate), <strong>Stealth Beam I</strong> (2/s; suppresses aggro &amp; clears threat every 5s, 1s retaliation window), <strong>Nature Beam I</strong> (2/s; waters farm tiles +100 &amp; maxes all 3 nutrients to 100).</li>
-    <li><strong>T3 Beams</strong>: <strong>Stealth Beam II</strong> (2/s; halves aggro-clear to 2.5s; idle or piloting players inside become untargetable until they act), <strong>Nature Beam II</strong> (2/s; also cuts modern farm crops' remaining stage time down to 15s), <strong>Empower Beam</strong> (2/s; 1.5× ally damage + independent 5s CD single-hit shield), <strong>Death Beam</strong> (2/s; instantly kills 9 shadow creatures: Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, Parasitic Shadeling), <strong>Teleport Beam</strong> (2/s; moving two-way rift—click while piloting to warp to the Drone; allies jump in to warp to the owner).</li>`,
+    <li><strong>T3 Beams</strong>: <strong>Stealth Beam II</strong> (3/s; halves aggro-clear to 2.5s; idle or piloting players inside become untargetable until they act), <strong>Nature Beam II</strong> (3/s; also cuts modern farm crops' remaining stage time down to 15s), <strong>Empower Beam</strong> (3/s; 1.5× ally damage + independent 5s CD single-hit shield), <strong>Death Beam</strong> (3/s; instantly kills 9 shadow creatures: Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, Parasitic Shadeling), <strong>Teleport Beam</strong> (3/s; moving two-way rift—click while piloting to warp to the Drone; allies jump in to warp to the owner).</li>`,
 
   "guide.crops.heading": "Crop Genetic Mutations & Plant Projector",
   "guide.crops.badge": "7 Mutations · Grows in Winter",

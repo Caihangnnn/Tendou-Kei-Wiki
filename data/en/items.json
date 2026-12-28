@@ -312,7 +312,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "Restores Energy to 100% and returns an Empty Electrobank.",
+    "desc": "Restores Energy to 100% and returns an Empty Electrobank; right-click the Drone Controller while holding it to restore 100% Drone charge and return an Empty Electrobank.",
     "examine": "A fully charged Electrobank! One unit tops off my power completely, and it is rechargeable too.",
     "icon": "assets/icons/kei_electrobank.png"
   },
@@ -3166,7 +3166,7 @@
         "is_experience": true
       }
     ],
-    "desc": "Operates the Rotor Survey Drone. Unlock additional beam skills via the Adventure Log Research tab.",
+    "desc": "Operates the Rotor Survey Drone. Unlock additional beam skills via the Adventure Log Research tab. Right-click this controller with a Portable Battery to restore 33% charge, or with an Electrobank to restore 100% charge and return an empty casing.",
     "examine": "Drone Controller. Keep it in your inventory to open the wheel—the handling is tuned just right.",
     "icon": "assets/icons/kei_drone_zap_remote_close.png"
   },
@@ -5662,7 +5662,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "Radius 8; restores +1 Health and +1 Sanity per second to all living players in range (beam drains 2 battery/s).",
+    "desc": "Radius 8; restores +1 Health and +1 Sanity per second to all living players in range (beam drains 1 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_heal.png"
   },
@@ -5685,7 +5685,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "Radius 8; gathers ground loot and giant crops (converting them into drops while preserving/rolling crop mutations) into unlocked Mini Aris slots; overflow stays or drops (beam drains 2 battery/s).",
+    "desc": "Radius 8; gathers ground loot and giant crops (converting them into drops while preserving/rolling crop mutations) into unlocked Mini Aris slots; overflow stays or drops (beam drains 1 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_collect.png"
   },
@@ -5823,7 +5823,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "Includes Stealth Beam I and halves the aggro-clear interval to 2.5s; idle players (or players remotely piloting the Drone) inside become untargetable and shed existing aggro, revealing instantly on moving, attacking, building, equipping, or interacting (beam drains 2 battery/s).",
+    "desc": "Includes Stealth Beam I and halves the aggro-clear interval to 2.5s; idle players (or players remotely piloting the Drone) inside become untargetable and shed existing aggro, revealing instantly on moving, attacking, building, equipping, or interacting (beam drains 3 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_friendly.png"
   },
@@ -5846,7 +5846,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "Includes all Nature Beam I effects, plus compresses the remaining time of the current growth stage for modern farm crops within radius 8 down to 15s (does not affect wild plants or trees; drains 2 battery/s).",
+    "desc": "Includes all Nature Beam I effects, plus compresses the remaining time of the current growth stage for modern farm crops within radius 8 down to 15s (does not affect wild plants or trees; drains 3 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_nature.png"
   },
@@ -5869,7 +5869,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "Radius 8; grants all living players inside 1.5× damage and an independent single-hit shield (blocks 1 hit, recharges after a 5s cooldown; beam drains 2 battery/s).",
+    "desc": "Radius 8; grants all living players inside 1.5× damage and an independent single-hit shield (blocks 1 hit, recharges after a 5s cooldown; beam drains 3 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_strengthen.png"
   },
@@ -5892,7 +5892,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "Radius 8; instantly kills 9 shadow creatures inside (does not affect normal enemies): Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, and Parasitic Shadeling (beam drains 2 battery/s).",
+    "desc": "Radius 8; instantly kills 9 shadow creatures inside (does not affect normal enemies): Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, and Parasitic Shadeling (beam drains 3 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_dead.png"
   },
@@ -5915,7 +5915,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "Opens a moving two-way spatial rift linking the Drone and owner: click the rift while piloting to teleport to the Drone (auto-exits piloting via an isolated channel unaffected by allies or power loss); other players can jump into the Drone-side rift to warp to the owner. Closing the beam closes the rift (drains 2 battery/s).",
+    "desc": "Opens a moving two-way spatial rift linking the Drone and owner: click the rift while piloting to teleport to the Drone (auto-exits piloting via an isolated channel unaffected by allies or power loss); other players can jump into the Drone-side rift to warp to the owner. Closing the beam closes the rift (drains 3 battery/s).",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_teleport.png"
   },
@@ -5950,7 +5950,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Restores 33% of max Energy. Synthesized in a powered Battery Synthesizer (1 Nitre + 1 Gold Nugget / 30s).",
+    "desc": "Restores 33% of max Energy, or right-click the Drone Controller while holding it to restore 33% Drone charge. Synthesized in a powered Battery Synthesizer (1 Nitre + 1 Gold Nugget / 30s).",
     "examine": "Portable energy pack. Whenever I get hungry—I mean, low on power—this saves the day.",
     "icon": "assets/icons/kei_battery.png"
   }
