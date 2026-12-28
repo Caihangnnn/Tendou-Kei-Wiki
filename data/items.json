@@ -5547,7 +5547,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "操控并驾驶无人机飞行与移动（按驾驶快捷键自动拿出控制器，再按收起）。",
+    "desc": "直接操控无人机飞行与移动（按驾驶快捷键自动拿出控制器，再按收起）。基础耗电 1/秒（功耗降低 I 后免除）；控制半径随「信号强化」提升（500 / 1000 / 1500），飞行速度随「动力强化」提升（3 → 15/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_pilot.png"
   },
@@ -5570,7 +5570,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "让无人机自动跟随主人移动。",
+    "desc": "让无人机自动跟随主人移动。基础耗电 2/秒（功耗降低 I 后免除；功耗降低 II 后仅开启跟随时仍可自然回电 1/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_follow.png"
   },
@@ -5593,7 +5593,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "扫描指定实体以获取对应的协议数据与研究记录。",
+    "desc": "半径 8，持续照射 10 秒即可完成扫描（不计持续光束耗电）。可自动追踪待扫描目标，既可扫描冒险手记任务生物，也可扫描 7 种万象协议目标（每项扫描完成后 40 分钟冷却）：满月时的月台、新月时的暗影雕塑底座、雨/雪时的绿洲湖泊、帝王蟹、白天的大树干、月亮码头女王、大霜鲨。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_survey.png"
   },
@@ -5616,7 +5616,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "选择并锁定指定目标，让无人机持续跟踪该目标。",
+    "desc": "锁定半径 20 内的指定目标并持续追踪。基础耗电 1/秒（功耗降低 I 后免除；锁定期间替代跟随耗电）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_target_lock.png"
   },
@@ -5639,7 +5639,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "发射苏生光束，复活范围内的幽灵玩家。",
+    "desc": "半径 8，锁定幽灵玩家持续 5 秒后，一次性消耗 120 点电量将其复活（开启期间不计持续光束耗电；电量不足 120 时不会触发复活）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_resurrection.png"
   },
@@ -5662,7 +5662,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "发射治愈光束，每秒为半径 8 内的存活玩家回复 +1 生命与 +1 理智（光束额外耗电 2/秒）。",
+    "desc": "半径 8，每秒为范围内所有存活玩家回复 +1 生命与 +1 理智（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_heal.png"
   },
@@ -5685,7 +5685,7 @@
     "research_duration": 60,
     "filters": [],
     "ingredients": [],
-    "desc": "收集地面物品与巨大作物，并收入娇小爱丽丝。",
+    "desc": "半径 8，自动收集可拾取的地面物品与巨大作物（分解为产物并保留/骰出作物变异词条）收入娇小爱丽丝已解锁格位，空间不足时留在原地或掉落（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_collect.png"
   },
@@ -5708,7 +5708,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "发射捕捞光束，自动捕捞水域中的鱼类。",
+    "desc": "半径 8，自动将海域中的海鱼抛射到操作者（主人）所在位置，并记录玩家归属以便称重（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_fishing.png"
   },
@@ -5731,7 +5731,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "额外解锁范围采集作物，并收入娇小爱丽丝。",
+    "desc": "沿用收集光束 I 全部效果，并额外自动采收半径 8 内的可采集作物与植株（遵循原版暗影镰刀规则，跳过枯萎、燃烧、巨大与虫类目标，不吃玩家采集加成），掉落物随即自动收入娇小爱丽丝（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_collect.png"
   },
@@ -5754,7 +5754,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "发射禁锢光束，束缚并限制范围内敌人的移动。",
+    "desc": "半径 8，使范围内非友方敌对单位的移动速度与动画速度降为 ×0.5（离开或关闭光束后立即解除；光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_confinement.png"
   },
@@ -5777,7 +5777,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "抑制敌人主动攻击，并定时清除光束范围内玩家的仇恨。",
+    "desc": "半径 8，抑制范围内敌人主动仇恨玩家（仅在玩家近 1 秒内刚攻击过该敌人时才允许反击），并每 5 秒清除范围内敌人对光束内玩家的仇恨（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_friendly.png"
   },
@@ -5800,7 +5800,7 @@
     "research_duration": 120,
     "filters": [],
     "ingredients": [],
-    "desc": "为范围内的农田补水并补满三种养分。",
+    "desc": "半径 8，为范围内的农田地块补水（+100）并将三种土壤养分全部补满至 100（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_nature.png"
   },
@@ -5823,7 +5823,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "光束内待机的玩家无法被选中或锁定，移动、攻击或交互时立即现形。",
+    "desc": "沿用隐匿光束 I 并将清仇恨周期缩短至 2.5 秒；光束内待机（或远程驾驶无人机）的玩家无法被选中或锁定并转移原有仇恨，移动、攻击、建造、穿脱装备或交互时立即现形（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_friendly.png"
   },
@@ -5846,7 +5846,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "额外缩短范围内农作物当前阶段的剩余生长时间。",
+    "desc": "沿用自然光束 I 全部效果，并额外将半径 8 内现代农田作物的当前生长阶段剩余时间压缩至最多 15 秒（不作用于野树或野生植物；光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_nature.png"
   },
@@ -5869,7 +5869,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "发射强化光束，提升范围内友方单位的战斗能力。",
+    "desc": "半径 8，为范围内所有存活玩家提供 1.5× 伤害倍率，以及每人独立计时的单次格挡护盾（抵挡 1 次伤害，5 秒冷却后自动充能；光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_strengthen.png"
   },
@@ -5892,7 +5892,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "发射死亡光束，对范围内敌人造成持续伤害。",
+    "desc": "半径 8，直接秒杀范围内的 9 种暗影生物（不作用于普通敌人）：爬行梦魇、梦魇尖喙、潜伏梦魇、爬行恐惧、恐怖尖喙、休憩恐惧、恐怖利爪、看不见的手、寄生暗影（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_dead.png"
   },
@@ -5915,7 +5915,7 @@
     "research_duration": 180,
     "filters": [],
     "ingredients": [],
-    "desc": "发射传送光束，将范围内目标传送至指定位置。",
+    "desc": "在无人机位置开启与主人位置相连的实时移动双向空间裂隙：驾驶时点击裂隙可传送至无人机处（自动结束驾驶，独立通道不受他人传送或断电干扰）；其他玩家跳入无人机侧裂隙可传送至主人身边，关闭光束即关闭裂隙（光束额外耗电 2/秒）。",
     "examine": "",
     "icon": "assets/icons/kei_drone_skill_teleport.png"
   },

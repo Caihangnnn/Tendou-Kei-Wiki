@@ -340,7 +340,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Projects a beam capable of reviving ghost players.",
+      "desc": "Radius 8; locks onto a ghost player for 5s and spends 120 battery to revive them (no continuous beam drain; does not trigger below 120 battery).",
       "costs": [
         {
           "id": "reviver",
@@ -367,7 +367,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Projects a healing beam restoring +1 Health and +1 Sanity per second to living players within radius 8 (+2 battery/s).",
+      "desc": "Radius 8; restores +1 Health and +1 Sanity per second to all living players in range (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "healingsalve",
@@ -399,7 +399,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Collects ground items and giant crops directly into Mini Aris.",
+      "desc": "Radius 8; gathers ground loot and giant crops (converting them into drops while preserving/rolling crop mutations) into unlocked Mini Aris slots; overflow stays or drops (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "trap",
@@ -984,7 +984,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Catches ocean fish remotely from above.",
+      "desc": "Radius 8; launches ocean fish from nearby water straight to the operator and assigns player ownership for weighing (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "oceanfishingrod",
@@ -1021,7 +1021,7 @@
           "name": "Collection Beam I"
         }
       ],
-      "desc": "Additionally unlocks area crop/plant harvesting directly into Mini Aris.",
+      "desc": "Includes all Collection Beam I effects, plus auto-harvests pickable crops/plants within radius 8 (follows vanilla Shadow Reaper rules: skips withered, intense, oversized, and worm targets, without player pick bonuses) and collects the drops into Mini Aris (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "golden_farm_hoe",
@@ -1059,7 +1059,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Projects a beam that slows enemy movement and action speed.",
+      "desc": "Radius 8; slows non-allied enemies' movement and animation speed to 0.5× (removed immediately upon leaving or stopping the beam; drains 2 battery/s).",
       "costs": [
         {
           "id": "rope",
@@ -1091,7 +1091,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Suppresses enemy aggro and periodically clears threat on players inside the beam.",
+      "desc": "Radius 8; suppresses active aggro on enemies inside (retaliation allowed only within 1s of being attacked) and drops aggro against illuminated players every 5s (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "foliage",
@@ -1124,7 +1124,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Waters farmland and refills all three soil nutrients within range.",
+      "desc": "Radius 8; waters farmland tiles (+100 moisture) and refills all three soil nutrients to 100 (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "poop",
@@ -1903,7 +1903,7 @@
           "name": "Stealth Beam I"
         }
       ],
-      "desc": "Idle players inside the beam become untargetable; moving, attacking, or interacting breaks stealth.",
+      "desc": "Includes Stealth Beam I and halves the aggro-clear interval to 2.5s; idle players (or players remotely piloting the Drone) inside become untargetable and shed existing aggro, revealing instantly on moving, attacking, building, equipping, or interacting (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "armorsnurtleshell",
@@ -1941,7 +1941,7 @@
           "name": "Nature Beam I"
         }
       ],
-      "desc": "Compresses remaining growth stage time of nearby crops down to 15 seconds.",
+      "desc": "Includes all Nature Beam I effects, plus compresses the remaining time of the current growth stage for modern farm crops within radius 8 down to 15s (does not affect wild plants or trees; drains 2 battery/s).",
       "costs": [
         {
           "id": "shroom_skin",
@@ -1979,7 +1979,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Projects a beam that empowers allies (+50% damage + periodic shield).",
+      "desc": "Radius 8; grants all living players inside 1.5× damage and an independent single-hit shield (blocks 1 hit, recharges after a 5s cooldown; beam drains 2 battery/s).",
       "costs": [
         {
           "id": "armorskeleton",
@@ -2006,7 +2006,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Projects a continuous laser beam that damages enemies.",
+      "desc": "Radius 8; instantly kills 9 shadow creatures inside (does not affect normal enemies): Crawling Nightmare, Nightmarebeak, Lurking Nightmare, Crawling Horror, Terrorbeak, Resting Horror, Terrorclaw, Unseen Hand, and Parasitic Shadeling (beam drains 2 battery/s).",
       "costs": [
         {
           "id": "horrorfuel",
@@ -2038,7 +2038,7 @@
       "bootstrap": false,
       "skill": true,
       "prerequisites": [],
-      "desc": "Click the rift while piloting to teleport to the Drone; allies can jump into the rift to warp to you.",
+      "desc": "Opens a moving two-way spatial rift linking the Drone and owner: click the rift while piloting to teleport to the Drone (auto-exits piloting via an isolated channel unaffected by allies or power loss); other players can jump into the Drone-side rift to warp to the owner. Closing the beam closes the rift (drains 2 battery/s).",
       "costs": [
         {
           "id": "telestaff",
