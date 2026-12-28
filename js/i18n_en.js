@@ -49,6 +49,12 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest",
+  "index.cl.v107.title": "v1.0.7 · Drone Upgrade, Oil Well & Multiplayer Fixes",
+  "index.cl.v107.items": `
+    <li>Added Power Efficiency II to Tier 3 research. Drones now recharge while Follow is the only active mode.</li>
+    <li>Airborne drones no longer intercept clicks when building, tilling or planting.</li>
+    <li>Fixed cave fissures blocking Oil Well construction or deployment and wells failing to connect to fissures.</li>
+    <li>Fixed Data Recorder challenges interfering with normal Scrappy Werepig spawns. Improved data sync between shards and compatibility with other mods.</li>`,
   "index.cl.v106.title": "v1.0.6 · Data Recorder Compatibility, Myriad Protocols & Riding Controls",
   "index.cl.v106.items": `
     <li><strong>Data Recorder</strong> — Improved compatibility with boss enhancement mods and fixed a server crash during the Scrappy Werepig challenge with certain mods enabled.</li>
