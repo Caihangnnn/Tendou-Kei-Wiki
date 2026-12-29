@@ -49,6 +49,15 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest",
+  "about.config.preview": "<strong>Upcoming settings</strong> Both Disallow Deconstruction Staff Analysis (<code>KEI_ANALYSIS_DISABLE_GREENSTAFF</code>) and Disallow Data Disk Substitution (<code>KEI_RESEARCH_DISABLE_DISK_SUBSTITUTE</code>) default to off. Disk-only research is unaffected.",
+  "index.cl.preview.title": "After v1.0.8 · Unreleased changes",
+  "index.cl.preview.items": `
+    <li>Hosts can disable Deconstruction Staff analysis and Data Disk substitution independently. Both restrictions default to off.</li>
+    <li>When substitution is disabled, projects with material costs only offer Use Items. The server rejects substitute payments. Disk-only research is unaffected.</li>
+    <li>Fixed Nimble Hands skipping the action needed to track progress when rummaging through large junk piles and similar targets.</li>
+    <li>The character command wheel no longer opens drone controls by mistake. Affected container panels now wait until positioned before appearing.</li>
+    <li>Fixed errors that could occur after a player leaves when refreshing protocol slots, updating Life Protocol recipes or processing Dragonfly Protocol damage.</li>
+    <li>Fixed potential recursion when the Antlion Recorder and other mods modify damage handling. Portable generators can still calculate core capacity when shards run different mod versions.</li>`,
   "index.cl.v108.title": "v1.0.8 · Drone Power and Generators",
   "index.cl.v108.items": `
     <li>Right-click the Drone Controller with a Portable Battery to restore 33% charge or an Electrobank to fully recharge the drone and get an Empty Electrobank back. A fully charged drone accepts neither.</li>
