@@ -71,6 +71,42 @@
       ]
     },
     {
+      "default": false,
+      "hover": "When enabled, the Deconstruction Staff cannot be analyzed with the Analysis Tool.",
+      "label": "Disallow Deconstruction Staff Analysis",
+      "name": "KEI_ANALYSIS_DISABLE_GREENSTAFF",
+      "options": [
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Allow analyzing the Deconstruction Staff."
+        },
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Disallow analyzing the Deconstruction Staff."
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "Disables Data Disk substitution for research materials. Disk-only research is unaffected.",
+      "label": "Disallow Data Disk Substitution",
+      "name": "KEI_RESEARCH_DISABLE_DISK_SUBSTITUTE",
+      "options": [
+        {
+          "data": false,
+          "description": "Disabled",
+          "hover": "Allow using Data Disks instead of research materials."
+        },
+        {
+          "data": true,
+          "description": "Enabled",
+          "hover": "Disallow substituting Data Disks for research materials (disk-only research is unaffected)."
+        }
+      ]
+    },
+    {
       "default": true,
       "hover": "Whether Analysis CDs display the original equipment inventory icon and ground drop animation.",
       "label": "Digitized Equipment Appearance",

@@ -71,6 +71,42 @@
       ]
     },
     {
+      "default": false,
+      "hover": "开启后，无法使用解析工具解析拆解魔杖。",
+      "label": "禁止解析拆解魔杖",
+      "name": "KEI_ANALYSIS_DISABLE_GREENSTAFF",
+      "options": [
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "允许解析拆解魔杖。"
+        },
+        {
+          "data": true,
+          "description": "开启",
+          "hover": "禁止解析拆解魔杖。"
+        }
+      ]
+    },
+    {
+      "default": false,
+      "hover": "开启后，无法使用数据磁盘代替研究材料。仅需磁盘的研究不受影响。",
+      "label": "禁止使用数据磁盘代替研究材料",
+      "name": "KEI_RESEARCH_DISABLE_DISK_SUBSTITUTE",
+      "options": [
+        {
+          "data": false,
+          "description": "关闭",
+          "hover": "允许使用数据磁盘代替研究材料。"
+        },
+        {
+          "data": true,
+          "description": "开启",
+          "hover": "禁止使用数据磁盘代替研究材料（本身仅需磁盘的研究不受影响）。"
+        }
+      ]
+    },
+    {
       "default": true,
       "hover": "设置解析协议是否使用原装备的背包贴图和掉落动画。",
       "label": "数据化装备显示",
