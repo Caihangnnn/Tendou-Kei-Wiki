@@ -39,7 +39,7 @@
         "is_experience": false
       }
     ],
-    "desc": "固定输出 400 W。木头、木炭各加 30 秒，木板加 120 秒，最多 480 秒。",
+    "desc": "固定输出 400 W。每份木头或木炭可发电 60 秒，每块木板可发电 240 秒，最多储存 960 秒。",
     "examine": "木料发电机，木头、木炭和木板都能拿来当燃料。",
     "icon": "assets/icons/kei_generator_wood.png",
     "work_anim": "assets/anims/kei_generator_wood.webp",
@@ -1163,6 +1163,94 @@
       "desc": "一呼一吸，盛起一颗潮汐。珠中水位越高，发出的电越多。",
       "anim": "assets/anims/kei_turbine_reef_tidebloom.webp"
     }
+  },
+  {
+    "id": "kei_pig_crank",
+    "prefab": "kei_pig_crank",
+    "name": "猪人健身房",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_pig_crank",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "在四格食槽放入肉食，自动吸引半径 16 内最近的合适猪人。接线后输出 600 W，每点饱食度可发电 4 秒。猪人在夜晚睡觉，睡觉时不消耗饱食度，进食和睡觉时都暂停发电。",
+    "icon": "assets/icons/kei_pig_crank.png",
+    "usage": "空置时不耗粮。15 秒内未到达会解除锁定，5 秒后可重试。随从也可能被吸引，装备会掉在地上。断粮或拆除时放出无家的猪人，原房屋可重新生成居民。启用「附魔-强化」1.0 的怪物加强后，释放时可能重新生成强化词条，生命上限也可能改变。"
+  },
+  {
+    "id": "kei_bunny_treadle",
+    "prefab": "kei_bunny_treadle",
+    "name": "兔人健身房",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_pig_crank",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "在四格食槽放入素食，自动吸引半径 16 内最近的合适兔人。接线后输出 600 W，每点饱食度可发电 4 秒。兔人在白天睡觉，睡觉时不消耗饱食度，进食和睡觉时都暂停发电。",
+    "icon": "assets/icons/kei_bunny_treadle.png",
+    "usage": "空置时不耗粮。15 秒内未到达会解除锁定，5 秒后可重试。随从也可能被吸引，装备会掉在地上。断粮或拆除时放出无家的兔人，原房屋可重新生成居民。启用「附魔-强化」1.0 的怪物加强后，释放时可能重新生成强化词条，生命上限也可能改变。"
   },
   {
     "id": "kei_generator_petrol_item",
@@ -3564,7 +3652,7 @@
     "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。",
     "examine": "",
     "icon": "assets/hud/kei_mini_alice_page_unlock.png",
-    "experience_cost": "已解锁页数 × 1000"
+    "experience_cost": "已解锁页数 × 1000，封顶于服务器最大协议槽数对应的经验上限"
   },
   {
     "id": "kei_analysis_armor_upgrade",

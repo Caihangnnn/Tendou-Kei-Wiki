@@ -1,7 +1,7 @@
 {
   "name": "Tendou Kei (Blue Archive · Industrial Revolution)",
   "author": "Caihangnnn",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "priority": 0,
   "character": {
     "name": "Tendou Kei",
@@ -284,7 +284,7 @@
     },
     {
       "default": 6,
-      "hover": "Expanded via research (default 6 pages, up to 10). Each upgrade costs unlocked pages × 1,000 XP; XP cap depends on Protocol Slots.",
+      "hover": "Research unlocks up to 6 pages by default, configurable up to 10. Each upgrade costs 1,000 XP per unlocked page, capped at the XP limit for the maximum number of Protocol Slots allowed by the server.",
       "label": "Mini Aris Max Pages",
       "name": "KEI_MINI_ALICE_MAX_PAGES",
       "options": [

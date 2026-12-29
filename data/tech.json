@@ -93,7 +93,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。",
+      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。每次扩容消耗已解锁页数 × 1000 点经验，最多扣除服务器允许的最大协议槽数对应的经验上限。",
       "costs": [
         {
           "id": "boards",
@@ -806,7 +806,7 @@
           "name": "娇小爱丽丝升级"
         }
       ],
-      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。",
+      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。每次扩容消耗已解锁页数 × 1000 点经验，最多扣除服务器允许的最大协议槽数对应的经验上限。",
       "costs": [
         {
           "id": "pigskin",
@@ -1244,6 +1244,43 @@
         }
       ],
       "icon": "assets/icons/kei_geyser_oil_cap.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_pig_crank",
+      "prefab": "kei_pig_crank",
+      "recipe": null,
+      "name": "生物发电机",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "一次研究同时解锁猪人健身房和兔人健身房。猪人吃肉，夜晚休息；兔人吃素，白天休息。每台工作时输出 600 W，进食和睡觉时暂停。",
+      "costs": [
+        {
+          "id": "pigskin",
+          "name": "猪皮",
+          "amount": 2
+        },
+        {
+          "id": "manrabbit_tail",
+          "name": "兔绒",
+          "amount": 2
+        },
+        {
+          "id": "gears",
+          "name": "齿轮",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "电子元件",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_pig_crank.png",
       "disk_cost": 2
     },
     {
@@ -1725,7 +1762,7 @@
           "name": "娇小爱丽丝升级"
         }
       ],
-      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。",
+      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。每次扩容消耗已解锁页数 × 1000 点经验，最多扣除服务器允许的最大协议槽数对应的经验上限。",
       "costs": [
         {
           "id": "mandrake",
@@ -2384,7 +2421,7 @@
           "name": "娇小爱丽丝升级"
         }
       ],
-      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。",
+      "desc": "每页增加 14 格储物空间，解锁服务器配置的最后一页后开启永久保鲜。每次扩容消耗已解锁页数 × 1000 点经验，最多扣除服务器允许的最大协议槽数对应的经验上限。",
       "costs": [
         {
           "id": "supertacklecontainer",
@@ -3118,6 +3155,15 @@
         "id": "kei_meat_lure",
         "x": 1079,
         "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_pig_crank",
+        "x": 1079,
+        "y": 208.0,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3887,6 +3933,16 @@
         "fromY": 38,
         "toX": 1079,
         "toY": 151.0,
+        "tap": 1118,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_pig_crank",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1079,
+        "toY": 208.0,
         "tap": 1118,
         "direction": -1
       },

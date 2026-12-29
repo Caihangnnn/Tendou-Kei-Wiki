@@ -39,7 +39,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Outputs a steady 400 W. Logs and Charcoal add 30s each, Boards add 120s (up to 480s stored).",
+    "desc": "Outputs 400 W. Each Log or Charcoal adds 60 seconds of fuel and each Board adds 240 seconds, up to 960 seconds.",
     "examine": "A Wood Generator—Logs, Charcoal, and Boards all work as fuel.",
     "icon": "assets/icons/kei_generator_wood.png",
     "work_anim": "assets/anims/kei_generator_wood.webp",
@@ -1163,6 +1163,94 @@
       "desc": "Breathing in and out, cradling a miniature tide. The higher the pearl water level, the greater the power output.",
       "anim": "assets/anims/kei_turbine_reef_tidebloom.webp"
     }
+  },
+  {
+    "id": "kei_pig_crank",
+    "prefab": "kei_pig_crank",
+    "name": "Pig Gym",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_pig_crank",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "Boards",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "Gears",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "Put meat in the four-slot tray to lure the nearest eligible Pig within 16 units. Once wired, the gym produces 600 W for 4 seconds per Hunger point. The worker sleeps at night. Eating and sleeping pause generation, and sleep costs no Hunger.",
+    "icon": "assets/icons/kei_pig_crank.png",
+    "usage": "Empty gyms use no food. After 15 seconds the gym releases its target and waits 5 seconds before retrying that creature. Followers can be lured and drop their gear. Running out of food or dismantling the gym releases a homeless Pig. The original house can spawn another resident. When Enchantment 1.0 monster buffs are enabled, released workers may roll new buffs and a different maximum health."
+  },
+  {
+    "id": "kei_bunny_treadle",
+    "prefab": "kei_bunny_treadle",
+    "name": "Bunny Gym",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_pig_crank",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "Boards",
+        "amount": 3,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "Gears",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "Put vegetables in the four-slot tray to lure the nearest eligible Bunnyman within 16 units. Once wired, the gym produces 600 W for 4 seconds per Hunger point. The worker sleeps during the day. Eating and sleeping pause generation, and sleep costs no Hunger.",
+    "icon": "assets/icons/kei_bunny_treadle.png",
+    "usage": "Empty gyms use no food. After 15 seconds the gym releases its target and waits 5 seconds before retrying that creature. Followers can be lured and drop their gear. Running out of food or dismantling the gym releases a homeless Bunnyman. The original house can spawn another resident. When Enchantment 1.0 monster buffs are enabled, released workers may roll new buffs and a different maximum health."
   },
   {
     "id": "kei_generator_petrol_item",
@@ -3564,7 +3652,7 @@
     "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
     "examine": "",
     "icon": "assets/hud/kei_mini_alice_page_unlock.png",
-    "experience_cost": "Unlocked Pages × 1,000 XP"
+    "experience_cost": "1,000 XP per unlocked page, capped at the XP limit for the server’s maximum Protocol Slot count"
   },
   {
     "id": "kei_analysis_armor_upgrade",

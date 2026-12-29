@@ -54,10 +54,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js"></script>
-  <script src="./data/wiki_bundle_en.js"></script>
-  <script src="./js/i18n_en.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.10"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.10"></script>
+  <script src="./js/i18n_en.js?v=1.0.10"></script>
+  <script src="./js/app.js?v=1.0.10"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("items");
@@ -405,7 +405,7 @@
                 <strong>Duration</strong>: ${rnode.duration || 0}s
                 ${rnode.scans ? ` · <strong>Scans Required</strong>: ${rnode.scans} creatures` : ""}<br>
                 ${prereqStr ? `<strong>Prerequisites</strong>: ${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
-                <strong>Research Cost</strong>: ${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` or Data Disk ×${rnode.disk_cost}` : ""} (<a href="./tech.html#tree">View full Tech Tree →</a>)
+                <strong>Research Cost</strong>: ${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` or Data Disk ×${rnode.disk_cost} if substitution is enabled` : ""} (<a href="./tech.html#tree">View full Tech Tree →</a>)
               </div>`
             : `
               <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
@@ -414,7 +414,7 @@
                 <strong>研究耗时</strong>：${rnode.duration || 0} 秒
                 ${rnode.scans ? ` · <strong>所需扫描</strong>：${rnode.scans} 种生物` : ""}<br>
                 ${prereqStr ? `<strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
-                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` 或 数据磁盘 ×${rnode.disk_cost}` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
+                <strong>研发花费</strong>：${KeiWiki.escapeHtml(costStr)}${showDiskAlt ? ` 或 数据磁盘 ×${rnode.disk_cost}（允许磁盘替代时）` : ""}（<a href="./tech.html#tree">查看完整科技树 →</a>）
               </div>`;
         }
 
@@ -511,6 +511,8 @@
             </div>
           </div>
 
+          ${found.usage ? `<h3 class="subsection-heading">${isEn ? "Worker behavior" : "诱捕与释放"}</h3>
+            <div class="info-box is-gold">${KeiWiki.escapeHtml(found.usage)}</div>` : ""}
           ${animShowcaseHtml}
 
           <h3 class="subsection-heading">${recipeHeading}</h3>

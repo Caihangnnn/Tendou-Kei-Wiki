@@ -117,8 +117,20 @@
               <div class="changelog-item">
                 <div class="changelog-meta">
                   <span class="mini-pill">2026-12-29</span>
+                  <strong data-i18n="index.cl.v1010.title">v1.0.10 · 生物发电机与协议修复</strong>
+                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v1010.items">
+                  <li>在二级实验室研究「生物发电机」，一次解锁<a href="./items.html?id=kei_pig_crank">猪人健身房</a>和<a href="./items.html?id=kei_bunny_treadle">兔人健身房</a>。每台工作时输出 <strong>600 W</strong>。</li>
+                  <li>向食槽放入肉食吸引猪人，放入素食吸引兔人。猪人夜晚休息，兔人白天休息。进食和睡觉时暂停发电，断粮或拆除时释放。</li>
+                  <li>娇小爱丽丝扩容所需经验不再超过服务器最大协议槽数对应的经验上限。</li>
+                  <li>基础属性协议在休眠期间继续生效。修复读档时生命值被截断，以及卸下或替换虚拟武器后特效残留、持物动作异常的问题。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
+                  <span class="mini-pill">2026-12-29</span>
                   <strong data-i18n="index.cl.v109.title">v1.0.9 · 配置与兼容性修复</strong>
-                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">最新更新</span>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v109.items">
                   <li>新增两项独立配置，默认均关闭。房主可禁止解析拆解魔杖，也可禁止使用数据磁盘代替研究材料。</li>
@@ -306,7 +318,7 @@
             <li><strong>免疫电击与诅咒</strong>：天生自带 <code>electricdamageimmune</code>（免疫电击伤害）与诅咒物品免疫；清醒存活时自带<abbr title="半径 1、衰减 0.6、强度 0.35 的粉白色微光，休眠或死亡时熄灭">粉白微光</abbr>。</li>
             <li><strong>能量耗尽惩罚</strong>：每 3 秒检测一次；能量归零时移速降至 <strong>10%</strong>，若强行移动每 3 秒受到 <strong>9 点</strong>过载伤害（挂载「天体英雄」协议可豁免）。</li>
             <li><strong>完整度自检阈值</strong>：生命高于最大值的 <strong>5/6</strong> 时每 3 秒自动修复 <strong>+1</strong> 生命；低于 <strong>1/6</strong> 时移速减半且每 3 秒损毁 <strong>-1</strong> 生命。</li>
-            <li><strong>休眠舱模式</strong>：进入休眠后化作休眠舱外观，获得<strong>无敌</strong>并清空半径 40 内敌人仇恨；每秒消耗 <strong>1 能量</strong>回复 <strong>+3 生命与 +3 心神</strong>（能量归零 3 秒后强制唤醒）。日常可左键触摸<a href="./items.html?id=kei_portable_generator">便携发电机</a>以 <strong>6/秒</strong> 快速补能（支持 6 种普通宝石，或装入<strong>启迪碎片 / 天体宝珠</strong>作永久核心无限充能）。</li>
+            <li><strong>休眠舱模式</strong>：进入休眠后化作休眠舱外观，获得<strong>无敌</strong>并清空半径 40 内敌人仇恨；每秒消耗 <strong>1 能量</strong>回复 <strong>+3 生命与 +3 心神</strong>（能量归零 3 秒后强制唤醒）。休眠期间，已装槽或植入的基础属性协议继续生效。日常可左键触摸<a href="./items.html?id=kei_portable_generator">便携发电机</a>以 <strong>6/秒</strong> 快速补能（支持 6 种普通宝石，或装入<strong>启迪碎片 / 天体宝珠</strong>作永久核心无限充能）。</li>
           </ul>
         </section>
 
@@ -425,10 +437,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js"></script>
-  <script src="./data/wiki_bundle_en.js"></script>
-  <script src="./js/i18n_en.js?v=1.0.9-c77cb35"></script>
-  <script src="./js/app.js"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.10"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.10"></script>
+  <script src="./js/i18n_en.js?v=1.0.10"></script>
+  <script src="./js/app.js?v=1.0.10"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("index");

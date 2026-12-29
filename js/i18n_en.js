@@ -48,7 +48,14 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabAria": "Switch between Changelog and Canon Profile",
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
-  "index.lore.latest": "Latest",
+  "index.lore.latest": "Latest release",
+  "index.cl.v1010.title": "v1.0.10 · Bio Generators and Protocol Fixes",
+  "index.cl.v1010.items": `
+    <li>Research Bio Generators at a Tier 2 lab to unlock the <a href="./items.html?id=kei_pig_crank">Pig Gym</a> and <a href="./items.html?id=kei_bunny_treadle">Bunny Gym</a> together. Each produces <strong>600 W</strong> while running.</li>
+    <li>Use meat to attract Pigs and vegetables to attract Bunnymen. Pigs sleep at night and Bunnymen sleep during the day. Meals and sleep pause generation. Workers leave when food runs out or the gym is dismantled.</li>
+    <li>Mini Aris page upgrades now cost at most the XP limit for the server’s maximum Protocol Slot count.</li>
+    <li>Basic Attribute Protocols stay active during dormancy. Fixed health loss on load, lingering effects after removing virtual weapons, and incorrect hand poses after switching weapons.</li>
+  `,
   "index.cl.v109.title": "v1.0.9 · Settings and Compatibility Fixes",
   "index.cl.v109.items": `
     <li>Hosts can disable Deconstruction Staff analysis and Data Disk substitution independently. Both restrictions default to off.</li>
@@ -150,7 +157,7 @@ window.KEI_WIKI_I18N_EN = {
     <li><strong>Shock &amp; Curse Immunity</strong>: Innately has <code>electricdamageimmune</code> and curse-item immunity; emits a <abbr title="Radius 1, falloff 0.6, intensity 0.35 pink-white glow while awake and alive; extinguishes while dormant or dead">soft pink-white glow</abbr> while awake.</li>
     <li><strong>Energy Depletion Penalty</strong>: Checked every 3s. At 0 Energy, movement speed drops to <strong>10%</strong> and moving deals <strong>9</strong> overload damage every 3s (negated by the "Celestial Champion" protocol).</li>
     <li><strong>Integrity Self-Check Thresholds</strong>: Above <strong>5/6</strong> max Integrity, auto-repairs <strong>+1</strong> Integrity every 3s; below <strong>1/6</strong>, movement speed is halved and Integrity degrades by <strong>-1</strong> every 3s.</li>
-    <li><strong>Dormant Cradle Mode</strong>: Enters a Dormant Cradle state becoming <strong>invincible</strong> and dropping aggro within radius 40; consumes <strong>1 Energy/s</strong> to restore <strong>+3 Integrity &amp; +3 Stability/s</strong> (forces wake-up 3s after Energy hits 0). Left-click a deployed <a href="./items.html?id=kei_portable_generator">Portable Generator</a> to recharge at <strong>6 Energy/s</strong> (supports 6 standard gems, or an <strong>Enlightened Shard / Celestial Orb</strong> for infinite charging).</li>`,
+    <li><strong>Dormant Cradle Mode</strong>: Enters a Dormant Cradle state becoming <strong>invincible</strong> and dropping aggro within radius 40; consumes <strong>1 Energy/s</strong> to restore <strong>+3 Integrity &amp; +3 Stability/s</strong> (forces wake-up 3s after Energy hits 0). Slotted and implanted Basic Attribute Protocols stay active during dormancy. Left-click a deployed <a href="./items.html?id=kei_portable_generator">Portable Generator</a> to recharge at <strong>6 Energy/s</strong> (supports 6 standard gems, or an <strong>Enlightened Shard / Celestial Orb</strong> for infinite charging).</li>`,
 
   // Index - Growth Milestones
   "index.growth.heading": "Experience (Mystic) & Cumulative Milestones",
@@ -483,7 +490,7 @@ window.KEI_WIKI_I18N_EN = {
   "about.info.card1Title": "Tendou Kei (Industrial Revolution)",
   "about.info.card1Desc": "Author: <strong>Caihangnnn</strong> · Branch: <code>industrial-revolution</code> · API: <code>10</code> · Priority: <code>0</code>",
   "about.info.card2Title": "Multi-Mod Compatibility Verified",
-  "about.info.card2Desc": "Tested in both local listen-server and dedicated-server modes with Vanilla, Legion 7.7.2, Functional Medal, Enchantment 2.0, Auto Stack, and Extra Equip Slots.",
+  "about.info.card2Desc": "Tested on local and dedicated servers with Uncompromising Mode, Creature Stats & Growth Customizer, Legion, Functional Medal, Enchantment 1.0, Auto Stack and extra equipment slots. Monster buffs can change a worker’s maximum health on release.",
   "about.info.creditBox":
     '<strong>Character Lore &amp; Licensing</strong> — Character lore references Tendou Kei (天童 ケイ) from Blue Archive (via kivo.wiki &amp; GameKee). Distributed under a source-available license: qualifying standalone balance, feature, and compatibility patches may be published publicly for free without separate approval. <a href="./license.html">View Copyright &amp; License</a>',
   "about.config.heading": "Configuration Options (modinfo.lua)",

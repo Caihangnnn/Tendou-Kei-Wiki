@@ -93,7 +93,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness. Each upgrade costs 1,000 XP per unlocked page, capped at the XP limit for the maximum number of Protocol Slots allowed by the server.",
       "costs": [
         {
           "id": "boards",
@@ -806,7 +806,7 @@
           "name": "Mini Aris Upgrade"
         }
       ],
-      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness. Each upgrade costs 1,000 XP per unlocked page, capped at the XP limit for the maximum number of Protocol Slots allowed by the server.",
       "costs": [
         {
           "id": "pigskin",
@@ -1244,6 +1244,43 @@
         }
       ],
       "icon": "assets/icons/kei_geyser_oil_cap.png",
+      "disk_cost": 2
+    },
+    {
+      "id": "kei_pig_crank",
+      "prefab": "kei_pig_crank",
+      "recipe": null,
+      "name": "Bio Generators",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "Unlocks both the Pig Gym and the Bunny Gym. Pigs eat meat and sleep at night. Bunnymen eat vegetables and sleep during the day. Each gym generates 600 W while working and pauses during meals and sleep.",
+      "costs": [
+        {
+          "id": "pigskin",
+          "name": "Pig Skin",
+          "amount": 2
+        },
+        {
+          "id": "manrabbit_tail",
+          "name": "Bunny Puff",
+          "amount": 2
+        },
+        {
+          "id": "gears",
+          "name": "Gears",
+          "amount": 1
+        },
+        {
+          "id": "transistor",
+          "name": "Electrical Doodad",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_pig_crank.png",
       "disk_cost": 2
     },
     {
@@ -1725,7 +1762,7 @@
           "name": "Mini Aris Upgrade"
         }
       ],
-      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness. Each upgrade costs 1,000 XP per unlocked page, capped at the XP limit for the maximum number of Protocol Slots allowed by the server.",
       "costs": [
         {
           "id": "mandrake",
@@ -2384,7 +2421,7 @@
           "name": "Mini Aris Upgrade"
         }
       ],
-      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness.",
+      "desc": "Adds 14 storage slots per page; unlocking the final configured page enables permanent freshness. Each upgrade costs 1,000 XP per unlocked page, capped at the XP limit for the maximum number of Protocol Slots allowed by the server.",
       "costs": [
         {
           "id": "supertacklecontainer",
@@ -3118,6 +3155,15 @@
         "id": "kei_meat_lure",
         "x": 1079,
         "y": 151.0,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_pig_crank",
+        "x": 1079,
+        "y": 208.0,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3887,6 +3933,16 @@
         "fromY": 38,
         "toX": 1079,
         "toY": 151.0,
+        "tap": 1118,
+        "direction": -1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_pig_crank",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1079,
+        "toY": 208.0,
         "tap": 1118,
         "direction": -1
       },
