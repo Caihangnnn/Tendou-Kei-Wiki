@@ -49,8 +49,8 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest",
-  "index.cl.patch108.title": "v1.0.8 · Settings and Compatibility Fixes (Released)",
-  "index.cl.patch108.items": `
+  "index.cl.v109.title": "v1.0.9 · Settings and Compatibility Fixes (Released)",
+  "index.cl.v109.items": `
     <li>Hosts can disable Deconstruction Staff analysis and Data Disk substitution independently. Both restrictions default to off.</li>
     <li>When substitution is disabled, projects with material costs only offer Use Items. The server rejects substitute payments. Disk-only research is unaffected.</li>
     <li>Fixed Nimble Hands skipping the action needed to track progress when rummaging through large junk piles and similar targets.</li>
