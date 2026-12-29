@@ -566,7 +566,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Basic power cable rated for 1,000 W max. Connects generators, batteries, and consumers; exceeding capacity trips the circuit.",
+    "desc": "Basic power cable rated for 1,000 W max. Connects generators, batteries, and consumers; exceeding capacity trips the circuit. Can be demolished with a Hammer.",
     "examine": "Basic Wire. Keep every line straight and tidy—I cannot stand tangled wiring.",
     "icon": "assets/icons/kei_utilities_electric.png"
   },
@@ -604,7 +604,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Upgraded power cable rated for 4,000 W max. Ideal for mid-to-large camp backbones; can mix with other tiers (circuit cap is limited by its weakest segment).",
+    "desc": "Upgraded power cable rated for 4,000 W max. Ideal for mid-to-large camp backbones; can mix with other tiers (circuit cap is limited by its weakest segment). Can be demolished with a Hammer.",
     "examine": "Higher-capacity Conductive Wire for mid-load trunk lines.",
     "icon": "assets/icons/kei_utilities_electric_conduct.png"
   },
@@ -642,7 +642,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Industrial heavy power cable rated for 20,000 W max. Built for Data Miners, multi-lab clusters, and turret arrays.",
+    "desc": "Industrial heavy power cable rated for 20,000 W max. Built for Data Miners, multi-lab clusters, and turret arrays. Can be demolished with a Hammer.",
     "examine": "Industrial High-Voltage Wire—essential for high-draw districts.",
     "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png"
   },
@@ -680,7 +680,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Directional logic wire: select the sender first, then the receiver. Does not carry electrical power.",
+    "desc": "Directional logic wire: select the sender first, then the receiver. Does not carry electrical power. Can be demolished with a Hammer.",
     "examine": "Directional Automation Wire. Click sender first, then receiver—and remember, it carries signals, not power.",
     "icon": "assets/icons/kei_logic_wires.png"
   },

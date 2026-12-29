@@ -604,7 +604,7 @@
       "bootstrap": true,
       "skill": false,
       "prerequisites": [],
-      "desc": "Places basic wire nodes (1,000 W max) to connect generators, batteries, and consumers.",
+      "desc": "Places basic wire nodes (1,000 W max) to connect generators, batteries, and consumers. Can be demolished with a Hammer.",
       "costs": [],
       "icon": "assets/icons/kei_utilities_electric.png"
     },
@@ -624,7 +624,7 @@
           "name": "Wire"
         }
       ],
-      "desc": "Upgraded power cable supporting up to 4,000 W grid load.",
+      "desc": "Upgraded power cable supporting up to 4,000 W grid load. Can be demolished with a Hammer.",
       "costs": [
         {
           "id": "transistor",
@@ -651,7 +651,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "Unlocks Automation Wire, NOT Gate, FILTER Gate, and BUFFER Gate. Right-click sender first, then receiver.",
+      "desc": "Unlocks Automation Wire, NOT Gate, FILTER Gate, and BUFFER Gate. Right-click sender first, then receiver. Can be demolished with a Hammer.",
       "costs": [
         {
           "id": "stinger",
@@ -1193,7 +1193,7 @@
           "name": "Conductive Wire"
         }
       ],
-      "desc": "Industrial heavy cable supporting up to 20,000 W grid load.",
+      "desc": "Industrial heavy cable supporting up to 20,000 W grid load. Can be demolished with a Hammer.",
       "costs": [
         {
           "id": "nightmarefuel",

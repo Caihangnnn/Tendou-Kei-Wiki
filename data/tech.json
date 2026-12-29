@@ -604,7 +604,7 @@
       "bootstrap": true,
       "skill": false,
       "prerequisites": [],
-      "desc": "在任意地面建立电线节点，并以直线或直角弯连接电力设备。",
+      "desc": "在任意地面建立电线节点，并以直线或直角弯连接电力设备。可使用锤子锤击拆毁。",
       "costs": [],
       "icon": "assets/icons/kei_utilities_electric.png"
     },
@@ -624,7 +624,7 @@
           "name": "电线"
         }
       ],
-      "desc": "最高承载 4000 W 负载的进阶导线。",
+      "desc": "最高承载 4000 W 负载的进阶导线。可使用锤子锤击拆毁。",
       "costs": [
         {
           "id": "transistor",
@@ -651,7 +651,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "解锁信号线、非门、过滤门和缓冲门。手持信号线，先右键发送端，再右键接收端。",
+      "desc": "解锁信号线、非门、过滤门和缓冲门。手持信号线，先右键发送端，再右键接收端。可使用锤子锤击拆毁。",
       "costs": [
         {
           "id": "stinger",
@@ -1193,7 +1193,7 @@
           "name": "导线"
         }
       ],
-      "desc": "最高承载 20000 W 负载的高压导线。",
+      "desc": "最高承载 20000 W 负载的高压导线。可使用锤子锤击拆毁。",
       "costs": [
         {
           "id": "nightmarefuel",
