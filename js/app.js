@@ -315,6 +315,13 @@
       ],
     },
     {
+      page: "studio",
+      href: "https://caihangnnn.github.io/Kei-Design-Studio/",
+      icon: ICONS.gear,
+      zh: { desktop: "凯伊设计室", mobile: "设计室" },
+      en: { desktop: "Kei Design Studio", mobile: "Studio" },
+    },
+    {
       page: "feedback",
       href: "./feedback.html",
       icon: ICONS.chat,
