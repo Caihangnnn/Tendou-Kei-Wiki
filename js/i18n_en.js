@@ -49,6 +49,13 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
+  "index.cl.v1011.title": "v1.0.11 · Moleworm Night Vision and Malbatross Changes",
+  "index.cl.v1011.items": `
+    <li>Blue CD Gift Boxes can now contain the Moleworm Protocol. It gives you soft moonlit vision at night and in caves, preserving natural colors.</li>
+    <li>Malbatross now adds <strong>1 wetness per second</strong> at Basic or <strong>2 per second</strong> at Advanced, on land and over water. Only the higher rate applies when both are equipped. Advanced no longer boosts damage or movement speed over water.</li>
+    <li>Either tier of Malbatross suspends Moose/Goose wetness immunity. Remove all Malbatross Protocols to restore it.</li>
+    <li>Fixed protocols failing to reactivate promptly after revival. For local hosts, moving the mouse after clicking no longer shifts the placement of a wire node.</li>
+  `,
   "index.cl.v1010.title": "v1.0.10 · Bio Generators and Protocol Fixes",
   "index.cl.v1010.items": `
     <li>Research Bio Generators at a Tier 2 lab to unlock the <a href="./items.html?id=kei_pig_crank">Pig Gym</a> and <a href="./items.html?id=kei_bunny_treadle">Bunny Gym</a> together. Each produces <strong>600 W</strong> while running.</li>

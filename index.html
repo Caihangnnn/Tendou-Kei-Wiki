@@ -116,9 +116,21 @@
             <div class="changelog-list">
               <div class="changelog-item">
                 <div class="changelog-meta">
+                  <span class="mini-pill">2026-12-30</span>
+                  <strong data-i18n="index.cl.v1011.title">v1.0.11 · 鼹鼠夜视与邪天翁调整</strong>
+                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v1011.items">
+                  <li>蓝色 CD 礼盒新增「鼹鼠」协议。装备后，夜晚和洞穴中可获得柔和的月光夜视，物体保留原色。</li>
+                  <li>「邪天翁」在陆地和水面上均按秒增加潮湿度，初级每秒 <strong>1 点</strong>，高级每秒 <strong>2 点</strong>。两级同时装备只取高级效果，取消高级的水上增伤和加速。</li>
+                  <li>装备任意等级的「邪天翁」时，「麋鹿鹅」的潮湿免疫暂停生效，全部卸下后恢复。</li>
+                  <li>修复复活后协议未及时恢复，以及本地主机铺设电线时移动鼠标会改变节点落点的问题。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
                   <span class="mini-pill">2026-12-29</span>
                   <strong data-i18n="index.cl.v1010.title">v1.0.10 · 生物发电机与协议修复</strong>
-                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v1010.items">
                   <li>在二级实验室研究「生物发电机」，一次解锁<a href="./items.html?id=kei_pig_crank">猪人健身房</a>和<a href="./items.html?id=kei_bunny_treadle">兔人健身房</a>。每台工作时输出 <strong>600 W</strong>。</li>
@@ -437,10 +449,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.10"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.10"></script>
-  <script src="./js/i18n_en.js?v=1.0.10"></script>
-  <script src="./js/app.js?v=1.0.10"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.11"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.11"></script>
+  <script src="./js/i18n_en.js?v=1.0.11"></script>
+  <script src="./js/app.js?v=1.0.11"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("index");
