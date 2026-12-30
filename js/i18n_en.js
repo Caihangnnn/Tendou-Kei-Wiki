@@ -373,7 +373,7 @@ window.KEI_WIKI_I18N_EN = {
   "guide.crops.heading": "Crop Genetic Mutations & Plant Projector",
   "guide.crops.badge": "7 Mutations · Grows in Winter",
   "guide.crops.intro":
-    'Mature seed-bearing crops have a chance to mutate (fixed <strong>1%</strong> base chance, <strong>33%</strong> parent inheritance, +1% per neighboring same-species plant). Place unknown mutated seeds into the T1 <a href="./items.html?id=kei_genetic_analysis_station">Plant Genetic Analyzer (400 W)</a> to identify traits (4-in / 4-out tray, 10s per seed). Mutated seeds do not auto-stack.',
+    'When a crop matures and drops seeds, each seed independently rolls all 7 genetic traits and spawns as unidentified (<strong>unidentified seeds can still be planted and all traits take effect</strong>). Place unknown mutated seeds into the T1 <a href="./items.html?id=kei_genetic_analysis_station">Plant Genetic Analyzer (400 W)</a> to identify them (4-in / 4-out tray, 10s per seed). Mutated seeds only stack when traits and identification state match.',
   "guide.crops.m1Name": "Bloom",
   "guide.crops.m1Desc": "Automatically resets to seed stage after harvest for endless growth cycles.",
   "guide.crops.m2Name": "Fruitful",
@@ -388,6 +388,26 @@ window.KEI_WIKI_I18N_EN = {
   "guide.crops.m6Desc": "Grants +1 bonus produce on harvest (does not apply to Giant Crops).",
   "guide.crops.m7Name": "Wild",
   "guide.crops.m7Desc": "Consumes zero soil nutrients and performs no nutrient conversion.",
+  "guide.crops.probSub": "Mutation Probabilities & Inheritance Formula",
+  "guide.crops.probFormula": `<strong>Final per-trait chance (capped at 100%):</strong> <code>P = min(100%, base + family bonus)</code><br>
+    • <strong>Base chance</strong>: <strong>33%</strong> if the parent plant already carries the trait; <strong>1%</strong> otherwise.<br>
+    • <strong>Family bonus</strong>: When at least <strong>4 living same-species plants</strong> exist within radius <code>4</code> (<strong>including the parent itself</strong>), every family member carrying that trait (<strong>including the parent</strong>) adds <strong>+1%</strong>. Below 4 plants, only base chances apply.`,
+  "guide.crops.probTable": `
+    <thead>
+      <tr><th>Scenario (living same-species plants in radius 4, incl. parent)</th><th>Formula</th><th>Trait Chance</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Total &lt; 4 plants, parent <strong>lacks</strong> trait</td><td>Base chance only</td><td><strong>1%</strong></td></tr>
+      <tr><td>Total &lt; 4 plants, parent <strong>has</strong> trait</td><td>Inherit chance only</td><td><strong>33%</strong></td></tr>
+      <tr><td>Total ≥ 4 plants, parent <strong>lacks</strong> trait, <code>k</code> others carry it</td><td><code>1% + 1% × k</code></td><td>e.g. k=2 → <strong>3%</strong></td></tr>
+      <tr><td>Total ≥ 4 plants, parent <strong>has</strong> trait, <code>k</code> others carry it</td><td><code>33% + 1% × (1 + k)</code></td><td>e.g. k=2 → <strong>36%</strong></td></tr>
+    </tbody>`,
+  "guide.crops.probList": `
+    <li><strong>Independent rolls &amp; unidentified output</strong>: Every dropped seed rolls all 7 traits <strong>independently</strong> (no guaranteed inheritance), allowing multiple traits at once. Newly produced seeds always start unidentified even if the parent was identified.</li>
+    <li><strong>Family neighborhood rules</strong>: Uses each crop's <code>family_check_dist</code> / <code>family_min_count</code> (vanilla default radius <code>4</code>, min <code>4</code> plants), excluding rotten/killjoy crops (<code>farm_plant_killjoy</code>). <strong>Different traits do not split the family count</strong>, and checks are strictly local (non-transitive).</li>
+    <li><strong>Maturity snapshot</strong>: Chances for all 7 traits are snapshotted when the crop <strong>reaches maturity</strong> and persisted in saves. Harvesting neighbors afterward does not alter the locked snapshot; leaving maturity (rotting or Bloom reset) clears it.</li>
+    <li><strong>Giant crops &amp; fallback</strong>: Harvested giant crops inherit the parent's traits, identification state, and maturity snapshot, rolling seeds against that snapshot when smashed later. Crops that normally drop no seeds gain none; if no snapshot exists, only base chances (33% / 1%) apply.</li>
+    <li><strong>Stacking &amp; cross-mod safety</strong>: Mutated seeds carry <code>kei_mutant_crop</code> and <code>no_autostack_all</code> tags so only seeds with <strong>identical traits and identification state</strong> can stack.</li>`,
   "guide.crops.projSub": "Plant Projector (400 W · Legion 7.7.2 Compatible)",
   "guide.crops.projIntro":
     'Unlocked at T3, fixed <strong>400 W</strong>. Load up to 10 vanilla transplants or <strong>40</strong> Legion propagation items and click "Project." Plants grow through winter without withering or fertilizer, auto-harvesting into the 6-slot hyper-stacking bin below.',

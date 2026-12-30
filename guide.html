@@ -134,7 +134,7 @@
             <span class="section-heading-badge" data-i18n="guide.crops.badge">7 种突变 · 冬季照常生长</span>
           </h2>
           <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.crops.intro">
-            农作物成熟产种时有概率出现未知基因变异（固定基础概率 <strong>1%</strong>，亲本继承基础概率 <strong>33%</strong>，同族邻近每株额外 +1%）。将未知变异种子放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station">植物分析仪（400 W）</a>可识别变异词条（4 格输入 + 4 格输出，每颗分析耗时 10 秒）。变异种子不会自动堆叠。
+            农作物成熟产种时，每颗种子都会对 7 种基因词条各自独立掷骰，默认生成「未分析」变异种子（<strong>不分析也可直接种植，词条照常生效</strong>）。放入 T1 解锁的<a href="./items.html?id=kei_genetic_analysis_station">植物分析仪（400 W）</a>可识别词条（4 格输入 + 4 格输出，每颗耗时 10 秒）。变异种子不会与普通种子或不同词条/分析状态的种子堆叠。
           </p>
 
           <div class="milestone-grid" style="margin-bottom:18px;">
@@ -146,6 +146,34 @@
             <div class="milestone-card"><span class="milestone-xp">SPECIALIZED</span><span class="milestone-name" data-i18n="guide.crops.m6Name">专化</span><p class="milestone-desc" data-i18n="guide.crops.m6Desc">收获时额外获得 +1 果实（巨大作物不生效）。</p></div>
             <div class="milestone-card"><span class="milestone-xp">WILD</span><span class="milestone-name" data-i18n="guide.crops.m7Name">野化</span><p class="milestone-desc" data-i18n="guide.crops.m7Desc">生长完全不消耗土地养分，也不做养分转换。</p></div>
           </div>
+
+          <h3 class="subsection-heading" data-i18n="guide.crops.probSub">变异概率与遗传公式</h3>
+          <div class="info-box is-gold" data-i18n-html="guide.crops.probFormula">
+            <strong>单条词条最终概率（上限 100%）：</strong>
+            <code>P = min(100%, 基础概率 + 家族加成)</code><br>
+            • <strong>基础概率</strong>：母株已携带该词条为 <strong>33%</strong>，未携带为 <strong>1%</strong>。<br>
+            • <strong>家族加成</strong>：当半径 <code>4</code> 内同物种活体植株总数 <strong>≥ 4（含母株自身）</strong>时，家族内<strong>每株携带该词条的植株（含母株自身）</strong>额外 <strong>+1%</strong>；不足 4 株时无家族加成。
+          </div>
+          <div class="ba-table-wrap" style="margin-top:14px;">
+            <table class="ba-table" data-i18n-html="guide.crops.probTable">
+              <thead>
+                <tr><th>场景（半径 4 内同物种活体植株，含母株）</th><th>计算方式</th><th>该词条概率</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>总数 &lt; 4 株，母株<strong>未携带</strong>该词条</td><td>仅基础概率</td><td><strong>1%</strong></td></tr>
+                <tr><td>总数 &lt; 4 株，母株<strong>已携带</strong>该词条</td><td>仅继承概率</td><td><strong>33%</strong></td></tr>
+                <tr><td>总数 ≥ 4 株，母株<strong>未携带</strong>，另有 <code>k</code> 株携带</td><td><code>1% + 1% × k</code></td><td>如 k=2 → <strong>3%</strong></td></tr>
+                <tr><td>总数 ≥ 4 株，母株<strong>已携带</strong>，另有 <code>k</code> 株携带</td><td><code>33% + 1% × (1 + k)</code></td><td>如 k=2 → <strong>36%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="ba-list" style="margin-top:12px;" data-i18n-html="guide.crops.probList">
+            <li><strong>独立掷骰与未分析状态</strong>：每颗新产出的种子会对 7 条词条<strong>各自独立判定</strong>（无保底必遗传），可同时获得多条；无论母株是否已分析，新产出种子一律默认为「未分析」状态。</li>
+            <li><strong>家族计数规则</strong>：优先读取作物 <code>family_check_dist</code> / <code>family_min_count</code>（原版默认半径 <code>4</code>、门槛 <code>4</code> 株），排除腐烂/破坏者（<code>farm_plant_killjoy</code>）。<strong>不同变异词条不拆分家族计数</strong>，且为局部邻域判定（不跨株传递）。</li>
+            <li><strong>成熟快照</strong>：7 条词条的概率在作物<strong>进入成熟瞬间</strong>计算并随存档锁定；成熟后再先收割周围邻居不会影响已锁定的概率。若离开成熟状态（如腐烂或「盛开」重置），快照会清空。</li>
+            <li><strong>巨大作物与兜底</strong>：收获的巨大作物会继承母株词条、分析状态及成熟时的概率快照；日后砸开掉落种子时再按该快照逐颗掷骰。原本不掉种子的作物不会额外产生种子；若无快照，则仅按基础概率（33% / 1%）判定。</li>
+            <li><strong>堆叠与跨模组保护</strong>：变异种子携带 <code>kei_mutant_crop</code> 与 <code>no_autostack_all</code> 标签，只有<strong>词条完全相同且分析状态相同</strong>才能堆叠。</li>
+          </ul>
 
           <h3 class="subsection-heading" data-i18n="guide.crops.projSub">植株投影仪（400 W · 兼容棱镜 7.7.2）</h3>
           <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n-html="guide.crops.projIntro">
@@ -187,7 +215,7 @@
 
   <script src="./data/wiki_bundle.js?v=1.0.11"></script>
   <script src="./data/wiki_bundle_en.js?v=1.0.11"></script>
-  <script src="./js/i18n_en.js?v=1.0.11"></script>
+  <script src="./js/i18n_en.js?v=1.0.11-crops"></script>
   <script src="./js/app.js?v=1.0.11-studio"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
