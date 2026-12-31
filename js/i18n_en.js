@@ -54,9 +54,9 @@ window.KEI_WIKI_I18N_EN = {
   "index.cl.v1012.items": `
     <li>Unlock the <a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a> and <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> together at Tier 3. The reactor generates 2,000–4,000 W and explodes at zero lunar energy. After 60 seconds, you can build an Oil Well over the fissure.</li>
     <li>Tier 1 Sensors now unlocks the Creature Sensor, Power Sensor and Smart Breaker. Control devices by species, count or grid load.</li>
-    <li>Research the Nuclear Generator with one Enlightened Crown. Build it with one charged Spark Ark and 10 Brightshade Repair Kits. It still runs on an Enlightened Shard.</li>
+    <li>Research the Lunar Reactor at Tier 4 with one Enlightened Crown. Build it with one charged Spark Ark and 10 Brightshade Repair Kits. It still runs on an Enlightened Shard.</li>
     <li>The Scavenger Rover’s range increases from 5 to 8 tiles and its speed from 4.2 to 8. It carries full seed stacks, unloads in batches and handles Palmcone Trees and Marble Shrubs.</li>
-    <li>Both Nightmare Werepig tiers prevent sinkhole slows. Fixed repeated triggers from secondary and reflected damage and added missing building map icons.</li>
+    <li>Both Nightmare Werepig tiers prevent sinkhole slows. Fixed repeated triggers from secondary and reflected damage and added missing building map icons. Building icons are smaller. Sensors and the Smart Breaker stay off the map.</li>
   `,
   "index.cl.v1011.title": "v1.0.11 · Moleworm Night Vision and Malbatross Changes",
   "index.cl.v1011.items": `
@@ -334,7 +334,7 @@ window.KEI_WIKI_I18N_EN = {
       <tr><td><a href="./items.html?id=kei_wind_turbine_item">Wind Turbine</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>Runs 24/7: Spring 400 / Summer 150 / Autumn 300 / Winter 500 W (each lit pylon bar = 50 W).</td></tr>
       <tr><td><a href="./items.html?id=kei_turbine_reef_item">Tidal Generator</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>Ocean-only: Day 100–200 / Dusk 300–400 / Night 500–600 W; scales up with fuller moon phases.</td></tr>
       <tr><td><a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a></td><td><code>2,000–4,000 W</code></td><td>T3</td><td>Place Nightmare Fuel, a Possessed Shadow Atrium or Pure Horror on the left. Put energy from a <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> or a Celestial Jewel on the right. Without reserves the alarm sounds at 20. At zero the reactor explodes.</td></tr>
-      <tr><td><a href="./items.html?id=kei_generator_nuclear_item">Nuclear Generator</a></td><td><code>2,000 W</code></td><td>T4</td><td>Insert 1 Enlightened Shard for permanent 2,000 W; removable anytime to stop.</td></tr>
+      <tr><td><a href="./items.html?id=kei_generator_nuclear_item">Lunar Reactor</a></td><td><code>2,000 W</code></td><td>T4</td><td>Insert 1 Enlightened Shard for permanent 2,000 W; removable anytime to stop.</td></tr>
       <tr><td><a href="./items.html?id=kei_smartbattery_item">Smart Battery</a></td><td><code>24,000 J</code></td><td>T1</td><td>Emits Green ≤10% and Red ≥100% by default; pairs with Automation Wires to toggle fuel generators.</td></tr>
       <tr><td><a href="./items.html?id=kei_largebattery_item">Large Battery</a></td><td><code>120,000 J</code></td><td>T2</td><td>High-capacity buffer battery with no automation signal output.</td></tr>
     </tbody>`,

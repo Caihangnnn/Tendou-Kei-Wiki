@@ -2601,7 +2601,7 @@
       "id": "kei_generator_nuclear",
       "prefab": "kei_generator_nuclear",
       "recipe": "kei_generator_nuclear_item",
-      "name": "核能发电机",
+      "name": "月能核电站",
       "tier": 4,
       "duration": 240,
       "scans": 0,

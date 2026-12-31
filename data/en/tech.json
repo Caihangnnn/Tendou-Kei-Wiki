@@ -2601,7 +2601,7 @@
       "id": "kei_generator_nuclear",
       "prefab": "kei_generator_nuclear",
       "recipe": "kei_generator_nuclear_item",
-      "name": "Nuclear Generator",
+      "name": "Lunar Reactor",
       "tier": 4,
       "duration": 240,
       "scans": 0,

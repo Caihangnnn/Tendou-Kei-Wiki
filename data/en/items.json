@@ -142,7 +142,7 @@
       }
     ],
     "desc": "Place over a Nightmare Fissure to prevent Dreadstone regrowth. Uses 240 W and produces one Crude Oil per 120 powered seconds. After a Shadow Reactor explodes, wait 60 seconds for the crater to clear.",
-    "examine": "It fits a Nightmare Fissure. After a reactor blast, give the ground a minute to settle.",
+    "examine": "It fits a Nightmare Fissure. After a Shadow Reactor blast, give the ground a minute to settle.",
     "icon": "assets/icons/kei_geyser_oil_cap.png",
     "work_anim": "assets/anims/kei_geyser_oil_cap.webp",
     "skin": {
@@ -1406,7 +1406,7 @@
   {
     "id": "kei_generator_nuclear_item",
     "prefab": "kei_generator_nuclear",
-    "name": "Nuclear Generator",
+    "name": "Lunar Reactor",
     "category": "Power & Structures",
     "categories": [
       "Craftable",
@@ -1438,7 +1438,7 @@
       }
     ],
     "desc": "Insert 1 Enlightened Shard for continuous, steady 2,000 W output (removing the shard halts generation). The late-game backbone of industrial clusters.",
-    "examine": "Nuclear Generator—the ultimate power core for base industrialization.",
+    "examine": "Lunar Reactor—the ultimate power core for base industrialization.",
     "icon": "assets/icons/kei_generator_nuclear.png",
     "work_anim": "assets/anims/kei_generator_nuclear.webp",
     "skin": {

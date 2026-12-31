@@ -142,7 +142,7 @@
       }
     ],
     "desc": "架在梦魇裂缝上，阻止绝望石矿苗再生。耗电 240 W，每累计通电 120 秒产出 1 份石油。暗影核电站爆炸后，等 60 秒陷坑消失再架井。",
-    "examine": "洞穴里的梦魇裂缝可以直接架井。核电站炸出的裂缝得等一分钟，坑平了才行。",
+    "examine": "洞穴里的梦魇裂缝可以直接架井。暗影核电站炸出的裂缝得等一分钟，坑平了才行。",
     "icon": "assets/icons/kei_geyser_oil_cap.png",
     "work_anim": "assets/anims/kei_geyser_oil_cap.webp",
     "skin": {
@@ -1406,7 +1406,7 @@
   {
     "id": "kei_generator_nuclear_item",
     "prefab": "kei_generator_nuclear",
-    "name": "核能发电机",
+    "name": "月能核电站",
     "category": "电力与建筑",
     "categories": [
       "可制作",
@@ -1437,8 +1437,8 @@
         "is_experience": false
       }
     ],
-    "desc": "核能发电机。装入 1 枚启迪碎片即可持续向电网稳定输出 2,000 W（取出碎片停止发电），是后期工业集群的主力电源。",
-    "examine": "核能发电机，营地工业化的终极动力核心。",
+    "desc": "月能核电站。装入 1 枚启迪碎片即可持续向电网稳定输出 2,000 W（取出碎片停止发电），是后期工业集群的主力电源。",
+    "examine": "月能核电站，营地工业化的终极动力核心。",
     "icon": "assets/icons/kei_generator_nuclear.png",
     "work_anim": "assets/anims/kei_generator_nuclear.webp",
     "skin": {
