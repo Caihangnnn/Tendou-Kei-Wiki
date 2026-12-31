@@ -50,7 +50,6 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
   "index.cl.v1012.title": "v1.0.12 · Shadow Power and Automation",
-  "index.cl.v1012.preview": "Preview · Not yet on the Workshop",
   "index.cl.v1012.items": `
     <li>Unlock the <a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a> and <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> together at Tier 3. The reactor generates 2,000–4,000 W and explodes at zero lunar energy. After 60 seconds, you can build an Oil Well over the fissure.</li>
     <li>Research <a href="./items.html?id=kei_utilities_electric_moonshadow_item">Moonshadow Cable</a> at Tier 3 after High-Voltage Wire. Each craft yields 4 cables rated for 500,000 W.</li>
