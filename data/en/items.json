@@ -647,6 +647,45 @@
     "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png"
   },
   {
+    "id": "kei_utilities_electric_moonshadow_item",
+    "prefab": "kei_utilities_electric_moonshadow_item",
+    "name": "Moonshadow Cable",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 4,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_utilities_electric_moonshadow_item",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "moonglass",
+        "name": "Moon Shard",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "nightmarefuel",
+        "name": "Nightmare Fuel",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "Rated for 500,000 W per circuit. Craft 4 cables at a time. The lowest-rated segment limits the entire grid.",
+    "examine": "Half a megawatt through this little cable. Now we're talking!",
+    "icon": "assets/icons/kei_utilities_electric_moonshadow.png",
+    "usage": "Even one section of High-Voltage Wire limits an otherwise all-Moonshadow grid to 20,000 W. Broken Shells can drop from Slurtles and Snurtles in the Caves."
+  },
+  {
     "id": "kei_logic_wires_item",
     "prefab": "kei_logic_wires_item",
     "name": "Automation Wire",

@@ -53,6 +53,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.cl.v1012.preview": "Preview · Not yet on the Workshop",
   "index.cl.v1012.items": `
     <li>Unlock the <a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a> and <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> together at Tier 3. The reactor generates 2,000–4,000 W and explodes at zero lunar energy. After 60 seconds, you can build an Oil Well over the fissure.</li>
+    <li>Research <a href="./items.html?id=kei_utilities_electric_moonshadow_item">Moonshadow Cable</a> at Tier 3 after High-Voltage Wire. Each craft yields 4 cables rated for 500,000 W.</li>
     <li>Tier 1 Sensors now unlocks the Creature Sensor, Power Sensor and Smart Breaker. Control devices by species, count or grid load.</li>
     <li>Research the Lunar Reactor at Tier 4 with one Enlightened Crown. Build it with one charged Spark Ark and 10 Brightshade Repair Kits. It still runs on an Enlightened Shard.</li>
     <li>The Scavenger Rover’s range increases from 5 to 8 tiles and its speed from 4.2 to 8. It carries full seed stacks, unloads in batches and handles Palmcone Trees and Marble Shrubs.</li>
@@ -218,7 +219,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.sys3.title": "4-Tier Tech Tree & Adventure Log (83 Nodes)",
   "index.sys3.desc": "Advance from the 400 W Morning Dew Titration Bench to the 1,600 W Celestial Pivot Compute Array via materials or Data Disks.",
   "index.sys4.title": "Power Grid, Drone & Genetic Farming",
-  "index.sys4.desc": "Up to 20,000 W high-voltage grids, logic gates, 11 drone beams, 7 crop mutations, and the Plant Projector.",
+  "index.sys4.desc": "Power grids rated up to 500,000 W, logic gates, 11 drone beams, 7 crop mutations, and the Plant Projector.",
 
   // Index - Item Catalog
   "index.catalog.heading": "Item Overview",
@@ -319,6 +320,7 @@ window.KEI_WIKI_I18N_EN = {
     <a class="category-tag" href="./items.html?id=kei_utilities_electric_item">Wire · 1,000 W</a>
     <a class="category-tag" href="./items.html?id=kei_utilities_electric_conduct_item">Conductive Wire · 4,000 W</a>
     <a class="category-tag" href="./items.html?id=kei_utilities_electric_conduct_hiwatt_item">High-Voltage Wire · 20,000 W</a>
+    <a class="category-tag" href="./items.html?id=kei_utilities_electric_moonshadow_item">Moonshadow Cable · 500,000 W</a>
     <a class="category-tag" href="./items.html?id=kei_logic_wires_item">Automation Wire · Signal Only</a>`,
   "guide.power.genSub": "Generators & Batteries Quick Reference",
   "guide.power.genTable": `

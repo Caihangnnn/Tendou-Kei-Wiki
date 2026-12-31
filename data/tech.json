@@ -2123,6 +2123,38 @@
       "icon": "assets/icons/vanilla_researchlab4.png"
     },
     {
+      "id": "kei_utilities_electric_moonshadow_item",
+      "prefab": "kei_utilities_electric_moonshadow_item",
+      "recipe": "kei_utilities_electric_moonshadow_item",
+      "name": "月影电缆",
+      "tier": 3,
+      "duration": 180,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_utilities_electric_conduct_hiwatt_item",
+          "name": "高压线"
+        }
+      ],
+      "desc": "每次制作 4 根，单个电网最高承载 500,000 W。混接不同线材时，整网以承载能力最低的一段为准。",
+      "costs": [
+        {
+          "id": "slurtle_shellpieces",
+          "name": "外壳碎片",
+          "amount": 2
+        },
+        {
+          "id": "thulecite_pieces",
+          "name": "铥矿碎片",
+          "amount": 4
+        }
+      ],
+      "icon": "assets/icons/kei_utilities_electric_moonshadow.png",
+      "disk_cost": 3
+    },
+    {
       "id": "kei_solar_panel",
       "prefab": "kei_solar_panel",
       "recipe": "kei_solar_panel_item",
@@ -3331,7 +3363,7 @@
         "rank": null
       },
       {
-        "id": "kei_solar_panel",
+        "id": "kei_utilities_electric_moonshadow_item",
         "x": 1488,
         "y": 151,
         "lab": false,
@@ -3340,7 +3372,7 @@
         "rank": null
       },
       {
-        "id": "kei_wind_turbine",
+        "id": "kei_solar_panel",
         "x": 1488,
         "y": 208,
         "lab": false,
@@ -3349,7 +3381,7 @@
         "rank": null
       },
       {
-        "id": "kei_turbine_reef",
+        "id": "kei_wind_turbine",
         "x": 1488,
         "y": 265,
         "lab": false,
@@ -3358,7 +3390,7 @@
         "rank": null
       },
       {
-        "id": "kei_sky_field",
+        "id": "kei_turbine_reef",
         "x": 1488,
         "y": 322,
         "lab": false,
@@ -3367,9 +3399,18 @@
         "rank": null
       },
       {
+        "id": "kei_sky_field",
+        "x": 1566,
+        "y": 94,
+        "lab": false,
+        "tier": 3,
+        "family": "facilities",
+        "rank": null
+      },
+      {
         "id": "kei_pulse_tower",
         "x": 1566,
-        "y": 122.5,
+        "y": 151,
         "lab": false,
         "tier": 3,
         "family": "facilities",
@@ -3378,7 +3419,7 @@
       {
         "id": "kei_plant_projector",
         "x": 1566,
-        "y": 179.5,
+        "y": 208,
         "lab": false,
         "tier": 3,
         "family": "facilities",
@@ -3387,7 +3428,7 @@
       {
         "id": "kei_generator_shadow",
         "x": 1566,
-        "y": 236.5,
+        "y": 265,
         "lab": false,
         "tier": 3,
         "family": "facilities",
@@ -3396,7 +3437,7 @@
       {
         "id": "kei_ore_reconstructor",
         "x": 1566,
-        "y": 293.5,
+        "y": 322,
         "lab": false,
         "tier": 3,
         "family": "facilities",
@@ -4124,7 +4165,7 @@
       },
       {
         "from": "kei_research_space",
-        "to": "kei_solar_panel",
+        "to": "kei_utilities_electric_moonshadow_item",
         "fromX": 1216,
         "fromY": 38,
         "toX": 1488,
@@ -4134,7 +4175,7 @@
       },
       {
         "from": "kei_research_space",
-        "to": "kei_wind_turbine",
+        "to": "kei_solar_panel",
         "fromX": 1216,
         "fromY": 38,
         "toX": 1488,
@@ -4144,7 +4185,7 @@
       },
       {
         "from": "kei_research_space",
-        "to": "kei_turbine_reef",
+        "to": "kei_wind_turbine",
         "fromX": 1216,
         "fromY": 38,
         "toX": 1488,
@@ -4154,7 +4195,7 @@
       },
       {
         "from": "kei_research_space",
-        "to": "kei_sky_field",
+        "to": "kei_turbine_reef",
         "fromX": 1216,
         "fromY": 38,
         "toX": 1488,
@@ -4164,11 +4205,21 @@
       },
       {
         "from": "kei_research_space",
+        "to": "kei_sky_field",
+        "fromX": 1216,
+        "fromY": 38,
+        "toX": 1566,
+        "toY": 94,
+        "tap": 1527,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_space",
         "to": "kei_pulse_tower",
         "fromX": 1216,
         "fromY": 38,
         "toX": 1566,
-        "toY": 122.5,
+        "toY": 151,
         "tap": 1527,
         "direction": 1
       },
@@ -4178,7 +4229,7 @@
         "fromX": 1216,
         "fromY": 38,
         "toX": 1566,
-        "toY": 179.5,
+        "toY": 208,
         "tap": 1527,
         "direction": 1
       },
@@ -4188,7 +4239,7 @@
         "fromX": 1216,
         "fromY": 38,
         "toX": 1566,
-        "toY": 236.5,
+        "toY": 265,
         "tap": 1527,
         "direction": 1
       },
@@ -4198,7 +4249,7 @@
         "fromX": 1216,
         "fromY": 38,
         "toX": 1566,
-        "toY": 293.5,
+        "toY": 322,
         "tap": 1527,
         "direction": 1
       },

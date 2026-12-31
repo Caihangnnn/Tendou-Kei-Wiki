@@ -647,6 +647,45 @@
     "icon": "assets/icons/kei_utilities_electric_conduct_hiwatt.png"
   },
   {
+    "id": "kei_utilities_electric_moonshadow_item",
+    "prefab": "kei_utilities_electric_moonshadow_item",
+    "name": "月影电缆",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 4,
+    "tech": "随身制作",
+    "research_id": "kei_utilities_electric_moonshadow_item",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "nightmarefuel",
+        "name": "噩梦燃料",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "每次制作 4 根，单个电网最高承载 500,000 W。混接不同线材时，整网以承载能力最低的一段为准。",
+    "examine": "一根就能扛住五十万瓦！这下主干线够用了。",
+    "icon": "assets/icons/kei_utilities_electric_moonshadow.png",
+    "usage": "即使只混接一段高压线，整网也只能承载 20,000 W。研究用的外壳碎片可由洞穴中的蛞蝓龟或蜗牛龟掉落。"
+  },
+  {
     "id": "kei_logic_wires_item",
     "prefab": "kei_logic_wires_item",
     "name": "信号线",
