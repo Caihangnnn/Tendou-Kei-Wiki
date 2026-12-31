@@ -1206,7 +1206,10 @@
     ],
     "desc": "在四格食槽放入肉食，自动吸引半径 16 内最近的合适猪人。接线后输出 600 W，每点饱食度可发电 4 秒。猪人在夜晚睡觉，睡觉时不消耗饱食度，进食和睡觉时都暂停发电。",
     "icon": "assets/icons/kei_pig_crank.png",
-    "usage": "空置时不耗粮。15 秒内未到达会解除锁定，5 秒后可重试。随从也可能被吸引，装备会掉在地上。断粮或拆除时放出无家的猪人，原房屋可重新生成居民。启用「附魔-强化」1.0 的怪物加强后，释放时可能重新生成强化词条，生命上限也可能改变。"
+    "usage": "空置时不耗粮。15 秒内未到达会解除锁定，5 秒后可重试。随从也可能被吸引，装备会掉在地上。断粮或拆除时放出无家的猪人，原房屋可重新生成居民。启用「附魔-强化」1.0 的怪物加强后，释放时可能重新生成强化词条，生命上限也可能改变。",
+    "work_anim": "assets/anims/kei_pig_crank.webp",
+    "work_anim_label": "猪人摇柄发电",
+    "work_anim_desc": "猪人转动摇柄时发电 600 W，进食和夜间睡觉时暂停。"
   },
   {
     "id": "kei_bunny_treadle",
@@ -1250,7 +1253,10 @@
     ],
     "desc": "在四格食槽放入素食，自动吸引半径 16 内最近的合适兔人。接线后输出 600 W，每点饱食度可发电 4 秒。兔人在白天睡觉，睡觉时不消耗饱食度，进食和睡觉时都暂停发电。",
     "icon": "assets/icons/kei_bunny_treadle.png",
-    "usage": "空置时不耗粮。15 秒内未到达会解除锁定，5 秒后可重试。随从也可能被吸引，装备会掉在地上。断粮或拆除时放出无家的兔人，原房屋可重新生成居民。启用「附魔-强化」1.0 的怪物加强后，释放时可能重新生成强化词条，生命上限也可能改变。"
+    "usage": "空置时不耗粮。15 秒内未到达会解除锁定，5 秒后可重试。随从也可能被吸引，装备会掉在地上。断粮或拆除时放出无家的兔人，原房屋可重新生成居民。启用「附魔-强化」1.0 的怪物加强后，释放时可能重新生成强化词条，生命上限也可能改变。",
+    "work_anim": "assets/anims/kei_bunny_treadle.webp",
+    "work_anim_label": "兔人跳跃发电",
+    "work_anim_desc": "兔人跳动时发电 600 W，进食和白天睡觉时暂停。"
   },
   {
     "id": "kei_generator_petrol_item",
@@ -1351,7 +1357,15 @@
     ],
     "desc": "左槽放噩梦燃料（2000 W，240 秒）、附身暗影心房（3000 W，可重复使用）或纯粹恐惧（4000 W，480 秒）。右槽放小月能（+60）、大月能（+90）或天体珠宝（永久满月能）。",
     "icon": "assets/icons/kei_generator_shadow.png",
-    "usage": "没有月能储备时，剩余 20 点会报警。停机可缓慢恢复月能。耗尽后发生爆炸，冲击波半径 4 块地皮，基础伤害 500，使用纯粹恐惧时为 1000。陷坑 60 秒后消失，留下可架设油井的梦魇裂缝。"
+    "usage": "没有月能储备时，剩余 20 点会报警。停机可缓慢恢复月能。耗尽后发生爆炸，冲击波半径 4 块地皮，基础伤害 500，使用纯粹恐惧时为 1000。陷坑 60 秒后消失，留下可架设油井的梦魇裂缝。",
+    "work_anim": "assets/anims/kei_generator_shadow.webp",
+    "work_anim_label": "常规发电",
+    "work_anim_desc": "噩梦燃料（2,000 W）和附身暗影心房（3,000 W）共用这套动画。",
+    "work_anim_alt": {
+      "anim": "assets/anims/kei_generator_shadow_horror.webp",
+      "label": "纯粹恐惧",
+      "desc": "使用纯粹恐惧时，底部浮现红光，发电功率为 4,000 W。"
+    }
   },
   {
     "id": "kei_lunar_collector",
@@ -1401,7 +1415,10 @@
     ],
     "desc": "与暗影核电站一同解锁。耗电 240 W，累计通电 240 秒产出一份月能。",
     "icon": "assets/icons/kei_lunar_collector.png",
-    "usage": "月岛全天、其他地表区域在启迪之夜产出小月能。地下只能建在月亮蘑菇林，产出大月能。"
+    "usage": "月岛全天、其他地表区域在启迪之夜产出小月能。地下只能建在月亮蘑菇林，产出大月能。",
+    "work_anim": "assets/anims/kei_lunar_collector.webp",
+    "work_anim_label": "捕获月能",
+    "work_anim_desc": "通电后，光环绕着月牙旋转。下方的液位显示收集进度。"
   },
   {
     "id": "kei_generator_nuclear_item",
@@ -1535,7 +1552,10 @@
     ],
     "desc": "输入信号取反；信号线先点发送端，再点接收端。",
     "examine": "非门，接信号线时记得先点发送端再点接收端。",
-    "icon": "assets/icons/kei_logic_not.png"
+    "icon": "assets/icons/kei_logic_not.png",
+    "work_anim": "assets/anims/kei_logic_not.webp",
+    "work_anim_label": "信号取反",
+    "work_anim_desc": "红色输入对应绿色输出，绿色输入对应红色输出。这里交替展示两种状态。"
   },
   {
     "id": "kei_logic_filter_item",
@@ -1735,7 +1755,10 @@
     ],
     "desc": "检测半径 1～10 块地皮，可选全部生物、仅玩家、非玩家或野生生物，也可筛选物种。",
     "icon": "assets/icons/kei_sensor_creature.png",
-    "usage": "只需连接信号输出。数量达到触发值时发绿，降至复位值时发红，复位值须小于触发值。"
+    "usage": "只需连接信号输出。数量达到触发值时发绿，降至复位值时发红，复位值须小于触发值。",
+    "work_anim": "assets/anims/kei_sensor_creature.webp",
+    "work_anim_label": "雷达扫描",
+    "work_anim_desc": "检测数量达到触发值时，绿灯亮起，雷达开始扫描。"
   },
   {
     "id": "kei_sensor_power",
@@ -1773,7 +1796,10 @@
     ],
     "desc": "检测接入电网的负载。阈值可设为 0～20000 W，默认 500 W。",
     "icon": "assets/icons/kei_sensor_power.png",
-    "usage": "负载高于阈值时发绿，等于或低于阈值时发红。"
+    "usage": "负载高于阈值时发绿，等于或低于阈值时发红。",
+    "work_anim": "assets/anims/kei_sensor_power.webp",
+    "work_anim_label": "负载变化",
+    "work_anim_desc": "第 4 格标记负载阈值。亮到第 5 格及以上时，传感器输出绿信号。"
   },
   {
     "id": "kei_smart_breaker",
@@ -1811,7 +1837,10 @@
     ],
     "desc": "串接在电线上，用信号线控制电路通断。",
     "icon": "assets/icons/kei_smart_breaker.png",
-    "usage": "红信号断开电路，绿信号或没有接入信号线时接通。"
+    "usage": "红信号断开电路，绿信号或没有接入信号线时接通。",
+    "work_anim": "assets/anims/kei_smart_breaker.webp",
+    "work_anim_label": "分闸与合闸",
+    "work_anim_desc": "红信号使电闸断开，绿信号使电闸闭合。未接信号线时默认闭合。"
   },
   {
     "id": "kei_sensor_cycle_item",

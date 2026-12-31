@@ -7,7 +7,7 @@
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/layout.css">
-  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/components.css?v=1.0.12-preview4">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -54,8 +54,8 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.12-preview2"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.12-preview2"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.12-preview4"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.12-preview4"></script>
   <script src="./js/i18n_en.js?v=1.0.12-preview3"></script>
   <script src="./js/app.js?v=1.0.12-preview2"></script>
   <script>
@@ -426,21 +426,32 @@
           const headingText = isEn
             ? (hasSkin ? "Work Animation & Botanical Skin" : "In-Game Work Animation")
             : (hasSkin ? "工作动画与植物皮肤" : "实机工作动画");
-          const defaultCard = `
+          const workCards = [{
+            anim: found.work_anim,
+            label: found.work_anim_label,
+            desc: found.work_anim_desc,
+          }];
+          if (found.work_anim_alt) workCards.push(found.work_anim_alt);
+          const workHtml = workCards.map(({ anim, label, desc }) => {
+            const src = "./" + KeiWiki.escapeHtml(anim);
+            const title = KeiWiki.escapeHtml(found.name + " · " + (label || (isEn ? "Default Work Loop" : "默认工作动画")));
+            const description = KeiWiki.escapeHtml(desc || (isEn ? "Displays the continuous operating loop animation while active." : "展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。"));
+            return `
             <div class="anim-card">
-              <div class="anim-stage" data-lightbox-src="./${KeiWiki.escapeHtml(found.work_anim)}" data-lightbox-title="${KeiWiki.escapeHtml(found.name)} · ${isEn ? "Default Work Loop" : "默认工作动画"}" data-lightbox-desc="${isEn ? "Looping work animation while powered/operating (excluding startup and shutdown frames)." : "建筑通电/运行时的循环工作动画（不含开始与结束动画）。"}">
-                <span class="anim-stage-tag">${isEn ? "Default · Work Loop" : "默认外观 · 工作循环"}</span>
-                <img src="./${KeiWiki.escapeHtml(found.work_anim)}" alt="${KeiWiki.escapeHtml(found.name)}">
+              <div class="anim-stage" data-lightbox-src="${src}" data-lightbox-title="${title}" data-lightbox-desc="${description}">
+                <span class="anim-stage-tag">${KeiWiki.escapeHtml(label || (isEn ? "Default · Work Loop" : "默认外观 · 工作循环"))}</span>
+                <img src="${src}" alt="${title}">
                 <span class="anim-zoom-hint">${isEn ? "Click to Zoom" : "点击放大"}</span>
               </div>
               <div class="anim-card-body">
                 <div class="anim-card-title-row">
-                  <span class="anim-card-title">${KeiWiki.escapeHtml(found.name)}${isEn ? " (Default)" : "（默认）"}</span>
-                  <span class="mini-pill">${isEn ? "Work Loop" : "循环工作动画"}</span>
+                  <span class="anim-card-title">${KeiWiki.escapeHtml(found.name)}${hasSkin ? (isEn ? " (Default)" : "（默认）") : ""}</span>
+                  <span class="mini-pill">${label ? (isEn ? "Preview" : "运行演示") : (isEn ? "Work Loop" : "循环工作动画")}</span>
                 </div>
-                <p class="anim-card-desc">${isEn ? "Displays the continuous operating loop animation while active." : "展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。"}</p>
+                <p class="anim-card-desc">${description}</p>
               </div>
             </div>`;
+          }).join("");
           const skinCard = hasSkin
             ? `
             <div class="anim-card is-skin">
@@ -467,8 +478,8 @@
                   <button type="button" class="anim-tool-btn" id="animStageToggle">${isEn ? "Light Backdrop" : "切换亮台背景"}</button>
                 </div>
               </div>
-              <div class="anim-showcase-grid ${hasSkin ? "" : "is-single"}">
-                ${defaultCard}
+              <div class="anim-showcase-grid ${hasSkin || workCards.length > 1 ? "" : "is-single"}">
+                ${workHtml}
                 ${skinCard}
               </div>
             </div>`;

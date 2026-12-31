@@ -1206,7 +1206,10 @@
     ],
     "desc": "Put meat in the four-slot tray to lure the nearest eligible Pig within 16 units. Once wired, the gym produces 600 W for 4 seconds per Hunger point. The worker sleeps at night. Eating and sleeping pause generation, and sleep costs no Hunger.",
     "icon": "assets/icons/kei_pig_crank.png",
-    "usage": "Empty gyms use no food. After 15 seconds the gym releases its target and waits 5 seconds before retrying that creature. Followers can be lured and drop their gear. Running out of food or dismantling the gym releases a homeless Pig. The original house can spawn another resident. When Enchantment 1.0 monster buffs are enabled, released workers may roll new buffs and a different maximum health."
+    "usage": "Empty gyms use no food. After 15 seconds the gym releases its target and waits 5 seconds before retrying that creature. Followers can be lured and drop their gear. Running out of food or dismantling the gym releases a homeless Pig. The original house can spawn another resident. When Enchantment 1.0 monster buffs are enabled, released workers may roll new buffs and a different maximum health.",
+    "work_anim": "assets/anims/kei_pig_crank.webp",
+    "work_anim_label": "Pig at the crank",
+    "work_anim_desc": "The Pig generates 600 W by turning the crank and stops to eat or sleep at night."
   },
   {
     "id": "kei_bunny_treadle",
@@ -1250,7 +1253,10 @@
     ],
     "desc": "Put vegetables in the four-slot tray to lure the nearest eligible Bunnyman within 16 units. Once wired, the gym produces 600 W for 4 seconds per Hunger point. The worker sleeps during the day. Eating and sleeping pause generation, and sleep costs no Hunger.",
     "icon": "assets/icons/kei_bunny_treadle.png",
-    "usage": "Empty gyms use no food. After 15 seconds the gym releases its target and waits 5 seconds before retrying that creature. Followers can be lured and drop their gear. Running out of food or dismantling the gym releases a homeless Bunnyman. The original house can spawn another resident. When Enchantment 1.0 monster buffs are enabled, released workers may roll new buffs and a different maximum health."
+    "usage": "Empty gyms use no food. After 15 seconds the gym releases its target and waits 5 seconds before retrying that creature. Followers can be lured and drop their gear. Running out of food or dismantling the gym releases a homeless Bunnyman. The original house can spawn another resident. When Enchantment 1.0 monster buffs are enabled, released workers may roll new buffs and a different maximum health.",
+    "work_anim": "assets/anims/kei_bunny_treadle.webp",
+    "work_anim_label": "Bunnyman on the treadle",
+    "work_anim_desc": "The Bunnyman generates 600 W by jumping and stops to eat or sleep during the day."
   },
   {
     "id": "kei_generator_petrol_item",
@@ -1351,7 +1357,15 @@
     ],
     "desc": "Use Nightmare Fuel (2,000 W for 240 s), a reusable Possessed Shadow Atrium (3,000 W) or Pure Horror (4,000 W for 480 s) in the left slot. The right slot accepts Small (+60) or Large (+90) Lunar Energy. A Celestial Jewel keeps it full.",
     "icon": "assets/icons/kei_generator_shadow.png",
-    "usage": "With no reserves, the alarm trips at 20 lunar energy. Shut down to recover gradually. At zero, the reactor explodes within 4 tiles for 500 base damage or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure suitable for an Oil Well."
+    "usage": "With no reserves, the alarm trips at 20 lunar energy. Shut down to recover gradually. At zero, the reactor explodes within 4 tiles for 500 base damage or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure suitable for an Oil Well.",
+    "work_anim": "assets/anims/kei_generator_shadow.webp",
+    "work_anim_label": "Standard generation",
+    "work_anim_desc": "Nightmare Fuel (2,000 W) and the Possessed Shadow Atrium (3,000 W) share this animation.",
+    "work_anim_alt": {
+      "anim": "assets/anims/kei_generator_shadow_horror.webp",
+      "label": "Pure Horror",
+      "desc": "With Pure Horror, the base glows red and the reactor produces 4,000 W."
+    }
   },
   {
     "id": "kei_lunar_collector",
@@ -1401,7 +1415,10 @@
     ],
     "desc": "Unlocked with the Shadow Reactor. Draws 240 W and produces one unit per 240 powered seconds.",
     "icon": "assets/icons/kei_lunar_collector.png",
-    "usage": "Produces Small Lunar Energy on Lunar Island at any time or elsewhere on the surface during enlightened nights. Underground, build in the Lunar Grotto for Large Lunar Energy."
+    "usage": "Produces Small Lunar Energy on Lunar Island at any time or elsewhere on the surface during enlightened nights. Underground, build in the Lunar Grotto for Large Lunar Energy.",
+    "work_anim": "assets/anims/kei_lunar_collector.webp",
+    "work_anim_label": "Collecting lunar energy",
+    "work_anim_desc": "While powered, rings orbit the crescent. The gauge below shows collection progress."
   },
   {
     "id": "kei_generator_nuclear_item",
@@ -1535,7 +1552,10 @@
     ],
     "desc": "Inverts the incoming automation signal. When wiring, select sender first, then receiver.",
     "examine": "A NOT Gate. Remember: sender first, receiver second.",
-    "icon": "assets/icons/kei_logic_not.png"
+    "icon": "assets/icons/kei_logic_not.png",
+    "work_anim": "assets/anims/kei_logic_not.webp",
+    "work_anim_label": "Signal inversion",
+    "work_anim_desc": "Red input produces green output and vice versa. The preview alternates between the two states."
   },
   {
     "id": "kei_logic_filter_item",
@@ -1735,7 +1755,10 @@
     ],
     "desc": "Detects all creatures, players, non-players or wild creatures within 1–10 tiles. You can filter by species.",
     "icon": "assets/icons/kei_sensor_creature.png",
-    "usage": "Connect the output to a signal wire. It turns green at the trigger count and red at the lower reset count."
+    "usage": "Connect the output to a signal wire. It turns green at the trigger count and red at the lower reset count.",
+    "work_anim": "assets/anims/kei_sensor_creature.webp",
+    "work_anim_label": "Radar sweep",
+    "work_anim_desc": "When the count reaches the trigger value, the light turns green and the radar starts sweeping."
   },
   {
     "id": "kei_sensor_power",
@@ -1773,7 +1796,10 @@
     ],
     "desc": "Measures the load on the connected grid. Set a threshold from 0 to 20,000 W. The default is 500 W.",
     "icon": "assets/icons/kei_sensor_power.png",
-    "usage": "Outputs green above the threshold and red at or below it."
+    "usage": "Outputs green above the threshold and red at or below it.",
+    "work_anim": "assets/anims/kei_sensor_power.webp",
+    "work_anim_label": "Grid load",
+    "work_anim_desc": "Four bars mark the threshold. When the load exceeds it, the fifth bar lights up and the sensor turns green."
   },
   {
     "id": "kei_smart_breaker",
@@ -1811,7 +1837,10 @@
     ],
     "desc": "Install in series on a power line and connect a signal wire to control the circuit.",
     "icon": "assets/icons/kei_smart_breaker.png",
-    "usage": "Red cuts power. Green or a disconnected signal wire lets power through."
+    "usage": "Red cuts power. Green or a disconnected signal wire lets power through.",
+    "work_anim": "assets/anims/kei_smart_breaker.webp",
+    "work_anim_label": "Opening and closing",
+    "work_anim_desc": "Red opens the breaker and green closes it. Without a signal wire, it stays closed."
   },
   {
     "id": "kei_sensor_cycle_item",
