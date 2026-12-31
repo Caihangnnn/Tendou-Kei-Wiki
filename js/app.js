@@ -355,7 +355,7 @@
     if (!mount) return;
 
     const isEn = state.lang === "en";
-    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.11";
+    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.12";
     let navHtml = "";
     for (const item of NAV_ITEMS) {
       const isActive = item.page === activePage;
@@ -397,7 +397,7 @@
       <nav class="menu" aria-label="${isEn ? "Main navigation" : "主导航"}">${navHtml}</nav>
       <div class="sidebar-footer">
         <span>${isEn ? "Tendou Kei · Ind. Rev." : "天童柯伊·工业革命"}</span>
-        <span class="sidebar-ver-pill">v${ver}</span>
+        <span class="sidebar-ver-pill">v${ver}${window.KEI_WIKI_DATA?.config?.preview ? (isEn ? " · Preview" : " · 预览") : ""}</span>
       </div>`;
 
     const openBtn = document.getElementById("openSettingsBtn");
@@ -744,9 +744,6 @@
   // A research node may unlock an item without having its own crafting recipe.
   function researchItems(node, items) {
     if (!node) return [];
-    if (node.id === "kei_sensors") {
-      return items.filter((item) => /^kei_sensor_/.test(item.id));
-    }
     const direct = items.filter((item) => item.research_id === node.id);
     if (direct.length) return direct;
     for (const key of [node.recipe, node.id, node.prefab, node.prefab && node.prefab + "_item"]) {

@@ -57,6 +57,7 @@
                 <tr><td><a href="./items.html?id=kei_solar_panel_item">太阳能发电机</a></td><td><code>600 / 300 W</code></td><td>T3</td><td>地表白天 600 W、黄昏 300 W；夜晚与洞穴 0 W。</td></tr>
                 <tr><td><a href="./items.html?id=kei_wind_turbine_item">风力发电机</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>昼夜发电：春 400 / 夏 150 / 秋 300 / 冬 500 W（塔柱每亮 1 格 = 50 W）。</td></tr>
                 <tr><td><a href="./items.html?id=kei_turbine_reef_item">潮汐发电机</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>仅限海面：白天 100~200 / 黄昏 300~400 / 夜晚 500~600 W，月相越高越强。</td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_shadow">暗影核电站</a></td><td><code>2000～4000 W</code></td><td>T3</td><td>左槽放噩梦燃料、附身暗影心房或纯粹恐惧。右槽装入<a href="./items.html?id=kei_lunar_collector">月能捕获器</a>生产的月能或天体珠宝。无储备时剩余 20 点报警，耗尽会爆炸。</td></tr>
                 <tr><td><a href="./items.html?id=kei_generator_nuclear_item">核能发电机</a></td><td><code>2,000 W</code></td><td>T4</td><td>装入 1 枚启迪碎片永久输出 2000 W，碎片可随时取出，取出后停止发电。</td></tr>
                 <tr><td><a href="./items.html?id=kei_smartbattery_item">智能电池</a></td><td><code>24,000 J</code></td><td>T1</td><td>默认 ≤10% 发绿信号、≥100% 发红信号，配合信号线自动启停燃料发电机。</td></tr>
                 <tr><td><a href="./items.html?id=kei_largebattery_item">大电池</a></td><td><code>120,000 J</code></td><td>T2</td><td>大容量无信号缓冲储能站。</td></tr>
@@ -64,16 +65,16 @@
             </table>
           </div>
           <div class="info-box is-gold" style="margin:12px 0 16px;" data-i18n-html="guide.power.portableTip">
-            <strong>随身补电提示（<a href="./items.html?id=kei_portable_generator">便携发电机</a>）</strong>：便携发电机专为柯伊本人左键触摸补电（<strong>6 能量/秒</strong>，不接入工业电网）。可装入 <strong>6 种普通宝石</strong>（红/蓝/紫/橙/绿/黄，每颗累计恢复 <strong>1,920 能量</strong>，不可取出），或装入 <strong>启迪碎片 / 天体宝珠</strong>作为<strong>永久核心</strong>（无限充能，<code>Ctrl + 右键</code> 随时无损取出）；右键收回会完整保留核心与余电。
+            <strong>随身补电提示（<a href="./items.html?id=kei_portable_generator">便携发电机</a>）</strong>：便携发电机专为柯伊本人左键触摸补电（<strong>6 能量/秒</strong>，不接入工业电网）。可装入 <strong>6 种普通宝石</strong>（红/蓝/紫/橙/绿/黄，每颗累计恢复 <strong>1,920 能量</strong>，不可取出），或装入 <strong>启迪碎片 / 天体珠宝</strong>作为<strong>永久核心</strong>（无限充能，<code>Ctrl + 右键</code> 随时无损取出）；右键收回会完整保留核心与余电。
           </div>
 
           <h3 class="subsection-heading" data-i18n="guide.power.machSub">特种工业用电器速查</h3>
           <ul class="ba-list" data-i18n-html="guide.power.machList">
             <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
-            <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井架在洞穴梦魇裂缝上，每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
+            <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井可架在洞穴梦魇裂缝或暗影核电站爆炸留下的裂缝上（爆炸后等待 60 秒，陷坑消失即可架井），每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
             <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒造成 100 点伤害，10 秒满蓄造成 500 点伤害。</li>
             <li><strong>陨石炮（400 W）& 天穹力场（600 W）</strong>：陨石炮高空无损拦截半径 8 地皮内陨石（保留岩石掉落）；天穹力场覆盖半径 <strong>5.5 地皮（22 墙格）</strong>，在地表阻挡雨水和月雹，防止玩家过热和范围内物体夏季自燃，在洞穴阻挡酸雨与地震落石。</li>
-            <li><strong><a href="./items.html?id=krr_depot">拾遗充电站</a>（待机 5 W / 回充 240 W）</strong>：每站绑定一辆拾遗号，巡逻半径 5 块地皮。电量降至约 25% 或断电时自动返航。<br><strong>研究</strong>：T2，耗时 120 秒。消耗废料 ×4、红宝石 ×1、铥矿 ×3，或数据磁盘 ×2。<br><strong>建造</strong>：在电力栏消耗电子元件 ×3、月亮碎片 ×4。<br><strong>作业</strong>：拾取、工作和种植可分别设置。拾取时优先把物品放进已有同类物品的箱子，放不下的运回本站。工作可选采矿、伐木和清桩。补种优先使用伐木掉落的树种，也可从本站取种。</li>
+            <li><strong><a href="./items.html?id=krr_depot">拾遗充电站</a>（待机 5 W / 回充 240 W）</strong>：每站绑定一辆拾遗号，巡逻半径 8 块地皮。电量降至约 25% 或断电时自动返航。<br><strong>研究</strong>：T2，耗时 120 秒。消耗废料 ×4、红宝石 ×1、铥矿 ×3，或数据磁盘 ×2。<br><strong>建造</strong>：在电力栏消耗电子元件 ×3、月亮碎片 ×4。<br><strong>作业</strong>：拾取、工作和种植可分别设置。拾取时优先把物品放进已有同类物品的箱子，放不下的运回本站。工作可选采矿、伐木和清桩。补种优先使用伐木掉落的树种，也可从本站整组取种。支持棕榈树和大理石树，后者仅在成熟后开采。</li>
             <li><strong>脉冲电塔（600 W）& 全息诱饵（50 W）</strong>：脉冲电塔每 5 秒麻痹半径 6 地皮内野生生物 1 秒；全息舔盐器/肉饵器吸引半径 5 地皮内牛羊或肉食动物。</li>
             <li><strong>星环传送阵（200 W）& 星环凝珠机（800 W）</strong>：通电阵之间同层免费传送；凝珠机每 480 秒产 1 颗星环宝珠（满 20 暂停）。</li>
             <li><strong>矿石重构台（1600 W）& 冰风扇 / 空间加热器 / 日光灯（200 W）</strong>：矿脉记录仪记录矿脉后由重构台每 1 天重构 1 块矿石；冰风扇放冰鲷鱼可永久半径 10 降温。</li>
@@ -92,6 +93,8 @@
           <ul class="ba-list" data-i18n-html="guide.signal.list">
             <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
             <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（分别设定白天、黄昏和夜晚的自动化红绿信号）。</li>
+            <li><strong>生物检测</strong>：<a href="./items.html?id=kei_sensor_creature">生物传感器</a>可筛选 1～10 块地皮内的物种。设为 3 只发绿、1 只发红时，目标从 3 只降到 2 只仍保持绿色。</li>
+            <li><strong>负载控制</strong>：<a href="./items.html?id=kei_sensor_power">功率传感器</a>在负载高于阈值时发绿。要在超限时切断支路，可经非门连接<a href="./items.html?id=kei_smart_breaker">智能电闸</a>。红信号断电，绿信号或未接信号线时通电。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
           </ul>
         </section>
@@ -213,10 +216,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.11"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.11"></script>
-  <script src="./js/i18n_en.js?v=1.0.11-crops"></script>
-  <script src="./js/app.js?v=1.0.11-studio"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.12-preview"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.12-preview"></script>
+  <script src="./js/i18n_en.js?v=1.0.12-preview"></script>
+  <script src="./js/app.js?v=1.0.12-preview"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("guide");

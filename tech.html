@@ -135,10 +135,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.11"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.11"></script>
-  <script src="./js/i18n_en.js?v=1.0.11"></script>
-  <script src="./js/app.js?v=1.0.11-studio"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.12-preview"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.12-preview"></script>
+  <script src="./js/i18n_en.js?v=1.0.12-preview"></script>
+  <script src="./js/app.js?v=1.0.12-preview"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("tech");
@@ -426,6 +426,7 @@
           if (q) {
             const hay = [
               n.name, n.id, n.prefab, n.desc,
+              ...KeiWiki.researchItems(n, items).map(item => item.name),
               ...(n.prerequisites || []).map((p) => p.name),
               ...(n.costs || []).map((c) => c.name),
             ].join(" ").toLowerCase();

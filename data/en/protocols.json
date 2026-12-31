@@ -269,7 +269,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "Grants a right-click leap slam (3s cooldown) dealing 150 AoE damage and creating a 0.5s sinkhole.",
+      "description": "Immune to sinkhole slows. Grants a right-click leap slam (3s cooldown) dealing 150 AoE damage and creating a 0.5s sinkhole.",
       "implemented": true,
       "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
     },
@@ -529,7 +529,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "Right-click leap slam to cursor: deals 150 + 4% of target max Health AoE damage, creates a 0.5s sinkhole, and slows targets to 10% speed for 3s.",
+      "description": "Immune to sinkhole slows. Right-click leap slam to cursor: deals 150 + 4% of target max Health AoE damage, creates a 0.5s sinkhole, and slows targets to 10% speed for 3s.",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_daywalker.png"
     },

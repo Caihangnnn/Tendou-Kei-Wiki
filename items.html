@@ -54,10 +54,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.11"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.11"></script>
-  <script src="./js/i18n_en.js?v=1.0.11"></script>
-  <script src="./js/app.js?v=1.0.11-studio"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.12-preview"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.12-preview"></script>
+  <script src="./js/i18n_en.js?v=1.0.12-preview"></script>
+  <script src="./js/app.js?v=1.0.12-preview"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("items");
@@ -511,7 +511,7 @@
             </div>
           </div>
 
-          ${found.usage ? `<h3 class="subsection-heading">${isEn ? "Worker behavior" : "诱捕与释放"}</h3>
+          ${found.usage ? `<h3 class="subsection-heading">${["kei_pig_crank", "kei_bunny_treadle"].includes(found.id) ? (isEn ? "Worker behavior" : "诱捕与释放") : (isEn ? "How to use" : "使用说明")}</h3>
             <div class="info-box is-gold">${KeiWiki.escapeHtml(found.usage)}</div>` : ""}
           ${animShowcaseHtml}
 

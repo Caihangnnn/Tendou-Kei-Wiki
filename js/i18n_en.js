@@ -49,6 +49,15 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
+  "index.cl.v1012.title": "v1.0.12 · Shadow Power and Automation",
+  "index.cl.v1012.preview": "Preview · Not yet on the Workshop",
+  "index.cl.v1012.items": `
+    <li>Unlock the <a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a> and <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> together at Tier 3. The reactor generates 2,000–4,000 W and explodes at zero lunar energy. After 60 seconds, you can build an Oil Well over the fissure.</li>
+    <li>Tier 1 Sensors now unlocks the Creature Sensor, Power Sensor and Smart Breaker. Control devices by species, count or grid load.</li>
+    <li>Research the Nuclear Generator with one Enlightened Crown. Build it with one charged Spark Ark and 10 Brightshade Repair Kits. It still runs on an Enlightened Shard.</li>
+    <li>The Scavenger Rover’s range increases from 5 to 8 tiles and its speed from 4.2 to 8. It carries full seed stacks, unloads in batches and handles Palmcone Trees and Marble Shrubs.</li>
+    <li>Both Nightmare Werepig tiers prevent sinkhole slows. Fixed repeated triggers from secondary and reflected damage and added missing building map icons.</li>
+  `,
   "index.cl.v1011.title": "v1.0.11 · Moleworm Night Vision and Malbatross Changes",
   "index.cl.v1011.items": `
     <li>Blue CD Gift Boxes can now contain the Moleworm Protocol. It gives you soft moonlit vision at night and in caves, preserving natural colors.</li>
@@ -128,7 +137,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.cl.d23.items": `
     <li><strong>Oil &amp; Milestones</strong>: Petroleum Generator burn time extended to <strong>480s</strong> per Crude Oil; Oil Well cycle adjusted to <strong>120s/oil</strong>; Adventure Log milestone box cadence updated to <strong>5 / 10 / 20 / 40</strong>.</li>
     <li><strong>Skin labels</strong>: Added an <strong>(AI)</strong> suffix to character skins other than "Reborn" and "Decagrammaton" in the Adventure Log Status tab.</li>
-    <li><strong>Myriad Protocols &amp; config cleanup</strong>: Removed 9 crop mutation/analyzer config options (fixed to defaults); unified 5 spell-type Myriad Protocols to <strong>100 XP</strong>; moved 2 Pearl friendship protocols to the Hermit Crab Station; added Scav-Bot &amp; T2 Scav-Bot Depot research.</li>`,
+    <li><strong>Myriad Protocols &amp; config cleanup</strong>: Removed 9 crop mutation/analyzer config options (fixed to defaults); unified 5 spell-type Myriad Protocols to <strong>100 XP</strong>; moved 2 Pearl friendship protocols to the Hermit Crab Station; added Scav-Bot &amp; T2 Rover Charging Station research.</li>`,
   "index.cl.d22.title": "Recipe Overhaul, Drone Polish & QoL Improvements",
   "index.cl.d22.items": `
     <li><strong>Mechanics</strong>: Removed standalone Drone crafting tab and moved Controller to Survivor tab; Folded Star Chart teleport now costs <strong>100 XP</strong>; removed Sky Field humming; disabled eating Gears and fixed native hunger absorption.</li>
@@ -324,6 +333,7 @@ window.KEI_WIKI_I18N_EN = {
       <tr><td><a href="./items.html?id=kei_solar_panel_item">Solar Panel</a></td><td><code>600 / 300 W</code></td><td>T3</td><td>Surface Day 600 W, Dusk 300 W; 0 W at Night and in Caves.</td></tr>
       <tr><td><a href="./items.html?id=kei_wind_turbine_item">Wind Turbine</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>Runs 24/7: Spring 400 / Summer 150 / Autumn 300 / Winter 500 W (each lit pylon bar = 50 W).</td></tr>
       <tr><td><a href="./items.html?id=kei_turbine_reef_item">Tidal Generator</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>Ocean-only: Day 100–200 / Dusk 300–400 / Night 500–600 W; scales up with fuller moon phases.</td></tr>
+      <tr><td><a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a></td><td><code>2,000–4,000 W</code></td><td>T3</td><td>Place Nightmare Fuel, a Possessed Shadow Atrium or Pure Horror on the left. Put energy from a <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> or a Celestial Jewel on the right. Without reserves the alarm sounds at 20. At zero the reactor explodes.</td></tr>
       <tr><td><a href="./items.html?id=kei_generator_nuclear_item">Nuclear Generator</a></td><td><code>2,000 W</code></td><td>T4</td><td>Insert 1 Enlightened Shard for permanent 2,000 W; removable anytime to stop.</td></tr>
       <tr><td><a href="./items.html?id=kei_smartbattery_item">Smart Battery</a></td><td><code>24,000 J</code></td><td>T1</td><td>Emits Green ≤10% and Red ≥100% by default; pairs with Automation Wires to toggle fuel generators.</td></tr>
       <tr><td><a href="./items.html?id=kei_largebattery_item">Large Battery</a></td><td><code>120,000 J</code></td><td>T2</td><td>High-capacity buffer battery with no automation signal output.</td></tr>
@@ -333,10 +343,10 @@ window.KEI_WIKI_I18N_EN = {
   "guide.power.machSub": "Specialized Industrial Consumers",
   "guide.power.machList": `
     <li><strong>Data Miner (2,000 W) &amp; Disc Press (800 W)</strong>: Data Miner writes 1 Data Disk every <strong>960s</strong> (<strong>720s</strong> after T4 calibration); Disc Press burns 1 Disk every <strong>120s</strong> to press a random Protocol Box (White 50% / Blue 25% / Gold 16.7% / Purple 8.3%).</li>
-    <li><strong>Oil Well (240 W) &amp; Electrobank Charger (480 W)</strong>: Oil Well mounts on cave Nightmare Fissures, producing 1 Crude Oil per 120s and preventing Dreadstone regrowth; Charger refills 1 Empty Electrobank every 60s.</li>
+    <li><strong>Oil Well (240 W) &amp; Electrobank Charger (480 W)</strong>: An Oil Well fits cave Nightmare Fissures and reactor fissures once the crater clears after 60 seconds, producing 1 Crude Oil per 120s and preventing Dreadstone regrowth; Charger refills 1 Empty Electrobank every 60s.</li>
     <li><strong>EM Rail Turret (600 W charge / 50 W standby)</strong>: Auto-fires within 5 tiles; 2s charge deals 100 damage, 10s full charge deals 500 damage.</li>
     <li><strong>Meteor Cannon (400 W) &amp; Sky Field Generator (600 W)</strong>: Meteor Cannon intercepts meteors within 8 tiles cleanly (keeping mineral drops); Sky Field covers <strong>5.5 tiles (22 wall-tiles)</strong>, blocking rain, lunar hail, overheating, and summer smoldering on surface, plus acid rain and quakes in caves.</li>
-    <li><strong><a href="./items.html?id=krr_depot">Scav-Bot Depot</a> (5 W standby / 240 W recharge)</strong>: Binds 1 Scav-Bot patrolling a 5-tile radius; returns to charge around 25% battery or on power loss.<br><strong>Research</strong>: T2, 120s. Costs Scrap ×4, Red Gem ×1, Thulecite ×3, or Data Disk ×2.<br><strong>Build</strong>: Electrical Doodad ×3, Moon Shard ×4.<br><strong>Tasks</strong>: Independent toggles for Pickup, Work, and Planting. Pickup prefers chests containing matching items before storing overflow in the Depot; Work supports mining, chopping, and stump-digging; Planting prioritizes felled seeds or draws from the Depot.</li>
+    <li><strong><a href="./items.html?id=krr_depot">Scav-Bot Depot</a> (5 W standby / 240 W recharge)</strong>: Dispatches one Scavenger Rover within an 8-tile radius; returns to charge around 25% battery or on power loss.<br><strong>Research</strong>: T2, 120s. Costs Scrap ×4, Red Gem ×1, Thulecite ×3, or Data Disk ×2.<br><strong>Build</strong>: Electrical Doodad ×3, Moon Shard ×4.<br><strong>Tasks</strong>: Independent toggles for Pickup, Work, and Planting. Pickup prefers chests containing matching items before storing overflow in the Depot; Work supports mining, chopping, and stump-digging; Planting prioritizes felled seeds or takes a full stack from the station. It handles Palmcone Trees and mines only mature Marble Shrubs.</li>
     <li><strong>Pulse Tower (600 W) &amp; Holo Lures (50 W)</strong>: Pulse Tower stuns wild creatures within 6 tiles for 1s every 5s; Holo Salt Lick / Meat Lure attract herd animals or carnivores within 5 tiles.</li>
     <li><strong>Star Ring Gate (200 W) &amp; Star Ring Forge (800 W)</strong>: Free same-shard warping between powered gates; Forge condenses 1 Star Ring Orb per 480s (pauses at 20).</li>
     <li><strong>Ore Reconstructor (1,600 W) &amp; Ice Fan / Space Heater / Sun Lamp (200 W)</strong>: Scan ore veins with the Ore Vein Scanner to reconstruct 1 boulder per day; Ice Fan with an Ice Bream cools radius 10 permanently.</li>`,
@@ -347,6 +357,8 @@ window.KEI_WIKI_I18N_EN = {
   "guide.signal.list": `
     <li><strong>Three Logic Gates</strong>: <a href="./items.html?id=kei_logic_not_item">NOT Gate</a> (inverts Red/Green), <a href="./items.html?id=kei_logic_filter_item">FILTER Gate</a> (outputs Green only after sustained Green input—debounce delay-on), <a href="./items.html?id=kei_logic_buffer_item">BUFFER Gate</a> (holds Green briefly after switching to Red—prevents rapid cycling).</li>
     <li><strong>Four Environment Sensors</strong>: Light Sensor (day/light detection), Time Sensor (custom daily schedule), Temperature Sensor (triggers Heaters/Ice Fans by temperature threshold), Cycle Sensor (separate Red/Green rules for Day, Dusk, and Night).</li>
+    <li><strong>Creature detection</strong>: The <a href="./items.html?id=kei_sensor_creature">Creature Sensor</a> filters by species within 1–10 tiles. With a trigger of 3 and reset of 1, the signal stays green when the count falls from 3 to 2.</li>
+    <li><strong>Load control</strong>: The <a href="./items.html?id=kei_sensor_power">Power Sensor</a> turns green above its threshold. Route the signal through a NOT gate to a <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> to cut power on overload. Red cuts power. Green or no signal wire lets power through.</li>
     <li><strong>On-Demand Power</strong>: Wire a Smart Battery to Wood or Petroleum Generators—set low threshold to 20% (Green = start) and high threshold to 95% (Red = stop).</li>`,
 
   "guide.drone.heading": "Rotor Survey Drone System",

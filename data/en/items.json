@@ -141,8 +141,8 @@
         "is_experience": false
       }
     ],
-    "desc": "Must be placed over a cave Nightmare Fissure; prevents Dreadstone outcrops from regrowing there. Consumes 240 W and produces 1 Crude Oil per 120s of cumulative power (pauses and keeps progress on outage or red signal).",
-    "examine": "An Oil Well. I will need to bring this into the caves and mount it over a Nightmare Fissure.",
+    "desc": "Place over a Nightmare Fissure to prevent Dreadstone regrowth. Uses 240 W and produces one Crude Oil per 120 powered seconds. After a Shadow Reactor explodes, wait 60 seconds for the crater to clear.",
+    "examine": "It fits a Nightmare Fissure. After a reactor blast, give the ground a minute to settle.",
     "icon": "assets/icons/kei_geyser_oil_cap.png",
     "work_anim": "assets/anims/kei_geyser_oil_cap.webp",
     "skin": {
@@ -1304,6 +1304,106 @@
     }
   },
   {
+    "id": "kei_generator_shadow",
+    "prefab": "kei_generator_shadow",
+    "name": "Shadow Reactor",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_generator_shadow",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "shadowheart",
+        "name": "Shadow Atrium",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "dreadstone",
+        "name": "Dreadstone",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "Moon Rock",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "Moon Shard",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "Use Nightmare Fuel (2,000 W for 240 s), a reusable Possessed Shadow Atrium (3,000 W) or Pure Horror (4,000 W for 480 s) in the left slot. The right slot accepts Small (+60) or Large (+90) Lunar Energy. A Celestial Jewel keeps it full.",
+    "icon": "assets/icons/kei_generator_shadow.png",
+    "usage": "With no reserves, the alarm trips at 20 lunar energy. Shut down to recover gradually. At zero, the reactor explodes within 4 tiles for 500 base damage or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure suitable for an Oil Well."
+  },
+  {
+    "id": "kei_lunar_collector",
+    "prefab": "kei_lunar_collector",
+    "name": "Lunar Energy Collector",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_generator_shadow",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "moonrocknugget",
+        "name": "Moon Rock",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "Moon Shard",
+        "amount": 7,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "silk",
+        "name": "Silk",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "Unlocked with the Shadow Reactor. Draws 240 W and produces one unit per 240 powered seconds.",
+    "icon": "assets/icons/kei_lunar_collector.png",
+    "usage": "Produces Small Lunar Energy on Lunar Island at any time or elsewhere on the surface during enlightened nights. Underground, build in the Lunar Grotto for Large Lunar Energy."
+  },
+  {
     "id": "kei_generator_nuclear_item",
     "prefab": "kei_generator_nuclear",
     "name": "Nuclear Generator",
@@ -1325,20 +1425,14 @@
     ],
     "ingredients": [
       {
-        "id": "coolant",
-        "name": "Nucleation Fluid",
+        "id": "security_pulse_cage_full",
+        "name": "Spark Ark (charged)",
         "amount": 1,
         "is_experience": false
       },
       {
         "id": "lunarplant_kit",
         "name": "Brightshade Repair Kit",
-        "amount": 10,
-        "is_experience": false
-      },
-      {
-        "id": "voidcloth_kit",
-        "name": "Void Repair Kit",
         "amount": 10,
         "is_experience": false
       }
@@ -1598,6 +1692,126 @@
     "examine": "A Time Sensor for production lines that run on a schedule.",
     "icon": "assets/icons/kei_sensor_time.png",
     "work_anim": "assets/anims/kei_sensor_time.webp"
+  },
+  {
+    "id": "kei_sensor_creature",
+    "prefab": "kei_sensor_creature",
+    "name": "Creature Sensor",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "silk",
+        "name": "Silk",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "houndstooth",
+        "name": "Hound’s Tooth",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "Detects all creatures, players, non-players or wild creatures within 1–10 tiles. You can filter by species.",
+    "icon": "assets/icons/kei_sensor_creature.png",
+    "usage": "Connect the output to a signal wire. It turns green at the trigger count and red at the lower reset count."
+  },
+  {
+    "id": "kei_sensor_power",
+    "prefab": "kei_sensor_power",
+    "name": "Power Sensor",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "Gold Nugget",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "Measures the load on the connected grid. Set a threshold from 0 to 20,000 W. The default is 500 W.",
+    "icon": "assets/icons/kei_sensor_power.png",
+    "usage": "Outputs green above the threshold and red at or below it."
+  },
+  {
+    "id": "kei_smart_breaker",
+    "prefab": "kei_smart_breaker",
+    "name": "Smart Breaker",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "Gears",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "Install in series on a power line and connect a signal wire to control the circuit.",
+    "icon": "assets/icons/kei_smart_breaker.png",
+    "usage": "Red cuts power. Green or a disconnected signal wire lets power through."
   },
   {
     "id": "kei_sensor_cycle_item",
@@ -2184,7 +2398,7 @@
   {
     "id": "krr_depot",
     "prefab": "krr_depot",
-    "name": "Scav-Bot Depot",
+    "name": "Rover Charging Station",
     "category": "Power & Structures",
     "categories": [
       "Craftable",
@@ -2215,10 +2429,11 @@
         "is_experience": false
       }
     ],
-    "desc": "Wire to the grid to dispatch a Scav-Bot within a 5-tile radius for chest sorting, mining, chopping, digging stumps, and replanting trees. 5 W standby / 240 W recharging.",
+    "desc": "Dispatch a Scavenger Rover to sort loot, mine, chop, dig up stumps and replant within 8 tiles. Uses 5 W on standby and 240 W while recharging.",
     "examine": "It brings back anything it could not find a chest for.",
     "icon": "assets/icons/krr_depot.png",
-    "work_anim": "assets/anims/krr_depot.webp"
+    "work_anim": "assets/anims/krr_depot.webp",
+    "usage": "Prioritizes matching stacks and finishes unloading before collecting again. Carries a full stack of seeds and supports Palmcone Trees and Marble Shrubs. Only mature shrubs are mined."
   },
   {
     "id": "kei_ore_reconstructor",
@@ -2578,7 +2793,7 @@
       }
     ],
     "desc": "Craft this Protocol CD using the listed materials and 1 Blank CD.",
-    "examine": "Grants a right-click leap slam (3s cooldown) dealing 150 AoE damage and creating a 0.5s sinkhole.",
+    "examine": "Immune to sinkhole slows. Grants a right-click leap slam (3s cooldown) dealing 150 AoE damage and creating a 0.5s sinkhole.",
     "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
   },
   {
@@ -3776,6 +3991,52 @@
     "icon": "assets/icons/kei_analysis_cd.png"
   },
   {
+    "id": "kei_lunar_energy_small",
+    "prefab": "kei_lunar_energy_small",
+    "name": "Small Lunar Energy",
+    "category": "Tools & Misc",
+    "categories": [
+      "Non-Craftable",
+      "Tools & Misc"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Lunar Energy Collector",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Collected on Lunar Island or during enlightened nights on the surface.",
+    "icon": "assets/icons/kei_lunar_energy_small.png",
+    "usage": "Place in the right slot of a Shadow Reactor to restore 60 lunar energy."
+  },
+  {
+    "id": "kei_lunar_energy_large",
+    "prefab": "kei_lunar_energy_large",
+    "name": "Large Lunar Energy",
+    "category": "Tools & Misc",
+    "categories": [
+      "Non-Craftable",
+      "Tools & Misc"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Lunar Energy Collector",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "Collected in the Lunar Grotto by a Lunar Energy Collector.",
+    "icon": "assets/icons/kei_lunar_energy_large.png",
+    "usage": "Place in the right slot of a Shadow Reactor to restore 90 lunar energy."
+  },
+  {
     "id": "kei_crude_oil",
     "prefab": "kei_crude_oil",
     "name": "Crude Oil",
@@ -3794,7 +4055,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "Extracted by an Oil Well over cave Nightmare Fissures (1 unit per 120s of power). Used to research the Petroleum Generator and fuels it at 800 W for 480s per unit.",
+    "desc": "Extracted by an Oil Well over Nightmare Fissures (1 unit per 120s of power). Used to research the Petroleum Generator and fuels it at 800 W for 480s per unit.",
     "examine": "Freshly pumped crude oil. Does not smell great... but its generator efficiency is top-notch.",
     "icon": "assets/icons/kei_crude_oil.png"
   },
@@ -4653,7 +4914,7 @@
     "filters": [],
     "ingredients": [],
     "desc": "Combat Protocol CD (Advanced Boss). Right-click leap slam to cursor: deals 150 + 4% of target max Health AoE damage, creates a 0.5s sinkhole, and slows targets to 10% speed for 3s.",
-    "examine": "Right-click leap slam to cursor: deals 150 + 4% of target max Health AoE damage, creates a 0.5s sinkhole, and slows targets to 10% speed for 3s.",
+    "examine": "Immune to sinkhole slows. Right-click leap slam to cursor: deals 150 + 4% of target max Health AoE damage, creates a 0.5s sinkhole, and slows targets to 10% speed for 3s.",
     "icon": "assets/icons/kei_beast_purple_cd_daywalker.png",
     "recorder_challenge": {
       "input_id": "kei_combat_data_cd_daywalker_basic",

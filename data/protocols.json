@@ -269,7 +269,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 0.5 秒的陷坑。",
+      "description": "免疫陷坑减速。获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 0.5 秒的陷坑。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
     },
@@ -529,7 +529,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
+      "description": "免疫陷坑减速。右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_daywalker.png"
     },

@@ -141,8 +141,8 @@
         "is_experience": false
       }
     ],
-    "desc": "油井。必须架设在洞穴梦魇裂缝上，可阻止该裂缝再生绝望石矿苗。耗电 240 W，每累计通电 120 秒产出 1 份石油，断电或红信号暂停并保留进度。",
-    "examine": "油井，得带到洞穴里架在梦魇裂缝上才行。",
+    "desc": "架在梦魇裂缝上，阻止绝望石矿苗再生。耗电 240 W，每累计通电 120 秒产出 1 份石油。暗影核电站爆炸后，等 60 秒陷坑消失再架井。",
+    "examine": "洞穴里的梦魇裂缝可以直接架井。核电站炸出的裂缝得等一分钟，坑平了才行。",
     "icon": "assets/icons/kei_geyser_oil_cap.png",
     "work_anim": "assets/anims/kei_geyser_oil_cap.webp",
     "skin": {
@@ -1304,6 +1304,106 @@
     }
   },
   {
+    "id": "kei_generator_shadow",
+    "prefab": "kei_generator_shadow",
+    "name": "暗影核电站",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_generator_shadow",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "shadowheart",
+        "name": "暗影心房",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "dreadstone",
+        "name": "绝望石",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 6,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 3,
+        "is_experience": false
+      }
+    ],
+    "desc": "左槽放噩梦燃料（2000 W，240 秒）、附身暗影心房（3000 W，可重复使用）或纯粹恐惧（4000 W，480 秒）。右槽放小月能（+60）、大月能（+90）或天体珠宝（永久满月能）。",
+    "icon": "assets/icons/kei_generator_shadow.png",
+    "usage": "没有月能储备时，剩余 20 点会报警。停机可缓慢恢复月能。耗尽后发生爆炸，冲击波半径 4 块地皮，基础伤害 500，使用纯粹恐惧时为 1000。陷坑 60 秒后消失，留下可架设油井的梦魇裂缝。"
+  },
+  {
+    "id": "kei_lunar_collector",
+    "prefab": "kei_lunar_collector",
+    "name": "月能捕获器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_generator_shadow",
+    "research_tier": 3,
+    "research_scans": 0,
+    "research_duration": 180,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "moonrocknugget",
+        "name": "月岩",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 7,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "silk",
+        "name": "蜘蛛丝",
+        "amount": 6,
+        "is_experience": false
+      }
+    ],
+    "desc": "与暗影核电站一同解锁。耗电 240 W，累计通电 240 秒产出一份月能。",
+    "icon": "assets/icons/kei_lunar_collector.png",
+    "usage": "月岛全天、其他地表区域在启迪之夜产出小月能。地下只能建在月亮蘑菇林，产出大月能。"
+  },
+  {
     "id": "kei_generator_nuclear_item",
     "prefab": "kei_generator_nuclear",
     "name": "核能发电机",
@@ -1325,20 +1425,14 @@
     ],
     "ingredients": [
       {
-        "id": "coolant",
-        "name": "核化液",
+        "id": "security_pulse_cage_full",
+        "name": "火花柜（已充能）",
         "amount": 1,
         "is_experience": false
       },
       {
         "id": "lunarplant_kit",
         "name": "亮茄修补套件",
-        "amount": 10,
-        "is_experience": false
-      },
-      {
-        "id": "voidcloth_kit",
-        "name": "虚空修补套件",
         "amount": 10,
         "is_experience": false
       }
@@ -1598,6 +1692,126 @@
     "examine": "时间传感器，适合需要定时启停的产线。",
     "icon": "assets/icons/kei_sensor_time.png",
     "work_anim": "assets/anims/kei_sensor_time.webp"
+  },
+  {
+    "id": "kei_sensor_creature",
+    "prefab": "kei_sensor_creature",
+    "name": "生物传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "silk",
+        "name": "蜘蛛丝",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "houndstooth",
+        "name": "犬牙",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "检测半径 1～10 块地皮，可选全部生物、仅玩家、非玩家或野生生物，也可筛选物种。",
+    "icon": "assets/icons/kei_sensor_creature.png",
+    "usage": "只需连接信号输出。数量达到触发值时发绿，降至复位值时发红，复位值须小于触发值。"
+  },
+  {
+    "id": "kei_sensor_power",
+    "prefab": "kei_sensor_power",
+    "name": "功率传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "goldnugget",
+        "name": "金块",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "检测接入电网的负载。阈值可设为 0～20000 W，默认 500 W。",
+    "icon": "assets/icons/kei_sensor_power.png",
+    "usage": "负载高于阈值时发绿，等于或低于阈值时发红。"
+  },
+  {
+    "id": "kei_smart_breaker",
+    "prefab": "kei_smart_breaker",
+    "name": "智能电闸",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "串接在电线上，用信号线控制电路通断。",
+    "icon": "assets/icons/kei_smart_breaker.png",
+    "usage": "红信号断开电路，绿信号或没有接入信号线时接通。"
   },
   {
     "id": "kei_sensor_cycle_item",
@@ -2215,10 +2429,11 @@
         "is_experience": false
       }
     ],
-    "desc": "接通电网，安排拾遗号在半径 5 块地皮内归箱、采矿、伐木、清桩和种树。充电站待机 5 W，回充 240 W。",
+    "desc": "拾遗号在半径 8 块地皮内归箱、采矿、伐木、清桩和补种。充电站待机 5 W，回充 240 W。",
     "examine": "它把找不到箱子的东西带到了这里。",
     "icon": "assets/icons/krr_depot.png",
-    "work_anim": "assets/anims/krr_depot.webp"
+    "work_anim": "assets/anims/krr_depot.webp",
+    "usage": "优先拾取可堆叠物品，连续卸货后再收集。可携带整组种子，支持棕榈树和大理石树，仅开采成熟的大理石树。"
   },
   {
     "id": "kei_ore_reconstructor",
@@ -2578,7 +2793,7 @@
       }
     ],
     "desc": "使用指定材料和 1 个空白 CD 制作该协议 CD。",
-    "examine": "获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 0.5 秒的陷坑。",
+    "examine": "免疫陷坑减速。获得右键跳劈能力，冷却 3 秒；造成 150 点范围伤害，并生成持续 0.5 秒的陷坑。",
     "icon": "assets/icons/kei_beast_golden_cd_daywalker.png"
   },
   {
@@ -3776,6 +3991,52 @@
     "icon": "assets/icons/kei_analysis_cd.png"
   },
   {
+    "id": "kei_lunar_energy_small",
+    "prefab": "kei_lunar_energy_small",
+    "name": "小月能",
+    "category": "工具与杂项",
+    "categories": [
+      "不可制作",
+      "工具与杂项"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "月能捕获器",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "月能捕获器在月岛或地表启迪之夜产出。",
+    "icon": "assets/icons/kei_lunar_energy_small.png",
+    "usage": "放入暗影核电站右槽，恢复 60 点月能。"
+  },
+  {
+    "id": "kei_lunar_energy_large",
+    "prefab": "kei_lunar_energy_large",
+    "name": "大月能",
+    "category": "工具与杂项",
+    "categories": [
+      "不可制作",
+      "工具与杂项"
+    ],
+    "craftable": false,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "月能捕获器",
+    "research_id": null,
+    "research_tier": null,
+    "research_scans": null,
+    "research_duration": null,
+    "filters": [],
+    "ingredients": [],
+    "desc": "月能捕获器在地下月亮蘑菇林产出。",
+    "icon": "assets/icons/kei_lunar_energy_large.png",
+    "usage": "放入暗影核电站右槽，恢复 90 点月能。"
+  },
+  {
     "id": "kei_crude_oil",
     "prefab": "kei_crude_oil",
     "name": "石油",
@@ -3794,7 +4055,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "油井架在洞穴梦魇裂缝上，每累计通电 120 秒产出 1 份石油。石油可用于研究石油发电机，也可作为燃料，每份可让石油发电机以 800 W 连续发电 480 秒。",
+    "desc": "油井架在梦魇裂缝上，每累计通电 120 秒产出 1 份石油。石油可用于研究石油发电机，也可作为燃料，每份可让石油发电机以 800 W 连续发电 480 秒。",
     "examine": "刚抽上来的石油，味道可不太好闻……不过拿去发电效率一流。",
     "icon": "assets/icons/kei_crude_oil.png"
   },
@@ -4653,7 +4914,7 @@
     "filters": [],
     "ingredients": [],
     "desc": "战斗协议 CD（高级头目）。右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
-    "examine": "右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
+    "examine": "免疫陷坑减速。右键跳劈到鼠标指定位置；造成 150 点加目标最大生命值 4% 的范围伤害，生成持续 0.5 秒的陷坑，并使目标 3 秒内移速降至 10%。",
     "icon": "assets/icons/kei_beast_purple_cd_daywalker.png",
     "recorder_challenge": {
       "input_id": "kei_combat_data_cd_daywalker_basic",
