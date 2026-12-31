@@ -56,7 +56,7 @@ window.KEI_WIKI_I18N_EN = {
     <li>Tier 1 Sensors now unlocks the Creature Sensor, Power Sensor and Smart Breaker. Control devices by species, count or grid load.</li>
     <li>Research the Lunar Reactor at Tier 4 with one Enlightened Crown. Build it with one charged Spark Ark and 10 Brightshade Repair Kits. It still runs on an Enlightened Shard.</li>
     <li>The Scavenger Rover’s range increases from 5 to 8 tiles and its speed from 4.2 to 8. It carries full seed stacks, unloads in batches and handles Palmcone Trees and Marble Shrubs.</li>
-    <li>Both Nightmare Werepig tiers prevent sinkhole slows. Fixed repeated triggers from secondary and reflected damage and added missing building map icons. Building icons are smaller. Sensors and the Smart Breaker stay off the map.</li>
+    <li>Both Nightmare Werepig tiers prevent sinkhole slows. Fixed repeated triggers from secondary and reflected damage and added missing building map icons. Building icons are smaller. Sensors, the Smart Breaker and all three logic gates stay off the map.</li>
   `,
   "index.cl.v1011.title": "v1.0.11 · Moleworm Night Vision and Malbatross Changes",
   "index.cl.v1011.items": `
