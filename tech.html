@@ -6,7 +6,7 @@
   <title>科技树与冒险手记 — 天童 柯伊 Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.13">
   <link rel="stylesheet" href="./css/components.css">
 </head>
 <body class="ba-theme wiki-article">
@@ -41,7 +41,7 @@
         <section class="wiki-card" id="tree">
           <h2 class="section-heading">
             <span data-i18n="tech.tree.heading">完整科技研究树</span>
-            <span class="section-heading-badge" id="techCount">83 个节点</span>
+            <span class="section-heading-badge" id="techCount">87 个节点</span>
           </h2>
           <div class="catalog-toolbar">
             <div class="search-box">
@@ -74,6 +74,8 @@
           <p style="margin-top:0;color:var(--ba-navy-mid);" data-i18n="tech.tb.intro">
             冒险手记会自动扫描全游戏图鉴生物（含其他模组生物），按稀有度动态刷新委托。完成任务不仅获得经验与掉落兑换物，还能累积领取循环礼盒！
           </p>
+
+          <div class="info-box is-gold" style="margin-bottom:16px" data-i18n-html="tech.tb.supply"><strong>星枢补货</strong>　研究<a href="./tech.html?id=kei_logistics_terminal#tree">星枢物流终端</a>后，任务页会显示随身、库存和缺口。选「自动补足」时，提交 5 个齿轮、随身有 2 个，就从自己的在线仓库扣 3 个。可改选指定频道或「仅随身」。数量不足时不扣料。<a href="./guide.html#logistics">查看物流指南 →</a></div>
 
           <div class="ba-table-wrap" style="margin-bottom:16px;">
             <table class="ba-table" data-i18n-html="tech.tb.table">
@@ -135,10 +137,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.12"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.12"></script>
-  <script src="./js/i18n_en.js?v=1.0.12"></script>
-  <script src="./js/app.js?v=1.0.12"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.13"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.13"></script>
+  <script src="./js/i18n_en.js?v=1.0.13"></script>
+  <script src="./js/app.js?v=1.0.13"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("tech");
@@ -426,7 +428,7 @@
           if (q) {
             const hay = [
               n.name, n.id, n.prefab, n.desc,
-              ...KeiWiki.researchItems(n, items).map(item => item.name),
+              ...KeiWiki.researchItems(n, items).flatMap(item => [item.name, item.id, item.keywords]),
               ...(n.prerequisites || []).map((p) => p.name),
               ...(n.costs || []).map((c) => c.name),
             ].join(" ").toLowerCase();
@@ -545,7 +547,12 @@
       renderStations();
       buildChart();
       applyFilter();
-      if (selectedId) selectNode(selectedId, false);
+      const requested = new URLSearchParams(window.location.search).get("id");
+      if (requested && chart.nodes.some(pt => pt.id === requested)) {
+        selectNode(requested, true);
+      } else if (selectedId) {
+        selectNode(selectedId, false);
+      }
 
       KeiWiki.onLangChange(async () => {
         [tech, items] = await Promise.all([

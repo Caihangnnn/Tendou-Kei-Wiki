@@ -8,7 +8,7 @@ window.KEI_WIKI_I18N_EN = {
   "title.items": "Item Catalog & Details — Tendou Kei Wiki",
   "title.protocols": "Protocols & Equipment Analysis — Tendou Kei Wiki",
   "title.tech": "Tech Tree & Adventure Log — Tendou Kei Wiki",
-  "title.guide": "Industrial Guide — Power · Automation · Drone · Crops | Tendou Kei Wiki",
+  "title.guide": "Industrial Guide — Power · Starlink · Automation · Drone · Crops | Tendou Kei Wiki",
   "title.feedback": "Community Feedback — Tendou Kei Wiki",
   "title.license": "Copyright & License — Tendou Kei Wiki",
   "title.about": "About & Mod Configuration — Tendou Kei Wiki",
@@ -41,6 +41,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.tag3": "Gear Analysis",
   "index.tag4": "Rotor Drone",
   "index.tag5": "Tech Tree",
+  "index.tag6": "Starlink logistics",
   "index.quoteBox":
     '<strong>Tendou Kei</strong>: "My name is Kei — I am who I am."<br><span style="font-size:0.86rem;opacity:0.85;">* Recharges Energy with electricity; normal food has very weak recovery · Protocol Slots for combat &amp; analyzed gear · Industrial power grid &amp; Rotor Drone</span>',
 
@@ -49,6 +50,15 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
+  "index.cl.v1013.title": "v1.0.13 · Starlink logistics and automatic crafting",
+  "index.cl.v1013.items": `
+    <li>Tier 2 Starlink research unlocks the <a href="./items.html?id=kei_logistics_terminal">Terminal</a> and <a href="./items.html?id=kei_logistics_remote">Handheld</a> together. A terminal draws 120 W, holds 24 slots and links up to 24 chests or machines within 6 turf tiles.</li>
+    <li>Organize storage across 16 channels per builder. The handheld reaches your own powered channels anywhere in the current world. Switch bags, move items by page, quick-stack matching items and toggle night mode.</li>
+    <li>Collect outputs, refill inputs and fuel, and switch machines on or off at stock thresholds. Enable World bridge on both ends to move goods between the Surface and Caves. Both terminals need the same builder and channel. Set local reserves to protect supplies.</li>
+    <li>Craft lists the builder’s learned Refining recipes, including compatible mod recipes. Preview costs, add a batch or maintain a stock target. Production runs in whole batches.</li>
+    <li>Once researched, the <a href="./tech.html#taskbook">Adventure Log</a> can take missing task items from your own online storage. Pick a channel or use Bags only. Research still uses Mini Aris.</li>
+    <li>New terminals share stock and management by default. Only the builder can restrict access under Network. Selected Legion and Functional Medal containers and machines are supported. <a href="./guide.html#logistics">Read the Starlink guide →</a></li>
+  `,
   "index.cl.v1012.title": "v1.0.12 · Shadow Power and Automation",
   "index.cl.v1012.items": `
     <li>Unlock the <a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a> and <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> together at Tier 3. The reactor generates 2,000–4,000 W and explodes at zero lunar energy. After 60 seconds, you can build an Oil Well over the fissure.</li>
@@ -215,10 +225,10 @@ window.KEI_WIKI_I18N_EN = {
   "index.sys1.desc": "14 slots per page, up to 6 pages (84 slots) by default; permanent freshness at max level. Supports paging, expanded/merged views, and direct research draw.",
   "index.sys2.title": "Protocol Slots & Gear Analysis (75+ Protocols)",
   "index.sys2.desc": "Equip Combat, Myriad, Basic, and Equipment Analysis protocols (including infinite-durability Functional Medals & Enchantment 2.0 gems).",
-  "index.sys3.title": "4-Tier Tech Tree & Adventure Log (83 Nodes)",
-  "index.sys3.desc": "Advance from the 400 W Morning Dew Titration Bench to the 1,600 W Celestial Pivot Compute Array via materials or Data Disks.",
-  "index.sys4.title": "Power Grid, Drone & Genetic Farming",
-  "index.sys4.desc": "Power grids rated up to 500,000 W, logic gates, 11 drone beams, 7 crop mutations, and the Plant Projector.",
+  "index.sys3.title": "4-Tier Tech Tree & Adventure Log (87 Nodes)",
+  "index.sys3.desc": "Start with 4 nodes and research 83 more. Unlock Starlink to supply missing task items from storage.",
+  "index.sys4.title": "Power, Starlink & Automation",
+  "index.sys4.desc": "Build a grid rated up to 500,000 W and use Starlink to manage storage and production. Explore drone and crop guides too.",
 
   // Index - Item Catalog
   "index.catalog.heading": "Item Overview",
@@ -285,6 +295,7 @@ window.KEI_WIKI_I18N_EN = {
   "tech.tb.badge": "Dynamic Tasks & Milestone Boxes",
   "tech.tb.intro":
     "The Adventure Log automatically scans the entire game's creature compendium (including modded creatures) and refreshes commissions by rarity. Completing tasks yields XP, loot exchanges, and recurring milestone boxes!",
+  "tech.tb.supply": "<strong>Starlink task supply</strong> · Research the <a href=\"./tech.html?id=kei_logistics_terminal#tree\">Starlink Terminal</a> to see carried, stored and missing quantities. With Auto selected, submitting 5 Gears when you carry 2 draws only 3 from your own online storage. Choose a channel or Bags only to limit the source. Nothing is spent if the total is short. <a href=\"./guide.html#logistics\">Starlink guide →</a>",
   "tech.tb.table": `
     <thead>
       <tr>
@@ -343,6 +354,7 @@ window.KEI_WIKI_I18N_EN = {
     '<strong>Portable Recharging (<a href="./items.html?id=kei_portable_generator">Portable Generator</a>)</strong>: Dedicated to recharging Kei directly via left-click (<strong>6 Energy/s</strong>, off-grid). Accepts <strong>6 standard Gems</strong> (Red/Blue/Purple/Orange/Green/Yellow; <strong>1,920 Energy</strong> total each, non-removable) or an <strong>Enlightened Shard / Celestial Orb</strong> as a <strong>permanent core</strong> (infinite charging; <code>Ctrl + Right-click</code> extracts safely). Right-click folds it back into inventory with core and charge intact.',
   "guide.power.machSub": "Specialized Industrial Consumers",
   "guide.power.machList": `
+    <li>The <strong><a href="#logistics">Starlink Terminal (120 W)</a></strong> links storage, controls stock, crafts items and requests shipments. The Handheld unlocks alongside it.</li>
     <li><strong>Data Miner (2,000 W) &amp; Disc Press (800 W)</strong>: Data Miner writes 1 Data Disk every <strong>960s</strong> (<strong>720s</strong> after T4 calibration); Disc Press burns 1 Disk every <strong>120s</strong> to press a random Protocol Box (White 50% / Blue 25% / Gold 16.7% / Purple 8.3%).</li>
     <li><strong>Oil Well (240 W) &amp; Electrobank Charger (480 W)</strong>: An Oil Well fits cave Nightmare Fissures and reactor fissures once the crater clears after 60 seconds, producing 1 Crude Oil per 120s and preventing Dreadstone regrowth; Charger refills 1 Empty Electrobank every 60s.</li>
     <li><strong>EM Rail Turret (600 W charge / 50 W standby)</strong>: Auto-fires within 5 tiles; 2s charge deals 100 damage, 10s full charge deals 500 damage.</li>
@@ -351,6 +363,58 @@ window.KEI_WIKI_I18N_EN = {
     <li><strong>Pulse Tower (600 W) &amp; Holo Lures (50 W)</strong>: Pulse Tower stuns wild creatures within 6 tiles for 1s every 5s; Holo Salt Lick / Meat Lure attract herd animals or carnivores within 5 tiles.</li>
     <li><strong>Star Ring Gate (200 W) &amp; Star Ring Forge (800 W)</strong>: Free same-shard warping between powered gates; Forge condenses 1 Star Ring Orb per 480s (pauses at 20).</li>
     <li><strong>Ore Reconstructor (1,600 W) &amp; Ice Fan / Space Heater / Sun Lamp (200 W)</strong>: Scan ore veins with the Ore Vein Scanner to reconstruct 1 boulder per day; Ice Fan with an Ice Bream cools radius 10 permanently.</li>`,
+
+  // Starlink logistics
+  "guide.starlink.heading": "Starlink logistics",
+  "guide.starlink.research": "Research the <a href=\"./tech.html?id=kei_logistics_terminal#tree\">Starlink Terminal</a> in the Adventure Journal. Power the <a href=\"./items.html?id=kei_research_center2_item\">Tier 2 lab</a> or a higher-tier lab for 120 seconds. Put <strong>Gears ×1, Papyrus ×2 and Electrical Doodads ×2</strong> in <a href=\"./items.html?id=kei_mini_alice\">Mini Aris</a> (Mini Alice in game), or use 2 Data Disks if the server allows substitution. The research unlocks both recipes below.",
+  "guide.starlink.fixed": "Starlink Terminal",
+  "guide.starlink.fixedRecipe": "Boards ×4 · Gears ×2 · Electrical Doodads ×4",
+  "guide.starlink.fixedDesc": "Connect power and left-click to open. It has 24 slots and can link up to 24 chests or machines within 6 turf tiles.",
+  "guide.starlink.remote": "Starlink Handheld",
+  "guide.starlink.remoteRecipe": "Purple Gem ×1 · Electrical Doodads ×2 · Gears ×1",
+  "guide.starlink.remoteDesc": "Right-click it in your inventory or worn backpack to access your own powered storage in this world. Use the arrows to change channels.",
+  "guide.starlink.start": "Link your first chest",
+  "guide.starlink.steps": `
+    <li>Check Network before linking storage. <strong>Public access</strong> and <strong>Share management</strong> start enabled. Turn off sharing to allow stock access only, or disable public access to keep the terminal private. Click Apply settings.</li>
+    <li>Close the chest and select it under Ports. Click Locate to check its position, choose Storage, then click Link port. A chest can belong to only one terminal.</li>
+    <li>In Stock, click on the left to withdraw and on the right to deposit. Switch to your backpack, Mini Aris or a supported container at the top right. Quick stack affects the current page only. The moon button toggles night mode.</li>
+  `,
+  "guide.starlink.modes": "Choosing a port mode",
+  "guide.starlink.ports": `
+    <thead><tr><th>Mode</th><th>Flow</th><th>Example</th></tr></thead>
+    <tbody>
+    <tr><td>Storage</td><td>Chest ↔ channel stock</td><td>Give Ice Boxes or Salt Boxes higher priority. Filters restrict new deposits. Local reserves affect transfers to other worlds only.</td></tr>
+    <tr><td>Import</td><td>Output → stock</td><td>Set the <a href="./items.html?id=kei_plant_projector">Plant Projector</a> reserve to 0 to collect everything in its six output slots. The plant stays put.</td></tr>
+    <tr><td>Supply</td><td>Stock → chest or input</td><td>Filter a chest for Boards and set a target of 3. Only the shortfall is delivered. Each item has its own target.</td></tr>
+    <tr><td>Process</td><td>Refill inputs, collect outputs</td><td>Leave the <a href="./items.html?id=kei_battery_synth">Battery Synthesizer</a> filter empty for Nitre and Gold Nuggets. Requires separate input and output slots.</td></tr>
+    <tr><td>Refuel</td><td>Stock → Wood Generator</td><td>The default target is 240 seconds of burn time. An empty filter uses Logs only. If your only generator stops, add fuel by hand to restart it.</td></tr>
+    </tbody>
+  `,
+  "guide.starlink.tips": "Crafting, permissions and troubleshooting",
+  "guide.starlink.craft": "How do I craft from raw materials?",
+  "guide.starlink.craft.answer": `
+    <p>Craft reads the builder’s learned Refining recipes, including compatible recipes that other mods register under <code>REFINE</code>. Temporary recipes and those with health, sanity or special requirements are excluded. Search by name, item ID or recipe ID. Click Preview to see what is missing.</p>
+    <p>Add batch orders extra items. Maintain stock fills gaps across the channel. Each step takes 4 seconds, including learned intermediate recipes. A recipe that yields 3 produces 6 when you order 4. A power cut pauses the job until power returns.</p>
+  `,
+  "guide.starlink.signal": "How do I start a machine at 5 items and stop at 20?",
+  "guide.starlink.signal.answer": "<p>Under Signal, select the product and Stock is low. Set the lower limit to 5 and upper limit to 20. Hold an <a href=\"./items.html?id=kei_logic_wires_item\">Automation Wire</a> and right-click the terminal, then the machine. Power both. At 5 or fewer the machine runs, at 20 or more it stops, and between them it keeps its last state. Stock is high reverses the signal.</p>",
+  "guide.starlink.access": "What can other players access?",
+  "guide.starlink.access.answer": `
+    <p>Each builder has 16 channels in a world. Powered terminals on the same channel share stock at any distance. A public terminal exposes <strong>the channel’s entire local stock</strong>, including items in other terminals. To keep stock private, close every public access point on that channel or use a separate private channel.</p>
+    <p>Shared managers can change ports, crafting and signals on this terminal and order from enabled bridges. Only the builder can change the channel, bridge and permissions. Turning off public access also disables shared management. The handheld only reaches the holder’s own online channels.</p>
+  `,
+  "guide.starlink.worlds": "How do I transfer items between the Surface and Caves?",
+  "guide.starlink.worlds.answer": `
+    <p>Build and power one terminal in each world with the same builder and channel. Enable World bridge under Network on both and apply. Under Worlds at the destination, select the source and order up to 20 items per shipment. Collect them in Stock. Supply, Refuel and Craft can request missing items automatically.</p>
+    <p>Only stackable items that can be saved independently can travel. Equipment, live creatures and containers are excluded. If you roll back, restore all participating worlds to the same save point.</p>
+  `,
+  "guide.starlink.storage": "How does food spoil, and what happens if I lose power or dismantle a terminal?",
+  "guide.starlink.storage.answer": `
+    <p>Stock combines counts, but each stack spoils in its actual container. Under the same conditions, ordinary food spoils at the normal rate inside a terminal, half as fast in an Ice Box and one quarter as fast in a Salt Box. Freshness averages by quantity only when stacks merge. Withdrawals follow port priority and slot order, so older food may stay behind.</p>
+    <p>An unpowered terminal or an open chest is temporarily unavailable. Normal demolition drops the terminal’s contents on the ground. Linked containers keep their contents. Cleanup mods that delete the entity directly may erase internal stock. Empty it first or allowlist <code>kei_logistics_terminal</code>.</p>
+  `,
+  "guide.starlink.tasks": "How do I supply missing task items?",
+  "guide.starlink.tasks.answer": "<p>After research, choose Auto in the <a href=\"./tech.html#taskbook\">Adventure Log</a>. Tasks use carried items first, then top up from channels 01 through 16. You can also select one channel or Bags only. No handheld is required. Tasks never draw from other players or worlds. Research still uses Mini Aris.</p>",
 
   "guide.signal.heading": "Automation Wires & Logic",
   "guide.signal.badge": "ONI-Style Red/Green Signals",
@@ -571,6 +635,7 @@ window.KEI_WIKI_I18N_EN = {
   "about.compat.heading": "Third-Party Mod Compatibility Notes",
   "about.compat.badge": "Multiplayer Verified",
   "about.compat.list": `
+    <li><strong><a href="./guide.html#logistics">Starlink</a></strong> supports Legion whitewood cabinets, including infinite stacks, and selected Functional Medal chests. It can collect ice machine outputs. Other mods can register storage, machines with separate slots and compatible Refining recipes.</li>
     <li><strong>[DST] Legion</strong>: Plant Projector natively supports Rose, Lily, Orchid, Night Rose, and Rain Bamboo Tuber; mutated seeds are tagged against Legion auto-stacking; virtual hand gear safely handles skin/illusion swaps and <code>GiveItem(nil)</code> fallbacks.</li>
     <li><strong>Functional Medal</strong>: Supports analyzing Functional Medals with full effects (infinite durability + preserved level + speed forwarding + same-group mutual exclusion); Kei's UI panels are drag-locked; Antlion storm immunity extends outward to resist Space-Time Storms.</li>
     <li><strong>Enchantment 1.0 / 2.0</strong>: Enabling <code>KEI_ANALYSIS_RECORD_ENCHANT</code> preserves both enchantment affixes and Enchantment 2.0 socketed gems, with single-trigger idempotent protection against double-stacking.</li>

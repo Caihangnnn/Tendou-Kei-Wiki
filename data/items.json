@@ -48,7 +48,8 @@
       "name": "木烟孢炉菌",
       "desc": "菌褶间藏着一炉暖火。右侧琥珀色的树汁越满，剩下的木料就越多。",
       "anim": "assets/anims/kei_generator_wood_smokecap.webp"
-    }
+    },
+    "usage": "接入星枢后，用「补燃料」按剩余燃烧时间补给，默认目标为 240 秒。筛选留空时只烧木头。若它是唯一电源，首次启动或彻底断电后需先手动放入燃料。"
   },
   {
     "id": "kei_rabbit_wheel_item",
@@ -246,7 +247,8 @@
     "desc": "消耗 200 W，每通电 30 秒将 1 份硝石和 1 个金块合成为 1 节便携电池。断电保留进度。",
     "examine": "有它在，出门前就能备好口粮了。",
     "icon": "assets/icons/kei_battery_synth.png",
-    "work_anim": "assets/anims/kei_battery_synth.webp"
+    "work_anim": "assets/anims/kei_battery_synth.webp",
+    "usage": "接入星枢后选择「产线」。筛选留空时，分别补足硝石和金块，并自动收走成品。"
   },
   {
     "id": "kei_disc_press_item",
@@ -721,7 +723,8 @@
     ],
     "desc": "有向控制线路；先选发送端，再选接收端；不能传输电力。可使用锤子锤击拆毁。",
     "examine": "有向控制信号线，先点发送端再点接收端。记住，它可不传电哦。",
-    "icon": "assets/icons/kei_logic_wires.png"
+    "icon": "assets/icons/kei_logic_wires.png",
+    "usage": "用星枢按库存启停机器时，先右键终端，再右键机器。两者还需要各自接入电网。"
   },
   {
     "id": "kei_research_space_item",
@@ -1396,7 +1399,7 @@
     ],
     "desc": "左槽放噩梦燃料（2000 W，240 秒）、附身暗影心房（3000 W，可重复使用）或纯粹恐惧（4000 W，480 秒）。右槽放小月能（+60）、大月能（+90）或天体珠宝（永久满月能）。",
     "icon": "assets/icons/kei_generator_shadow.png",
-    "usage": "没有月能储备时，剩余 20 点会报警。停机可缓慢恢复月能。耗尽后发生爆炸，冲击波半径 4 块地皮，基础伤害 500，使用纯粹恐惧时为 1000。陷坑 60 秒后消失，留下可架设油井的梦魇裂缝。",
+    "usage": "没有月能储备时，剩余 20 点会报警。停机可缓慢恢复月能。耗尽后发生爆炸，冲击波半径 4 块地皮，基础伤害 500，使用纯粹恐惧时为 1000。陷坑 60 秒后消失，留下可架设油井的梦魇裂缝。星枢「补货」按槽内备用件数补充噩梦燃料和小月能。正在消耗的燃料和月能百分比不计入目标，仍要监控月能储备。",
     "work_anim": "assets/anims/kei_generator_shadow.webp",
     "work_anim_label": "常规发电",
     "work_anim_desc": "噩梦燃料（2,000 W）和附身暗影心房（3,000 W）共用这套动画。",
@@ -2275,7 +2278,8 @@
       "name": "年轮幻圃",
       "desc": "树桩托起翠绿的植影，木纹里的金芽随它一起生长。",
       "anim": "assets/anims/kei_plant_projector_heartwood.webp"
-    }
+    },
+    "usage": "在星枢「接口」设为「导入」，只收走下方六格产物。保留量设为 0 可全部收走，左上格的植株始终留在原位。投影仪和终端同时工作共需 520 W。"
   },
   {
     "id": "kei_salt_lure",
@@ -2501,7 +2505,100 @@
     "examine": "它把找不到箱子的东西带到了这里。",
     "icon": "assets/icons/krr_depot.png",
     "work_anim": "assets/anims/krr_depot.webp",
-    "usage": "优先拾取可堆叠物品，连续卸货后再收集。可携带整组种子，支持棕榈树和大理石树，仅开采成熟的大理石树。"
+    "usage": "优先拾取可堆叠物品，连续卸货后再收集。可携带整组种子，支持棕榈树和大理石树，仅开采成熟的大理石树。星枢的「仓储」会把充电站并入频道库存。「导入」只把拾遗号带回的物资送进仓库，可以按种类留样。"
+  },
+  {
+    "id": "kei_logistics_terminal",
+    "prefab": "kei_logistics_terminal",
+    "name": "星枢物流终端",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_logistics_terminal",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "木板",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "耗电 120 W，自带 24 格。每台可接入半径 6 块地皮内的 24 个箱子或机器。同一建造者可用 16 个频道划分仓库。",
+    "examine": "从矿井到车间，材料自己会找到路。",
+    "icon": "assets/icons/kei_logistics_terminal.png",
+    "work_anim": "assets/anims/kei_logistics_terminal.webp",
+    "usage": "接通电源后左键打开，在「接口」选择关好的箱子，设为「仓储」并接入。新建终端默认开放存取和管理。只有建造者能在「网络」更改共享、频道与跨世界互通。自带格按普通箱子保鲜，食物建议放在接入的冰箱或盐盒中。",
+    "keywords": "星枢物流终端 固定终端 物流仓库 自动合成 共享管理权限 Starlink Terminal logistics storage crafting"
+  },
+  {
+    "id": "kei_logistics_remote",
+    "prefab": "kei_logistics_remote",
+    "name": "星枢随身终端",
+    "category": "工具与杂项",
+    "categories": [
+      "可制作",
+      "工具与杂项"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_logistics_terminal",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "purplegem",
+        "name": "紫宝石",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "齿轮",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "与固定终端一同解锁。右键打开，随时存取当前世界里自己已通电的仓库。",
+    "examine": "离基地再远，也能随时补给。",
+    "icon": "assets/icons/kei_logistics_remote.png",
+    "usage": "放在物品栏或已穿戴的背包里，用顶部箭头切换自己的在线频道。仅能存取库存。借用别人的随身终端不会获得对方的仓库或管理权限。丢下终端或当前频道全部断电会断开连接。",
+    "keywords": "星枢随身终端 随身终端 远程终端 星枢物流 Starlink Handheld remote logistics"
   },
   {
     "id": "kei_ore_reconstructor",
@@ -4033,7 +4130,8 @@
     "ingredients": [],
     "desc": "凯伊的随身空间，每页 14 格，默认最多 6 页（84 格）。支持跨页整理和直接取用制作材料。未满级时食物正常腐败，解锁服务器设置的全部页数后，食物保持当前新鲜度。",
     "examine": "娇小爱丽丝！只要交给它，再多行李都能乖乖收好——真可靠呢。",
-    "icon": "assets/icons/kei_mini_alice_open.png"
+    "icon": "assets/icons/kei_mini_alice_open.png",
+    "usage": "在星枢库存的右栏可选择任意已解锁页面。提交任务能用仓库补足，研究材料和数据磁盘仍需放在娇小爱丽丝里。"
   },
   {
     "id": "kei_analysis_cd",

@@ -308,6 +308,7 @@
       en: { desktop: "Industrial Guide", mobile: "Guide" },
       anchors: [
         { href: "#power", zh: "电力网络", en: "Power Grid" },
+        { href: "#logistics", zh: "星枢物流", en: "Starlink" },
         { href: "#signal", zh: "信号自动化", en: "Automation" },
         { href: "#drone", zh: "旋翼无人机", en: "Rotor Drone" },
         { href: "#crops", zh: "作物基因变异", en: "Crop Mutations" },
@@ -355,7 +356,7 @@
     if (!mount) return;
 
     const isEn = state.lang === "en";
-    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.12";
+    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.13";
     let navHtml = "";
     for (const item of NAV_ITEMS) {
       const isActive = item.page === activePage;

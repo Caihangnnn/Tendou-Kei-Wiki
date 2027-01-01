@@ -6,7 +6,7 @@
   <title>天童 柯伊（工业革命版）— 人物详情 | DST Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.13">
   <link rel="stylesheet" href="./css/components.css">
 </head>
 <body class="ba-theme wiki-article">
@@ -90,6 +90,7 @@
               <span class="category-tag" data-i18n="index.tag3">装备解析</span>
               <span class="category-tag" data-i18n="index.tag4">无人机</span>
               <span class="category-tag" data-i18n="index.tag5">科技树成长</span>
+              <a class="category-tag" data-i18n="index.tag6" href="./guide.html#logistics">星枢物流</a>
             </div>
 
             <div class="info-box" data-i18n-html="index.quoteBox">
@@ -116,9 +117,23 @@
             <div class="changelog-list">
               <div class="changelog-item">
                 <div class="changelog-meta">
+                  <span class="mini-pill">2027-01-01</span>
+                  <strong data-i18n="index.cl.v1013.title">v1.0.13 · 星枢物流与自动合成</strong>
+                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v1013.items">
+                  <li>二级研究「星枢物流终端」一次解锁<a href="./items.html?id=kei_logistics_terminal">固定终端</a>和<a href="./items.html?id=kei_logistics_remote">随身终端</a>。固定终端耗电 120 W，自带 24 格，可接入半径 6 块地皮内的 24 个箱子或机器。</li>
+                  <li>同一建造者可用 16 个频道管理仓库。随身终端能远程存取当前世界自己的在线频道。库存支持切换随身容器、按页存取、存入同类和夜间配色。</li>
+                  <li>可自动收取成品、补足原料和燃料，按库存上下限控制产线。在地面和洞穴用相同建造者、相同频道的终端开启互通，即可跨界调货并设置本地留存量。</li>
+                  <li>合成页自动读取建造者已学会的精炼配方，支持其他模组的兼容配方。可预览用料、追加制作或保持库存，按完整批次生产。</li>
+                  <li>完成研究后，<a href="./tech.html#taskbook">冒险手记</a>可从自己的在线仓库补足任务差额，支持指定频道或仅用随身物品。研究材料仍放入娇小爱丽丝。</li>
+                  <li>新建固定终端默认共享存取和管理。建造者可在「网络」中单独关闭管理共享或改为私有。新增棱镜、能力勋章部分容器和设备支持。<a href="./guide.html#logistics">查看星枢物流指南 →</a></li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
                   <span class="mini-pill">2026-12-31</span>
                   <strong data-i18n="index.cl.v1012.title">v1.0.12 · 暗影发电与自动化</strong>
-                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v1012.items">
                   <li>三级研究一次解锁<a href="./items.html?id=kei_generator_shadow">暗影核电站</a>和<a href="./items.html?id=kei_lunar_collector">月能捕获器</a>。核电站输出 2000～4000 W，月能耗尽会爆炸。60 秒后可在裂缝上架设油井。</li>
@@ -429,15 +444,15 @@
             </a>
             <a class="charitem" href="./tech.html">
               <div class="charitem-text">
-                <h4 data-i18n="index.sys3.title">四阶科技树与冒险手记（83 节点）</h4>
-                <p data-i18n="index.sys3.desc">从 400W 晨露滴定台攀升至 1600W 天枢演算阵列，材料或数据磁盘双轨研发。</p>
+                <h4 data-i18n="index.sys3.title">四阶科技树与冒险手记（87 节点）</h4>
+                <p data-i18n="index.sys3.desc">4 项开局解锁，83 项可研究。解锁星枢后，任务可从仓库补足缺少的物品。</p>
               </div>
               <div class="charitem-icon"><img src="./assets/icons/kei_research_center.png" alt="晨露滴定台"></div>
             </a>
             <a class="charitem" href="./guide.html">
               <div class="charitem-text">
-                <h4 data-i18n="index.sys4.title">工业电网、无人机与基因农学</h4>
-                <p data-i18n="index.sys4.desc">最高承载 500,000 W 的电网、信号逻辑门、11 种光束无人机、7 种作物变异与植株投影仪。</p>
+                <h4 data-i18n="index.sys4.title">工业电网、星枢物流与自动化</h4>
+                <p data-i18n="index.sys4.desc">搭建最高承载 500,000 W 的电网，用星枢管理仓库和产线。另有无人机与作物变异指南。</p>
               </div>
               <div class="charitem-icon"><img src="./assets/icons/kei_drone_zap_remote_close.png" alt="旋翼无人机控制器"></div>
             </a>
@@ -463,10 +478,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.12"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.12"></script>
-  <script src="./js/i18n_en.js?v=1.0.12"></script>
-  <script src="./js/app.js?v=1.0.12"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.13"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.13"></script>
+  <script src="./js/i18n_en.js?v=1.0.13"></script>
+  <script src="./js/app.js?v=1.0.13"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("index");
@@ -565,6 +580,8 @@
             it.prefab,
             it.category,
             it.desc,
+            it.usage,
+            it.keywords,
             it.tech,
             ...(it.ingredients || []).map((g) => g.name),
           ]

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>工业指南 — 电力·自动化·无人机·作物变异 | 天童 柯伊 Wiki</title>
+  <title>工业指南 — 电力·星枢物流·自动化·无人机·作物变异 | 天童 柯伊 Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css">
-  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.13">
+  <link rel="stylesheet" href="./css/components.css?v=1.0.13">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -71,6 +71,7 @@
 
           <h3 class="subsection-heading" data-i18n="guide.power.machSub">特种工业用电器速查</h3>
           <ul class="ba-list" data-i18n-html="guide.power.machList">
+            <li><strong><a href="#logistics">星枢物流终端（120 W）</a></strong>可联网仓储、控制库存、自动合成和调货。随身终端与固定终端一同解锁。</li>
             <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
             <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井可架在洞穴梦魇裂缝或暗影核电站爆炸留下的裂缝上（爆炸后等待 60 秒，陷坑消失即可架井），每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
             <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒造成 100 点伤害，10 秒满蓄造成 500 点伤害。</li>
@@ -80,6 +81,95 @@
             <li><strong>星环传送阵（200 W）& 星环凝珠机（800 W）</strong>：通电阵之间同层免费传送；凝珠机每 480 秒产 1 颗星环宝珠（满 20 暂停）。</li>
             <li><strong>矿石重构台（1600 W）& 冰风扇 / 空间加热器 / 日光灯（200 W）</strong>：矿脉记录仪记录矿脉后由重构台每 1 天重构 1 块矿石；冰风扇放冰鲷鱼可永久半径 10 降温。</li>
           </ul>
+        </section>
+
+        <!-- Starlink logistics -->
+        <section class="wiki-card" id="logistics">
+          <h2 class="section-heading">
+            <span data-i18n="guide.starlink.heading">星枢物流</span>
+            <span class="section-heading-badge">T2 · 120 W</span>
+          </h2>
+          <p data-i18n-html="guide.starlink.research">在冒险手记中研究<a href="./tech.html?id=kei_logistics_terminal#tree">星枢物流终端</a>。<a href="./items.html?id=kei_research_center2_item">风眼模拟舱</a>或更高级实验室需通电工作 120 秒。将<strong>齿轮 ×1、莎草纸 ×2、电子元件 ×2</strong>放入<a href="./items.html?id=kei_mini_alice">娇小爱丽丝</a>。服务器允许时，可用 2 张数据磁盘代替整组材料。一次研究解锁下面两件物品。</p>
+          <div class="starlink-devices">
+              <a class="starlink-device" href="./items.html?id=kei_logistics_terminal">
+                <img loading="lazy" src="./assets/icons/kei_logistics_terminal.png" width="72" height="72" alt="">
+                <div>
+                  <strong data-i18n="guide.starlink.fixed">星枢物流终端</strong>
+                  <span data-i18n="guide.starlink.fixedRecipe">木板 ×4 · 齿轮 ×2 · 电子元件 ×4</span>
+                  <p data-i18n="guide.starlink.fixedDesc">接电后左键打开。自带 24 格，管理半径 6 块地皮，可接入 24 个箱子或机器。</p>
+                </div>
+              </a>
+              <a class="starlink-device" href="./items.html?id=kei_logistics_remote">
+                <img loading="lazy" src="./assets/icons/kei_logistics_remote.png" width="72" height="72" alt="">
+                <div>
+                  <strong data-i18n="guide.starlink.remote">星枢随身终端</strong>
+                  <span data-i18n="guide.starlink.remoteRecipe">紫宝石 ×1 · 电子元件 ×2 · 齿轮 ×1</span>
+                  <p data-i18n="guide.starlink.remoteDesc">放在物品栏或穿戴中的背包，右键远程存取本世界自己的在线仓库。顶部箭头可切换频道。</p>
+                </div>
+              </a>
+          </div>
+          <h3 class="subsection-heading" data-i18n="guide.starlink.start">接入第一个箱子</h3>
+          <ol class="starlink-steps" data-i18n-html="guide.starlink.steps">
+            <li>先在「网络」检查权限，再接入箱子。新终端默认开启<strong>允许所有人存取</strong>和<strong>共享管理权限</strong>。只想分享物品就关掉后者，想私用就关掉前者，最后点「应用设置」。</li>
+            <li>把箱子关好，在「接口」选择它。用「实地定位」确认位置，选择「仓储」，点「接入网络」。每个箱子只能接一台终端。</li>
+            <li>在「库存」点击左边物品取出，点击右边物品存入。右上角可切换背包、娇小爱丽丝或兼容的随身容器。「存入同类」只处理当前页。点月亮可切换夜间配色。</li>
+          </ol>
+          <h3 class="subsection-heading" data-i18n="guide.starlink.modes">接口模式与物品流向</h3>
+          <div class="ba-table-wrap">
+            <table class="ba-table" data-i18n-html="guide.starlink.ports">
+              <thead><tr><th>模式</th><th>物品流向</th><th>示例</th></tr></thead>
+              <tbody>
+              <tr><td>仓储</td><td>箱子 ↔ 频道库存</td><td>把冰箱或盐盒优先级调高。筛选限制新存入的物品，「本地留存」只限制跨界调出。</td></tr>
+              <tr><td>导入</td><td>成品 → 仓库</td><td><a href="./items.html?id=kei_plant_projector">植株投影仪</a>只收下方六格产物，留存设为 0 可全部收走。上方植株不动。</td></tr>
+              <tr><td>补货</td><td>仓库 → 箱子或原料槽</td><td>给工位旁的箱子筛选木板并设为 3，缺多少补多少。目标按每种物品分别计算。</td></tr>
+              <tr><td>产线</td><td>补原料，收成品</td><td><a href="./items.html?id=kei_battery_synth">电池合成机</a>筛选留空会补硝石和金块。仅支持有独立输入和输出槽的机器。</td></tr>
+              <tr><td>补燃料</td><td>仓库 → 木料发电机</td><td>按燃烧秒数补到目标，默认 240 秒。筛选留空只用木头。唯一电源停机后要先手动放入燃料。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subsection-heading" data-i18n="guide.starlink.tips">合成、权限和常见问题</h3>
+          <div class="starlink-tips">
+            <details id="starlink-craft">
+              <summary data-i18n="guide.starlink.craft">如何从原料自动合成？</summary>
+              <div data-i18n-html="guide.starlink.craft.answer">
+                <p>「合成」读取建造者已学会的「精炼」配方，包括其他模组注册到 <code>REFINE</code> 的兼容配方。临时解锁、消耗生命或理智、带特殊判定的配方不会列出。按名称、物品 ID 或配方 ID 搜索，点「用料预览」看缺口。</p>
+                <p>「追加制作」按额外件数下单。「保持库存」按频道总数补缺。每 4 秒加工一步，已学会的中间材料可自动合成。按整批生产，一批出 3 件时，追加 4 件会做 6 件。断电暂停，恢复供电后继续。</p>
+              </div>
+            </details>
+            <details id="starlink-signal">
+              <summary data-i18n="guide.starlink.signal">怎样让机器在库存降到 5 件时启动，到 20 件时停机？</summary>
+              <div data-i18n-html="guide.starlink.signal.answer">
+                <p>在「信号」选择成品和「库存不足」，把下限设为 5，上限设为 20。拿着<a href="./items.html?id=kei_logic_wires_item">信号线</a>先右键终端，再右键机器。两台都要通电。库存 ≤ 5 时启动，≥ 20 时停止，中间保持上次状态。「库存充足」会反转输出。</p>
+              </div>
+            </details>
+            <details id="starlink-access">
+              <summary data-i18n="guide.starlink.access">别人能动哪些物品和设置？</summary>
+              <div data-i18n-html="guide.starlink.access.answer">
+                <p>同一建造者在本世界的同频道终端不限间距，共 16 个频道。公开入口可存取<strong>整个频道的本地库存</strong>，包括其他同频道终端里的物品。要彻底私用，关闭这个频道每台终端的公开存取，或改用独立私有频道。</p>
+                <p>开启共享管理后，访客能操作本机接口、合成、信号和已开通的跨界调货。仅建造者可更换频道、设置互通和修改权限。关闭存取会同时关闭共享管理。随身终端只连持有者自己的在线频道。</p>
+              </div>
+            </details>
+            <details id="starlink-worlds">
+              <summary data-i18n="guide.starlink.worlds">地面和洞穴之间怎么调货？</summary>
+              <div data-i18n-html="guide.starlink.worlds.answer">
+                <p>同一玩家在两边分别建造并供电，选择相同频道，在两台终端的「网络」打开「跨世界互通」并应用。在收货端的「跨界」选择来源世界，下单后从本地库存取用。每批最多 20 件，补货、补燃料和合成缺料时也可自动请求。</p>
+                <p>只运送能独立保存的可堆叠物品。装备、活物和带储物格的物品不能跨界。需要回档时，所有参与调货的世界要一起回到同一存档时间。</p>
+              </div>
+            </details>
+            <details id="starlink-storage">
+              <summary data-i18n="guide.starlink.storage">食物怎么保鲜？停电或拆除后物品去哪儿？</summary>
+              <div data-i18n-html="guide.starlink.storage.answer">
+                <p>库存页合计数量，每堆食物按实际容器腐烂。相同环境下，普通食物在自带格中按普通箱子速度腐烂，冰箱为一半，盐盒为四分之一。只有实际合堆时才按数量加权平均新鲜度。取出按接口优先级和格子顺序，不保证先取临期食物。</p>
+                <p>断电或箱子正被打开时，该部分库存暂时不可用。正常拆毁终端会把自带格物品掉在原地，外接容器中的物品留在原处。清理模组直接删除实体可能丢失自带物品，建议先清空或将 <code>kei_logistics_terminal</code> 加入白名单。</p>
+              </div>
+            </details>
+            <details id="starlink-tasks">
+              <summary data-i18n="guide.starlink.tasks">任务缺少材料时怎么补？</summary>
+              <div data-i18n-html="guide.starlink.tasks.answer">
+                <p>研究后在<a href="./tech.html#taskbook">冒险手记</a>选择「自动补足」，先扣随身可用物品，再按 01 到 16 频道补差额。也可指定一个频道，或选「仅随身」。无需携带随身终端。其他玩家的仓库和其他世界不参与扣料，研究材料仍由娇小爱丽丝提供。</p>
+              </div>
+            </details>
+          </div>
         </section>
 
         <!-- Signal Automation -->
@@ -217,10 +307,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.12"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.12"></script>
-  <script src="./js/i18n_en.js?v=1.0.12"></script>
-  <script src="./js/app.js?v=1.0.12"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.13"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.13"></script>
+  <script src="./js/i18n_en.js?v=1.0.13"></script>
+  <script src="./js/app.js?v=1.0.13"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("guide");

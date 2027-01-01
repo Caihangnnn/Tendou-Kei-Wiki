@@ -1215,6 +1215,38 @@
       "disk_cost": 2
     },
     {
+      "id": "kei_logistics_terminal",
+      "prefab": "kei_logistics_terminal",
+      "recipe": null,
+      "name": "星枢物流终端",
+      "tier": 2,
+      "duration": 120,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [],
+      "desc": "一次解锁固定终端与随身终端，并开启冒险手记的仓库补货。固定终端耗电 120 W，可管理仓储、自动合成、信号和跨界调货。",
+      "costs": [
+        {
+          "id": "gears",
+          "name": "齿轮",
+          "amount": 1
+        },
+        {
+          "id": "papyrus",
+          "name": "莎草纸",
+          "amount": 2
+        },
+        {
+          "id": "transistor",
+          "name": "电子元件",
+          "amount": 2
+        }
+      ],
+      "icon": "assets/icons/kei_logistics_terminal.png",
+      "disk_cost": 2
+    },
+    {
       "id": "kei_oil_well_item",
       "prefab": "kei_oil_well_item",
       "recipe": "kei_oil_well_item",
@@ -3121,7 +3153,7 @@
         "rank": null
       },
       {
-        "id": "kei_pig_crank",
+        "id": "kei_logistics_terminal",
         "x": 859,
         "y": 208,
         "lab": false,
@@ -3130,7 +3162,7 @@
         "rank": null
       },
       {
-        "id": "kei_data_recorder",
+        "id": "kei_pig_crank",
         "x": 859,
         "y": 265,
         "lab": false,
@@ -3139,7 +3171,7 @@
         "rank": null
       },
       {
-        "id": "kei_electrobank_charger_small_item",
+        "id": "kei_data_recorder",
         "x": 859,
         "y": 322,
         "lab": false,
@@ -3166,9 +3198,18 @@
         "rank": null
       },
       {
-        "id": "kei_electrobank_discharger_large",
+        "id": "kei_electrobank_charger_small_item",
         "x": 937,
         "y": 151,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_electrobank_discharger_large",
+        "x": 937,
+        "y": 208,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3177,7 +3218,7 @@
       {
         "id": "kei_largebattery_item",
         "x": 937,
-        "y": 208,
+        "y": 265,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3186,15 +3227,6 @@
       {
         "id": "kei_space_heater_item",
         "x": 937,
-        "y": 265,
-        "lab": false,
-        "tier": 2,
-        "family": "facilities",
-        "rank": null
-      },
-      {
-        "id": "kei_fanice_item",
-        "x": 937,
         "y": 322,
         "lab": false,
         "tier": 2,
@@ -3202,7 +3234,7 @@
         "rank": null
       },
       {
-        "id": "kei_sun_lamp_item",
+        "id": "kei_fanice_item",
         "x": 1079,
         "y": 94,
         "lab": false,
@@ -3211,7 +3243,7 @@
         "rank": null
       },
       {
-        "id": "kei_salt_lure",
+        "id": "kei_sun_lamp_item",
         "x": 1079,
         "y": 151,
         "lab": false,
@@ -3220,7 +3252,7 @@
         "rank": null
       },
       {
-        "id": "kei_meat_lure",
+        "id": "kei_salt_lure",
         "x": 1079,
         "y": 208,
         "lab": false,
@@ -3229,9 +3261,18 @@
         "rank": null
       },
       {
+        "id": "kei_meat_lure",
+        "x": 1157,
+        "y": 94,
+        "lab": false,
+        "tier": 2,
+        "family": "facilities",
+        "rank": null
+      },
+      {
         "id": "kei_meteor_cannon",
         "x": 1157,
-        "y": 122.5,
+        "y": 151,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3240,7 +3281,7 @@
       {
         "id": "krr_depot",
         "x": 1157,
-        "y": 179.5,
+        "y": 208,
         "lab": false,
         "tier": 2,
         "family": "facilities",
@@ -3915,7 +3956,7 @@
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_pig_crank",
+        "to": "kei_logistics_terminal",
         "fromX": 587,
         "fromY": 38,
         "toX": 859,
@@ -3925,7 +3966,7 @@
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_data_recorder",
+        "to": "kei_pig_crank",
         "fromX": 587,
         "fromY": 38,
         "toX": 859,
@@ -3935,7 +3976,7 @@
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_electrobank_charger_small_item",
+        "to": "kei_data_recorder",
         "fromX": 587,
         "fromY": 38,
         "toX": 859,
@@ -3955,11 +3996,21 @@
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_electrobank_discharger_large",
+        "to": "kei_electrobank_charger_small_item",
         "fromX": 587,
         "fromY": 38,
         "toX": 937,
         "toY": 151,
+        "tap": 898,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
+        "to": "kei_electrobank_discharger_large",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 937,
+        "toY": 208,
         "tap": 898,
         "direction": 1
       },
@@ -3969,7 +4020,7 @@
         "fromX": 587,
         "fromY": 38,
         "toX": 937,
-        "toY": 208,
+        "toY": 265,
         "tap": 898,
         "direction": 1
       },
@@ -3979,23 +4030,13 @@
         "fromX": 587,
         "fromY": 38,
         "toX": 937,
-        "toY": 265,
-        "tap": 898,
-        "direction": 1
-      },
-      {
-        "from": "kei_research_center2",
-        "to": "kei_fanice_item",
-        "fromX": 587,
-        "fromY": 38,
-        "toX": 937,
         "toY": 322,
         "tap": 898,
         "direction": 1
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_sun_lamp_item",
+        "to": "kei_fanice_item",
         "fromX": 587,
         "fromY": 38,
         "toX": 1079,
@@ -4005,7 +4046,7 @@
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_salt_lure",
+        "to": "kei_sun_lamp_item",
         "fromX": 587,
         "fromY": 38,
         "toX": 1079,
@@ -4015,7 +4056,7 @@
       },
       {
         "from": "kei_research_center2",
-        "to": "kei_meat_lure",
+        "to": "kei_salt_lure",
         "fromX": 587,
         "fromY": 38,
         "toX": 1079,
@@ -4025,11 +4066,21 @@
       },
       {
         "from": "kei_research_center2",
+        "to": "kei_meat_lure",
+        "fromX": 587,
+        "fromY": 38,
+        "toX": 1157,
+        "toY": 94,
+        "tap": 1118,
+        "direction": 1
+      },
+      {
+        "from": "kei_research_center2",
         "to": "kei_meteor_cannon",
         "fromX": 587,
         "fromY": 38,
         "toX": 1157,
-        "toY": 122.5,
+        "toY": 151,
         "tap": 1118,
         "direction": 1
       },
@@ -4039,7 +4090,7 @@
         "fromX": 587,
         "fromY": 38,
         "toX": 1157,
-        "toY": 179.5,
+        "toY": 208,
         "tap": 1118,
         "direction": 1
       },

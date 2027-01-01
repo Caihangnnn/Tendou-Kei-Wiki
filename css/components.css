@@ -1993,3 +1993,51 @@ html[data-theme="night"] .item-card-anim-badge.is-skin {
     height: 244px;
   }
 }
+
+/* Starlink guide */
+.starlink-devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  margin-block: 16px 22px;
+}
+
+.starlink-device {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--ba-header-wash);
+  border: 1px solid var(--ba-card-border);
+  border-radius: var(--ba-radius-lg);
+  color: var(--ba-navy-mid);
+}
+
+.starlink-device:hover,
+.starlink-device:focus-visible {
+  border-color: var(--ba-cyan);
+  text-decoration: none;
+}
+
+.starlink-device img { object-fit: contain; flex-shrink: 0; }
+.starlink-device strong { display: block; font-size: 1.08rem; color: var(--ba-navy); }
+.starlink-device span { display: block; color: var(--ba-tag-text); font-size: .9rem; font-weight: 600; }
+.starlink-device p { margin: 8px 0 0; font-size: .94rem; }
+.starlink-steps { padding-inline-start: 1.6rem; }
+.starlink-steps li { padding-inline-start: .3rem; margin-bottom: .55rem; }
+.starlink-steps li::marker { color: var(--ba-cyan-deep); font-weight: 700; }
+#logistics td:first-child { font-weight: 700; white-space: nowrap; }
+#logistics td:nth-child(2) { width: 23%; }
+.starlink-tips details { border-top: 1px solid var(--ba-divider); }
+.starlink-tips summary { cursor: pointer; padding: 14px 2px; color: var(--ba-navy); font-weight: 650; }
+.starlink-tips summary::marker { color: var(--ba-cyan-deep); }
+.starlink-tips p { margin: 0 0 .8em; color: var(--ba-navy-mid); }
+.starlink-tips code { overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .starlink-device { padding: 12px; gap: 10px; }
+  .starlink-device img { width: 48px; height: 48px; }
+  #logistics .ba-table { min-width: 0; font-size: .88rem; }
+  #logistics .ba-table :is(th, td) { padding: 9px 6px; white-space: normal; overflow-wrap: anywhere; }
+  #logistics .ba-table td:first-child { white-space: nowrap; overflow-wrap: normal; }
+  #logistics td:nth-child(2) { width: 25%; }
+}

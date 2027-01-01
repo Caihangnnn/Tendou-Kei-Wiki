@@ -48,7 +48,8 @@
       "name": "Smokecap Hearthshroom",
       "desc": "A warm hearth hides between its gills. The fuller the amber sap on the right, the more timber remains.",
       "anim": "assets/anims/kei_generator_wood_smokecap.webp"
-    }
+    },
+    "usage": "Use Refuel to top up burn time, with a default target of 240 seconds. An empty filter uses Logs only. If this is your only power source, add fuel by hand to start it or recover from a blackout."
   },
   {
     "id": "kei_rabbit_wheel_item",
@@ -246,7 +247,8 @@
     "desc": "Consumes 200 W to synthesize 1 Nitre + 1 Gold Nugget into 1 Portable Battery every 30s of power. Keeps progress during outages.",
     "examine": "With this running, I can prep rations before heading out.",
     "icon": "assets/icons/kei_battery_synth.png",
-    "work_anim": "assets/anims/kei_battery_synth.webp"
+    "work_anim": "assets/anims/kei_battery_synth.webp",
+    "usage": "Choose Process on a Starlink Terminal. With the filter empty, it tops up Nitre and Gold Nuggets separately and collects finished batteries."
   },
   {
     "id": "kei_disc_press_item",
@@ -721,7 +723,8 @@
     ],
     "desc": "Directional logic wire: select the sender first, then the receiver. Does not carry electrical power. Can be demolished with a Hammer.",
     "examine": "Directional Automation Wire. Click sender first, then receiver—and remember, it carries signals, not power.",
-    "icon": "assets/icons/kei_logic_wires.png"
+    "icon": "assets/icons/kei_logic_wires.png",
+    "usage": "For stock control, right-click the Starlink Terminal first, then the machine. Connect both to power as well."
   },
   {
     "id": "kei_research_space_item",
@@ -1396,7 +1399,7 @@
     ],
     "desc": "Use Nightmare Fuel (2,000 W for 240 s), a reusable Possessed Shadow Atrium (3,000 W) or Pure Horror (4,000 W for 480 s) in the left slot. The right slot accepts Small (+60) or Large (+90) Lunar Energy. A Celestial Jewel keeps it full.",
     "icon": "assets/icons/kei_generator_shadow.png",
-    "usage": "With no reserves, the alarm trips at 20 lunar energy. Shut down to recover gradually. At zero, the reactor explodes within 4 tiles for 500 base damage or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure suitable for an Oil Well.",
+    "usage": "With no reserves, the alarm trips at 20 lunar energy. Shut down to recover gradually. At zero, the reactor explodes within 4 tiles for 500 base damage or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure suitable for an Oil Well. Starlink Supply counts spare Nightmare Fuel and Small Lunar Energy in their slots. It ignores the active fuel and lunar charge percentage. Keep checking the reactor’s charge.",
     "work_anim": "assets/anims/kei_generator_shadow.webp",
     "work_anim_label": "Standard generation",
     "work_anim_desc": "Nightmare Fuel (2,000 W) and the Possessed Shadow Atrium (3,000 W) share this animation.",
@@ -2275,7 +2278,8 @@
       "name": "Heartwood Mirage Grove",
       "desc": "A tree stump cradles verdant plant projections as golden buds along its grain grow alongside them.",
       "anim": "assets/anims/kei_plant_projector_heartwood.webp"
-    }
+    },
+    "usage": "Choose Import to collect from the six output slots only. Set the reserve to 0 to take all produce. The upper-left plant stays in place. The projector and terminal draw 520 W together."
   },
   {
     "id": "kei_salt_lure",
@@ -2501,7 +2505,100 @@
     "examine": "It brings back anything it could not find a chest for.",
     "icon": "assets/icons/krr_depot.png",
     "work_anim": "assets/anims/krr_depot.webp",
-    "usage": "Prioritizes matching stacks and finishes unloading before collecting again. Carries a full stack of seeds and supports Palmcone Trees and Marble Shrubs. Only mature shrubs are mined."
+    "usage": "Prioritizes matching stacks and finishes unloading before collecting again. Carries a full stack of seeds and supports Palmcone Trees and Marble Shrubs. Only mature shrubs are mined. Storage adds the station’s slots to the channel. Import moves the rover’s haul into storage while keeping a reserve of each item at the station."
+  },
+  {
+    "id": "kei_logistics_terminal",
+    "prefab": "kei_logistics_terminal",
+    "name": "Starlink Terminal",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_logistics_terminal",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "boards",
+        "name": "Boards",
+        "amount": 4,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "Gears",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 4,
+        "is_experience": false
+      }
+    ],
+    "desc": "Uses 120 W and provides 24 slots. Link up to 24 chests or machines within 6 turf tiles. Each builder has 16 channels.",
+    "examine": "From the mine to the factory floor, every part knows where to go.",
+    "icon": "assets/icons/kei_logistics_terminal.png",
+    "work_anim": "assets/anims/kei_logistics_terminal.webp",
+    "usage": "Connect power and left-click to open. Under Ports, select a closed chest, choose Storage and click Link port. Public access and shared management start enabled. Only the builder can change permissions, channels and World bridge under Network. Internal slots preserve food like a normal chest. Use a linked Ice Box or Salt Box to slow spoilage.",
+    "keywords": "星枢物流终端 固定终端 物流仓库 自动合成 共享管理权限 Starlink Terminal logistics storage crafting"
+  },
+  {
+    "id": "kei_logistics_remote",
+    "prefab": "kei_logistics_remote",
+    "name": "Starlink Handheld",
+    "category": "Tools & Misc",
+    "categories": [
+      "Craftable",
+      "Tools & Misc"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_logistics_terminal",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "purplegem",
+        "name": "Purple Gem",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 2,
+        "is_experience": false
+      },
+      {
+        "id": "gears",
+        "name": "Gears",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "Unlocks with the Starlink Terminal. Right-click to access your powered storage from anywhere in the current world.",
+    "examine": "I can resupply anywhere there's a signal.",
+    "icon": "assets/icons/kei_logistics_remote.png",
+    "usage": "Keep it in your inventory or equipped backpack. Use the arrows to switch between your own online channels. Borrowing a handheld gives no access to the lender’s storage or controls. Dropping it or losing all power on the selected channel disconnects you.",
+    "keywords": "星枢随身终端 随身终端 远程终端 星枢物流 Starlink Handheld remote logistics"
   },
   {
     "id": "kei_ore_reconstructor",
@@ -4033,7 +4130,8 @@
     "ingredients": [],
     "desc": "Kei's pocket dimension: 14 slots per page, up to 6 pages (84 slots) by default. Supports cross-page sorting and direct crafting draw. Food spoils normally until maxed; unlocking all configured pages preserves freshness permanently.",
     "examine": "Mini Aris! Hand over any amount of luggage and it keeps everything neat and tidy—so dependable.",
-    "icon": "assets/icons/kei_mini_alice_open.png"
+    "icon": "assets/icons/kei_mini_alice_open.png",
+    "usage": "Choose any unlocked page on the right of Starlink Stock. Storage can supply missing task items, but research still draws materials and Data Disks from Mini Aris."
   },
   {
     "id": "kei_analysis_cd",

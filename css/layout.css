@@ -534,8 +534,20 @@ html[data-theme="night"] .submenu a:hover {
     padding: 14px 12px 44px;
   }
 
+  /* Keep in-page links below the sticky navigation bar. */
+  .wiki-card[id] {
+    scroll-margin-top: 76px;
+  }
+
   .content-header {
+    flex-wrap: wrap;
     padding: 14px 16px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-inline-start: auto;
   }
 
   .content-header h1 {
