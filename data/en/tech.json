@@ -710,7 +710,7 @@
           "name": "Automation Wires"
         }
       ],
-      "desc": "Unlocks Light, Timer, Thermo, Cycle, Creature and Power Sensors and the Smart Breaker.",
+      "desc": "Unlocks Light, Weather, Season, Timer, Thermo, Cycle, Creature and Power Sensors, plus the Smart Breaker.",
       "costs": [
         {
           "id": "lightbulb",
@@ -1225,7 +1225,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "Unlock both Starlink devices and storage for Adventure Log tasks. The 120 W terminal handles stock, automatic crafting, signals and transfers between worlds.",
+      "desc": "Unlocks the Starlink Terminal, Handheld and Chest Scanner, plus storage access for Adventure Log tasks. The 120 W terminal manages stock, automatic crafting, signals and transfers between worlds.",
       "costs": [
         {
           "id": "gears",

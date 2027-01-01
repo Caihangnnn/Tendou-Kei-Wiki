@@ -50,6 +50,16 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
+  "index.lore.preview": "Unreleased",
+  "index.cl.v1014.title": "v1.0.14 · Weather, seasons and chest scanning",
+  "index.cl.v1014.items": `
+    <li>Tier 1 Sensors research unlocks the <a href="./items.html?id=kei_sensor_weather">Weather Sensor</a> and <a href="./items.html?id=kei_sensor_season">Season Sensor</a>. The first sends green during rain or snow. The second lets you set each season separately, with green only in winter by default. Neither needs power. <a href="./guide.html#signal">See how to wire them →</a></li>
+    <li>Tier 2 Starlink research now unlocks the <a href="./items.html?id=kei_logistics_scanner">Starlink Chest Scanner</a>. Craft it with 1 Electrical Doodad and 2 Moon Shards. Existing saves with Starlink research can craft it immediately.</li>
+    <li>Pick up the scanner and right-click one closed modded chest to register its type. The Surface and Caves save scans separately. Refresh Ports and link each chest you want to use. Vanilla chests still work immediately. <a href="./guide.html#starlink-scanner">See how to scan →</a></li>
+    <li>Botanist no longer duplicates oversized crops or items retrieved from a Telelocator Focus or Potter’s Wheel. Regular crops and seeds keep their bonus. <a href="./items.html?id=kei_ripen_spell">Bountiful Harvest</a> still matures Sproutrock saplings. Harvested fruit regrows naturally.</li>
+    <li>Legion’s Foliageath no longer accepts digitized weapons. Physical weapons can still be sheathed and drawn.</li>
+    <li>Fixed oversized recipe, inventory and container icons for the scanner, Creature Sensor, Power Sensor and Smart Breaker. Added the missing Starlink Terminal map icon reference.</li>
+  `,
   "index.cl.v1013.title": "v1.0.13 · Starlink logistics and automatic crafting",
   "index.cl.v1013.items": `
     <li>Tier 2 Starlink research unlocks the <a href="./items.html?id=kei_logistics_terminal">Terminal</a> and <a href="./items.html?id=kei_logistics_remote">Handheld</a> together. A terminal draws 120 W, holds 24 slots and links up to 24 chests or machines within 6 turf tiles.</li>
@@ -205,7 +215,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.ms3.desc": "Accelerates all long channel actions (including Legion and Functional Medal custom actions) into quick actions.",
   "index.ms4.xp": "Total XP ≥ 5,000",
   "index.ms4.name": "Botanist",
-  "index.ms4.desc": "Picking and harvesting yields +1 bonus item (extra loot roll for loot-table plants).",
+  "index.ms4.desc": "Get one extra item when picking, or an extra harvest roll for regular crops. Oversized crops, the Telelocator Focus, Potter’s Wheel and Ornate Pedestal are excluded.",
   "index.ms5.xp": "Total XP ≥ 10,000",
   "index.ms5.name": "Zoologist",
   "index.ms5.desc": "Non-player creatures roll their loot tables twice on death (guaranteed double loot).",
@@ -354,7 +364,8 @@ window.KEI_WIKI_I18N_EN = {
     '<strong>Portable Recharging (<a href="./items.html?id=kei_portable_generator">Portable Generator</a>)</strong>: Dedicated to recharging Kei directly via left-click (<strong>6 Energy/s</strong>, off-grid). Accepts <strong>6 standard Gems</strong> (Red/Blue/Purple/Orange/Green/Yellow; <strong>1,920 Energy</strong> total each, non-removable) or an <strong>Enlightened Shard / Celestial Orb</strong> as a <strong>permanent core</strong> (infinite charging; <code>Ctrl + Right-click</code> extracts safely). Right-click folds it back into inventory with core and charge intact.',
   "guide.power.machSub": "Specialized Industrial Consumers",
   "guide.power.machList": `
-    <li>The <strong><a href="#logistics">Starlink Terminal (120 W)</a></strong> links storage, controls stock, crafts items and requests shipments. The Handheld unlocks alongside it.</li>
+    <li>The <strong><a href="#logistics">Starlink Terminal (120 W)</a></strong> links storage, controls stock, crafts items and requests shipments. The Handheld and Chest Scanner unlock alongside it.</li>
+    <li>The <strong><a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector (240 W)</a></strong> produces 1 Large Lunar Energy every 240 powered seconds, day or night, on a clear tile centered in the Lunar Grotto or its entrance. Other cave areas do not allow placement.</li>
     <li><strong>Data Miner (2,000 W) &amp; Disc Press (800 W)</strong>: Data Miner writes 1 Data Disk every <strong>960s</strong> (<strong>720s</strong> after T4 calibration); Disc Press burns 1 Disk every <strong>120s</strong> to press a random Protocol Box (White 50% / Blue 25% / Gold 16.7% / Purple 8.3%).</li>
     <li><strong>Oil Well (240 W) &amp; Electrobank Charger (480 W)</strong>: An Oil Well fits cave Nightmare Fissures and reactor fissures once the crater clears after 60 seconds, producing 1 Crude Oil per 120s and preventing Dreadstone regrowth; Charger refills 1 Empty Electrobank every 60s.</li>
     <li><strong>EM Rail Turret (600 W charge / 50 W standby)</strong>: Auto-fires within 5 tiles; 2s charge deals 100 damage, 10s full charge deals 500 damage.</li>
@@ -366,13 +377,22 @@ window.KEI_WIKI_I18N_EN = {
 
   // Starlink logistics
   "guide.starlink.heading": "Starlink logistics",
-  "guide.starlink.research": "Research the <a href=\"./tech.html?id=kei_logistics_terminal#tree\">Starlink Terminal</a> in the Adventure Journal. Power the <a href=\"./items.html?id=kei_research_center2_item\">Tier 2 lab</a> or a higher-tier lab for 120 seconds. Put <strong>Gears ×1, Papyrus ×2 and Electrical Doodads ×2</strong> in <a href=\"./items.html?id=kei_mini_alice\">Mini Aris</a> (Mini Alice in game), or use 2 Data Disks if the server allows substitution. The research unlocks both recipes below.",
+  "guide.starlink.research": "Research the <a href=\"./tech.html?id=kei_logistics_terminal#tree\">Starlink Terminal</a> in the Adventure Journal. Power the <a href=\"./items.html?id=kei_research_center2_item\">Tier 2 lab</a> or a higher-tier lab for 120 seconds. Put <strong>Gears ×1, Papyrus ×2 and Electrical Doodads ×2</strong> in <a href=\"./items.html?id=kei_mini_alice\">Mini Aris</a> (Mini Alice in game), or use 2 Data Disks if the server allows substitution. This unlocks all three recipes below, including in saves that have already completed this research.",
   "guide.starlink.fixed": "Starlink Terminal",
   "guide.starlink.fixedRecipe": "Boards ×4 · Gears ×2 · Electrical Doodads ×4",
   "guide.starlink.fixedDesc": "Connect power and left-click to open. It has 24 slots and can link up to 24 chests or machines within 6 turf tiles.",
   "guide.starlink.remote": "Starlink Handheld",
   "guide.starlink.remoteRecipe": "Purple Gem ×1 · Electrical Doodads ×2 · Gears ×1",
   "guide.starlink.remoteDesc": "Right-click it in your inventory or worn backpack to access your own powered storage in this world. Use the arrows to change channels.",
+  "guide.starlink.scanner": "Starlink Chest Scanner",
+  "guide.starlink.scannerRecipe": "Electrical Doodad ×1 · Moon Shards ×2",
+  "guide.starlink.scannerDesc": "Pick up the scanner and right-click a closed modded chest. Scan each type once and reuse the scanner for other types.",
+  "guide.starlink.scanHeading": "If a modded chest is missing",
+  "guide.starlink.scanHelp": `
+    <p>Vanilla and supported containers work immediately. For other stationary storage chests, close the chest, pick up the scanner and right-click the chest. When the <strong>green check</strong> appears, put the scanner away. Open Ports at a fixed terminal, click Refresh and link the chests you want one by one.</p>
+    <p>Scanning one Fenrir Azure Dragon Chest lets all terminals recognize existing and future chests of that type. Scan the Radish Ice Box separately. Scans use the prefab ID, so changing skins does not require another scan. The Surface and Caves save their records separately.</p>
+    <p>Each terminal still supports up to 24 links within 6 turf tiles. Item filters and preservation rules still apply. The scanner is intended for ordinary chests. Avoid scanning private containers, shared storage, backpacks or specialized machines.</p>
+  `,
   "guide.starlink.start": "Link your first chest",
   "guide.starlink.steps": `
     <li>Check Network before linking storage. <strong>Public access</strong> and <strong>Share management</strong> start enabled. Turn off sharing to allow stock access only, or disable public access to keep the terminal private. Click Apply settings.</li>
@@ -421,7 +441,9 @@ window.KEI_WIKI_I18N_EN = {
   "guide.signal.intro": 'T1 unlocks "Automation Wires" and "Sensors." Logic networks consume 0 W: Red stops machines, Green runs them.',
   "guide.signal.list": `
     <li><strong>Three Logic Gates</strong>: <a href="./items.html?id=kei_logic_not_item">NOT Gate</a> (inverts Red/Green), <a href="./items.html?id=kei_logic_filter_item">FILTER Gate</a> (outputs Green only after sustained Green input—debounce delay-on), <a href="./items.html?id=kei_logic_buffer_item">BUFFER Gate</a> (holds Green briefly after switching to Red—prevents rapid cycling).</li>
-    <li><strong>Four Environment Sensors</strong>: Light Sensor (day/light detection), Time Sensor (custom daily schedule), Temperature Sensor (triggers Heaters/Ice Fans by temperature threshold), Cycle Sensor (separate Red/Green rules for Day, Dusk, and Night).</li>
+    <li>Craft the <strong><a href="./items.html?id=kei_sensor_weather">Weather Sensor</a></strong> with 1 Electrical Doodad and 2 Ice. It sends green during rain or snow and red otherwise. Select the sensor first with a signal wire, then select the receiver. Add a NOT Gate between them to run a machine when the weather clears.</li>
+    <li>Craft the <strong><a href="./items.html?id=kei_sensor_season">Season Sensor</a></strong> with 1 Electrical Doodad, 1 Red Gem and 1 Blue Gem. Left-click to set a color for each season, then click Apply. The default sends green only in winter. Wire it to a powered <a href="./items.html?id=kei_space_heater_item">Space Heater</a> for automatic winter heating.</li>
+    <li>The <strong>Light Sensor</strong> detects local light. The Thermo Sensor sends green above its temperature threshold. The Timer Sensor follows a daily schedule, while the Cycle Sensor lets you choose separate signals for day, dusk and night.</li>
     <li><strong>Creature detection</strong>: The <a href="./items.html?id=kei_sensor_creature">Creature Sensor</a> filters by species within 1–10 tiles. With a trigger of 3 and reset of 1, the signal stays green when the count falls from 3 to 2.</li>
     <li><strong>Load control</strong>: The <a href="./items.html?id=kei_sensor_power">Power Sensor</a> turns green above its threshold. Route the signal through a NOT gate to a <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> to cut power on overload. Red cuts power. Green or no signal wire lets power through.</li>
     <li><strong>On-Demand Power</strong>: Wire a Smart Battery to Wood or Petroleum Generators—set low threshold to 20% (Green = start) and high threshold to 95% (Red = stop).</li>`,
@@ -635,8 +657,8 @@ window.KEI_WIKI_I18N_EN = {
   "about.compat.heading": "Third-Party Mod Compatibility Notes",
   "about.compat.badge": "Multiplayer Verified",
   "about.compat.list": `
-    <li><strong><a href="./guide.html#logistics">Starlink</a></strong> supports Legion whitewood cabinets, including infinite stacks, and selected Functional Medal chests. It can collect ice machine outputs. Other mods can register storage, machines with separate slots and compatible Refining recipes.</li>
-    <li><strong>[DST] Legion</strong>: Plant Projector natively supports Rose, Lily, Orchid, Night Rose, and Rain Bamboo Tuber; mutated seeds are tagged against Legion auto-stacking; virtual hand gear safely handles skin/illusion swaps and <code>GiveItem(nil)</code> fallbacks.</li>
+    <li><strong><a href="./guide.html#logistics">Starlink</a></strong> supports Legion whitewood cabinets, including infinite stacks, and selected Functional Medal chests. It can collect ice machine outputs. Try the <a href="./guide.html#starlink-scanner">Chest Scanner</a> on ordinary stationary chests from other mods. Mod authors can register storage, machines with separate slots and compatible Refining recipes.</li>
+    <li><strong>[DST] Legion</strong>: Plant Projector natively supports Rose, Lily, Orchid, Night Rose, and Rain Bamboo Tuber; mutated seeds are tagged against Legion auto-stacking; virtual hand gear supports skin and illusion swaps. Foliageath accepts physical weapons and blocks digitized weapons.</li>
     <li><strong>Functional Medal</strong>: Supports analyzing Functional Medals with full effects (infinite durability + preserved level + speed forwarding + same-group mutual exclusion); Kei's UI panels are drag-locked; Antlion storm immunity extends outward to resist Space-Time Storms.</li>
     <li><strong>Enchantment 1.0 / 2.0</strong>: Enabling <code>KEI_ANALYSIS_RECORD_ENCHANT</code> preserves both enchantment affixes and Enchantment 2.0 socketed gems, with single-trigger idempotent protection against double-stacking.</li>
     <li><strong>Auto Stack / Extra Equip Slots / Popular Character Mods</strong>: Mutated seeds carry <code>no_autostack_all</code> to avoid merging; extra equip slots automatically integrate with Equipment Analysis; Drone map actions and Nimble Hands stategraphs preserve existing callback chains.</li>`,

@@ -1997,7 +1997,7 @@ html[data-theme="night"] .item-card-anim-badge.is-skin {
 /* Starlink guide */
 .starlink-devices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-block: 16px 22px;
 }
@@ -2019,7 +2019,19 @@ html[data-theme="night"] .item-card-anim-badge.is-skin {
   text-decoration: none;
 }
 
-.starlink-device img { object-fit: contain; flex-shrink: 0; }
+.starlink-device img,
+.starlink-scan img { object-fit: contain; flex-shrink: 0; width: 56px; height: 56px; }
+.starlink-device > div { min-width: 0; overflow-wrap: anywhere; }
+.starlink-scan { display: flex; align-items: flex-start; gap: 16px; }
+.starlink-scan p { margin: 0 0 .75em; }
+#starlink-scanner { scroll-margin-top: 96px; }
+@media (max-width: 1120px) {
+  .starlink-device { flex-direction: column; }
+}
+@media (max-width: 800px) {
+  .starlink-devices { grid-template-columns: 1fr; }
+  .starlink-device { flex-direction: row; }
+}
 .starlink-device strong { display: block; font-size: 1.08rem; color: var(--ba-navy); }
 .starlink-device span { display: block; color: var(--ba-tag-text); font-size: .9rem; font-weight: 600; }
 .starlink-device p { margin: 8px 0 0; font-size: .94rem; }
@@ -2035,7 +2047,8 @@ html[data-theme="night"] .item-card-anim-badge.is-skin {
 .starlink-tips code { overflow-wrap: anywhere; }
 @media (max-width: 540px) {
   .starlink-device { padding: 12px; gap: 10px; }
-  .starlink-device img { width: 48px; height: 48px; }
+  .starlink-device img, .starlink-scan img { width: 48px; height: 48px; }
+  .starlink-scan { gap: 10px; }
   #logistics .ba-table { min-width: 0; font-size: .88rem; }
   #logistics .ba-table :is(th, td) { padding: 9px 6px; white-space: normal; overflow-wrap: anywhere; }
   #logistics .ba-table td:first-child { white-space: nowrap; overflow-wrap: normal; }

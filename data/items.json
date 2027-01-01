@@ -1457,7 +1457,7 @@
     ],
     "desc": "与暗影核电站一同解锁。耗电 240 W，累计通电 240 秒产出一份月能。",
     "icon": "assets/icons/kei_lunar_collector.png",
-    "usage": "月岛全天、其他地表区域在启迪之夜产出小月能。地下只能建在月亮蘑菇林，产出大月能。",
+    "usage": "地下只能建在月亮蘑菇林，包括入口。选一块中心在林内、没有障碍的地皮，全天通电即可产出大月能。月岛全天、其他地表区域在启迪之夜产出小月能。",
     "work_anim": "assets/anims/kei_lunar_collector.webp",
     "work_anim_label": "捕获月能",
     "work_anim_desc": "通电后，光环绕着月牙旋转。下方的液位显示收集进度。"
@@ -1715,6 +1715,98 @@
     "examine": "光敏传感器，自动照明系统的好搭档。",
     "icon": "assets/icons/kei_sensor_light.png",
     "work_anim": "assets/anims/kei_sensor_light.webp"
+  },
+  {
+    "id": "kei_sensor_weather",
+    "prefab": "kei_sensor_weather",
+    "name": "天气传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "ice",
+        "name": "冰",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "当前世界下雨或下雪时输出绿信号，其余时间输出红信号。",
+    "icon": "assets/icons/kei_sensor_weather.png",
+    "usage": "无需供电或设置。拿起信号线，先点传感器，再点接收设备。雨雪停后，地面积水或积雪不会让绿灯保持点亮。若要雨雪停后开机，在两者之间接一个非门。",
+    "work_anim": "assets/anims/kei_sensor_weather.webp",
+    "work_anim_label": "晴天、下雨与下雪",
+    "work_anim_desc": "表盘随雨雪切换图案。雨转雪时底部信号灯保持绿色。",
+    "examine": "下雨下雪就亮绿灯。再接个非门，雨雪停了就能自动开工啦。",
+    "keywords": "天气传感器 降水 下雨 下雪 雨雪 Weather Sensor rain snow precipitation"
+  },
+  {
+    "id": "kei_sensor_season",
+    "prefab": "kei_sensor_season",
+    "name": "季节传感器",
+    "category": "电力与建筑",
+    "categories": [
+      "可制作",
+      "电力与建筑"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "redgem",
+        "name": "红宝石",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "bluegem",
+        "name": "蓝宝石",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "可分别设置春、夏、秋、冬的红绿信号，默认仅冬季为绿。",
+    "icon": "assets/icons/kei_sensor_season.png",
+    "usage": "左键打开面板，分别选择四季的颜色，点「应用设置」。每台传感器单独保存。传感器本身无需供电。用信号线先点传感器，再点已供电的空间加热器，即可按默认设置在冬季自动供暖。",
+    "work_anim": "assets/anims/kei_sensor_season.webp",
+    "work_anim_label": "默认四季信号",
+    "work_anim_desc": "指针随季节切换。默认春、夏、秋为红色，冬季为绿色。",
+    "examine": "把冬季设为绿色，就不用惦记哪天开暖气了。",
+    "keywords": "季节传感器 四季 春季 夏季 秋季 冬季 Season Sensor spring summer autumn winter"
   },
   {
     "id": "kei_sensor_time_item",
@@ -2551,7 +2643,7 @@
     "examine": "从矿井到车间，材料自己会找到路。",
     "icon": "assets/icons/kei_logistics_terminal.png",
     "work_anim": "assets/anims/kei_logistics_terminal.webp",
-    "usage": "接通电源后左键打开，在「接口」选择关好的箱子，设为「仓储」并接入。新建终端默认开放存取和管理。只有建造者能在「网络」更改共享、频道与跨世界互通。自带格按普通箱子保鲜，食物建议放在接入的冰箱或盐盒中。",
+    "usage": "接通电源后左键打开，在「接口」选择关好的箱子，设为「仓储」并接入。新建终端默认开放存取和管理。只有建造者能在「网络」更改共享、频道与跨世界互通。自带格按普通箱子保鲜，食物建议放在接入的冰箱或盐盒中。找不到模组箱子时，可先用星枢箱型扫描仪扫描，再在「接口」刷新。",
     "keywords": "星枢物流终端 固定终端 物流仓库 自动合成 共享管理权限 Starlink Terminal logistics storage crafting"
   },
   {
@@ -2599,6 +2691,46 @@
     "icon": "assets/icons/kei_logistics_remote.png",
     "usage": "放在物品栏或已穿戴的背包里，用顶部箭头切换自己的在线频道。仅能存取库存。借用别人的随身终端不会获得对方的仓库或管理权限。丢下终端或当前频道全部断电会断开连接。",
     "keywords": "星枢随身终端 随身终端 远程终端 星枢物流 Starlink Handheld remote logistics"
+  },
+  {
+    "id": "kei_logistics_scanner",
+    "prefab": "kei_logistics_scanner",
+    "name": "星枢箱型扫描仪",
+    "category": "工具与杂项",
+    "categories": [
+      "可制作",
+      "工具与杂项"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "随身制作",
+    "research_id": "kei_logistics_terminal",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "电子元件",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "月亮碎片",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "随星枢物流终端解锁。扫描一次，所有终端都能识别这一类模组箱子。",
+    "examine": "同一种箱子只要扫一次，其他终端也能认出来。",
+    "icon": "assets/icons/kei_logistics_scanner.png",
+    "usage": "关好兼容的模组储物箱，拿起扫描仪右键箱子。看到绿色对勾后收起扫描仪，打开固定终端，在「接口」刷新并逐个接入。扫描仪可以反复使用。已有和新建的同类箱子都会被识别，地面和洞穴分别保存记录。原版和已适配的箱子可直接接入。",
+    "keywords": "星枢箱型扫描仪 箱子 模组箱子 扫描器 扫描仪 玻璃碎片 芬璃尔 青龙宝箱 萝卜冰箱 Starlink Chest Scanner Fenrir modded storage logistics"
   },
   {
     "id": "kei_ore_reconstructor",
@@ -3802,7 +3934,8 @@
     ],
     "desc": "消耗 100 点经验推进周围可生长实体的生长阶段并使农作物巨大化。需先获取并挂载万象协议「沃野巨实」（使用无人机调查光束扫描月亮码头女王获取）；首次施法消耗协议 CD 并永久保留配方。",
     "examine": "",
-    "icon": "assets/icons/kei_life_cd_ripen.png"
+    "icon": "assets/icons/kei_life_cd_ripen.png",
+    "usage": "沃野巨实能催熟萌芽石幼苗。成株采摘后，必须等它自然结果。"
   },
   {
     "id": "kei_weather_spell",
@@ -5765,7 +5898,8 @@
     "ingredients": [],
     "desc": "装入后解锁同名配方，消耗 100 点经验可推进周围生物的生长阶段，并使农作物巨大化。首次使用后会消耗该协议 CD 并永久固定配方，之后无需挂载也可直接使用。使用无人机调查光束扫描月亮码头女王（monkeyqueen）获取。",
     "examine": "装入后解锁同名配方，可推进周围生物的生长阶段，并使农作物巨大化。",
-    "icon": "assets/icons/kei_life_cd_ripen.png"
+    "icon": "assets/icons/kei_life_cd_ripen.png",
+    "usage": "沃野巨实能催熟萌芽石幼苗。成株采摘后，必须等它自然结果。"
   },
   {
     "id": "kei_life_cd_weather",

@@ -1457,7 +1457,7 @@
     ],
     "desc": "Unlocked with the Shadow Reactor. Draws 240 W and produces one unit per 240 powered seconds.",
     "icon": "assets/icons/kei_lunar_collector.png",
-    "usage": "Produces Small Lunar Energy on Lunar Island at any time or elsewhere on the surface during enlightened nights. Underground, build in the Lunar Grotto for Large Lunar Energy.",
+    "usage": "Underground, build on a clear tile centered inside the Lunar Grotto, including its entrance. It produces Large Lunar Energy day and night while powered. On the surface it produces Small Lunar Energy at any time on Lunar Island, or during enlightened nights elsewhere.",
     "work_anim": "assets/anims/kei_lunar_collector.webp",
     "work_anim_label": "Collecting lunar energy",
     "work_anim_desc": "While powered, rings orbit the crescent. The gauge below shows collection progress."
@@ -1715,6 +1715,98 @@
     "examine": "A Light Sensor—great partner for automated lighting.",
     "icon": "assets/icons/kei_sensor_light.png",
     "work_anim": "assets/anims/kei_sensor_light.webp"
+  },
+  {
+    "id": "kei_sensor_weather",
+    "prefab": "kei_sensor_weather",
+    "name": "Weather Sensor",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "Sends green while it rains or snows in this world and red at all other times.",
+    "icon": "assets/icons/kei_sensor_weather.png",
+    "usage": "No power or setup required. With a signal wire, select the sensor first and the receiver second. Wet ground or snow cover will not keep the signal green once precipitation stops. Add a NOT gate to start a machine when the weather clears.",
+    "work_anim": "assets/anims/kei_sensor_weather.webp",
+    "work_anim_label": "Clear skies, rain and snow",
+    "work_anim_desc": "The dial shows rain or snow. The lamp stays green when rain turns to snow.",
+    "examine": "Green means rain or snow. A NOT gate can start the machines when it clears up.",
+    "keywords": "天气传感器 降水 下雨 下雪 雨雪 Weather Sensor rain snow precipitation"
+  },
+  {
+    "id": "kei_sensor_season",
+    "prefab": "kei_sensor_season",
+    "name": "Season Sensor",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_sensors",
+    "research_tier": 1,
+    "research_scans": 0,
+    "research_duration": 60,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "redgem",
+        "name": "Red Gem",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "bluegem",
+        "name": "Blue Gem",
+        "amount": 1,
+        "is_experience": false
+      }
+    ],
+    "desc": "Choose red or green for each season. By default, only winter is green.",
+    "icon": "assets/icons/kei_sensor_season.png",
+    "usage": "Left-click the sensor, choose a color for each season and click Apply. Each sensor saves its own settings and needs no power. Connect a signal wire from the sensor to a powered Space Heater to heat your base automatically in winter with the default settings.",
+    "work_anim": "assets/anims/kei_sensor_season.webp",
+    "work_anim_label": "Default signals through the year",
+    "work_anim_desc": "The needle follows the season. By default, spring, summer and autumn are red, and winter is green.",
+    "examine": "Set winter to green and the heater turns on right on time.",
+    "keywords": "季节传感器 四季 春季 夏季 秋季 冬季 Season Sensor spring summer autumn winter"
   },
   {
     "id": "kei_sensor_time_item",
@@ -2551,7 +2643,7 @@
     "examine": "From the mine to the factory floor, every part knows where to go.",
     "icon": "assets/icons/kei_logistics_terminal.png",
     "work_anim": "assets/anims/kei_logistics_terminal.webp",
-    "usage": "Connect power and left-click to open. Under Ports, select a closed chest, choose Storage and click Link port. Public access and shared management start enabled. Only the builder can change permissions, channels and World bridge under Network. Internal slots preserve food like a normal chest. Use a linked Ice Box or Salt Box to slow spoilage.",
+    "usage": "Connect power and left-click to open. Under Ports, select a closed chest, choose Storage and click Link port. Public access and shared management start enabled. Only the builder can change permissions, channels and World bridge under Network. Internal slots preserve food like a normal chest. Use a linked Ice Box or Salt Box to slow spoilage. If a modded chest is missing, try the Starlink Chest Scanner, then refresh Ports.",
     "keywords": "星枢物流终端 固定终端 物流仓库 自动合成 共享管理权限 Starlink Terminal logistics storage crafting"
   },
   {
@@ -2599,6 +2691,46 @@
     "icon": "assets/icons/kei_logistics_remote.png",
     "usage": "Keep it in your inventory or equipped backpack. Use the arrows to switch between your own online channels. Borrowing a handheld gives no access to the lender’s storage or controls. Dropping it or losing all power on the selected channel disconnects you.",
     "keywords": "星枢随身终端 随身终端 远程终端 星枢物流 Starlink Handheld remote logistics"
+  },
+  {
+    "id": "kei_logistics_scanner",
+    "prefab": "kei_logistics_scanner",
+    "name": "Starlink Chest Scanner",
+    "category": "Tools & Misc",
+    "categories": [
+      "Craftable",
+      "Tools & Misc"
+    ],
+    "craftable": true,
+    "is_building": false,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_logistics_terminal",
+    "research_tier": 2,
+    "research_scans": 0,
+    "research_duration": 120,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "transistor",
+        "name": "Electrical Doodad",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "moonglass",
+        "name": "Moon Shard",
+        "amount": 2,
+        "is_experience": false
+      }
+    ],
+    "desc": "Unlocks with the Starlink Terminal. Scan a modded chest once to let every terminal in this world recognize its type.",
+    "examine": "One scan per chest type. Every terminal here will recognize it.",
+    "icon": "assets/icons/kei_logistics_scanner.png",
+    "usage": "Pick up the scanner and right-click a closed, compatible storage chest. After the green check appears, put the scanner away. Refresh Ports at a fixed terminal and link each chest you want to use. Reuse the scanner for other types. Scans cover existing and future chests and are saved separately on the Surface and in the Caves. Vanilla and supported chests work immediately.",
+    "keywords": "星枢箱型扫描仪 箱子 模组箱子 扫描器 扫描仪 玻璃碎片 芬璃尔 青龙宝箱 萝卜冰箱 Starlink Chest Scanner Fenrir modded storage logistics"
   },
   {
     "id": "kei_ore_reconstructor",
@@ -3802,7 +3934,8 @@
     ],
     "desc": "Consumes 100 XP to advance nearby growth stages and turn crops into Giant Crops. Unlocked by slotting \"Bountiful Harvest\" (scan the Queen of Moon Quay); first cast consumes the CD and permanently keeps the recipe.",
     "examine": "",
-    "icon": "assets/icons/kei_life_cd_ripen.png"
+    "icon": "assets/icons/kei_life_cd_ripen.png",
+    "usage": "Bountiful Harvest advances Sproutrock saplings. After harvest, mature Sproutrocks must regrow their fruit naturally."
   },
   {
     "id": "kei_weather_spell",
@@ -5765,7 +5898,8 @@
     "ingredients": [],
     "desc": "Unlocks the matching recipe while slotted (100 XP to advance nearby growth stages and turn crops into Giant Crops). First cast consumes the CD and permanently unlocks the recipe. Scan the Queen of Moon Quay (monkeyqueen) with the Survey Beam.",
     "examine": "Unlocks the recipe to advance nearby growth stages and grow Giant Crops.",
-    "icon": "assets/icons/kei_life_cd_ripen.png"
+    "icon": "assets/icons/kei_life_cd_ripen.png",
+    "usage": "Bountiful Harvest advances Sproutrock saplings. After harvest, mature Sproutrocks must regrow their fruit naturally."
   },
   {
     "id": "kei_life_cd_weather",

@@ -6,8 +6,8 @@
   <title>工业指南 — 电力·星枢物流·自动化·无人机·作物变异 | 天童 柯伊 Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css?v=1.0.13">
-  <link rel="stylesheet" href="./css/components.css?v=1.0.13">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
+  <link rel="stylesheet" href="./css/components.css?v=1.0.14">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -71,7 +71,8 @@
 
           <h3 class="subsection-heading" data-i18n="guide.power.machSub">特种工业用电器速查</h3>
           <ul class="ba-list" data-i18n-html="guide.power.machList">
-            <li><strong><a href="#logistics">星枢物流终端（120 W）</a></strong>可联网仓储、控制库存、自动合成和调货。随身终端与固定终端一同解锁。</li>
+            <li><strong><a href="#logistics">星枢物流终端（120 W）</a></strong>可联网仓储、控制库存、自动合成和调货。随身终端和箱型扫描仪同时解锁。</li>
+            <li><strong><a href="./items.html?id=kei_lunar_collector">月能捕获器（240 W）</a></strong>在月亮蘑菇林和入口处全天产出大月能。把建筑对准林内空地的地皮中心，累计通电 240 秒产出 1 份。普通洞穴无法建造。</li>
             <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
             <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井可架在洞穴梦魇裂缝或暗影核电站爆炸留下的裂缝上（爆炸后等待 60 秒，陷坑消失即可架井），每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
             <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒造成 100 点伤害，10 秒满蓄造成 500 点伤害。</li>
@@ -89,7 +90,7 @@
             <span data-i18n="guide.starlink.heading">星枢物流</span>
             <span class="section-heading-badge">T2 · 120 W</span>
           </h2>
-          <p data-i18n-html="guide.starlink.research">在冒险手记中研究<a href="./tech.html?id=kei_logistics_terminal#tree">星枢物流终端</a>。<a href="./items.html?id=kei_research_center2_item">风眼模拟舱</a>或更高级实验室需通电工作 120 秒。将<strong>齿轮 ×1、莎草纸 ×2、电子元件 ×2</strong>放入<a href="./items.html?id=kei_mini_alice">娇小爱丽丝</a>。服务器允许时，可用 2 张数据磁盘代替整组材料。一次研究解锁下面两件物品。</p>
+          <p data-i18n-html="guide.starlink.research">在冒险手记中研究<a href="./tech.html?id=kei_logistics_terminal#tree">星枢物流终端</a>。<a href="./items.html?id=kei_research_center2_item">风眼模拟舱</a>或更高级实验室需通电工作 120 秒。将<strong>齿轮 ×1、莎草纸 ×2、电子元件 ×2</strong>放入<a href="./items.html?id=kei_mini_alice">娇小爱丽丝</a>。服务器允许时，可用 2 张数据磁盘代替整组材料。一次研究解锁以下三件物品，已完成研究的存档无需再研究。</p>
           <div class="starlink-devices">
               <a class="starlink-device" href="./items.html?id=kei_logistics_terminal">
                 <img loading="lazy" src="./assets/icons/kei_logistics_terminal.png" width="72" height="72" alt="">
@@ -107,6 +108,14 @@
                   <p data-i18n="guide.starlink.remoteDesc">放在物品栏或穿戴中的背包，右键远程存取本世界自己的在线仓库。顶部箭头可切换频道。</p>
                 </div>
               </a>
+            <a class="starlink-device" href="./items.html?id=kei_logistics_scanner">
+              <img loading="lazy" src="./assets/icons/kei_logistics_scanner.png" width="64" height="64" alt="">
+              <div>
+                <strong data-i18n="guide.starlink.scanner">星枢箱型扫描仪</strong>
+                <span data-i18n="guide.starlink.scannerRecipe">电子元件 ×1 · 月亮碎片 ×2</span>
+                <p data-i18n="guide.starlink.scannerDesc">拿起后右键关好的模组箱子。每种箱型扫一次即可，扫描仪可以反复使用。</p>
+              </div>
+            </a>
           </div>
           <h3 class="subsection-heading" data-i18n="guide.starlink.start">接入第一个箱子</h3>
           <ol class="starlink-steps" data-i18n-html="guide.starlink.steps">
@@ -114,6 +123,15 @@
             <li>把箱子关好，在「接口」选择它。用「实地定位」确认位置，选择「仓储」，点「接入网络」。每个箱子只能接一台终端。</li>
             <li>在「库存」点击左边物品取出，点击右边物品存入。右上角可切换背包、娇小爱丽丝或兼容的随身容器。「存入同类」只处理当前页。点月亮可切换夜间配色。</li>
           </ol>
+          <h3 class="subsection-heading" id="starlink-scanner" data-i18n="guide.starlink.scanHeading">终端找不到模组箱子时</h3>
+          <div class="starlink-scan">
+            <img loading="lazy" src="./assets/icons/kei_logistics_scanner_active.png" width="64" height="64" alt="">
+            <div data-i18n-html="guide.starlink.scanHelp">
+              <p>原版箱子和已适配的容器可以直接接入。遇到其他模组的固定储物箱，先关好箱子，拿起扫描仪右键箱子。看到<strong>绿色对勾</strong>后收起扫描仪。在固定终端的「接口」点「刷新」，再逐个选择要接入的箱子。</p>
+              <p>例如，扫描芬璃尔的一个青龙宝箱后，所有终端都能识别现有和新建的青龙宝箱。萝卜冰箱需要另扫一次。箱型按预制物 ID 区分。地面和洞穴分别保存记录，换皮无需重扫。</p>
+              <p>管理半径仍为 6 块地皮，每台最多接入 24 个箱子或机器。箱子原有的物品限制和保鲜规则继续生效。私人容器、共享空间、随身背包和专用机器不适用。</p>
+            </div>
+          </div>
           <h3 class="subsection-heading" data-i18n="guide.starlink.modes">接口模式与物品流向</h3>
           <div class="ba-table-wrap">
             <table class="ba-table" data-i18n-html="guide.starlink.ports">
@@ -183,7 +201,9 @@
           </p>
           <ul class="ba-list" data-i18n-html="guide.signal.list">
             <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
-            <li><strong>四大环境传感器</strong>：光敏传感器（检测昼夜/光照）、时间传感器（按一天内时段定时输出）、温度传感器（高于/低于设定气温触发加热器或冰风扇）、周期传感器（分别设定白天、黄昏和夜晚的自动化红绿信号）。</li>
+            <li><strong>天气控制</strong>　<a href="./items.html?id=kei_sensor_weather">天气传感器</a>用电子元件 ×1、冰 ×2 制作。下雨或下雪时发绿信号，其余时间发红信号，无需设置。用信号线先点传感器，再点接收端。需要天晴时开机，就在中间加一个非门。</li>
+            <li><strong>按季节开关</strong>　<a href="./items.html?id=kei_sensor_season">季节传感器</a>用电子元件、红宝石、蓝宝石各 1 个制作。左键打开面板，分别选择四季的红绿信号，点「应用设置」。默认仅冬季发绿，接到已供电的<a href="./items.html?id=kei_space_heater_item">空间加热器</a>即可自动供暖。</li>
+            <li><strong>光照、温度和时间</strong>　光敏传感器检测当地光照。温度传感器在环境温度高于设定值时发绿信号。时间传感器按每日时段输出，周期传感器分别设置白天、黄昏和夜晚的信号。</li>
             <li><strong>生物检测</strong>：<a href="./items.html?id=kei_sensor_creature">生物传感器</a>可筛选 1～10 块地皮内的物种。设为 3 只发绿、1 只发红时，目标从 3 只降到 2 只仍保持绿色。</li>
             <li><strong>负载控制</strong>：<a href="./items.html?id=kei_sensor_power">功率传感器</a>在负载高于阈值时发绿。要在超限时切断支路，可经非门连接<a href="./items.html?id=kei_smart_breaker">智能电闸</a>。红信号断电，绿信号或未接信号线时通电。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
@@ -307,10 +327,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.13"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.13"></script>
-  <script src="./js/i18n_en.js?v=1.0.13"></script>
-  <script src="./js/app.js?v=1.0.13"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.14"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.14"></script>
+  <script src="./js/i18n_en.js?v=1.0.14"></script>
+  <script src="./js/app.js?v=1.0.14"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("guide");

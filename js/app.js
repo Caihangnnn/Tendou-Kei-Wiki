@@ -356,7 +356,7 @@
     if (!mount) return;
 
     const isEn = state.lang === "en";
-    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.13";
+    const ver = (window.KEI_WIKI_DATA && window.KEI_WIKI_DATA.config && window.KEI_WIKI_DATA.config.version) || "1.0.14";
     let navHtml = "";
     for (const item of NAV_ITEMS) {
       const isActive = item.page === activePage;

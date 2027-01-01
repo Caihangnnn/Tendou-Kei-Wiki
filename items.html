@@ -6,8 +6,8 @@
   <title>物品清单与详情 — 天童 柯伊 Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css?v=1.0.13">
-  <link rel="stylesheet" href="./css/components.css?v=1.0.13">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
+  <link rel="stylesheet" href="./css/components.css?v=1.0.14">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -54,10 +54,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.13"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.13"></script>
-  <script src="./js/i18n_en.js?v=1.0.13"></script>
-  <script src="./js/app.js?v=1.0.13"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.14"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.14"></script>
+  <script src="./js/i18n_en.js?v=1.0.14"></script>
+  <script src="./js/app.js?v=1.0.14"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("items");
@@ -531,6 +531,11 @@
               ${KeiWiki.researchItems(rnode, items).filter(item => item.id !== found.id).map(item =>
                 `<a class="category-tag" href="./items.html?id=${encodeURIComponent(item.id)}">${KeiWiki.escapeHtml(item.name)} →</a>`
               ).join("")}
+            </div>` : ""}
+          ${found.research_id === "kei_sensors" ? `
+            <div class="tag-row" style="margin-top:12px">
+              <a class="category-tag" href="./guide.html#signal">${isEn ? "Wiring guide" : "接线指南"} →</a>
+              <a class="category-tag" href="./tech.html?id=kei_sensors#tree">${isEn ? "Tier 1 Sensors" : "一级传感器研究"} →</a>
             </div>` : ""}
           ${animShowcaseHtml}
 

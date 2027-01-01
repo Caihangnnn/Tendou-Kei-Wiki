@@ -791,7 +791,7 @@
       "source": "monkeyqueen",
       "source_name": "调查光束扫描：月亮码头女王",
       "stackable": false,
-      "description": "装入后解锁同名配方，消耗 100 点经验可推进周围生物的生长阶段，并使农作物巨大化。",
+      "description": "装入后解锁同名配方，消耗 100 点经验可推进周围生物的生长阶段，并使农作物巨大化。可催熟萌芽石幼苗，无法让采摘后的成株再次结果。",
       "icon": "assets/icons/kei_life_cd_ripen.png"
     },
     {

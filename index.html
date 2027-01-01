@@ -6,7 +6,7 @@
   <title>天童 柯伊（工业革命版）— 人物详情 | DST Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css?v=1.0.13">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
   <link rel="stylesheet" href="./css/components.css">
 </head>
 <body class="ba-theme wiki-article">
@@ -117,9 +117,22 @@
             <div class="changelog-list">
               <div class="changelog-item">
                 <div class="changelog-meta">
+                  <strong data-i18n="index.cl.v1014.title">v1.0.14 · 天气与季节传感器、箱型扫描</strong>
+                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.preview">未发布</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v1014.items">
+                  <li>一级「传感器」研究新增<a href="./items.html?id=kei_sensor_weather">天气传感器</a>和<a href="./items.html?id=kei_sensor_season">季节传感器</a>。前者遇到雨雪发绿信号，后者可分别设置四季的信号，默认仅冬季为绿。两者都无需供电。<a href="./guide.html#signal">查看接线方法 →</a></li>
+                  <li>新增<a href="./items.html?id=kei_logistics_scanner">星枢箱型扫描仪</a>。完成二级星枢研究后，用 1 个电子元件和 2 个月亮碎片制作。已完成研究的存档可直接制作。</li>
+                  <li>拿起扫描仪右键一个关好的模组箱子，终端就能识别同类箱子。地面和洞穴分别保存记录。在「接口」刷新后逐个接入，原版箱子仍可直接接入。<a href="./guide.html#starlink-scanner">查看扫描步骤 →</a></li>
+                  <li>「植物学家」不再额外产出巨型作物，也不再增加从传送焦点和陶轮取回的物品。普通作物和种子仍有采收加成。<a href="./items.html?id=kei_ripen_spell">沃野巨实</a>仍能催熟萌芽石幼苗，采摘后的成株需等待自然结果。</li>
+                  <li>棱镜的「青枝绿叶」不再接受数据化武器，实体武器仍可正常入鞘和出鞘。</li>
+                  <li>修复扫描仪、生物传感器、功率传感器和智能电闸在配方预览、物品栏及容器中的图标尺寸，补齐固定终端的地图图标资源。</li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
                   <span class="mini-pill">2027-01-01</span>
                   <strong data-i18n="index.cl.v1013.title">v1.0.13 · 星枢物流与自动合成</strong>
-                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v1013.items">
                   <li>二级研究「星枢物流终端」一次解锁<a href="./items.html?id=kei_logistics_terminal">固定终端</a>和<a href="./items.html?id=kei_logistics_remote">随身终端</a>。固定终端耗电 120 W，自带 24 格，可接入半径 6 块地皮内的 24 个箱子或机器。</li>
@@ -397,7 +410,7 @@
             <div class="milestone-card">
               <span class="milestone-xp" data-i18n="index.ms4.xp">累计经验 ≥ 5,000</span>
               <span class="milestone-name" data-i18n="index.ms4.name">植物学家</span>
-              <p class="milestone-desc" data-i18n="index.ms4.desc">采集与收获作物时额外获得 +1 份产物（使用掉落表的作物额外触发一次掉落）。</p>
+              <p class="milestone-desc" data-i18n="index.ms4.desc">普通采集额外获得 1 份，普通作物额外结算一次收获。巨型作物、传送焦点、陶轮和华丽基座不享受加成。</p>
             </div>
             <div class="milestone-card">
               <span class="milestone-xp" data-i18n="index.ms5.xp">累计经验 ≥ 10,000</span>
@@ -478,10 +491,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.13"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.13"></script>
-  <script src="./js/i18n_en.js?v=1.0.13"></script>
-  <script src="./js/app.js?v=1.0.13"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.14"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.14"></script>
+  <script src="./js/i18n_en.js?v=1.0.14"></script>
+  <script src="./js/app.js?v=1.0.14"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("index");

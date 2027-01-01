@@ -791,7 +791,7 @@
       "source": "monkeyqueen",
       "source_name": "Survey Beam Scan: Queen of Moon Quay",
       "stackable": false,
-      "description": "Unlocks the matching recipe while slotted (100 XP to advance nearby growth stages and turn crops into Giant Crops).",
+      "description": "Unlocks the matching recipe while slotted (100 XP to advance nearby growth stages and turn crops into Giant Crops). It can mature Sproutrock saplings. Fruit on a harvested Sproutrock regrows naturally.",
       "icon": "assets/icons/kei_life_cd_ripen.png"
     },
     {
