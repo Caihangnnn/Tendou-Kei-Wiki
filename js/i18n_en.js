@@ -50,7 +50,6 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
-  "index.lore.preview": "Unreleased",
   "index.cl.v1014.title": "v1.0.14 · Weather, seasons and chest scanning",
   "index.cl.v1014.items": `
     <li>Tier 1 Sensors research unlocks the <a href="./items.html?id=kei_sensor_weather">Weather Sensor</a> and <a href="./items.html?id=kei_sensor_season">Season Sensor</a>. The first sends green during rain or snow. The second lets you set each season separately, with green only in winter by default. Neither needs power. <a href="./guide.html#signal">See how to wire them →</a></li>
