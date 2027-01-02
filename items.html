@@ -522,8 +522,29 @@
             </div>
           </div>
 
+          ${found.fuel_table ? `
+            <h3 class="subsection-heading">${isEn ? "Fuel and lunar energy" : "燃料与月能消耗"}</h3>
+            <div class="ba-table-wrap">
+              <table class="ba-table fuel-table">
+                <thead><tr>${found.fuel_table[0].map(label => `<th scope="col">${KeiWiki.escapeHtml(label)}</th>`).join("")}</tr></thead>
+                <tbody>${found.fuel_table.slice(1).map(row =>
+                  `<tr>${row.map((cell, i) => `<td data-label="${KeiWiki.escapeHtml(found.fuel_table[0][i])}">${KeiWiki.escapeHtml(cell)}</td>`).join("")}</tr>`
+                ).join("")}</tbody>
+              </table>
+            </div>
+            <p>${KeiWiki.escapeHtml(found.fuel_note)}</p>` : ""}
           ${found.usage ? `<h3 class="subsection-heading">${["kei_pig_crank", "kei_bunny_treadle"].includes(found.id) ? (isEn ? "Worker behavior" : "诱捕与释放") : (isEn ? "How to use" : "使用说明")}</h3>
             <div class="info-box is-gold">${KeiWiki.escapeHtml(found.usage)}</div>` : ""}
+          ${found.usage_notes ? `<ul class="ba-list">${found.usage_notes.map(([title, note]) =>
+            `<li><strong>${KeiWiki.escapeHtml(title)}</strong> ${KeiWiki.escapeHtml(note)}</li>`
+          ).join("")}</ul>` : ""}
+          ${found.id === "kei_generator_shadow" ? `
+            <div class="tag-row" style="margin-top:12px">
+              <a class="category-tag" href="./guide.html#shadow-shutdown">${isEn ? "Automatic shutdown" : "自动停机接线"} →</a>
+              <a class="category-tag" href="./items.html?id=kei_lunar_collector">${isEn ? "Lunar Energy Collector" : "月能捕获器"} →</a>
+              <a class="category-tag" href="./guide.html#logistics">${isEn ? "Starlink guide" : "星枢物流指南"} →</a>
+              <a class="category-tag" href="./items.html?id=kei_oil_well_item">${isEn ? "Oil Well" : "油井"} →</a>
+            </div>` : ""}
           ${found.research_id === "kei_logistics_terminal" ? `
             <div class="tag-row" style="margin-top:12px">
               <a class="category-tag" href="./guide.html#logistics">${isEn ? "Starlink guide" : "星枢物流指南"} →</a>
@@ -695,6 +716,7 @@
           if (!q) return true;
           return [
             it.name, it.id, it.prefab, it.desc, it.category, it.usage, it.keywords,
+            it.fuel_table, it.usage_notes,
             it.experience_cost && (isEn ? "kei xp experience" : "凯伊经验值"),
             it.work_anim && (isEn ? "work animation" : "工作动画"),
             it.skin && it.skin.name,

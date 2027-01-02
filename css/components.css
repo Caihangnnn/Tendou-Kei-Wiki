@@ -891,6 +891,23 @@ html[data-theme="night"] .mini-pill.is-gold {
   border-bottom: none;
 }
 
+#shadow-shutdown { scroll-margin-top: 96px; }
+#shadow-shutdown + ol { padding-inline-start: 1.6rem; }
+#shadow-shutdown + ol li { margin-bottom: .55rem; }
+.fuel-table td:first-child { font-weight: 700; }
+@media (max-width: 700px) {
+  .fuel-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fuel-table tbody, .fuel-table tr { display: block; }
+  .fuel-table tr td {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 12px;
+    border-bottom: none;
+  }
+  .fuel-table td:first-child { background: var(--ba-pill-bg); }
+  .fuel-table td:not(:first-child)::before { content: attr(data-label); color: var(--ba-navy-mid); }
+}
+
 .ba-table code {
   font-family: var(--ba-mono);
   font-size: 0.82rem;

@@ -58,7 +58,7 @@
                 <tr><td><a href="./items.html?id=kei_solar_panel_item">太阳能发电机</a></td><td><code>600 / 300 W</code></td><td>T3</td><td>地表白天 600 W、黄昏 300 W；夜晚与洞穴 0 W。</td></tr>
                 <tr><td><a href="./items.html?id=kei_wind_turbine_item">风力发电机</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>昼夜发电：春 400 / 夏 150 / 秋 300 / 冬 500 W（塔柱每亮 1 格 = 50 W）。</td></tr>
                 <tr><td><a href="./items.html?id=kei_turbine_reef_item">潮汐发电机</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>仅限海面：白天 100~200 / 黄昏 300~400 / 夜晚 500~600 W，月相越高越强。</td></tr>
-                <tr><td><a href="./items.html?id=kei_generator_shadow">暗影核电站</a></td><td><code>2000～4000 W</code></td><td>T3</td><td>左槽放噩梦燃料、附身暗影心房或纯粹恐惧。右槽装入<a href="./items.html?id=kei_lunar_collector">月能捕获器</a>生产的月能或天体珠宝。无储备时剩余 20 点报警，耗尽会爆炸。</td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_shadow">暗影核电站</a></td><td><code>2,000～4,000 W</code></td><td>T3</td><td>左槽放噩梦燃料、附身暗影心房或纯粹恐惧。右槽的小月能在剩 40 点时补 60，大月能在剩 10 点时补 90，天体珠宝可维持满值。右槽空时，剩 20 点报警，归零爆炸。<a href="#shadow-shutdown">查看自动停机接法</a></td></tr>
                 <tr><td><a href="./items.html?id=kei_generator_nuclear_item">月能核电站</a></td><td><code>2,000 W</code></td><td>T4</td><td>装入 1 枚启迪碎片永久输出 2000 W，碎片可随时取出，取出后停止发电。</td></tr>
                 <tr><td><a href="./items.html?id=kei_smartbattery_item">智能电池</a></td><td><code>24,000 J</code></td><td>T1</td><td>默认 ≤10% 发绿信号、≥100% 发红信号，配合信号线自动启停燃料发电机。</td></tr>
                 <tr><td><a href="./items.html?id=kei_largebattery_item">大电池</a></td><td><code>120,000 J</code></td><td>T2</td><td>大容量无信号缓冲储能站。</td></tr>
@@ -72,7 +72,7 @@
           <h3 class="subsection-heading" data-i18n="guide.power.machSub">特种工业用电器速查</h3>
           <ul class="ba-list" data-i18n-html="guide.power.machList">
             <li><strong><a href="#logistics">星枢物流终端（120 W）</a></strong>可联网仓储、控制库存、自动合成和调货。随身终端和箱型扫描仪同时解锁。</li>
-            <li><strong><a href="./items.html?id=kei_lunar_collector">月能捕获器（240 W）</a></strong>在月亮蘑菇林和入口处全天产出大月能。把建筑对准林内空地的地皮中心，累计通电 240 秒产出 1 份。普通洞穴无法建造。</li>
+            <li><strong><a href="./items.html?id=kei_lunar_collector">月能捕获器（240 W）</a></strong>在符合条件的地点和时段累计通电 240 秒产出 1 份月能。月岛全天、其他地表区域在启迪之夜产出<a href="./items.html?id=kei_lunar_energy_small">小月能</a>。地下仅月亮蘑菇林及入口可建，对准林内空地的地皮中心，全天产出<a href="./items.html?id=kei_lunar_energy_large">大月能</a>。</li>
             <li><strong>数据挖掘机（2000 W）& 制碟机（800 W）</strong>：挖掘机每 <strong>960 秒</strong>（T4 校准后 <strong>720 秒</strong>）产 1 张数据磁盘；制碟机每 <strong>120 秒</strong>耗 1 张磁盘刻录礼盒（白 50% / 蓝 25% / 金 16.7% / 紫 8.3%）。</li>
             <li><strong>油井（240 W）& 移动电池充电机（480 W）</strong>：油井可架在洞穴梦魇裂缝或暗影核电站爆炸留下的裂缝上（爆炸后等待 60 秒，陷坑消失即可架井），每累计通电 120 秒产出 1 份石油，并阻止该处绝望石矿苗再生；充电机每 60 秒充满 1 节空电池。</li>
             <li><strong>电磁炮塔（蓄能 600 W / 待机 50 W）</strong>：半径 5 地皮自动迎敌，蓄能 2 秒造成 100 点伤害，10 秒满蓄造成 500 点伤害。</li>
@@ -208,6 +208,12 @@
             <li><strong>负载控制</strong>：<a href="./items.html?id=kei_sensor_power">功率传感器</a>在负载高于阈值时发绿。要在超限时切断支路，可经非门连接<a href="./items.html?id=kei_smart_breaker">智能电闸</a>。红信号断电，绿信号或未接信号线时通电。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
           </ul>
+          <h3 class="subsection-heading" id="shadow-shutdown" data-i18n="guide.signal.shadowTitle">暗影核电站低月能自动停机</h3>
+          <ol data-i18n-html="guide.signal.shadowSteps">
+            <li>用电线连接<strong>暗影核电站 → <a href="./items.html?id=kei_smart_breaker">智能电闸</a> → 电网</strong>。把所有用电器和电池都接在电闸的电网侧，避免其他线路绕过电闸。</li>
+            <li>用信号线依次连接<strong><a href="./items.html?id=kei_generator_shadow">暗影核电站</a> → <a href="./items.html?id=kei_logic_not_item">非门</a> → 智能电闸</strong>。每段先点发送端，再点接收端。只给电闸接这一路信号。</li>
+            <li>右槽空且月能降至 20 点时，核电站报警并发出绿信号。非门把绿转红，电闸断开，核电站停机恢复月能。若一直不补货，200 秒后月能回到 70 点，警报解除，电闸重新接通。</li>
+          </ol>
         </section>
 
         <!-- Rotor Drone -->

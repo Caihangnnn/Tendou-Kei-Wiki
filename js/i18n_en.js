@@ -354,7 +354,7 @@ window.KEI_WIKI_I18N_EN = {
       <tr><td><a href="./items.html?id=kei_solar_panel_item">Solar Panel</a></td><td><code>600 / 300 W</code></td><td>T3</td><td>Surface Day 600 W, Dusk 300 W; 0 W at Night and in Caves.</td></tr>
       <tr><td><a href="./items.html?id=kei_wind_turbine_item">Wind Turbine</a></td><td><code>150 ~ 500 W</code></td><td>T3</td><td>Runs 24/7: Spring 400 / Summer 150 / Autumn 300 / Winter 500 W (each lit pylon bar = 50 W).</td></tr>
       <tr><td><a href="./items.html?id=kei_turbine_reef_item">Tidal Generator</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>Ocean-only: Day 100–200 / Dusk 300–400 / Night 500–600 W; scales up with fuller moon phases.</td></tr>
-      <tr><td><a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a></td><td><code>2,000–4,000 W</code></td><td>T3</td><td>Place Nightmare Fuel, a Possessed Shadow Atrium or Pure Horror on the left. Put energy from a <a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector</a> or a Celestial Jewel on the right. Without reserves the alarm sounds at 20. At zero the reactor explodes.</td></tr>
+      <tr><td><a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a></td><td><code>2,000–4,000 W</code></td><td>T3</td><td>Place Nightmare Fuel, a Possessed Shadow Atrium or Pure Horror on the left. On the right, Small Lunar Energy adds 60 at 40, Large adds 90 at 10, and a Celestial Jewel keeps the gauge full. With no reserve the alarm sounds at 20. At zero the reactor explodes. <a href="#shadow-shutdown">Wire an automatic shutdown</a></td></tr>
       <tr><td><a href="./items.html?id=kei_generator_nuclear_item">Lunar Reactor</a></td><td><code>2,000 W</code></td><td>T4</td><td>Insert 1 Enlightened Shard for permanent 2,000 W; removable anytime to stop.</td></tr>
       <tr><td><a href="./items.html?id=kei_smartbattery_item">Smart Battery</a></td><td><code>24,000 J</code></td><td>T1</td><td>Emits Green ≤10% and Red ≥100% by default; pairs with Automation Wires to toggle fuel generators.</td></tr>
       <tr><td><a href="./items.html?id=kei_largebattery_item">Large Battery</a></td><td><code>120,000 J</code></td><td>T2</td><td>High-capacity buffer battery with no automation signal output.</td></tr>
@@ -364,7 +364,7 @@ window.KEI_WIKI_I18N_EN = {
   "guide.power.machSub": "Specialized Industrial Consumers",
   "guide.power.machList": `
     <li>The <strong><a href="#logistics">Starlink Terminal (120 W)</a></strong> links storage, controls stock, crafts items and requests shipments. The Handheld and Chest Scanner unlock alongside it.</li>
-    <li>The <strong><a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector (240 W)</a></strong> produces 1 Large Lunar Energy every 240 powered seconds, day or night, on a clear tile centered in the Lunar Grotto or its entrance. Other cave areas do not allow placement.</li>
+    <li>The <strong><a href="./items.html?id=kei_lunar_collector">Lunar Energy Collector (240 W)</a></strong> produces one unit per 240 powered seconds under suitable conditions. Collect <a href="./items.html?id=kei_lunar_energy_small">Small Lunar Energy</a> around the clock on Lunar Island or on enlightened nights elsewhere on the surface. Underground, place it on a clear tile centered in the Lunar Grotto or its entrance to collect <a href="./items.html?id=kei_lunar_energy_large">Large Lunar Energy</a> day and night. Other cave areas do not allow placement.</li>
     <li><strong>Data Miner (2,000 W) &amp; Disc Press (800 W)</strong>: Data Miner writes 1 Data Disk every <strong>960s</strong> (<strong>720s</strong> after T4 calibration); Disc Press burns 1 Disk every <strong>120s</strong> to press a random Protocol Box (White 50% / Blue 25% / Gold 16.7% / Purple 8.3%).</li>
     <li><strong>Oil Well (240 W) &amp; Electrobank Charger (480 W)</strong>: An Oil Well fits cave Nightmare Fissures and reactor fissures once the crater clears after 60 seconds, producing 1 Crude Oil per 120s and preventing Dreadstone regrowth; Charger refills 1 Empty Electrobank every 60s.</li>
     <li><strong>EM Rail Turret (600 W charge / 50 W standby)</strong>: Auto-fires within 5 tiles; 2s charge deals 100 damage, 10s full charge deals 500 damage.</li>
@@ -446,6 +446,12 @@ window.KEI_WIKI_I18N_EN = {
     <li><strong>Creature detection</strong>: The <a href="./items.html?id=kei_sensor_creature">Creature Sensor</a> filters by species within 1–10 tiles. With a trigger of 3 and reset of 1, the signal stays green when the count falls from 3 to 2.</li>
     <li><strong>Load control</strong>: The <a href="./items.html?id=kei_sensor_power">Power Sensor</a> turns green above its threshold. Route the signal through a NOT gate to a <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> to cut power on overload. Red cuts power. Green or no signal wire lets power through.</li>
     <li><strong>On-Demand Power</strong>: Wire a Smart Battery to Wood or Petroleum Generators—set low threshold to 20% (Green = start) and high threshold to 95% (Red = stop).</li>`,
+
+  "guide.signal.shadowTitle": "Automatic shutdown at low lunar energy",
+  "guide.signal.shadowSteps": `
+    <li>Run power lines from the <strong>Shadow Reactor → <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> → grid</strong>. Keep all loads and batteries on the grid side. Check that no other line bypasses the breaker.</li>
+    <li>Run signal wires from the <strong><a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a> → <a href="./items.html?id=kei_logic_not_item">NOT Gate</a> → Smart Breaker</strong>. Select the sender first on each segment. Keep this as the breaker’s only signal input.</li>
+    <li>At 20 lunar energy with an empty right slot, the reactor sounds the alarm and sends green. The NOT Gate turns it red, opening the breaker. The idle reactor recovers to 70 in 200 seconds without a refill. The alarm then clears and the breaker reconnects.</li>`,
 
   "guide.drone.heading": "Rotor Survey Drone System",
   "guide.drone.badge": "Map Control · 11 Beams",

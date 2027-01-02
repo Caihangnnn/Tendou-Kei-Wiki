@@ -1397,9 +1397,9 @@
         "is_experience": false
       }
     ],
-    "desc": "Use Nightmare Fuel (2,000 W for 240 s), a reusable Possessed Shadow Atrium (3,000 W) or Pure Horror (4,000 W for 480 s) in the left slot. The right slot accepts Small (+60) or Large (+90) Lunar Energy. A Celestial Jewel keeps it full.",
+    "desc": "Place shadow fuel on the left and lunar energy or a Celestial Jewel on the right. The reactor holds 100 lunar energy and explodes at zero. For a steady 3,000 W, pair a Possessed Shadow Atrium with a Celestial Jewel. Both are reusable.",
     "icon": "assets/icons/kei_generator_shadow.png",
-    "usage": "With no reserves, the alarm trips at 20 lunar energy. Shut down to recover gradually. At zero, the reactor explodes within 4 tiles for 500 base damage or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure suitable for an Oil Well. Starlink Supply counts spare Nightmare Fuel and Small Lunar Energy in their slots. It ignores the active fuel and lunar charge percentage. Keep checking the reactor’s charge.",
+    "usage": "One Pure Horror needs 120 lunar energy over 480 seconds. Starting at 100 with an empty right slot, the alarm sounds at 320 seconds and the reactor runs dry at 400. Add one Small Lunar Energy before starting. It refills the gauge at 240 seconds and leaves 40 when the fuel runs out.",
     "work_anim": "assets/anims/kei_generator_shadow.webp",
     "work_anim_label": "Standard generation",
     "work_anim_desc": "Nightmare Fuel (2,000 W) and the Possessed Shadow Atrium (3,000 W) share this animation.",
@@ -1407,7 +1407,60 @@
       "anim": "assets/anims/kei_generator_shadow_horror.webp",
       "label": "Pure Horror",
       "desc": "With Pure Horror, the base glows red and the reactor produces 4,000 W."
-    }
+    },
+    "fuel_table": [
+      [
+        "Left slot",
+        "Output",
+        "Time per unit",
+        "Lunar energy/s",
+        "Time to zero¹"
+      ],
+      [
+        "Nightmare Fuel",
+        "2,000 W",
+        "240 s",
+        "0.125",
+        "800 s"
+      ],
+      [
+        "Possessed Shadow Atrium",
+        "3,000 W",
+        "Unlimited",
+        "0.1875",
+        "≈ 533 s"
+      ],
+      [
+        "Pure Horror",
+        "4,000 W",
+        "480 s",
+        "0.25",
+        "400 s"
+      ]
+    ],
+    "fuel_note": "¹ Continuous generation from 100 lunar energy with enough fuel and an empty right slot. Each Nightmare Fuel uses 30 lunar energy.",
+    "usage_notes": [
+      [
+        "Starting and switching fuels",
+        "A wired reactor runs when the grid has a load or a battery needs charging. Inspect it to check fuel time and lunar charge. Removing spare fuel leaves the current unit burning. A Possessed Shadow Atrium pauses that unit until you remove the Atrium. The ordinary Shadow Atrium used in the recipe cannot power the reactor."
+      ],
+      [
+        "Automatic refills",
+        "While running, the reactor consumes one Small Lunar Energy at 40 or below (+60), or one Large Lunar Energy at 10 or below (+90). With a Large unit in reserve, passing 20 will not trigger the alarm. A Celestial Jewel immediately fills the gauge and keeps it full while installed."
+      ],
+      [
+        "When the alarm sounds",
+        "At 20 with an empty right slot, the reactor beeps every 4 seconds and drains nearby players’ sanity. It keeps running. Refill the right slot or make sure all control inputs are red. While idle, the reactor recovers 1 point every 4 seconds. Going from 20 to 70 takes 200 seconds and clears the alarm."
+      ],
+      [
+        "Meltdown",
+        "At zero the slots lock and the explosion is inevitable. The reactor drops its reserves and is destroyed. The shockwave hits within 4 turf tiles for 500 base damage, or 1,000 with Pure Horror. After 60 seconds the crater clears, leaving a Nightmare Fissure where you can build an Oil Well."
+      ],
+      [
+        "Starlink Supply",
+        "With no filter, Starlink restocks Nightmare Fuel and Small Lunar Energy separately. A target of 5 with 2 on the left and 4 on the right adds 3 and 1 respectively. Active fuel and lunar charge do not count. A filter limits deliveries to selected items. Other items stay in their slots."
+      ]
+    ]
   },
   {
     "id": "kei_lunar_collector",
@@ -4310,7 +4363,7 @@
     "ingredients": [],
     "desc": "Collected on Lunar Island or during enlightened nights on the surface.",
     "icon": "assets/icons/kei_lunar_energy_small.png",
-    "usage": "Place in the right slot of a Shadow Reactor to restore 60 lunar energy."
+    "usage": "Place in the right slot of a Shadow Reactor. While running, it consumes one unit at 40 lunar energy or below to restore 60."
   },
   {
     "id": "kei_lunar_energy_large",
@@ -4333,7 +4386,7 @@
     "ingredients": [],
     "desc": "Collected in the Lunar Grotto by a Lunar Energy Collector.",
     "icon": "assets/icons/kei_lunar_energy_large.png",
-    "usage": "Place in the right slot of a Shadow Reactor to restore 90 lunar energy."
+    "usage": "Place in the right slot of a Shadow Reactor. While running, it consumes one unit at 10 lunar energy or below to restore 90. With a reserve in place, the alarm stays silent at 20."
   },
   {
     "id": "kei_crude_oil",

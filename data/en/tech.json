@@ -2379,7 +2379,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "Unlocks the Shadow Reactor and Lunar Energy Collector together. Output ranges from 2,000 to 4,000 W. The reactor explodes if lunar energy runs out.",
+      "desc": "Unlocks the Shadow Reactor and Lunar Energy Collector together. Nightmare Fuel, a Possessed Shadow Atrium and Pure Horror supply 2,000, 3,000 and 4,000 W respectively. Stock the right slot with lunar energy from the collector or keep it full with a Celestial Jewel. At zero the reactor explodes.",
       "costs": [
         {
           "id": "horrorfuel",
