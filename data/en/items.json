@@ -1561,6 +1561,89 @@
     }
   },
   {
+    "id": "kei_generator_eclipse",
+    "prefab": "kei_generator_eclipse",
+    "name": "Eclipse Reactor",
+    "category": "Power & Structures",
+    "categories": [
+      "Craftable",
+      "Power & Structures"
+    ],
+    "craftable": true,
+    "is_building": true,
+    "numtogive": 1,
+    "tech": "Craftable Anywhere",
+    "research_id": "kei_generator_eclipse",
+    "research_tier": 4,
+    "research_scans": 0,
+    "research_duration": 240,
+    "filters": [
+      "KEI_POWER"
+    ],
+    "ingredients": [
+      {
+        "id": "coolant",
+        "name": "Nucleation Fluid",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "shadowheart_infused",
+        "name": "Possessed Shadow Atrium",
+        "amount": 1,
+        "is_experience": false
+      },
+      {
+        "id": "cutstone",
+        "name": "Cut Stone",
+        "amount": 10,
+        "is_experience": false
+      },
+      {
+        "id": "lunarplant_husk",
+        "name": "Brightshade Husk",
+        "amount": 5,
+        "is_experience": false
+      },
+      {
+        "id": "voidcloth",
+        "name": "Dark Tatters",
+        "amount": 5,
+        "is_experience": false
+      }
+    ],
+    "desc": "Build at the centre of four turf tiles in a 2×2 square. The core comes with four Eclipse Injector Pillars and generates 6 kW without fuel once connected to the grid. Time the lunar and shadow feeds and control the core temperature to reach 36 kW.",
+    "icon": "assets/icons/kei_generator_eclipse.png",
+    "keywords": "月蚀发电机 悬星炉 终极发电机 月蚀注能柱 布线图 自动化 接线 控温 纯粹辉煌 纯粹恐惧 噩梦燃料 月亮碎片 女王火炬 天体珠宝 kei_eclipse_pillar Eclipse Reactor Eclipse Injector Pillar generator wiring automation",
+    "usage": "Connect the core to the grid with Moonshadow Cable. It has no signal input or output. Place five temperature sensors inside the circle through the outer corners of the four tiles. While connected, they read the core temperature. Right-click the core to check its phase, timer and temperature.",
+    "usage_notes": [
+      [
+        "Power targets",
+        "Pure Brilliance cools the lunar phase, so offset it with Nightmare Fuel. Pure Horror heats the shadow phase, so offset it with Moon Shards. With both feeds, stay above 25°C and at or below 75°C for the final 8 seconds to reach 12 kW. On-time main feeds raise the cap to 24 kW. An extra or incorrect main feed invalidates the phase."
+      ],
+      [
+        "Reaching 36 kW",
+        "In two consecutive phases, time both main feeds correctly and spend at least 80% of each phase in range. Aim for 35–45°C in lunar and 55–65°C in shadow. Each switch can add one 3 kW level or lose up to two levels. Phases shorten from 120 to 40 seconds. At full power, stay in range for 32 seconds per phase."
+      ],
+      [
+        "Allow for weather",
+        "Season, time of day, rain, snow, world temperature and the air outside the field affect heating and cooling rates. The main effect ends 8 seconds before a switch. An auxiliary dose starts after 2 seconds and lasts 4 seconds. Extra doses extend the effect into the next phase without increasing its rate. Staying at 0°C or 100°C for 3 seconds triggers a 30-second cooldown and resets the power level."
+      ],
+      [
+        "Restocking and idle loads",
+        "Use the Starlink Terminal to restock one material per pillar. Charged Moon Shards also work. With full batteries and no demand, the grid receives 0 W but the field, phases and feeds continue. Disconnection or an overloaded wire pauses the reactor."
+      ]
+    ],
+    "work_anim": "assets/anims/kei_generator_eclipse.webp",
+    "work_anim_label": "Full output · Four injectors",
+    "work_anim_desc": "In this view, 01 Pure Brilliance and 04 Pure Horror are at the rear. 02 Moon Shards and 03 Nightmare Fuel are in front. After rotating the camera, check the number on each pillar.",
+    "work_anim_alt": {
+      "anim": "assets/eclipse/layout.webp",
+      "label": "In-game wiring · Sensor layout",
+      "desc": "The rear temperature sensor is set to 50°C. The four in front read 64, 63, 37 and 36°C from left to right. The left column holds Cycle, Weather and Season sensors from top to bottom. Click to enlarge."
+    }
+  },
+  {
     "id": "kei_electrobank_discharger_large_item",
     "prefab": "kei_electrobank_discharger_large",
     "name": "Large Discharger",

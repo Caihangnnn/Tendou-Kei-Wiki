@@ -1,0 +1,116 @@
+/* Eclipse Reactor — sensor levels and wiring, shared between both languages. */
+#eclipse-wiring {
+  container: eclipse / inline-size;
+  color: var(--ba-navy-mid);
+  line-height: 1.65;
+}
+#eclipse-wiring, #eclipse-output, #eclipse-recipe, #eclipse-wiring ~ #animShowcase { scroll-margin-top: 18px; }
+@media (max-width: 860px) {
+  #eclipse-wiring, #eclipse-output, #eclipse-recipe, #eclipse-wiring ~ #animShowcase { scroll-margin-top: 78px; }
+}
+.ec-heading, .ec-controls, .ec-temperature, .ec-weather, .ec-sheet header,
+.ec-banner, .ec-legend, .ec-legend span, .ec-circuit h4, .ec-shopping {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ec-heading, .ec-controls, .ec-sheet header { justify-content: space-between; flex-wrap: wrap; }
+.ec-heading { margin: 22px 0 8px; }
+.ec-heading .subsection-heading, .ec-intro, .ec-circuit h4, .ec-circuit p { margin: 0; }
+.ec-refs { display: flex; gap: 4px 14px; flex-wrap: wrap; }
+.ec-heading a, .ec-parts summary { font-weight: 700; }
+.ec-heading a, .ec-intro, .ec-result, .ec-parts, .ec-controls { font-size: .92rem; }
+.ec-controls { margin: 12px 0 0; font-weight: 650; gap: 10px 20px; }
+.ec-temperature { flex: 1 1 284px; }
+.ec-temperature input { min-width: 70px; flex: 1; margin: 0; cursor: pointer; }
+.ec-temperature output { min-width: 64px; font: 700 16px var(--ba-mono); color: var(--ba-tag-text); }
+.ec-weather { flex-wrap: wrap; gap: 5px 12px; }
+.ec-weather label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+.ec-weather input { width: 17px; height: 17px; margin: 0; cursor: pointer; }
+.ec-controls input { accent-color: var(--ba-cyan-deep); }
+.ec-sheet {
+  --wire-green: #5ce5b3;
+  --wire-red: #ff8895;
+  margin: 0;
+  color: #f0f8ff;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #10243b;
+  font-family: var(--ba-font);
+}
+.ec-sheet header {
+  padding: 16px 20px;
+  background: linear-gradient(120deg,#1a3859,#142c49);
+  border-bottom: 1px solid #396082;
+}
+.ec-banner strong { display: block; font-size: 18px; font-weight: 760; }
+.ec-banner span, .ec-legend, .ec-sheet figcaption, .ec-circuit p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c0d5ea;
+}
+.ec-banner img { flex: none; }
+.ec-legend { gap: 8px 18px; flex-wrap: wrap; }
+.ec-legend span { gap: 7px; }
+.ec-legend i { width: 23px; border-top: 3px solid var(--wire-green); }
+.ec-legend span + span i { border-top: 3px dashed var(--wire-red); }
+.ec-state { color: #fff0b4; font-variant-numeric: tabular-nums; }
+.ec-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: #36526c; }
+.ec-circuit {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+  background: radial-gradient(#7295b228 .85px,transparent 1px) 1px 1px / 17px 17px, #10243b;
+}
+.ec-circuit h4 { color: #f2f8ff; font-size: 16px; line-height: 1.4; }
+.ec-circuit h4 b {
+  background: #94e2ff;
+  color: #10243b;
+  min-width: 26px;
+  border-radius: 6px 0;
+  font: bold 15px/24px var(--ba-mono);
+  text-align: center;
+}
+.ec-circuit svg { display: block; width: 100%; margin: 7px auto; max-width: 548px; overflow: visible; }
+.ec-circuit p { margin: 0 3px; }
+.ec-wire { fill: none; stroke: var(--wire-red); stroke-width: 2.2; stroke-dasharray: 5 3; stroke-linejoin: round; }
+.ec-wire.ec-green { stroke: var(--wire-green); stroke-dasharray: none; stroke-width: 2.8; }
+.ec-part rect { fill: #1a3854; stroke: #4c7294; stroke-width: 1.25; }
+.ec-part text { font-family: var(--ba-font); font-weight: 680; }
+.ec-circuit circle { fill: var(--wire-red); }
+.ec-circuit circle.ec-green { fill: var(--wire-green); }
+.ec-end rect { fill: #132d47; stroke: #6189ab; }
+.ec-mild rect { fill: #433b32; stroke: #d5b875; }
+.ec-cold rect { fill: #133d56; stroke: #60c0e6; }
+.ec-sheet figcaption { background: #183450; padding: 12px 20px; border-top: 1px solid #36526c; }
+.ec-result { color: var(--ba-tag-text); font-weight: 700; margin: 1px 0 12px; }
+.ec-parts { border-block: 1px solid var(--ba-divider); padding: 10px 0; margin: 14px 0; }
+.ec-parts summary { cursor: pointer; color: var(--ba-navy); }
+.ec-shopping { flex-wrap: wrap; gap: 8px 15px; margin: 12px 0; }
+.ec-parts ol { padding-left: 22px; margin: 6px 0; }
+.ec-parts li + li { margin-top: 6px; }
+@container eclipse (max-width: 815px) {
+  .ec-panels { grid-template-columns: minmax(0,1fr); }
+  .ec-sheet header { gap: 8px; }
+  .ec-legend { width: 100%; }
+  .ec-state { margin-left: auto; }
+}
+@container eclipse (max-width: 520px) {
+  .ec-temperature { flex-basis: 100%; font-size: 14px; }
+  .ec-controls, .ec-heading { gap: 4px; }
+  .ec-weather { gap: 4px 14px; font-size: 14px; }
+  .ec-sheet header, .ec-sheet figcaption { padding: 12px; }
+  .ec-banner { gap: 7px; }
+  .ec-banner img { width: 34px; height: 34px; }
+  .ec-banner strong { font-size: 16px; }
+  .ec-banner span, .ec-legend, .ec-sheet figcaption, .ec-circuit p { font-size: 13px; }
+  .ec-legend { gap: 4px 12px; }
+  .ec-legend i { width: 14px; }
+  .ec-circuit { padding: 14px 5px; }
+  .ec-circuit h4, .ec-circuit p { margin-inline: 7px; }
+}
+
+#animLightbox:has(img[src$="eclipse/layout.webp"]) .anim-lightbox-dialog { max-width: min(96vw, 1216px); width: 100%; }
+#animLightbox .anim-lightbox-stage:has(img[src$="eclipse/layout.webp"]) { height: auto; padding: 8px; }
+#animLightbox img[src$="eclipse/layout.webp"] { max-height: min(66vh, max(100px, calc(100vh - 230px))); }

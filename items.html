@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
   <link rel="stylesheet" href="./css/components.css?v=1.0.14">
+  <link rel="stylesheet" href="./css/eclipse-wiring.css">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -54,16 +55,18 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.14"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.14"></script>
-  <script src="./js/i18n_en.js?v=1.0.14"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.14-eclipse"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.14-eclipse"></script>
+  <script src="./js/i18n_en.js?v=1.0.14-eclipse"></script>
   <script src="./js/app.js?v=1.0.14"></script>
+  <script src="./js/eclipse-wiring.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("items");
 
       const params = new URLSearchParams(window.location.search);
-      const targetId = params.get("id");
+      const requestedId = params.get("id");
+      const targetId = requestedId === "kei_eclipse_pillar" ? "kei_generator_eclipse" : requestedId;
 
       const RELATED_GROUPS = [
         { zh: "CD 礼盒", en: "CD Gift Boxes", test: (x) => /^kei_(blank_cd|combat_cd_(blue|golden|purple))_random$/.test(x.id) },
@@ -360,6 +363,7 @@
         const rnode = KeiWiki.researchItems(requested, items).includes(found)
           ? requested : nodeById[found.research_id];
         const isImplant = found.id === "kei_basic_implant" || found.id === "kei_deep_implant";
+        const isEclipse = found.id === "kei_generator_eclipse";
         const isNonCraftable = found.craftable === false && !found.experience_cost;
 
         const ingHtml = found.experience_cost
@@ -401,7 +405,7 @@
             ? `
               <h3 class="subsection-heading">Tech Tree Research · ${KeiWiki.escapeHtml(rnode.name)}</h3>
               <div class="info-box">
-                <strong>Lab Tier</strong>: T${rnode.tier} Lab ·
+                <strong>Lab Tier</strong>: T${rnode.tier} Lab${isEclipse ? " (Celestial Pivot Compute Array)" : ""} ·
                 <strong>Duration</strong>: ${rnode.duration || 0}s
                 ${rnode.scans ? ` · <strong>Scans Required</strong>: ${rnode.scans} creatures` : ""}<br>
                 ${prereqStr ? `<strong>Prerequisites</strong>: ${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
@@ -410,7 +414,7 @@
             : `
               <h3 class="subsection-heading">科技树研究 · ${KeiWiki.escapeHtml(rnode.name)}</h3>
               <div class="info-box">
-                <strong>所属层级</strong>：T${rnode.tier} 实验室 ·
+                <strong>所属层级</strong>：T${rnode.tier} 实验室${isEclipse ? "「天枢演算阵列」" : ""} ·
                 <strong>研究耗时</strong>：${rnode.duration || 0} 秒
                 ${rnode.scans ? ` · <strong>所需扫描</strong>：${rnode.scans} 种生物` : ""}<br>
                 ${prereqStr ? `<strong>前置研究</strong>：${KeiWiki.escapeHtml(prereqStr)}<br>` : ""}
@@ -423,7 +427,9 @@
         let animShowcaseHtml = "";
         if (found.work_anim) {
           const hasSkin = Boolean(found.skin && found.skin.anim);
-          const headingText = isEn
+          const headingText = isEclipse
+            ? (isEn ? "Reactor animation and in-game layout" : "运行演示与实机摆位")
+            : isEn
             ? (hasSkin ? "Work Animation & Botanical Skin" : "In-Game Work Animation")
             : (hasSkin ? "工作动画与植物皮肤" : "实机工作动画");
           const workCards = [{
@@ -432,7 +438,8 @@
             desc: found.work_anim_desc,
           }];
           if (found.work_anim_alt) workCards.push(found.work_anim_alt);
-          const workHtml = workCards.map(({ anim, label, desc }) => {
+          const workHtml = workCards.map(({ anim, label, desc }, index) => {
+            const placement = isEclipse && index === 1;
             const src = "./" + KeiWiki.escapeHtml(anim);
             const title = KeiWiki.escapeHtml(found.name + " · " + (label || (isEn ? "Default Work Loop" : "默认工作动画")));
             const description = KeiWiki.escapeHtml(desc || (isEn ? "Displays the continuous operating loop animation while active." : "展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。"));
@@ -446,7 +453,7 @@
               <div class="anim-card-body">
                 <div class="anim-card-title-row">
                   <span class="anim-card-title">${KeiWiki.escapeHtml(found.name)}${hasSkin ? (isEn ? " (Default)" : "（默认）") : ""}</span>
-                  <span class="mini-pill">${label ? (isEn ? "Preview" : "运行演示") : (isEn ? "Work Loop" : "循环工作动画")}</span>
+                  <span class="mini-pill">${placement ? (isEn ? "Layout" : "实机摆位") : label ? (isEn ? "Preview" : "运行演示") : (isEn ? "Work Loop" : "循环工作动画")}</span>
                 </div>
                 <p class="anim-card-desc">${description}</p>
               </div>
@@ -522,6 +529,14 @@
             </div>
           </div>
 
+          ${isEclipse ? `
+            <div class="tag-row">
+              <a class="category-tag" href="#eclipse-wiring">${isEn ? "Wiring diagram" : "自动化布线图"} ↓</a>
+              <a class="category-tag" href="#eclipse-output">${isEn ? "Power levels" : "升档条件"} ↓</a>
+              <a class="category-tag" href="#animShowcase">${isEn ? "In-game layout" : "实机摆位"} ↓</a>
+              <a class="category-tag" href="#eclipse-recipe">${isEn ? "Recipe & research" : "配方与研究"} ↓</a>
+              <a class="category-tag" href="./guide.html#logistics">${isEn ? "Starlink restocking" : "星枢补货"} →</a>
+            </div>` : ""}
           ${found.fuel_table ? `
             <h3 class="subsection-heading">${isEn ? "Fuel and lunar energy" : "燃料与月能消耗"}</h3>
             <div class="ba-table-wrap">
@@ -535,6 +550,11 @@
             <p>${KeiWiki.escapeHtml(found.fuel_note)}</p>` : ""}
           ${found.usage ? `<h3 class="subsection-heading">${["kei_pig_crank", "kei_bunny_treadle"].includes(found.id) ? (isEn ? "Worker behavior" : "诱捕与释放") : (isEn ? "How to use" : "使用说明")}</h3>
             <div class="info-box is-gold">${KeiWiki.escapeHtml(found.usage)}</div>` : ""}
+          ${isEclipse ? `
+            <div id="eclipse-wiring">
+              <img style="max-width:100%" src="./assets/eclipse/wiring${isEn ? "-en" : ""}.png" loading="lazy" alt="${isEn ? "Eclipse Reactor wiring diagram" : "月蚀反应堆自动化布线图"}">
+            </div>
+            <h3 class="subsection-heading" id="eclipse-output">${isEn ? "Power levels and temperature control" : "功率成长与控温"}</h3>` : ""}
           ${found.usage_notes ? `<ul class="ba-list">${found.usage_notes.map(([title, note]) =>
             `<li><strong>${KeiWiki.escapeHtml(title)}</strong> ${KeiWiki.escapeHtml(note)}</li>`
           ).join("")}</ul>` : ""}
@@ -560,7 +580,7 @@
             </div>` : ""}
           ${animShowcaseHtml}
 
-          <h3 class="subsection-heading">${recipeHeading}</h3>
+          <h3 class="subsection-heading"${isEclipse ? ' id="eclipse-recipe"' : ""}>${recipeHeading}</h3>
           <p style="margin:0;color:var(--ba-navy-mid);"><strong>${stationLabel}</strong>${isEn ? ": " : "："}${KeiWiki.escapeHtml(found.tech)}</p>
           ${ingHtml}
           ${
@@ -580,6 +600,10 @@
               : ""
           }
         `;
+
+        if (isEclipse && typeof renderEclipseWiring === "function") {
+          renderEclipseWiring(document.getElementById("eclipse-wiring"), isEn);
+        }
 
         const animShowcase = document.getElementById("animShowcase");
         if (animShowcase) {
@@ -670,6 +694,9 @@
 
       if (targetId) {
         const matched = await renderDetailView();
+        if (matched && targetId === "kei_generator_eclipse" && location.hash.startsWith("#eclipse-")) {
+          document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        }
         if (matched) {
           KeiWiki.onLangChange(() => {
             renderDetailView();

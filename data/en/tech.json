@@ -2748,6 +2748,42 @@
       "disk_cost": 4
     },
     {
+      "id": "kei_generator_eclipse",
+      "prefab": "kei_generator_eclipse",
+      "recipe": "kei_generator_eclipse",
+      "name": "Eclipse Reactor",
+      "tier": 4,
+      "duration": 240,
+      "scans": 0,
+      "bootstrap": false,
+      "skill": false,
+      "prerequisites": [
+        {
+          "id": "kei_generator_nuclear",
+          "name": "Lunar Reactor"
+        },
+        {
+          "id": "kei_generator_shadow",
+          "name": "Shadow Reactor"
+        }
+      ],
+      "desc": "Unlock the Eclipse Reactor and its four injector pillars. Connect the core to power only. Time the four feeds and manage heat to raise output from 6 to 36 kW.",
+      "costs": [
+        {
+          "id": "queen_torch",
+          "name": "Queen's Torch",
+          "amount": 1
+        },
+        {
+          "id": "lunar_seed",
+          "name": "Celestial Jewel",
+          "amount": 1
+        }
+      ],
+      "icon": "assets/icons/kei_generator_eclipse.png",
+      "disk_cost": 8
+    },
+    {
       "id": "kei_em_turret",
       "prefab": "kei_em_turret",
       "recipe": "kei_em_turret",
@@ -3547,7 +3583,7 @@
         "rank": null
       },
       {
-        "id": "kei_generator_nuclear",
+        "id": "kei_star_gate",
         "x": 1772,
         "y": 265,
         "lab": false,
@@ -3556,8 +3592,17 @@
         "rank": null
       },
       {
-        "id": "kei_star_gate",
+        "id": "kei_generator_nuclear",
         "x": 1850,
+        "y": 122.5,
+        "lab": false,
+        "tier": 4,
+        "family": "facilities",
+        "rank": null
+      },
+      {
+        "id": "kei_generator_eclipse",
+        "x": 1922,
         "y": 122.5,
         "lab": false,
         "tier": 4,
@@ -4369,20 +4414,20 @@
         "to": "kei_generator_nuclear",
         "fromX": 1625,
         "fromY": 38,
-        "toX": 1772,
-        "toY": 265,
+        "toX": 1850,
+        "toY": 122.5,
         "tap": 1811,
-        "direction": -1
+        "direction": 1
       },
       {
         "from": "kei_material_research_centre",
         "to": "kei_star_gate",
         "fromX": 1625,
         "fromY": 38,
-        "toX": 1850,
-        "toY": 122.5,
+        "toX": 1772,
+        "toY": 265,
         "tap": 1811,
-        "direction": 1
+        "direction": -1
       },
       {
         "from": "kei_material_research_centre",
@@ -4403,6 +4448,14 @@
         "toY": 236.5,
         "tap": 1811,
         "direction": 1
+      },
+      {
+        "from": "kei_generator_nuclear",
+        "to": "kei_generator_eclipse",
+        "fromX": 1850,
+        "fromY": 122.5,
+        "toX": 1922,
+        "toY": 122.5
       }
     ],
     "taps": [
@@ -4421,7 +4474,7 @@
     ],
     "top": 38,
     "start": 34,
-    "width": 1895,
+    "width": 1967,
     "height": 383
   }
 }
