@@ -50,6 +50,10 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
+  "index.cl.v1016.title": "v1.0.16 · Adventure Journal crash fix",
+  "index.cl.v1016.items": `
+    <li>Fixed a client crash when opening the Status tab of the Adventure Journal. Mini Aris display modes, fused page counts and page arrows can now be changed normally.</li>
+    <li>Four creatures in Data Recorder challenges now load their required behaviors directly to avoid initialization errors caused by load order.</li>`,
   "index.cl.v1015.title": "v1.0.15 · Eclipse Reactor and Starlink team channels",
   "index.cl.v1015.items": `
     <li>Research the <a href="./items.html?id=kei_generator_eclipse">Eclipse Reactor</a> at the Dubhe Computation Array after unlocking both the Lunar and Shadow Reactors. It generates 6 kW without fuel. Time your lunar and shadow feeds and control the temperature to reach <strong>36 kW</strong>.</li>
