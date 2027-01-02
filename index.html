@@ -6,7 +6,7 @@
   <title>天童 柯伊（工业革命版）— 人物详情 | DST Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.15">
   <link rel="stylesheet" href="./css/components.css">
 </head>
 <body class="ba-theme wiki-article">
@@ -117,9 +117,23 @@
             <div class="changelog-list">
               <div class="changelog-item">
                 <div class="changelog-meta">
+                  <span class="mini-pill">2027-01-02</span>
+                  <strong data-i18n="index.cl.v1015.title">v1.0.15 · 月蚀反应堆与星枢多人联网</strong>
+                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
+                </div>
+                <ul class="ba-list" data-i18n-html="index.cl.v1015.items">
+                  <li>完成月能核电站和暗影核电站研究后，可在天枢演算阵列解锁<a href="./items.html?id=kei_generator_eclipse">月蚀反应堆</a>。并网后无燃料也能发出 6 kW，按月相和影相投料并稳定控温，最高可达 <strong>36 kW</strong>。</li>
+                  <li>四根注能柱分别接收信号，每次从红转绿时投入一份原料。星枢可为每柱补充一种指定原料。把温度传感器放在四柱之间读取炉温。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">查看接线图（默认折叠） →</a></li>
+                  <li>星枢终端默认加入「多人 01」。不同玩家可共享同频道库存和产线，地面和洞穴均启用互通后还能跨界调货。随身终端分开列出个人和多人频道。<a href="./guide.html#starlink-access">设置共享权限 →</a></li>
+                  <li>冒险手记优先使用随身物品和已打开的箱子，自动补货只用自己的在线仓储。<a href="./guide.html#starlink-scanner">箱型扫描仪</a>新增支持万物书的 10 种固定箱型，烹饪格和蜂蜜格留给原功能。</li>
+                  <li><a href="./items.html?id=kei_potential_activation">潜能激发</a>现在提供 4 倍攻击和 80% 伤害吸收，仍持续 240 秒。蚁狮高级协议的沙刺只伤害原目标，龙蝇高级协议的粉色火焰不会蔓延或烧毁掉落物。</li>
+                  <li>修复传送门「传送至无人机」的动作优先级冲突，加强第三方模组接口检查和物品扣除校验。<a href="https://steamcommunity.com/sharedfiles/filedetails/changelog/3862648496/?l=schinese">完整更新日志 →</a></li>
+                </ul>
+              </div>
+              <div class="changelog-item">
+                <div class="changelog-meta">
                   <span class="mini-pill">2027-01-01</span>
                   <strong data-i18n="index.cl.v1014.title">v1.0.14 · 天气与季节传感器、箱型扫描</strong>
-                  <span class="mini-pill is-gold" id="releaseStatus" data-i18n="index.lore.latest">已发布</span>
                 </div>
                 <ul class="ba-list" data-i18n-html="index.cl.v1014.items">
                   <li>一级「传感器」研究新增<a href="./items.html?id=kei_sensor_weather">天气传感器</a>和<a href="./items.html?id=kei_sensor_season">季节传感器</a>。前者遇到雨雪发绿信号，后者可分别设置四季的信号，默认仅冬季为绿。两者都无需供电。<a href="./guide.html#signal">查看接线方法 →</a></li>
@@ -389,7 +403,7 @@
           <div class="info-box is-gold" style="margin-bottom:14px;" data-i18n-html="index.growth.box">
             <strong>深度植入</strong>：<a href="./items.html?id=kei_basic_implant">基础协议</a>每次消耗 1000 经验。<a href="./items.html?id=kei_deep_implant">战斗协议</a>需解锁全部槽位并消耗满额经验。<br>
             <strong>满经验增幅</strong>：当前经验达到上限时自动触发 <strong>攻击 ×2、伤害吸收 +50%</strong>。<br>
-            <strong>潜能激发（需满槽满经验，消耗全部经验）</strong>：持续 <strong>240 秒</strong>，获得 <strong>攻击 ×10、伤害吸收 +99%</strong>，并免疫一切非直接攻击类扣血！
+            <strong>潜能激发（需满槽满经验，消耗全部经验）</strong>：持续 <strong>240 秒</strong>，获得 <strong>攻击 ×4、伤害吸收 80%</strong>，并免疫一切非直接攻击类扣血！
           </div>
 
           <div class="milestone-grid">
@@ -492,10 +506,10 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.14-climate"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.14-climate"></script>
-  <script src="./js/i18n_en.js?v=1.0.14-climate"></script>
-  <script src="./js/app.js?v=1.0.14"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.15"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.15"></script>
+  <script src="./js/i18n_en.js?v=1.0.15"></script>
+  <script src="./js/app.js?v=1.0.15"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("index");

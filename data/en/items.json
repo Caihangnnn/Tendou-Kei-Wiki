@@ -2201,7 +2201,7 @@
         "is_experience": false
       }
     ],
-    "desc": "Left-click to set a temperature threshold: outputs Green above the threshold and Red otherwise.",
+    "desc": "Left-click to set the threshold. The signal is green above that temperature and red otherwise. Place the sensor between the Eclipse Reactor pillars to read the core temperature while the heat field is active.",
     "examine": "A Temperature Sensor—leave automated climate control to this.",
     "icon": "assets/icons/kei_sensor_temperature.png",
     "work_anim": "assets/anims/kei_sensor_temperature.webp"
@@ -2785,11 +2785,11 @@
         "is_experience": false
       }
     ],
-    "desc": "Uses 120 W and provides 24 slots. Link up to 24 chests or machines within 6 turf tiles. Each builder has 16 channels.",
+    "desc": "Uses 120 W and provides 24 slots. Link up to 24 chests or machines within 6 turf tiles. New terminals join Team 01. Builders on the same team channel share stock and production lines across the world.",
     "examine": "From the mine to the factory floor, every part knows where to go.",
     "icon": "assets/icons/kei_logistics_terminal.png",
     "work_anim": "assets/anims/kei_logistics_terminal.webp",
-    "usage": "Connect power and left-click to open. Under Ports, select a closed chest, choose Storage and click Link port. Public access and shared management start enabled. Only the builder can change permissions, channels and World bridge under Network. Internal slots preserve food like a normal chest. Use a linked Ice Box or Salt Box to slow spoilage. If a modded chest is missing, try the Starlink Chest Scanner, then refresh Ports.",
+    "usage": "Connect power and left-click to open. Under Ports, select a closed chest, choose Storage and click Link port. Public access and Share management start enabled. Turn off Join shared network to switch to a personal channel. For private storage, disable Public access on every terminal on that personal channel. Only the builder can change permissions, channels and World bridge under Network. Internal slots preserve food like a normal chest. Use a linked Ice Box or Salt Box to slow spoilage. If a modded chest is missing, try the Starlink Chest Scanner, then refresh Ports.",
     "keywords": "星枢物流终端 固定终端 物流仓库 自动合成 共享管理权限 Starlink Terminal logistics storage crafting"
   },
   {
@@ -2832,10 +2832,10 @@
         "is_experience": false
       }
     ],
-    "desc": "Unlocks with the Starlink Terminal. Right-click to access your powered storage from anywhere in the current world.",
+    "desc": "Unlocks with the Starlink Terminal. Right-click to access personal or team storage in this world. Each network requires a powered terminal you built.",
     "examine": "I can resupply anywhere there's a signal.",
     "icon": "assets/icons/kei_logistics_remote.png",
-    "usage": "Keep it in your inventory or equipped backpack. Use the arrows to switch between your own online channels. Borrowing a handheld gives no access to the lender’s storage or controls. Dropping it or losing all power on the selected channel disconnects you.",
+    "usage": "Keep it in your inventory or worn backpack. Switch with the arrows at the top. Own 01 and Team 01 appear separately. Access is limited to deposits and withdrawals. Borrowing a Handheld does not grant the lender’s permissions. Dropping it or losing power to all your terminals on this network disconnects you.",
     "keywords": "星枢随身终端 随身终端 远程终端 星枢物流 Starlink Handheld remote logistics"
   },
   {
@@ -2875,7 +2875,7 @@
     "desc": "Unlocks with the Starlink Terminal. Scan a modded chest once to let every terminal in this world recognize its type.",
     "examine": "One scan per chest type. Every terminal here will recognize it.",
     "icon": "assets/icons/kei_logistics_scanner.png",
-    "usage": "Pick up the scanner and right-click a closed, compatible storage chest. After the green check appears, put the scanner away. Refresh Ports at a fixed terminal and link each chest you want to use. Reuse the scanner for other types. Scans cover existing and future chests and are saved separately on the Surface and in the Caves. Vanilla and supported chests work immediately.",
+    "usage": "Pick up the scanner and right-click a closed, compatible storage chest. After the green check appears, put the scanner away. Refresh Ports at a fixed terminal and link each chest you want to use. Reuse the scanner for other types. Scans cover existing and future chests and are saved separately on the Surface and in the Caves. Vanilla and supported chests work immediately. Supports 10 more stationary chest types from The Book of All Things. The Cherry Blossom Rabbit must be in its stationary second stage. Its cooking slots and the Cozy Flower Stand’s honey slot stay reserved.",
     "keywords": "星枢箱型扫描仪 箱子 模组箱子 扫描器 扫描仪 玻璃碎片 芬璃尔 青龙宝箱 萝卜冰箱 Starlink Chest Scanner Fenrir modded storage logistics"
   },
   {
@@ -4259,7 +4259,7 @@
   {
     "id": "kei_potential_activation",
     "prefab": "kei_potential_activation",
-    "name": "Potential Activation",
+    "name": "Potential Overdrive",
     "category": "Tools & Misc",
     "categories": [
       "Craftable",
@@ -4285,7 +4285,7 @@
         "amount_label": "Full XP (default 7,000; all slots unlocked)"
       }
     ],
-    "desc": "Consumes all XP to enter a 4-minute supercharged overdrive state.",
+    "desc": "Unlock every protocol slot and fill the XP bar, then spend all XP to gain 4× damage, 80% damage absorption and immunity to damage from non-attack sources for 240 seconds.",
     "examine": "",
     "icon": "assets/icons/kei_potential.png"
   },
@@ -5241,7 +5241,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "Combat Protocol CD (Advanced Boss). Attacks ignite targets for 0.1% of their max Health per second; immune to overheating and fire damage.",
+    "desc": "Combat Protocol CD (Advanced Boss). Grants immunity to overheating and fire damage. Attacks apply a pink flame that deals 0.1% of the target’s maximum health per second for 30 seconds. Each hit refreshes the duration. The flame never spreads, cooks food or burns loot.",
     "examine": "Attacks ignite targets for 0.1% of their max Health per second; immune to overheating and fire damage.",
     "icon": "assets/icons/kei_beast_purple_cd_dragonfly.png",
     "recorder_challenge": {
@@ -5717,7 +5717,7 @@
     "research_duration": null,
     "filters": [],
     "ingredients": [],
-    "desc": "Combat Protocol CD (Advanced Boss). Immune to Sandstorm/Moonstorm slow & filters and Miasma slow; attacks have a chance to erupt 1 large and 3 small sand spikes beneath the target.",
+    "desc": "Combat Protocol CD (Advanced Boss). Prevents Sandstorm and Moonstorm slowdowns and visual filters, as well as Miasma slowdown. Attacks can summon one large and three small sand spikes beneath the target. They hit only the original target if it remains in range, sparing buildings, walls and fences.",
     "examine": "Immune to Sandstorm/Moonstorm slow & filters and Miasma slow; attacks have a chance to erupt 1 large and 3 small sand spikes beneath the target.",
     "icon": "assets/icons/kei_beast_purple_cd_antlion.png",
     "recorder_challenge": {

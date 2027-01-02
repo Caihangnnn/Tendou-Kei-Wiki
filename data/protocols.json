@@ -490,7 +490,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "攻击会点燃目标，每秒造成最大生命值 0.1% 的伤害，并免疫过热与火焰伤害。",
+      "description": "免疫过热和火焰伤害。攻击附加粉色火焰，每秒造成目标最大生命值 0.1% 的伤害，持续 30 秒，再次命中刷新时间。火焰不会蔓延，也不会烤熟或烧毁掉落物。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_dragonfly.png"
     },
@@ -646,7 +646,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "免疫沙尘暴、月亮风暴的减速和滤镜，以及瘴气减速；攻击有概率在目标脚下生成中心大沙刺和三枚小沙刺。",
+      "description": "免疫沙尘暴和月亮风暴的减速与滤镜，也免疫瘴气减速。攻击有概率在目标脚下生成一枚大沙刺和三枚小沙刺。沙刺只伤害仍在命中范围内的原目标，建筑、围墙和围栏不受影响。",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_antlion.png"
     },

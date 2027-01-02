@@ -490,7 +490,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "Attacks ignite targets for 0.1% of their max Health per second; immune to overheating and fire damage.",
+      "description": "Grants immunity to overheating and fire damage. Attacks apply a pink flame that deals 0.1% of the target’s maximum health per second for 30 seconds. Each hit refreshes the duration. The flame never spreads, cooks food or burns loot.",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_dragonfly.png"
     },
@@ -646,7 +646,7 @@
       "family": null,
       "source_prefab": "",
       "source_name": "",
-      "description": "Immune to Sandstorm/Moonstorm slow & filters and Miasma slow; attacks have a chance to erupt 1 large and 3 small sand spikes beneath the target.",
+      "description": "Prevents Sandstorm and Moonstorm slowdowns and visual filters, as well as Miasma slowdown. Attacks can summon one large and three small sand spikes beneath the target. They hit only the original target if it remains in range, sparing buildings, walls and fences.",
       "implemented": true,
       "icon": "assets/icons/kei_beast_purple_cd_antlion.png"
     },

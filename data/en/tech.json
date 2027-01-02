@@ -1225,7 +1225,7 @@
       "bootstrap": false,
       "skill": false,
       "prerequisites": [],
-      "desc": "Unlocks the Starlink Terminal, Handheld and Chest Scanner, plus storage access for Adventure Log tasks. The 120 W terminal manages stock, automatic crafting, signals and transfers between worlds.",
+      "desc": "Unlocks the Starlink Terminal, Handheld and Chest Scanner, plus storage access for Adventure Log tasks. The 120 W terminal manages stock, automatic crafting, signals and transfers between worlds. New terminals join Team 01. Automatic task supplies draw only from your own terminals and their linked storage.",
       "costs": [
         {
           "id": "gears",

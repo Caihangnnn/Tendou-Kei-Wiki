@@ -6,8 +6,8 @@
   <title>工业指南 — 电力·星枢物流·自动化·无人机·作物变异 | 天童 柯伊 Wiki</title>
   <link rel="icon" href="./assets/portraits/modicon.png" type="image/png">
   <link rel="stylesheet" href="./css/theme.css">
-  <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
-  <link rel="stylesheet" href="./css/components.css?v=1.0.14">
+  <link rel="stylesheet" href="./css/layout.css?v=1.0.15">
+  <link rel="stylesheet" href="./css/components.css?v=1.0.15">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -106,7 +106,7 @@
                 <div>
                   <strong data-i18n="guide.starlink.remote">星枢随身终端</strong>
                   <span data-i18n="guide.starlink.remoteRecipe">紫宝石 ×1 · 电子元件 ×2 · 齿轮 ×1</span>
-                  <p data-i18n="guide.starlink.remoteDesc">放在物品栏或穿戴中的背包，右键远程存取本世界自己的在线仓库。顶部箭头可切换频道。</p>
+                  <p data-i18n="guide.starlink.remoteDesc">放在物品栏或穿戴中的背包里，右键打开。用箭头切换个人和多人频道。每个网络都需要一台自己建造的通电终端。</p>
                 </div>
               </a>
             <a class="starlink-device" href="./items.html?id=kei_logistics_scanner">
@@ -120,7 +120,7 @@
           </div>
           <h3 class="subsection-heading" data-i18n="guide.starlink.start">接入第一个箱子</h3>
           <ol class="starlink-steps" data-i18n-html="guide.starlink.steps">
-            <li>先在「网络」检查权限，再接入箱子。新终端默认开启<strong>允许所有人存取</strong>和<strong>共享管理权限</strong>。只想分享物品就关掉后者，想私用就关掉前者，最后点「应用设置」。</li>
+            <li>接入箱子前先检查「网络」。新终端默认加入<strong>多人 01</strong>，开启「允许所有人存取」「加入其他玩家网络」和「共享管理权限」。只分享库存时，关掉共享管理。想私用时，关闭公开存取。最后点「应用设置」。</li>
             <li>把箱子关好，在「接口」选择它。用「实地定位」确认位置，选择「仓储」，点「接入网络」。每个箱子只能接一台终端。</li>
             <li>在「库存」点击左边物品取出，点击右边物品存入。右上角可切换背包、娇小爱丽丝或兼容的随身容器。「存入同类」只处理当前页。点月亮可切换夜间配色。</li>
           </ol>
@@ -130,6 +130,7 @@
             <div data-i18n-html="guide.starlink.scanHelp">
               <p>原版箱子和已适配的容器可以直接接入。遇到其他模组的固定储物箱，先关好箱子，拿起扫描仪右键箱子。看到<strong>绿色对勾</strong>后收起扫描仪。在固定终端的「接口」点「刷新」，再逐个选择要接入的箱子。</p>
               <p>例如，扫描芬璃尔的一个青龙宝箱后，所有终端都能识别现有和新建的青龙宝箱。萝卜冰箱需要另扫一次。箱型按预制物 ID 区分。地面和洞穴分别保存记录，换皮无需重扫。</p>
+              <p><strong>万物书</strong>新增支持梨花猫猫、萌喵冰箱等 10 种固定箱型。樱花兔兔需升到二阶段固定形态，终端只能使用前 96 格，第 97–100 格留给烹饪。舒心花架可用前 24 格，第 25 格留给蜂蜜。</p>
               <p>管理半径仍为 6 块地皮，每台最多接入 24 个箱子或机器。箱子原有的物品限制和保鲜规则继续生效。私人容器、共享空间、随身背包和专用机器不适用。</p>
             </div>
           </div>
@@ -164,14 +165,15 @@
             <details id="starlink-access">
               <summary data-i18n="guide.starlink.access">别人能动哪些物品和设置？</summary>
               <div data-i18n-html="guide.starlink.access.answer">
-                <p>同一建造者在本世界的同频道终端不限间距，共 16 个频道。公开入口可存取<strong>整个频道的本地库存</strong>，包括其他同频道终端里的物品。要彻底私用，关闭这个频道每台终端的公开存取，或改用独立私有频道。</p>
-                <p>开启共享管理后，访客能操作本机接口、合成、信号和已开通的跨界调货。仅建造者可更换频道、设置互通和修改权限。关闭存取会同时关闭共享管理。随身终端只连持有者自己的在线频道。</p>
+                <p>每个世界有 01–16 号频道。不同玩家建造的通电终端只要加入同号多人频道，就能共享库存和产线，不限距离。旧存档中的公开终端默认加入，私有终端仍然私有。关闭「加入其他玩家网络」后，本机只与自己同号的个人终端联网。「个人 01」和「多人 01」的库存分开。</p>
+                <p>任何公开入口都能存取<strong>所在频道的全部本地库存</strong>。退出多人网络后，访客仍可从公开入口使用你的个人频道。要让个人频道私用，需在该频道的每台终端上关闭「允许所有人存取」。关闭时，本机也会退出多人网络并关闭共享管理。</p>
+                <p>共享管理允许访客操作本机接口、合成、信号和已开通的跨界调货。合成按每台终端建造者学会的配方执行。只有建造者能修改频道、互通和权限。随身终端只能连接当前世界中有本人通电终端的网络。</p>
               </div>
             </details>
             <details id="starlink-worlds">
               <summary data-i18n="guide.starlink.worlds">地面和洞穴之间怎么调货？</summary>
               <div data-i18n-html="guide.starlink.worlds.answer">
-                <p>同一玩家在两边分别建造并供电，选择相同频道，在两台终端的「网络」打开「跨世界互通」并应用。在收货端的「跨界」选择来源世界，下单后从本地库存取用。每批最多 20 件，补货、补燃料和合成缺料时也可自动请求。</p>
+                <p>两边各建一台通电终端。两端都选同号的多人频道，或都选同一建造者的同号个人频道。分别在「网络」打开「跨世界互通」并应用。在收货端的「跨界」选择来源世界，下单后从本地库存取用。每批最多 20 件，补货、补燃料和合成缺料时也可自动请求。</p>
                 <p>只运送能独立保存的可堆叠物品。装备、活物和带储物格的物品不能跨界。需要回档时，所有参与调货的世界要一起回到同一存档时间。</p>
               </div>
             </details>
@@ -185,7 +187,7 @@
             <details id="starlink-tasks">
               <summary data-i18n="guide.starlink.tasks">任务缺少材料时怎么补？</summary>
               <div data-i18n-html="guide.starlink.tasks.answer">
-                <p>研究后在<a href="./tech.html#taskbook">冒险手记</a>选择「自动补足」，先扣随身可用物品，再按 01 到 16 频道补差额。也可指定一个频道，或选「仅随身」。无需携带随身终端。其他玩家的仓库和其他世界不参与扣料，研究材料仍由娇小爱丽丝提供。</p>
+                <p>研究后在<a href="./tech.html#taskbook">冒险手记</a>选择「自动补足」，先使用随身物品、背包和自己已打开的箱子，再按 01 到 16 频道从本人通电终端的自带格和「仓储」接口补足。打开的联网箱子只算一次。也可指定一个频道，或选「仅随身」。无需携带随身终端。自动补货会跳过队友的仓库、机器原料和其他世界的库存。研究材料仍由娇小爱丽丝提供。</p>
               </div>
             </details>
           </div>
@@ -204,13 +206,13 @@
             <li><strong>三大逻辑门</strong>：<a href="./items.html?id=kei_logic_not_item">非门</a>（反转红绿信号）、<a href="./items.html?id=kei_logic_filter_item">过滤门</a>（绿信号持续达设定时间后才输出绿，防抖延时开启）、<a href="./items.html?id=kei_logic_buffer_item">缓冲门</a>（绿转红后延迟保持绿信号一段时间，防止频繁启停）。</li>
             <li><strong>天气控制</strong>　<a href="./items.html?id=kei_sensor_weather">天气传感器</a>用电子元件 ×1、冰 ×2 制作。下雨或下雪时发绿信号，其余时间发红信号，无需设置。用信号线先点传感器，再点接收端。需要天晴时开机，就在中间加一个非门。</li>
             <li><strong>按季节开关</strong>　<a href="./items.html?id=kei_sensor_season">季节传感器</a>用电子元件、红宝石、蓝宝石各 1 个制作。左键打开面板，分别选择四季的红绿信号，点「应用设置」。默认仅冬季发绿，接到已供电的<a href="./items.html?id=kei_space_heater_item">空间加热器</a>即可自动供暖。</li>
-            <li><strong>光照、温度和时间</strong>　光敏传感器检测当地光照。温度传感器在环境温度高于设定值时发绿信号。时间传感器按每日时段输出，周期传感器分别设置白天、黄昏和夜晚的信号。</li>
+            <li><strong>光照、温度和时间</strong>　光敏传感器检测当地光照。<a href="./items.html?id=kei_sensor_temperature_item">温度传感器</a>在当地温度高于设定值时发绿信号。放在月蚀反应堆四柱之间，热场开启时就能测量炉温。时间传感器按每日时段输出，周期传感器分别设置白天、黄昏和夜晚的信号。</li>
             <li><strong>生物检测</strong>：<a href="./items.html?id=kei_sensor_creature">生物传感器</a>可筛选 1～10 块地皮内的物种。设为 3 只发绿、1 只发红时，目标从 3 只降到 2 只仍保持绿色。</li>
             <li><strong>负载控制</strong>：<a href="./items.html?id=kei_sensor_power">功率传感器</a>在负载高于阈值时发绿。要在超限时切断支路，可经非门连接<a href="./items.html?id=kei_smart_breaker">智能电闸</a>。红信号断电，绿信号或未接信号线时通电。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
           </ul>
           <h3 class="subsection-heading" data-i18n="guide.signal.eclipseTitle">月蚀反应堆自动化</h3>
-          <p data-i18n-html="guide.signal.eclipseFeed">每根注能柱独立投料。季节、天气和昼夜会改变升降温速度，设计线路时要给天气变化留出余量。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">自动化参考答案（默认折叠） →</a></p>
+          <p data-i18n-html="guide.signal.eclipseFeed">在星枢终端分别为四根注能柱指定补货原料，每柱选一种。每次信号转绿，柱子投入一份原料。季节、天气、昼夜和附近的冷热源会改变升降温速度，设计线路时要给天气变化留出余量。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">自动化参考答案（默认折叠） →</a></p>
           <h3 class="subsection-heading" id="shadow-shutdown" data-i18n="guide.signal.shadowTitle">暗影核电站低月能自动停机</h3>
           <ol data-i18n-html="guide.signal.shadowSteps">
             <li>用电线连接<strong>暗影核电站 → <a href="./items.html?id=kei_smart_breaker">智能电闸</a> → 电网</strong>。把所有用电器和电池都接在电闸的电网侧，避免其他线路绕过电闸。</li>
@@ -336,13 +338,20 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.14-climate"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.14-climate"></script>
-  <script src="./js/i18n_en.js?v=1.0.14-climate"></script>
-  <script src="./js/app.js?v=1.0.14"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.15"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.15"></script>
+  <script src="./js/i18n_en.js?v=1.0.15"></script>
+  <script src="./js/app.js?v=1.0.15"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("guide");
+
+      function openLinkedStarlinkTip() {
+        const tip = document.getElementById(location.hash.slice(1));
+        if (tip?.matches("#logistics details[id^='starlink-']")) tip.open = true;
+      }
+      openLinkedStarlinkTip();
+      window.addEventListener("hashchange", openLinkedStarlinkTip);
 
       async function renderSkinGallery() {
         const isEn = KeiWiki.isEn();

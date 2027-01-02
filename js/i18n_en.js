@@ -50,6 +50,15 @@ window.KEI_WIKI_I18N_EN = {
   "index.lore.tabChangelog": "Changelog",
   "index.lore.tabProfile": "Canon Profile",
   "index.lore.latest": "Latest release",
+  "index.cl.v1015.title": "v1.0.15 · Eclipse Reactor and Starlink team channels",
+  "index.cl.v1015.items": `
+    <li>Research the <a href="./items.html?id=kei_generator_eclipse">Eclipse Reactor</a> at the Dubhe Computation Array after unlocking both the Lunar and Shadow Reactors. It generates 6 kW without fuel. Time your lunar and shadow feeds and control the temperature to reach <strong>36 kW</strong>.</li>
+    <li>Each pillar injects one unit when its signal changes from red to green. Starlink can restock one material per pillar. Place a Temperature Sensor between the pillars to read the core temperature. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">Wiring diagram (collapsed) →</a></li>
+    <li>Starlink terminals join Team 01 by default. Builders on the same team channel share stock and production lines. Enable bridging at both ends for Surface–Caves transfers. The Handheld lists team and personal channels separately. <a href="./guide.html#starlink-access">Sharing settings →</a></li>
+    <li>The Adventure Journal uses carried items and open chests first, then draws only from your own online storage. The <a href="./guide.html#starlink-scanner">Chest Scanner</a> supports 10 more stationary chest types from The Book of All Things. Cooking and honey slots stay reserved.</li>
+    <li><a href="./items.html?id=kei_potential_activation">Potential Overdrive</a> now grants 4× damage and 80% damage absorption for 240 seconds. Advanced Antlion spikes hit only the original target. Advanced Dragonfly flames no longer spread or burn loot.</li>
+    <li>Fixed the action priority for Warp to Drone at portals and added checks for third-party integrations and item transfers. <a href="https://steamcommunity.com/sharedfiles/filedetails/changelog/3862648496/?l=english">Full change notes →</a></li>
+  `,
   "index.cl.v1014.title": "v1.0.14 · Weather, seasons and chest scanning",
   "index.cl.v1014.items": `
     <li>Tier 1 Sensors research unlocks the <a href="./items.html?id=kei_sensor_weather">Weather Sensor</a> and <a href="./items.html?id=kei_sensor_season">Season Sensor</a>. The first sends green during rain or snow. The second lets you set each season separately, with green only in winter by default. Neither needs power. <a href="./guide.html#signal">See how to wire them →</a></li>
@@ -202,7 +211,7 @@ window.KEI_WIKI_I18N_EN = {
   "index.growth.box": `
     <strong>Deep Implantation</strong>: <a href="./items.html?id=kei_basic_implant">Basic Protocols</a> cost 1,000 XP each. <a href="./items.html?id=kei_deep_implant">Combat Protocols</a> require all slots unlocked and full XP.<br>
     <strong>Max-XP Surge</strong>: Automatically grants <strong>2× Attack &amp; +50% Damage Absorption</strong> while current XP is full.<br>
-    <strong>Potential Activation (All slots + full XP, consumes all XP)</strong>: Lasts <strong>240 seconds</strong>, granting <strong>10× Attack, +99% Damage Absorption</strong>, and immunity to all non-direct health loss!`,
+    <strong>Potential Overdrive (all slots unlocked, consumes a full XP bar)</strong>: For <strong>240 seconds</strong>, you gain <strong>4× damage and 80% damage absorption</strong> and immunity to damage from non-attack sources.`,
   "index.ms1.xp": "Every 500 Total XP (Cap 6,000)",
   "index.ms1.name": "Farming Master",
   "index.ms1.desc": "Tending a crop automatically tends all crops within radius 1–12.",
@@ -304,7 +313,7 @@ window.KEI_WIKI_I18N_EN = {
   "tech.tb.badge": "Dynamic Tasks & Milestone Boxes",
   "tech.tb.intro":
     "The Adventure Log automatically scans the entire game's creature compendium (including modded creatures) and refreshes commissions by rarity. Completing tasks yields XP, loot exchanges, and recurring milestone boxes!",
-  "tech.tb.supply": "<strong>Starlink task supply</strong> · Research the <a href=\"./tech.html?id=kei_logistics_terminal#tree\">Starlink Terminal</a> to see carried, stored and missing quantities. With Auto selected, submitting 5 Gears when you carry 2 draws only 3 from your own online storage. Choose a channel or Bags only to limit the source. Nothing is spent if the total is short. <a href=\"./guide.html#logistics\">Starlink guide →</a>",
+  "tech.tb.supply": "<strong>Starlink task supply</strong> · Research the <a href=\"./tech.html?id=kei_logistics_terminal#tree\">Starlink Terminal</a> to see carried, stored and missing quantities. With Auto selected, submitting 5 Gears when you carry 2 draws only 3 from your own online storage. Choose a channel or Bags only to limit the source. Carried items and open chests take priority. Even on team channels, automatic supplies come only from your own powered terminals and their Storage ports. Nothing is spent if the total is short. <a href=\"./guide.html#logistics\">Starlink guide →</a>",
   "tech.tb.table": `
     <thead>
       <tr>
@@ -383,7 +392,7 @@ window.KEI_WIKI_I18N_EN = {
   "guide.starlink.fixedDesc": "Connect power and left-click to open. It has 24 slots and can link up to 24 chests or machines within 6 turf tiles.",
   "guide.starlink.remote": "Starlink Handheld",
   "guide.starlink.remoteRecipe": "Purple Gem ×1 · Electrical Doodads ×2 · Gears ×1",
-  "guide.starlink.remoteDesc": "Right-click it in your inventory or worn backpack to access your own powered storage in this world. Use the arrows to change channels.",
+  "guide.starlink.remoteDesc": "Right-click in your inventory or worn backpack. Use the arrows to switch between personal and team channels. Each network requires a powered terminal you built.",
   "guide.starlink.scanner": "Starlink Chest Scanner",
   "guide.starlink.scannerRecipe": "Electrical Doodad ×1 · Moon Shards ×2",
   "guide.starlink.scannerDesc": "Pick up the scanner and right-click a closed modded chest. Scan each type once and reuse the scanner for other types.",
@@ -391,11 +400,12 @@ window.KEI_WIKI_I18N_EN = {
   "guide.starlink.scanHelp": `
     <p>Vanilla and supported containers work immediately. For other stationary storage chests, close the chest, pick up the scanner and right-click the chest. When the <strong>green check</strong> appears, put the scanner away. Open Ports at a fixed terminal, click Refresh and link the chests you want one by one.</p>
     <p>Scanning one Fenrir Azure Dragon Chest lets all terminals recognize existing and future chests of that type. Scan the Radish Ice Box separately. Scans use the prefab ID, so changing skins does not require another scan. The Surface and Caves save their records separately.</p>
+    <p>The scanner supports 10 more stationary chest types from <strong>The Book of All Things</strong>, including Pear Flower Cat and Meow Fridge. Link the Cherry Blossom Rabbit only at its stationary second stage. Storage uses slots 1–96 and cooking keeps slots 97–100. The Cozy Flower Stand uses slots 1–24 for storage and reserves slot 25 for honey.</p>
     <p>Each terminal still supports up to 24 links within 6 turf tiles. Item filters and preservation rules still apply. The scanner is intended for ordinary chests. Avoid scanning private containers, shared storage, backpacks or specialized machines.</p>
   `,
   "guide.starlink.start": "Link your first chest",
   "guide.starlink.steps": `
-    <li>Check Network before linking storage. <strong>Public access</strong> and <strong>Share management</strong> start enabled. Turn off sharing to allow stock access only, or disable public access to keep the terminal private. Click Apply settings.</li>
+    <li>Check Network before linking storage. New terminals join <strong>Team 01</strong> with Public access, Join shared network and Share management enabled. Turn off Share management to share only stock. For private use, disable Public access. Click Apply settings.</li>
     <li>Close the chest and select it under Ports. Click Locate to check its position, choose Storage, then click Link port. A chest can belong to only one terminal.</li>
     <li>In Stock, click on the left to withdraw and on the right to deposit. Switch to your backpack, Mini Aris or a supported container at the top right. Quick stack affects the current page only. The moon button toggles night mode.</li>
   `,
@@ -420,12 +430,13 @@ window.KEI_WIKI_I18N_EN = {
   "guide.starlink.signal.answer": "<p>Under Signal, select the product and Stock is low. Set the lower limit to 5 and upper limit to 20. Hold an <a href=\"./items.html?id=kei_logic_wires_item\">Automation Wire</a> and right-click the terminal, then the machine. Power both. At 5 or fewer the machine runs, at 20 or more it stops, and between them it keeps its last state. Stock is high reverses the signal.</p>",
   "guide.starlink.access": "What can other players access?",
   "guide.starlink.access.answer": `
-    <p>Each builder has 16 channels in a world. Powered terminals on the same channel share stock at any distance. A public terminal exposes <strong>the channel’s entire local stock</strong>, including items in other terminals. To keep stock private, close every public access point on that channel or use a separate private channel.</p>
-    <p>Shared managers can change ports, crafting and signals on this terminal and order from enabled bridges. Only the builder can change the channel, bridge and permissions. Turning off public access also disables shared management. The handheld only reaches the holder’s own online channels.</p>
+    <p>Each world has channels 01–16. Powered terminals on the same team channel share stock and production lines across builders at any distance. Existing public terminals join automatically. Private terminals stay private. Disable Join shared network to connect only to your own personal terminals on that channel. Own 01 and Team 01 have separate stock.</p>
+    <p>A public terminal gives visitors access to <strong>all local stock on its channel</strong>. Even after leaving the team network, a public terminal still gives access to your personal channel. To keep a channel private, disable Public access on every terminal on that personal channel. Doing so also leaves the team network and turns off Share management.</p>
+    <p>Shared managers can change ports, crafting and signals on this terminal and order from enabled bridges. Each terminal uses recipes its builder has learned. Only the builder can change channels, bridging and permissions. The Handheld requires a powered terminal you built on the selected network in this world.</p>
   `,
   "guide.starlink.worlds": "How do I transfer items between the Surface and Caves?",
   "guide.starlink.worlds.answer": `
-    <p>Build and power one terminal in each world with the same builder and channel. Enable World bridge under Network on both and apply. Under Worlds at the destination, select the source and order up to 20 items per shipment. Collect them in Stock. Supply, Refuel and Craft can request missing items automatically.</p>
+    <p>Power a terminal in each world. Select the same team channel at both ends, or choose the same personal channel with the same builder at both ends. Enable World bridge under Network on both and apply. Under Worlds at the destination, select the source and order up to 20 items per shipment. Collect them in Stock. Supply, Refuel and Craft can request missing items automatically.</p>
     <p>Only stackable items that can be saved independently can travel. Equipment, live creatures and containers are excluded. If you roll back, restore all participating worlds to the same save point.</p>
   `,
   "guide.starlink.storage": "How does food spoil, and what happens if I lose power or dismantle a terminal?",
@@ -434,7 +445,7 @@ window.KEI_WIKI_I18N_EN = {
     <p>An unpowered terminal or an open chest is temporarily unavailable. Normal demolition drops the terminal’s contents on the ground. Linked containers keep their contents. Cleanup mods that delete the entity directly may erase internal stock. Empty it first or allowlist <code>kei_logistics_terminal</code>.</p>
   `,
   "guide.starlink.tasks": "How do I supply missing task items?",
-  "guide.starlink.tasks.answer": "<p>After research, choose Auto in the <a href=\"./tech.html#taskbook\">Adventure Log</a>. Tasks use carried items first, then top up from channels 01 through 16. You can also select one channel or Bags only. No handheld is required. Tasks never draw from other players or worlds. Research still uses Mini Aris.</p>",
+  "guide.starlink.tasks.answer": "<p>After research, choose Auto in the <a href=\"./tech.html#taskbook\">Adventure Log</a>. Tasks use your inventory, backpack and open containers first, then check channels 01–16 for your own powered terminals and their Storage ports. An open linked chest counts only once. You can also select one channel or Bags only. No handheld is required. Automatic supplies skip teammates’ storage, machine inputs and other worlds. Research still uses Mini Aris.</p>",
 
   "guide.signal.heading": "Automation Wires & Logic",
   "guide.signal.badge": "ONI-Style Red/Green Signals",
@@ -443,13 +454,13 @@ window.KEI_WIKI_I18N_EN = {
     <li><strong>Three Logic Gates</strong>: <a href="./items.html?id=kei_logic_not_item">NOT Gate</a> (inverts Red/Green), <a href="./items.html?id=kei_logic_filter_item">FILTER Gate</a> (outputs Green only after sustained Green input—debounce delay-on), <a href="./items.html?id=kei_logic_buffer_item">BUFFER Gate</a> (holds Green briefly after switching to Red—prevents rapid cycling).</li>
     <li>Craft the <strong><a href="./items.html?id=kei_sensor_weather">Weather Sensor</a></strong> with 1 Electrical Doodad and 2 Ice. It sends green during rain or snow and red otherwise. Select the sensor first with a signal wire, then select the receiver. Add a NOT Gate between them to run a machine when the weather clears.</li>
     <li>Craft the <strong><a href="./items.html?id=kei_sensor_season">Season Sensor</a></strong> with 1 Electrical Doodad, 1 Red Gem and 1 Blue Gem. Left-click to set a color for each season, then click Apply. The default sends green only in winter. Wire it to a powered <a href="./items.html?id=kei_space_heater_item">Space Heater</a> for automatic winter heating.</li>
-    <li>The <strong>Light Sensor</strong> detects local light. The Thermo Sensor sends green above its temperature threshold. The Timer Sensor follows a daily schedule, while the Cycle Sensor lets you choose separate signals for day, dusk and night.</li>
+    <li>The <strong>Light Sensor</strong> detects local light. The <a href="./items.html?id=kei_sensor_temperature_item">Temperature Sensor</a> sends green above the local temperature threshold. Place it between the Eclipse Reactor pillars to measure core temperature while the heat field is active. The Timer Sensor follows a daily schedule, while the Cycle Sensor lets you choose separate signals for day, dusk and night.</li>
     <li><strong>Creature detection</strong>: The <a href="./items.html?id=kei_sensor_creature">Creature Sensor</a> filters by species within 1–10 tiles. With a trigger of 3 and reset of 1, the signal stays green when the count falls from 3 to 2.</li>
     <li><strong>Load control</strong>: The <a href="./items.html?id=kei_sensor_power">Power Sensor</a> turns green above its threshold. Route the signal through a NOT gate to a <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> to cut power on overload. Red cuts power. Green or no signal wire lets power through.</li>
     <li><strong>On-Demand Power</strong>: Wire a Smart Battery to Wood or Petroleum Generators—set low threshold to 20% (Green = start) and high threshold to 95% (Red = stop).</li>`,
 
   "guide.signal.eclipseTitle": "Eclipse Reactor automation",
-  "guide.signal.eclipseFeed": 'Each pillar feeds independently. Season, weather and time of day affect heating and cooling rates. Leave room for conditions to change. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">Optional automation solution (collapsed) →</a>',
+  "guide.signal.eclipseFeed": 'Set one restock material for each pillar in Starlink. Each transition to green injects one unit. Seasons, weather, time of day and nearby sources of heat and cold affect heating and cooling rates. Leave room for conditions to change. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">Optional automation solution (collapsed) →</a>',
   "guide.signal.shadowTitle": "Automatic shutdown at low lunar energy",
   "guide.signal.shadowSteps": `
     <li>Run power lines from the <strong>Shadow Reactor → <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> → grid</strong>. Keep all loads and batteries on the grid side. Check that no other line bypasses the breaker.</li>
