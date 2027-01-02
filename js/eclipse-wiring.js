@@ -1,22 +1,22 @@
 /* The graph follows the module's signal rules. Each path is a separate
  * connection, including the two taps from the shared temperature sensor.
- * The colours show settled levels, not a running reactor clock. */
+ * Main filters show steady levels. Auxiliary pulses use the selected time. */
 function renderEclipseWiring(host, en) {
   const t = (zh, english) => en ? english : zh;
   const title = t("月蚀反应堆", "Eclipse Reactor");
   const wiring = t("自动化控制布线图", "Automation wiring diagram");
-  const reference = "./assets/eclipse/wiring" + (en ? "-en" : "") + ".png";
+  const reference = "./assets/eclipse/wiring" + (en ? "-en" : "") + ".png?v=climate";
   const icon = name => "./assets/icons/kei_" + name + ".png";
   const item = (id, text) => '<a href="./items.html?id=kei_' + id + '">' + text + '</a>';
   const devices = [
     ["sensor_temperature_item", t("温度传感器", "Temperature Sensor"), 5],
-    ["sensor_season", t("季节传感器", "Season Sensor"), 1],
-    ["sensor_cycle_item", t("周期传感器", "Cycle Sensor"), 1],
+    ["sensor_season", t("季节传感器", "Season Sensor"), 2],
+    ["sensor_cycle_item", t("周期传感器", "Cycle Sensor"), 2],
     ["sensor_weather", t("天气传感器", "Weather Sensor"), 1],
-    ["logic_not_item", t("非门", "NOT Gate"), 6],
-    ["logic_filter_item", t("过滤门", "FILTER Gate"), 2],
+    ["logic_not_item", t("非门", "NOT Gate"), 14],
+    ["logic_filter_item", t("过滤门", "FILTER Gate"), 6],
     ["logic_buffer_item", t("缓冲门", "BUFFER Gate"), 2],
-    ["logic_wires_item", t("信号线", "Automation Wire"), 22],
+    ["logic_wires_item", t("信号线", "Automation Wire"), 44],
     ["utilities_electric_moonshadow_item", t("月影电缆", "Moonshadow Cable")],
   ];
 
@@ -36,7 +36,7 @@ function renderEclipseWiring(host, en) {
   const inv = (x, y) => box(x, y, 52, 58,
     thumb(icon("logic_not"), 13, -26, 26) + text(26, 19, t("非门", "NOT"), 14));
   const delay = (x, y, seconds) => {
-    const filter = seconds !== 1.5;
+    const filter = seconds !== 1.6;
     return box(x, y, 76, 60,
       thumb(icon("logic_" + (filter ? "filter" : "buffer")), 4, -26, 24) +
       text(49, -9, seconds + " s", 14, "#a8e6ff") +
@@ -56,84 +56,157 @@ function renderEclipseWiring(host, en) {
       text(en ? 57 : 43, 19, name, en ? 13.8 : 16, tint) +
       thumb("./assets/eclipse/" + key + ".png", en ? 84 : 79, en ? -34 : -32, en ? 36 : 45, en ? 42 : 63), "ec-end");
   }
-  const weather = (kind, y, label) => box(8, y, 122, 46,
-    thumb(icon("sensor_" + kind), 4, -17, 34) + text(79, 5, label, 15));
-  const tag = (x, y, mild) => box(x, y, 86, 36,
-    text(43, 5, mild ? t("温和", "Mild") : t("偏冷", "Cold"), 15, mild ? "#ffe8a2" : "#99e4ff"),
-    mild ? "ec-mild" : "ec-cold");
+  const weather = (kind, y, label) => box(8, y, 120, 41,
+    thumb(icon("sensor_" + kind), 4, -16, 32) + text(77, 5, label, 15));
+  // Each H / C label is the same junction again, with a separate outgoing wire.
+  const bus = (x, y, hot, source = false) => {
+    const key = hot ? "H" : "C";
+    const label = hot ? t("热路", "Warm") : t("冷路", "Cool");
+    const lamp = '<circle data-level="' + key + '" cx="14" cy="' + (source ? -16 : 0) + '" r="5"/>';
+    const main = text(55, source ? -10 : 5, key + " " + label, 15, hot ? "#ffe8a2" : "#99e4ff");
+    const sub = source ? thumb(icon("logic_wires"), 7, 0, 26) + text(62, 18, t("节点", "Join"), 14) : "";
+    return box(x, y, 94, source ? 67 : 36, lamp + main + sub, hot ? "ec-hot" : "ec-cold");
+  };
   const panel = (id, name, description, graphic, caption) => `
     <section class="ec-circuit">
       <h4><b>${id}</b>${name}</h4>
-      <svg viewBox="0 0 460 182" role="img" aria-label="${description}">${graphic}</svg>
+      <svg viewBox="0 0 460 ${id === "A" ? 182 : id === "B" ? 250 : 232}" role="img" aria-label="${description}">${graphic}</svg>
       <p>${caption}</p>
     </section>`;
   const phase = panel("A", t("主料 · 判断月相和影相", "Main feeds · Detect the phase"),
-    t("50°C 探头分两路，经非门和 3 秒过滤门接 01 柱，另一路经过 6 秒过滤门接 04 柱。",
-      "Split the 50°C sensor. Wire NOT then a 3 s filter to 01, and a 6 s filter directly to 04."),
+    t("50°C 探头分两路，经非门和 3.4 秒过滤门接 01 柱，另一路经过 5.6 秒过滤门接 04 柱。",
+      "Split the 50°C sensor. Wire NOT then a 3.4 s filter to 01, and a 5.6 s filter directly to 04."),
     path("t50", "M98 91 H114 V46 H139") + path("t50", "M98 91 H114 V136 H223") +
     path("moon", "M191 46 H223") + path("p1", "M299 46 H327") + path("p4", "M299 136 H327") +
-    split("t50", 114, 91) + probe(50, 91) + inv(139, 46) + delay(223, 46, 3) + delay(223, 136, 6) +
+    split("t50", 114, 91) + probe(50, 91) + inv(139, 46) + delay(223, 46, 3.4) + delay(223, 136, 5.6) +
     pillar(1, 46) + pillar(4, 136),
     t("换相时炉温重置为 40°C 或 60°C。月相第 2–4 秒投辉煌，影相第 5–7 秒投恐惧。每相只投一次。",
       "A switch resets the core to 40°C or 60°C. Feed Brilliance 2–4 s into lunar or Horror 5–7 s into shadow, once per phase."));
-  const climate = panel("B", t("环境 · 选择补料阈值", "Weather · Select thresholds"),
-    t("冬季、夜晚和雨雪三个输出并接同一信号线节点。原信号为偏冷，经过非门为温和。",
-      "Merge winter, night and precipitation at a wire junction. Send its output to Cold and its inverse to Mild."),
-    path("winter", "M130 30 H149 V74 H176") + path("night", "M130 91 H176") +
-    path("wet", "M130 152 H149 V108 H176") + path("cold", "M273 91 H286 V46 H300") +
-    path("mild", "M352 46 H366") + path("cold", "M273 91 H286 V136 H366") +
-    split("cold", 286, 91) + weather("season", 30, t("仅冬季", "Winter")) + weather("cycle", 91, t("仅夜晚", "Night")) +
-    weather("weather", 152, t("雨或雪", "Rain/snow")) +
-    box(176, 91, 97, 78, thumb(icon("logic_wires"), 35, -36, 27) +
-      text(48.5, 7, t("信号线节点", "Junction"), 15) + text(48.5, 26, t("任一绿", "Any green"), 13, "#afd2e8")) +
-    inv(300, 46) + tag(366, 46, true) + tag(366, 136, false),
-    t("季节只选冬季，周期只选夜晚，天气探测雨雪。任一发绿即为偏冷。温和接 C，偏冷接 D，两处同名标记代表同一条线。",
-      "Set Season to winter only and Cycle to night only. Weather detects rain or snow. Any green means Cold. Route Mild to C and Cold to D using the matching labels."));
-  const heat = panel("C", t("升温 · 噩梦燃料", "Heating · Nightmare Fuel"),
-    t("36°C 探头接非门。37°C 探头和温和信号并接第二个非门。两个非门都接入 1.5 秒缓冲门，再接 03 柱。",
-      "Invert the 36°C probe. Wire the 37°C probe and Mild into another NOT. Merge both outputs in the 1.5 s buffer feeding 03."),
-    path("t36", "M98 38 H143") + path("t37", "M98 105 H123 V113 H143") +
-    path("mild", "M94 158 H123 V137 H143") + path("alwaysHeat", "M195 38 H209 V78 H223") +
-    path("earlyHeat", "M195 125 H209 V103 H223") + path("p3", "M299 91 H327") +
-    probe(36, 38) + probe(37, 105) + tag(8, 158, true) + inv(143, 38) + inv(143, 125) +
-    delay(223, 91, 1.5) + pillar(3, 91),
-    t("温和时 ≤36°C，偏冷时 ≤37°C。两路并接同一个缓冲门。投料 2 秒后开始升温，持续 4 秒。",
-      "At or below 36°C in mild conditions or 37°C in cold ones, either branch turns on the buffer. Heat starts after 2 s and lasts 4 s."));
-  const cool = panel("D", t("降温 · 月亮碎片", "Cooling · Moon Shard"),
-    t("64°C 探头直达缓冲门。63°C 探头接非门，再和偏冷信号并接第二个非门。两路汇入 1.5 秒缓冲门，接 02 柱。",
-      "Wire the 64°C probe directly to the buffer. Invert the 63°C probe, then join it with Cold at another NOT. Merge both at the 1.5 s buffer feeding 02."),
-    path("t64", "M98 38 H198 V58 H223") + path("t63", "M98 102 H111") +
-    path("low63", "M163 102 H170 V119 H184") + path("cold", "M94 158 H155 V145 H184") +
-    path("earlyCool", "M236 132 H261 V88") + path("p2", "M299 58 H327") +
-    probe(64, 38) + probe(63, 102) + tag(8, 158, false) + inv(111, 102) + inv(184, 132) +
-    delay(223, 58, 1.5) + pillar(2, 58),
-    t("温和时 &gt;63°C，偏冷时 &gt;64°C。64°C 探头直连缓冲门。投料 2 秒后开始降温，持续 4 秒。",
-      "Above 63°C in mild conditions or 64°C in cold ones. Wire the 64°C probe directly to the buffer. Cooling starts after 2 s and lasts 4 s."));
+  const climate = panel("B", t("环境 · 分开接热路 H 和冷路 C", "Climate · Wire H and C separately"),
+    t("夏季直连 H。雨雪和夜晚并入非门，输出也接 H。冬季直连 C。雨雪反相后与白天并入另一个非门，输出也接 C。",
+      "Summer goes to H. Combine precipitation and night at a NOT and wire it to H too. Winter goes to C. Invert precipitation, then combine it with day at another NOT and wire it to C."),
+    path("summer", "M128 25 H326 V39 H358") +
+    path("night", "M128 75 H222 V59 H246") +
+    path("wet", "M128 125 H145 V86 H246") + path("warmdry", "M298 72 H358") +
+    path("wet", "M128 125 H145 V134 H166") + path("dry", "M218 134 H229 V167 H246") +
+    path("day", "M128 175 H147 V194 H246") + path("coolwet", "M298 181 H358") +
+    path("winter", "M128 225 H326 V213 H358") + split("wet", 145, 125) +
+    weather("season", 25, t("仅夏季", "Summer")) + weather("cycle", 75, t("仅夜晚", "Night")) +
+    weather("weather", 125, t("雨或雪", "Rain/snow")) + weather("cycle", 175, t("仅白天", "Day")) +
+    weather("season", 225, t("仅冬季", "Winter")) + inv(166, 134) + inv(246, 72) + inv(246, 181) +
+    bus(358, 55, true, true) + bus(358, 197, false, true),
+    t("H 在夏季、晴天白天或晴天黄昏时亮绿。C 在冬季、雨雪黄昏或雨雪夜晚时亮绿。仅 H 绿为偏热，仅 C 绿为偏冷。同色时按常规投料。",
+      "H is green in summer or on dry days and dusks. C is green in winter or on wet dusks and nights. H alone means hot, C alone means cold. Matching colours mean balanced."));
 
-  const option = (key, name, checked = false) =>
-    `<label><input type="checkbox" name="${key}" ${checked ? "checked" : ""}>${name}</label>`;
+  const heat = panel("C", t("升温 · 噩梦燃料", "Heating · Nightmare Fuel"),
+    t("36°C 探头接非门。37°C 探头、H、取反的 C 共接一个非门。两路非门输出并入缓冲门，接图 E。",
+      "Invert the 36°C probe. Connect the 37°C probe, H and inverted C to one NOT. Merge both paths at the buffer in E."),
+    path("t36", "M98 35 H143") + path("nowHeat", "M195 35 H271 V76 H316") +
+    path("t37", "M98 108 H172 V136 H184") + path("H", "M102 155 H146 V151 H184") +
+    path("C", "M102 201 H115") + path("noCold", "M167 201 H176 V167 H184") +
+    path("earlyHeat", "M236 151 H284 V103 H316") +
+    probe(36, 35) + probe(37, 108) + bus(8, 155, true) + bus(8, 201, false) +
+    inv(143, 35) + inv(115, 201) + inv(184, 151) + delay(316, 90, 1.6) + text(354, 147, t("接图 E", "To E"), 16, "#94e2ff"),
+    t("常规与偏热时，炉温 ≤36°C 才补。偏冷时提前到 ≤37°C。37°C 探头、H 和取反的 C 接到同一个非门。",
+      "Heat at ≤36°C in balanced or hot conditions. In cold conditions start at ≤37°C. Wire the 37°C probe, H and inverted C into the same NOT."));
+
+  const cool = panel("D", t("降温 · 月亮碎片", "Cooling · Moon Shard"),
+    t("64°C 探头直连缓冲门。63°C 探头取反、C、取反的 H 共接一个非门。输出并入缓冲门，接图 F。",
+      "Wire the 64°C probe to the buffer. Combine the inverted 63°C probe, C and inverted H at one NOT. Feed its output to the same buffer in F."),
+    path("t64", "M98 35 H271 V76 H316") +
+    path("t63", "M98 96 H115") + path("low63", "M167 96 H176 V136 H184") +
+    path("C", "M102 155 H146 V151 H184") + path("H", "M102 201 H115") +
+    path("noHot", "M167 201 H176 V167 H184") +
+    path("earlyCool", "M236 151 H284 V103 H316") +
+    probe(64, 35) + probe(63, 96) + bus(8, 155, false) + bus(8, 201, true) +
+    inv(115, 96) + inv(115, 201) + inv(184, 151) + delay(316, 90, 1.6) + text(354, 147, t("接图 F", "To F"), 16, "#94e2ff"),
+    t("常规与偏冷时，炉温 &gt;64°C 才补。偏热时提前到 &gt;63°C。63°C 探头和 H 各自取反，再与 C 共接一个非门。",
+      "Cool above 64°C in balanced or cold conditions. When hot, start above 63°C. Invert the 63°C probe and H separately, then combine them with C at a NOT."));
+
+  // The buffer at the left is the same one drawn at the end of C or D.
+  function pulsePanel(id, source, n) {
+    const name = fuels[n][1];
+    return panel(id, t("脉冲与补投 · ", "Pulse and retry · ") + name,
+      t("图 " + source + " 的缓冲门输出分三路。非门和 1 秒过滤门并入第二个非门。它与 5.8 秒过滤门分别接注能柱。",
+        "Split the buffer from " + source + " three ways. Feed a NOT and a 1 s filter into a second NOT. Connect this NOT and a 5.8 s filter to the same pillar."),
+      path("f" + n, "M84 114 H102 V36 H134") + path("f" + n, "M84 114 H122") +
+      path("f" + n, "M84 114 H102 V192 H122") + split("f" + n, 102, 114) +
+      path("neg" + n, "M186 36 H217 V60 H238") + path("end" + n, "M198 114 H217 V88 H238") +
+      path("pulse" + n, "M290 74 H308 V102 H327") + path("again" + n, "M198 192 H308 V132 H327") +
+      delay(8, 114, 1.6) + text(46, 65, t("接图 ", "From ") + source, 15, "#94e2ff") +
+      inv(134, 36) + delay(122, 114, 1) + delay(122, 192, 5.8) + inv(238, 74) + pillar(n, 117),
+      n === 3 ? t("缓冲门转绿，两个非门配合 1 秒过滤门，让柱子立即投一份，1 秒后回红。缓冲门持续绿满 5.8 秒才补投。",
+        "Green on the buffer gives one immediate dose. The 1 s filter then ends that pulse. A second dose requires 5.8 s of uninterrupted green at the buffer.")
+        : t("02 柱单独接同样的支路。上下两条输出都要接柱子。持续绿最多投两份，缓冲门回红后重新计时。",
+          "Use a separate circuit for 02. Connect both outputs to the pillar. Each continuous request gives at most two doses. Red at the buffer resets the cycle."));
+  }
+  const heatingPulse = pulsePanel("E", "C", 3);
+  const coolingPulse = pulsePanel("F", "D", 2);
+  // These are rate adjustments in percentage points, in the same order as
+  // the reactor readout. Output thresholds below are a wiring choice.
+  const seasons = {spring: [t("春季","Spring"),0], summer: [t("夏季","Summer"),13],
+    autumn: [t("秋季","Autumn"),0], winter: [t("冬季","Winter"),-13]};
+  const skies = {clear: [t("晴天","Dry"),8], wet: [t("雨雪","Rain/snow"),-8]};
+  const times = {day: [t("白天","Day"),4], dusk: [t("黄昏","Dusk"),0], night: [t("夜晚","Night"),-4]};
+  const percent = x => (x > 0 ? "+" : "") + x + "%";
+  const bias = (s, w, d) => seasons[s][1] + skies[w][1] + times[d][1];
+  const mode = (hot, cold) => hot ? t("偏热","Hot") : cold ? t("偏冷","Cold") : t("平衡","Balanced");
+  const pick = (key, title, values, selected) => `
+    <label>${title}
+      <select name="${key}">${Object.entries(values).map(([id, [name, val]]) =>
+        `<option value="${id}" ${id === selected ? "selected" : ""}>${name}　${percent(val)}</option>`).join("")}</select>
+    </label>`;
+  const climateTable = Object.keys(seasons).map(s => `
+    <table>
+      <thead><tr><th scope="col">${seasons[s][0]}</th>${Object.values(times).map(([name]) => `<th scope="col">${name}</th>`).join("")}</tr></thead>
+      <tbody>${Object.keys(skies).map(w => `<tr><th scope="row">${skies[w][0]}</th>${Object.keys(times).map(d => {
+        const offset = bias(s, w, d);
+        const tip = [seasons[s][0], skies[w][0], times[d][0], percent(offset), mode(offset >= 8, offset <= -8)].join(" · ");
+        return `<td><button type="button" data-case="${s} ${w} ${d}" data-tone="${offset >= 8 ? 'hot' : offset <= -8 ? 'cold' : 'neutral'}" aria-label="${tip}" title="${tip}">${percent(offset)}</button></td>`;
+      }).join("")}</tr>`).join("")}</tbody>
+    </table>`).join("");
   host.innerHTML = `
     <div class="ec-heading">
       <h3 class="subsection-heading">${wiring}</h3>
       <div class="ec-refs">
         <a href="${reference}" target="_blank" rel="noopener">${t("高清接线图", "Full-size diagram")} ↗</a>
-        <a href="./assets/eclipse/layout.webp" target="_blank" rel="noopener">${t("实机摆位原图", "In-game layout")} ↗</a>
+        <a href="./assets/eclipse/layout.webp?v=climate" target="_blank" rel="noopener">${t("实机摆位", "In-game layout")} ↗</a>
+        <a href="./assets/eclipse/readout${en ? "-en" : ""}.webp" target="_blank" rel="noopener">${t("炉况面板", "Reactor readout")} ↗</a>
       </div>
     </div>
     <p class="ec-intro">${t(
-      "用信号线按箭头先点发送端，再点接收端。每根柱子独立存料，只有红转绿时才消耗 1 份。下面用一套示例接法演示，柱号以游戏内悬停提示为准。",
-      "With Automation Wire, click the sender first, then the receiver. Each pillar stores its own material and consumes one unit on a red-to-green change. This is one possible layout. Check pillar numbers by hovering in game.")}</p>
+      "用信号线按箭头先点发送端，再点接收端。每根柱子独立存料，只有红转绿时才消耗 1 份。柱号以悬停提示为准。每个环境因素只改变反应速度，下面的冷热分档由这套示例接线实现。",
+      "With Automation Wire, click the sender first, then the receiver. Each pillar stores its own material and consumes one unit on a red-to-green change. Check pillar numbers by hovering. Climate affects reaction rates. This circuit selects the feeding thresholds.")}</p>
     <div class="ec-controls">
+      <div class="ec-weather">
+        ${pick("season", t("季节", "Season"), seasons, "summer")}
+        ${pick("weather", t("天气", "Weather"), skies, "clear")}
+        ${pick("time", t("昼夜", "Time"), times, "night")}
+      </div>
       <label class="ec-temperature">
-        ${t("试调炉温", "Test temperature")}
-        <input id="ec-temp" name="core" type="range" min="25" max="75" step="0.5" value="36.5">
+        ${t("试调炉温", "Core")}
+        <input id="ec-temp" name="core" type="range" min="25" max="75" step="0.5" value="63.5">
         <output for="ec-temp"></output>
       </label>
-      <div class="ec-weather">
-        ${option("winter", t("冬季", "Winter"), true)}
-        ${option("night", t("夜晚", "Night"))}
-        ${option("wet", t("雨雪", "Rain/snow"))}
-      </div>
+    </div>
+    <div class="ec-score">
+      <strong></strong><span></span>
+    </div>
+    <details class="ec-rates">
+      <summary>${t("对照全部 24 种组合", "Compare all 24 combinations")}</summary>
+      <p>${t("表内是三项合计的升温修正，降温修正取相反数。点选数值可切换图中情景。颜色表示这套接法选用的阈值。", "Each cell shows the heating adjustment. Cooling takes the opposite sign. Select a value to test that scenario. Colours indicate the thresholds chosen by this wiring.")}</p>
+      <div class="ec-matrix">${climateTable}</div>
+      <p>${t("季节、天气和昼夜的影响相加。世界气温和炉外气温另计，炉内探头只读炉温。三项合计 ≥ +8% 提前降温，≤ −8% 提前升温，其他情况用常规阈值。雨雪共用一个天气档，冬季下雪也只计一次天气修正。","Add season, weather and time of day. World and nearby air temperatures contribute separately. Probes in the reactor field read the core. Start cooling early at +8% or above and heating early at −8% or below. Rain and snow count as a single weather condition, even during a transition.")}</p>
+    </details>
+    <div class="ec-stage">
+      <label>${t("辅料请求持续时间", "Auxiliary request held for")}
+        <select name="duration">
+          <option value="0.5">${t("0.5 秒 · 首投", "0.5 s · First dose")}</option>
+          <option value="2">${t("2 秒 · 等待", "2 s · Wait")}</option>
+          <option value="5.8" selected>${t("5.8 秒 · 补投", "5.8 s · Retry")}</option>
+        </select>
+      </label>
+      <span>${t("仅演示持续请求下的辅料信号。主料显示过滤结束后的状态。", "Auxiliary lines assume continuous demand. Main fuel lines show settled signals.")}</span>
     </div>
     <p class="ec-result" role="status"></p>
     <figure class="ec-sheet">
@@ -149,62 +222,99 @@ function renderEclipseWiring(host, en) {
           <strong class="ec-state"></strong>
         </div>
       </header>
-      <div class="ec-panels">${phase}${climate}${heat}${cool}</div>
+      <div class="ec-scenario"></div>
+      <div class="ec-panels">${phase}${climate}${heat}${cool}${heatingPulse}${coolingPulse}</div>
       <figcaption>
-        ${t("温度传感器高于阈值才发绿。非门在所有输入都红时发绿。过滤门等到连续绿满设定时间才转绿，缓冲门立即转绿、延迟回红。图中线色为延时结束后的状态，注能柱只在红转绿时投一份。",
-          "Sensors turn green only above their setpoint. NOT turns green only if all inputs are red. FILTER waits for continuous green. BUFFER turns green immediately and delays the return to red. Lines show settled signals. Only a red-to-green change triggers a dose.")}
+        ${t("图 B 的 H、C 各分两路，连接图 C、D 中的同名端。图 E、F 左侧分别沿用图 C、D 的缓冲门。每个非门只有在全部输入为红时才转绿。温度传感器严格高于阈值才转绿。",
+          "Branch each junction in B to its H or C labels in both C and D. E and F reuse the buffers shown above. A NOT is green only if every input is red. Sensors turn green only above their thresholds.")}
       </figcaption>
     </figure>
     <details class="ec-parts">
       <summary>${t("接线材料清单与启动顺序", "Parts list and start-up order")}</summary>
       <div class="ec-shopping">${devices.map(([id, label, count]) => item(id, label + (count ? " ×" + count : ""))).join("")}</div>
-      <p>${t("信号线用于 21 段连接和 1 个信号线节点。每次制作 4 根，做 6 次会剩 2 根。月影电缆按供电距离和节点数另备。", "Use 21 wires for the connections and one for the junction. Six batches of four leave two spares. Bring Moonshadow Cable separately for the grid.")}</p>
+      <p>${t("42 段连接和 2 个节点共用 44 根信号线，制作 11 次。月影电缆按并网距离另备。", "42 connections and two junctions use 44 wires, or 11 batches. Bring Moonshadow Cable separately for the grid.")}</p>
       <ol>
-        <li>${t("先给主机接电，确认热场开启。五支温度传感器都放在温区内，分别设为 36、37、50、63、64°C。图 B 的三种传感器只接逻辑门，改变的是投料时机。",
-          "Connect the core first and check the heat field. Put all five temperature sensors inside it and set them to 36, 37, 50, 63 and 64°C. The environmental sensors in B change feed timing via the logic gates.")}</li>
-        <li>${t("在图 B 用一个信号线节点汇合三路。节点直连图 D 的第二个非门，再从同一节点分一路经非门接图 C 的下方非门。所有门设置好再接注能柱。",
-          "Merge the three outputs at a single wire junction in B. Wire it directly to D’s second NOT. Take another wire through B’s NOT to the lower NOT in C. Configure the gates before connecting the pillars.")}</li>
-        <li>${t("接线时先不放主料。确认 50°C 探头在月相为红、影相为绿，再按图装料。并网前已经亮绿的线路不会补投，等下次红转绿即可。无需功率传感器。",
-          "Leave the main fuel slots empty while wiring. Verify that the 50°C sensor is red in lunar and green in shadow, then load the four materials. A wire already green when the grid connects must return to red before it can trigger. No power sensor is needed.")}</li>
+        <li>${t("主机接月影电缆，确认热场开启。五支探头都放在四块地皮的外接圆内，分别设为 36、37、50、63、64°C。后续接线时先把四柱留空。",
+          "Wire the core to the grid and check the heat field. Put all five probes inside the circle through the four outer corners, set to 36, 37, 50, 63 and 64°C. Leave the pillars empty while wiring.")}</li>
+        <li>${t("季节传感器一只仅选夏季，另一只仅选冬季。两个周期传感器分别只选白天和夜晚。天气传感器只需一个，直接读雨雪，取反读晴天。热路 H 和冷路 C 不相连。每个节点都要分两条线，一条到图 C，另一条到图 D。",
+          "Use separate season sensors for summer only and winter only. Set one cycle sensor for day only and one for night only. The weather sensor detects rain or snow. Invert it for dry weather. Keep H and C separate. Connect each to both panels C and D.")}</li>
+        <li>${t("两条辅料线路各用一个缓冲门。输出分三路，一路进非门，另两路分别进 1 秒和 5.8 秒过滤门。把非门和 1 秒过滤门的输出同时接到第二个非门。第二个非门与 5.8 秒过滤门各拉一根线到同一根辅料柱。",
+          "Each auxiliary buffer feeds three devices in parallel, a NOT, a 1 s filter and a 5.8 s filter. Feed the first NOT and the 1 s filter into a second NOT. Connect that NOT and the 5.8 s filter to the same pillar with separate wires.")}</li>
+        <li>${t("最后接注能柱，再按柱号装料。已亮绿的柱子要等下一次红转绿才投料。1.6 秒缓冲门延迟回红，减少天气突变时的连续误投。无需功率传感器。",
+          "Connect and load the pillars last. If already green, wait for the next red-to-green edge. The 1.6 s buffer delays the return to red to reduce double dosing when the weather changes. No power sensor is needed.")}</li>
       </ol>
     </details>`;
+  const read = key => host.querySelector('[name="' + key + '"]').value;
   function update() {
-    const core = Number(host.querySelector('[name="core"]').value);
-    const state = {};
-    for (const key of ["winter", "night", "wet"]) {
-      state[key] = host.querySelector('[name="' + key + '"]').checked;
-    }
+    const core = Number(read("core"));
+    const s = read("season"), w = read("weather"), d = read("time");
+    const span = Number(read("duration"));
+    const change = bias(s, w, d);
+    const state = {
+      summer: s === "summer", winter: s === "winter", wet: w === "wet",
+      day: d === "day", night: d === "night"
+    };
     for (const temp of [36, 37, 50, 63, 64]) state["t" + temp] = core > temp;
-    state.cold = state.winter || state.night || state.wet;
-    state.mild = !state.cold;
+    state.dry = !state.wet;
+    state.warmdry = !(state.wet || state.night);
+    state.coolwet = !(state.dry || state.day);
+    state.H = state.summer || state.warmdry;
+    state.C = state.winter || state.coolwet;
+    const hot = state.H && !state.C, cold = state.C && !state.H;
     state.moon = !state.t50;
     state.p1 = state.moon;
     state.p4 = state.t50;
-    state.alwaysHeat = !state.t36;
-    state.earlyHeat = !(state.t37 || state.mild);
-    state.p3 = state.alwaysHeat || state.earlyHeat;
+    state.nowHeat = !state.t36;
+    state.noCold = !state.C;
+    state.earlyHeat = !(state.t37 || state.H || state.noCold);
+    state.f3 = state.nowHeat || state.earlyHeat;
     state.low63 = !state.t63;
-    state.earlyCool = !(state.low63 || state.cold);
-    state.p2 = state.t64 || state.earlyCool;
+    state.noHot = !state.H;
+    state.earlyCool = !(state.low63 || state.C || state.noHot);
+    state.f2 = state.t64 || state.earlyCool;
+    for (const n of [2, 3]) {
+      const request = state["f" + n];
+      state["neg" + n] = !request;
+      state["end" + n] = request && span >= 1;
+      state["pulse" + n] = !(state["neg" + n] || state["end" + n]);
+      state["again" + n] = request && span >= 5.8;
+      state["p" + n] = state["pulse" + n] || state["again" + n];
+    }
 
     host.querySelectorAll("[data-level]").forEach(el => {
       const green = state[el.dataset.level];
       el.classList.toggle("ec-green", green);
-      if (el.matches("path")) {
-        el.setAttribute("marker-end", green ? "url(#ec-high)" : "url(#ec-low)");
-      }
+      if (el.matches("path")) el.setAttribute("marker-end", green ? "url(#ec-high)" : "url(#ec-low)");
+    });
+    host.querySelectorAll("[data-case]").forEach(el => {
+      el.setAttribute("aria-pressed", String(el.dataset.case === [s, w, d].join(" ")));
     });
     const value = core.toFixed(1) + "°C";
-    const mode = state.cold ? t("偏冷", "Cold") : t("温和", "Mild");
+    const label = mode(hot, cold);
+    const increase = percent(change), decrease = percent(-change);
     host.querySelector("output").textContent = value;
-    host.querySelector(".ec-state").textContent = value + " · " + mode;
-    const greenPillars = [1, 4, 3, 2].filter(n => state["p" + n])
-      .map(n => "0" + n + " " + fuels[n][1]);
-    const band = state.cold ? "≤37°C / >64°C" : "≤36°C / >63°C";
-    host.querySelector(".ec-result").textContent = t("绿灯柱位　", "Green outputs  ") +
-      greenPillars.join(t("、", ", ")) + t("　·　升温 / 降温阈值　", "  ·  Heat / cool  ") + band;
+    host.querySelector(".ec-score").dataset.tone = hot ? "hot" : cold ? "cold" : "neutral";
+    host.querySelector(".ec-score strong").textContent = label + t("　升温 ", " · Heating ") + increase + t("　降温 ", " · Cooling ") + decrease;
+    host.querySelector(".ec-score span").textContent =
+      t("三项合计，世界和炉外气温另计。", "World and local air temperatures apply separately.");
+    host.querySelector(".ec-state").textContent = value + " · " + label + " · " + span + " s";
+    host.querySelector(".ec-scenario").textContent = [seasons[s], skies[w], times[d]]
+      .map(([name, val]) => name + " " + percent(val)).join("  ·  ") + t("　升温 ", "  ·  Heating ") + increase + t("　降温 ", "  ·  Cooling ") + decrease;
+    const green = [1, 4, 3, 2].filter(n => state["p" + n]).map(n => "0" + n + " " + fuels[n][1]);
+    const band = (cold ? "≤37°C" : "≤36°C") + " / " + (hot ? ">63°C" : ">64°C");
+    host.querySelector(".ec-result").textContent = t("升温 / 降温阈值　", "Heat / cool  ") + band +
+      t("　·　绿灯柱位　", "  ·  Green outputs  ") + green.join(t("、", ", "));
   }
 
+  host.addEventListener("click", event => {
+    const button = event.target.closest("button[data-case]");
+    if (!button) return;
+    const selected = button.dataset.case.split(" ");
+    ["season", "weather", "time"].forEach((name, i) => {
+      host.querySelector('[name="' + name + '"]').value = selected[i];
+    });
+    update();
+  });
   // Keep the markers inside the first visible SVG, also when opened from disk.
   host.querySelector("svg").insertAdjacentHTML("afterbegin", `<defs>
     <marker id="ec-high" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#5ce5b3"/></marker>

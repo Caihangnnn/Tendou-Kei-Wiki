@@ -1,4 +1,38 @@
 /* Eclipse Reactor — sensor levels and wiring, shared between both languages. */
+.ec-fold { margin: 14px 0; color: var(--ba-navy-mid); }
+.ec-fold > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--ba-card-border);
+  border-radius: 11px;
+  background: var(--ba-infobox-bg);
+  line-height: 1.55;
+  list-style: none;
+  cursor: pointer;
+}
+.ec-fold > summary::-webkit-details-marker { display: none; }
+.ec-fold > summary strong { color: var(--ba-tag-text); }
+.ec-fold > summary span { grid-column: 1; font-size: .875rem; }
+.ec-fold > summary::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px 4px;
+  border: solid var(--ba-tag-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ec-fold[open] > summary::after { transform: rotate(225deg); margin: 4px 3px 0; }
+.ec-fold > summary:hover, .ec-fold:target > summary { border-color: var(--ba-tag-text); }
+.ec-fold > summary:focus-visible { outline: 2px solid var(--ba-tag-text); outline-offset: 3px; }
+#eclipse-wiring .ec-collapse { display: block; margin: 16px auto 0; padding: 9px 20px; font-size: .9rem; }
+#eclipse-wiring > .anim-card { margin-top: 16px; }
+#eclipse-wiring .anim-stage { height: clamp(244px, 42cqi, 400px); }
 #eclipse-wiring {
   container: eclipse / inline-size;
   color: var(--ba-navy-mid);
@@ -21,12 +55,23 @@
 .ec-heading a, .ec-parts summary { font-weight: 700; }
 .ec-heading a, .ec-intro, .ec-result, .ec-parts, .ec-controls { font-size: .92rem; }
 .ec-controls { margin: 12px 0 0; font-weight: 650; gap: 10px 20px; }
-.ec-temperature { flex: 1 1 284px; }
+.ec-temperature { flex: 1 1 253px; align-self: flex-end; min-height: 38px; }
 .ec-temperature input { min-width: 70px; flex: 1; margin: 0; cursor: pointer; }
 .ec-temperature output { min-width: 64px; font: 700 16px var(--ba-mono); color: var(--ba-tag-text); }
-.ec-weather { flex-wrap: wrap; gap: 5px 12px; }
-.ec-weather label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
-.ec-weather input { width: 17px; height: 17px; margin: 0; cursor: pointer; }
+.ec-weather { flex: 1 1 425px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.ec-weather label { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ec-weather select, .ec-stage select {
+  color: var(--ba-navy);
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 7px;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #7faccd;
+  border-radius: 7px;
+  background: var(--ba-card-bg);
+  cursor: pointer;
+}
 .ec-controls input { accent-color: var(--ba-cyan-deep); }
 .ec-sheet {
   --wire-green: #5ce5b3;
@@ -81,7 +126,7 @@
 .ec-circuit circle { fill: var(--wire-red); }
 .ec-circuit circle.ec-green { fill: var(--wire-green); }
 .ec-end rect { fill: #132d47; stroke: #6189ab; }
-.ec-mild rect { fill: #433b32; stroke: #d5b875; }
+.ec-hot rect { fill: #433b32; stroke: #d5b875; }
 .ec-cold rect { fill: #133d56; stroke: #60c0e6; }
 .ec-sheet figcaption { background: #183450; padding: 12px 20px; border-top: 1px solid #36526c; }
 .ec-result { color: var(--ba-tag-text); font-weight: 700; margin: 1px 0 12px; }
@@ -99,7 +144,7 @@
 @container eclipse (max-width: 520px) {
   .ec-temperature { flex-basis: 100%; font-size: 14px; }
   .ec-controls, .ec-heading { gap: 4px; }
-  .ec-weather { gap: 4px 14px; font-size: 14px; }
+  .ec-weather { gap: 4px; font-size: 14px; }
   .ec-sheet header, .ec-sheet figcaption { padding: 12px; }
   .ec-banner { gap: 7px; }
   .ec-banner img { width: 34px; height: 34px; }
@@ -111,6 +156,54 @@
   .ec-circuit h4, .ec-circuit p { margin-inline: 7px; }
 }
 
-#animLightbox:has(img[src$="eclipse/layout.webp"]) .anim-lightbox-dialog { max-width: min(96vw, 1216px); width: 100%; }
-#animLightbox .anim-lightbox-stage:has(img[src$="eclipse/layout.webp"]) { height: auto; padding: 8px; }
-#animLightbox img[src$="eclipse/layout.webp"] { max-height: min(66vh, max(100px, calc(100vh - 230px))); }
+#animLightbox:has(img[src*="eclipse/layout.webp"]) .anim-lightbox-dialog { max-width: min(96vw, 1216px); width: 100%; }
+#animLightbox .anim-lightbox-stage:has(img[src*="eclipse/layout.webp"]) { height: auto; padding: 8px; }
+#animLightbox img[src*="eclipse/layout.webp"] { max-height: min(66vh, max(100px, calc(100vh - 230px))); }
+
+.ec-stage, .ec-score {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  font-size: .91rem;
+}
+.ec-stage { margin-bottom: 6px; }
+.ec-stage label { font-weight: 650; }
+.ec-stage select { margin-left: 5px; }
+.ec-score { margin-top: 10px; padding: 7px 11px; border-radius: 6px; }
+.ec-score[data-tone=hot], .ec-matrix [data-tone=hot] { background: #fff0dc; color: #924413; }
+.ec-score[data-tone=cold], .ec-matrix [data-tone=cold] { background: #def1ff; color: #075b91; }
+.ec-score[data-tone=neutral], .ec-matrix [data-tone=neutral] { background: #edf2f6; color: #374d61; }
+.ec-rates { padding: 6px 0 12px; font-size: .92rem; }
+.ec-rates summary { color: var(--ba-tag-text); cursor: pointer; width: fit-content; font-weight: 700; }
+.ec-matrix { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 24px; }
+.ec-matrix table { width: 100%; table-layout: fixed; font-size: 14px; margin: 0; border: none; border-spacing: 2px; border-collapse: separate; }
+.ec-matrix th, .ec-matrix td { padding: 1px; border: none; text-align: center; background: none; color: inherit; }
+.ec-matrix button { width: 100%; min-height: 34px; padding: 4px; font: inherit; font-variant-numeric: tabular-nums; border: 0; border-radius: 5px; cursor: pointer; }
+.ec-matrix button[aria-pressed=true], .ec-matrix button:hover { box-shadow: 0 0 0 2px #0077bf inset; font-weight: 750; }
+.ec-matrix button:focus-visible { outline: 2px solid #1470b0; }
+@container eclipse (max-width: 665px) {
+  .ec-matrix { grid-template-columns: 1fr; }
+  .ec-weather select { padding: 6px 2px; font-size: 13px; }
+  .ec-score strong { font-size: 14px; }
+  .ec-score span, .ec-stage span { font-size: 13px; }
+}
+@container eclipse (max-width: 355px) {
+  .ec-weather { grid-template-columns: 1fr; gap: 5px; }
+  .ec-weather label { flex-direction: row; align-items: center; justify-content: space-between; }
+  .ec-weather select { width: 69%; padding: 5px 7px; }
+  .ec-stage label { display: grid; width: 100%; }
+  .ec-stage select { margin: 3px 0; }
+}
+.ec-scenario {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #cde7fb;
+  background-color: #162e49;
+  border-bottom: 1px solid #36526c;
+}
+@container eclipse (max-width: 520px) {
+  .ec-scenario { font-size: 13px; padding: 7px 12px; }
+}

@@ -356,7 +356,7 @@ window.KEI_WIKI_I18N_EN = {
       <tr><td><a href="./items.html?id=kei_turbine_reef_item">Tidal Generator</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>Ocean-only: Day 100–200 / Dusk 300–400 / Night 500–600 W; scales up with fuller moon phases.</td></tr>
       <tr><td><a href="./items.html?id=kei_generator_shadow">Shadow Reactor</a></td><td><code>2,000–4,000 W</code></td><td>T3</td><td>Place Nightmare Fuel, a Possessed Shadow Atrium or Pure Horror on the left. On the right, Small Lunar Energy adds 60 at 40, Large adds 90 at 10, and a Celestial Jewel keeps the gauge full. With no reserve the alarm sounds at 20. At zero the reactor explodes. <a href="#shadow-shutdown">Wire an automatic shutdown</a></td></tr>
       <tr><td><a href="./items.html?id=kei_generator_nuclear_item">Lunar Reactor</a></td><td><code>2,000 W</code></td><td>T4</td><td>Insert 1 Enlightened Shard for permanent 2,000 W; removable anytime to stop.</td></tr>
-      <tr><td><a href="./items.html?id=kei_generator_eclipse">Eclipse Reactor</a></td><td><code>6,000–36,000 W</code></td><td>T4</td><td>The core generates power without fuel. Wire the grid to the core and signals to the four injector pillars. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">See the four-pillar wiring diagram</a></td></tr>
+      <tr><td><a href="./items.html?id=kei_generator_eclipse">Eclipse Reactor</a></td><td><code>6,000–36,000 W</code></td><td>T4</td><td>The core generates power without fuel. Wire the grid to the core and signals to the four injector pillars. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">Optional solution (collapsed)</a></td></tr>
       <tr><td><a href="./items.html?id=kei_smartbattery_item">Smart Battery</a></td><td><code>24,000 J</code></td><td>T1</td><td>Emits Green ≤10% and Red ≥100% by default; pairs with Automation Wires to toggle fuel generators.</td></tr>
       <tr><td><a href="./items.html?id=kei_largebattery_item">Large Battery</a></td><td><code>120,000 J</code></td><td>T2</td><td>High-capacity buffer battery with no automation signal output.</td></tr>
     </tbody>`,
@@ -449,7 +449,7 @@ window.KEI_WIKI_I18N_EN = {
     <li><strong>On-Demand Power</strong>: Wire a Smart Battery to Wood or Petroleum Generators—set low threshold to 20% (Green = start) and high threshold to 95% (Red = stop).</li>`,
 
   "guide.signal.eclipseTitle": "Eclipse Reactor automation",
-  "guide.signal.eclipseFeed": 'Connect Moonshadow Cable to the core and put five temperature sensors in the heat field. Use the 50°C probe and filters to time main feeds. Pair the other four probes with season, cycle and weather sensors to manage heating and cooling. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">View the wiring diagram and test temperatures and weather →</a>',
+  "guide.signal.eclipseFeed": 'Each pillar feeds independently. Season, weather and time of day affect heating and cooling rates. Leave room for conditions to change. <a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">Optional automation solution (collapsed) →</a>',
   "guide.signal.shadowTitle": "Automatic shutdown at low lunar energy",
   "guide.signal.shadowSteps": `
     <li>Run power lines from the <strong>Shadow Reactor → <a href="./items.html?id=kei_smart_breaker">Smart Breaker</a> → grid</strong>. Keep all loads and batteries on the grid side. Check that no other line bypasses the breaker.</li>

@@ -60,7 +60,7 @@
                 <tr><td><a href="./items.html?id=kei_turbine_reef_item">潮汐发电机</a></td><td><code>100 ~ 600 W</code></td><td>T3</td><td>仅限海面：白天 100~200 / 黄昏 300~400 / 夜晚 500~600 W，月相越高越强。</td></tr>
                 <tr><td><a href="./items.html?id=kei_generator_shadow">暗影核电站</a></td><td><code>2,000～4,000 W</code></td><td>T3</td><td>左槽放噩梦燃料、附身暗影心房或纯粹恐惧。右槽的小月能在剩 40 点时补 60，大月能在剩 10 点时补 90，天体珠宝可维持满值。右槽空时，剩 20 点报警，归零爆炸。<a href="#shadow-shutdown">查看自动停机接法</a></td></tr>
                 <tr><td><a href="./items.html?id=kei_generator_nuclear_item">月能核电站</a></td><td><code>2,000 W</code></td><td>T4</td><td>装入 1 枚启迪碎片永久输出 2000 W，碎片可随时取出，取出后停止发电。</td></tr>
-                <tr><td><a href="./items.html?id=kei_generator_eclipse">月蚀反应堆</a></td><td><code>6,000～36,000 W</code></td><td>T4</td><td>并网后可无料发电。主机只接电缆，四根注能柱按信号投料。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">查看四柱自动化布线图</a></td></tr>
+                <tr><td><a href="./items.html?id=kei_generator_eclipse">月蚀反应堆</a></td><td><code>6,000～36,000 W</code></td><td>T4</td><td>并网后可无料发电。主机只接电缆，四根注能柱按信号投料。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">自动化参考答案（默认折叠）</a></td></tr>
                 <tr><td><a href="./items.html?id=kei_smartbattery_item">智能电池</a></td><td><code>24,000 J</code></td><td>T1</td><td>默认 ≤10% 发绿信号、≥100% 发红信号，配合信号线自动启停燃料发电机。</td></tr>
                 <tr><td><a href="./items.html?id=kei_largebattery_item">大电池</a></td><td><code>120,000 J</code></td><td>T2</td><td>大容量无信号缓冲储能站。</td></tr>
               </tbody>
@@ -209,8 +209,8 @@
             <li><strong>负载控制</strong>：<a href="./items.html?id=kei_sensor_power">功率传感器</a>在负载高于阈值时发绿。要在超限时切断支路，可经非门连接<a href="./items.html?id=kei_smart_breaker">智能电闸</a>。红信号断电，绿信号或未接信号线时通电。</li>
             <li><strong>按需发电</strong>：用信号线连接智能电池和木料或石油发电机。下限设为 20%（绿灯启动），上限设为 95%（红灯停机）。</li>
           </ul>
-          <h3 class="subsection-heading" data-i18n="guide.signal.eclipseTitle">月蚀反应堆四柱联控</h3>
-          <p data-i18n-html="guide.signal.eclipseFeed">主机接月影电缆，在温区内放五个温度传感器。50°C 探头配合过滤门判断主料时机，其余四个探头配合季节、周期和天气传感器控制升降温。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">查看自动化布线图，试调炉温与天气 →</a></p>
+          <h3 class="subsection-heading" data-i18n="guide.signal.eclipseTitle">月蚀反应堆自动化</h3>
+          <p data-i18n-html="guide.signal.eclipseFeed">每根注能柱独立投料。季节、天气和昼夜会改变升降温速度，设计线路时要给天气变化留出余量。<a href="./items.html?id=kei_generator_eclipse#eclipse-wiring">自动化参考答案（默认折叠） →</a></p>
           <h3 class="subsection-heading" id="shadow-shutdown" data-i18n="guide.signal.shadowTitle">暗影核电站低月能自动停机</h3>
           <ol data-i18n-html="guide.signal.shadowSteps">
             <li>用电线连接<strong>暗影核电站 → <a href="./items.html?id=kei_smart_breaker">智能电闸</a> → 电网</strong>。把所有用电器和电池都接在电闸的电网侧，避免其他线路绕过电闸。</li>
@@ -336,9 +336,9 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.14-eclipse"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.14-eclipse"></script>
-  <script src="./js/i18n_en.js?v=1.0.14-eclipse"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.14-climate"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.14-climate"></script>
+  <script src="./js/i18n_en.js?v=1.0.14-climate"></script>
   <script src="./js/app.js?v=1.0.14"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {

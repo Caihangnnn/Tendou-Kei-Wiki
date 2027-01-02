@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/layout.css?v=1.0.14">
   <link rel="stylesheet" href="./css/components.css?v=1.0.14">
-  <link rel="stylesheet" href="./css/eclipse-wiring.css">
+  <link rel="stylesheet" href="./css/eclipse-wiring.css?v=climate">
 </head>
 <body class="ba-theme wiki-article">
   <div class="wiki-shell">
@@ -55,11 +55,11 @@
     </main>
   </div>
 
-  <script src="./data/wiki_bundle.js?v=1.0.14-eclipse"></script>
-  <script src="./data/wiki_bundle_en.js?v=1.0.14-eclipse"></script>
-  <script src="./js/i18n_en.js?v=1.0.14-eclipse"></script>
+  <script src="./data/wiki_bundle.js?v=1.0.14-climate"></script>
+  <script src="./data/wiki_bundle_en.js?v=1.0.14-climate"></script>
+  <script src="./js/i18n_en.js?v=1.0.14-climate"></script>
   <script src="./js/app.js?v=1.0.14"></script>
-  <script src="./js/eclipse-wiring.js"></script>
+  <script src="./js/eclipse-wiring.js?v=climate"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       KeiWiki.init("items");
@@ -424,11 +424,15 @@
 
         const recorderHtml = buildSpecialDetailHtml(found, items, isEn);
 
+        const noteList = notes => notes?.length ? `<ul class="ba-list">${notes.map(([title, note]) =>
+          `<li><strong>${KeiWiki.escapeHtml(title)}</strong> ${KeiWiki.escapeHtml(note)}</li>`
+        ).join("")}</ul>` : "";
         let animShowcaseHtml = "";
+        let placementHtml = "";
         if (found.work_anim) {
           const hasSkin = Boolean(found.skin && found.skin.anim);
           const headingText = isEclipse
-            ? (isEn ? "Reactor animation and in-game layout" : "运行演示与实机摆位")
+            ? (isEn ? "Reactor animation" : "运行演示")
             : isEn
             ? (hasSkin ? "Work Animation & Botanical Skin" : "In-Game Work Animation")
             : (hasSkin ? "工作动画与植物皮肤" : "实机工作动画");
@@ -438,16 +442,15 @@
             desc: found.work_anim_desc,
           }];
           if (found.work_anim_alt) workCards.push(found.work_anim_alt);
-          const workHtml = workCards.map(({ anim, label, desc }, index) => {
-            const placement = isEclipse && index === 1;
-            const src = "./" + KeiWiki.escapeHtml(anim);
+          const workCard = ({ anim, label, desc }, placement = false) => {
+            const src = "./" + KeiWiki.escapeHtml(anim) + (placement ? "?v=climate" : "");
             const title = KeiWiki.escapeHtml(found.name + " · " + (label || (isEn ? "Default Work Loop" : "默认工作动画")));
             const description = KeiWiki.escapeHtml(desc || (isEn ? "Displays the continuous operating loop animation while active." : "展示建筑持续运行时的工作循环姿态，不含启动前摇与停机收尾动画。"));
             return `
             <div class="anim-card">
               <div class="anim-stage" data-lightbox-src="${src}" data-lightbox-title="${title}" data-lightbox-desc="${description}">
                 <span class="anim-stage-tag">${KeiWiki.escapeHtml(label || (isEn ? "Default · Work Loop" : "默认外观 · 工作循环"))}</span>
-                <img src="${src}" alt="${title}">
+                <img src="${src}" alt="${title}"${placement ? ' loading="lazy"' : ""}>
                 <span class="anim-zoom-hint">${isEn ? "Click to Zoom" : "点击放大"}</span>
               </div>
               <div class="anim-card-body">
@@ -458,7 +461,9 @@
                 <p class="anim-card-desc">${description}</p>
               </div>
             </div>`;
-          }).join("");
+          };
+          const workHtml = workCards.map(card => workCard(card)).join("");
+          if (isEclipse && found.wiring_layout) placementHtml = workCard(found.wiring_layout, true);
           const skinCard = hasSkin
             ? `
             <div class="anim-card is-skin">
@@ -531,9 +536,9 @@
 
           ${isEclipse ? `
             <div class="tag-row">
-              <a class="category-tag" href="#eclipse-wiring">${isEn ? "Wiring diagram" : "自动化布线图"} ↓</a>
               <a class="category-tag" href="#eclipse-output">${isEn ? "Power levels" : "升档条件"} ↓</a>
-              <a class="category-tag" href="#animShowcase">${isEn ? "In-game layout" : "实机摆位"} ↓</a>
+              <a class="category-tag" href="#eclipse-wiring">${isEn ? "Optional solution" : "自动化参考答案"} ↓</a>
+              <a class="category-tag" href="#animShowcase">${isEn ? "Animation" : "运行演示"} ↓</a>
               <a class="category-tag" href="#eclipse-recipe">${isEn ? "Recipe & research" : "配方与研究"} ↓</a>
               <a class="category-tag" href="./guide.html#logistics">${isEn ? "Starlink restocking" : "星枢补货"} →</a>
             </div>` : ""}
@@ -550,14 +555,25 @@
             <p>${KeiWiki.escapeHtml(found.fuel_note)}</p>` : ""}
           ${found.usage ? `<h3 class="subsection-heading">${["kei_pig_crank", "kei_bunny_treadle"].includes(found.id) ? (isEn ? "Worker behavior" : "诱捕与释放") : (isEn ? "How to use" : "使用说明")}</h3>
             <div class="info-box is-gold">${KeiWiki.escapeHtml(found.usage)}</div>` : ""}
+          ${noteList(found.usage_notes)}
           ${isEclipse ? `
-            <div id="eclipse-wiring">
-              <img style="max-width:100%" src="./assets/eclipse/wiring${isEn ? "-en" : ""}.png" loading="lazy" alt="${isEn ? "Eclipse Reactor wiring diagram" : "月蚀反应堆自动化布线图"}">
-            </div>
-            <h3 class="subsection-heading" id="eclipse-output">${isEn ? "Power levels and temperature control" : "功率成长与控温"}</h3>` : ""}
-          ${found.usage_notes ? `<ul class="ba-list">${found.usage_notes.map(([title, note]) =>
-            `<li><strong>${KeiWiki.escapeHtml(title)}</strong> ${KeiWiki.escapeHtml(note)}</li>`
-          ).join("")}</ul>` : ""}
+            <details class="ec-fold" id="eclipse-output">
+              <summary>
+                <strong>${isEn ? "Power levels" : "详细升档条件"}</strong>
+                <span>${isEn ? "Feed windows and temperature targets for 12–36 kW" : "含 12–36 kW 的投料窗口与控温要求"}</span>
+              </summary>
+              ${noteList(found.power_levels)}
+            </details>
+            <details class="ec-fold" id="eclipse-wiring">
+              <summary>
+                <strong>${isEn ? "Automation solution" : "自动化参考答案"}</strong>
+                <span>${isEn ? "Spoilers for wiring, timing and sensor placement" : "含完整布线图、投料时序和实机摆位，想自己探索可跳过"}</span>
+              </summary>
+              <div class="ec-interactive">
+                <a href="./assets/eclipse/wiring${isEn ? "-en" : ""}.png?v=climate">${isEn ? "Full-size diagram" : "高清接线图"}</a>
+              </div>
+              <button type="button" class="anim-tool-btn ec-collapse">${isEn ? "Hide solution" : "收起参考答案"} ↑</button>
+            </details>` : ""}
           ${found.id === "kei_generator_shadow" ? `
             <div class="tag-row" style="margin-top:12px">
               <a class="category-tag" href="./guide.html#shadow-shutdown">${isEn ? "Automatic shutdown" : "自动停机接线"} →</a>
@@ -601,8 +617,23 @@
           }
         `;
 
-        if (isEclipse && typeof renderEclipseWiring === "function") {
-          renderEclipseWiring(document.getElementById("eclipse-wiring"), isEn);
+        if (isEclipse) {
+          // Keep wiring and layout out of the page until the player asks to see them.
+          const solution = document.getElementById("eclipse-wiring");
+          const close = solution.querySelector(".ec-collapse");
+          solution.addEventListener("toggle", function reveal() {
+            if (!solution.open) return;
+            solution.removeEventListener("toggle", reveal);
+            close.insertAdjacentHTML("beforebegin", placementHtml);
+            if (typeof renderEclipseWiring === "function") {
+              renderEclipseWiring(solution.querySelector(".ec-interactive"), isEn);
+            }
+          });
+          close.addEventListener("click", () => {
+            solution.open = false;
+            solution.querySelector("summary").focus({ preventScroll: true });
+            solution.scrollIntoView({ behavior: "instant" });
+          });
         }
 
         const animShowcase = document.getElementById("animShowcase");
@@ -643,9 +674,11 @@
             });
           }
 
-          animShowcase.querySelectorAll(".anim-stage[data-lightbox-src]").forEach((el) => {
-            el.addEventListener("click", () => {
-              const isLight = animShowcase.classList.contains("is-light-stage");
+          detailSec.querySelectorAll("#animShowcase, #eclipse-wiring").forEach((section) => {
+            section.addEventListener("click", (event) => {
+              const el = event.target.closest(".anim-stage[data-lightbox-src]");
+              if (!el) return;
+              const isLight = Boolean(el.closest(".is-light-stage"));
               document.getElementById("animLightboxTitle").textContent = el.dataset.lightboxTitle || "";
               const img = document.getElementById("animLightboxImg");
               img.src = el.dataset.lightboxSrc;
